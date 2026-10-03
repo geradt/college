@@ -116,11 +116,11 @@ const navLinks = [
 <template>
     <div class="flex min-h-screen flex-col bg-bg text-ink">
         <header class="sticky top-0 z-30 border-b border-divider bg-[color-mix(in_srgb,color-mix(in_srgb,var(--color-bg)_92%,#1f4c5c)_92%,transparent)] backdrop-blur-md">
-            <div class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-[14px] px-5 py-3">
+            <div class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-4 gap-y-3 px-5 py-3 lg:gap-x-5 xl:gap-x-6">
                 <Link href="/" class="text-[20px] text-ink hover:text-ink hover:no-underline" aria-label="Florida Career Paths home">
                     <BrandMark />
                 </Link>
-                <nav class="flex items-center gap-[2px]">
+                <nav class="flex items-center gap-2">
                     <Link
                         v-for="l in navLinks"
                         :key="l.href"
@@ -128,55 +128,60 @@ const navLinks = [
                         class="rounded-full px-[10px] py-[7px] text-sm font-bold whitespace-nowrap text-ink hover:bg-sun-100 hover:text-ink hover:no-underline"
                     >{{ l.label }}</Link>
                 </nav>
-                <div class="flex min-w-[140px] flex-[1_1_140px] items-center gap-2">
-                    <input
-                        ref="searchEl"
-                        v-model="q"
-                        type="search"
-                        class="input"
-                        placeholder="Search a school, a degree, or a job…"
-                        aria-label="Search"
-                        @input="onSearch"
-                    />
-                    <button v-if="q.trim().length > 1" type="button" class="btn btn-secondary flex-none" @click="clearSearch">Clear</button>
-                </div>
+                <!-- Right group: search plus account. It shrinks as a unit, and when the
+                     row runs out of room it drops to its own line, still right-aligned. -->
+                <div class="ml-auto flex w-full flex-wrap items-center justify-end gap-x-4 gap-y-3 sm:w-auto sm:flex-1 sm:flex-nowrap lg:gap-x-5 xl:gap-x-6">
+                    <!-- capped so the nav and account buttons get the room; full width on phones -->
+                    <div class="flex w-full items-center gap-2 sm:w-auto sm:min-w-[240px] sm:flex-[0_1_300px]">
+                        <input
+                            ref="searchEl"
+                            v-model="q"
+                            type="search"
+                            class="input"
+                            placeholder="Search schools, degrees, jobs…"
+                            aria-label="Search"
+                            @input="onSearch"
+                        />
+                        <button v-if="q.trim().length > 1" type="button" class="btn btn-secondary flex-none" @click="clearSearch">Clear</button>
+                    </div>
 
-                <div v-if="!signedIn" class="flex flex-none items-center gap-2">
-                    <Link href="/login" class="btn btn-ghost text-[13px] hover:no-underline">Log in</Link>
-                    <Link href="/register" class="btn btn-primary text-[13px] hover:text-white hover:no-underline">Create free account</Link>
-                </div>
+                    <div v-if="!signedIn" class="flex flex-none items-center gap-2">
+                        <Link href="/login" class="btn btn-ghost text-[13px] hover:no-underline">Log in</Link>
+                        <Link href="/register" class="btn btn-primary text-[13px] hover:text-white hover:no-underline">Create free account</Link>
+                    </div>
 
-                <div v-else ref="menuEl" class="relative flex-none">
-                    <button
-                        type="button"
-                        class="flex items-center gap-[9px] rounded-full border border-divider bg-white py-[5px] pr-3 pl-[5px] hover:border-neutral-400"
-                        :aria-expanded="menuOpen"
-                        @click="menuOpen = !menuOpen"
-                    >
-                        <span class="grid size-[27px] place-items-center rounded-full bg-accent font-heading text-[11.5px] font-bold tracking-[0.02em] text-bg">{{ initials }}</span>
-                        <span class="font-heading text-[13px] font-semibold">{{ firstName }}</span>
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
-                    </button>
-                    <div v-if="menuOpen" class="absolute top-[calc(100%+7px)] right-0 z-50 w-[232px] overflow-hidden rounded-md border border-divider bg-bg shadow-lg">
-                        <div class="border-b border-divider px-[14px] py-3">
-                            <div class="font-heading text-[13.5px] font-bold">{{ account.name }}</div>
-                            <div class="muted text-xs">{{ detail }}</div>
-                        </div>
-                        <Link
-                            v-for="m in menu"
-                            :key="m.href"
-                            :href="m.href"
-                            class="rowlink flex w-full justify-between gap-[10px] border-b border-divider px-[14px] py-[10px] text-left text-[13.5px] text-ink hover:text-ink hover:no-underline"
+                    <div v-else ref="menuEl" class="relative flex-none">
+                        <button
+                            type="button"
+                            class="flex items-center gap-[9px] rounded-full border border-divider bg-white py-[5px] pr-3 pl-[5px] hover:border-neutral-400"
+                            :aria-expanded="menuOpen"
+                            @click="menuOpen = !menuOpen"
                         >
-                            <span>{{ m.label }}</span>
-                            <span class="muted text-xs">{{ m.meta }}</span>
-                        </Link>
-                        <Link
-                            href="/logout"
-                            method="post"
-                            as="button"
-                            class="rowlink block w-full px-[14px] py-[10px] text-left text-[13.5px]"
-                        >Log out</Link>
+                            <span class="grid size-[27px] place-items-center rounded-full bg-accent font-heading text-[11.5px] font-bold tracking-[0.02em] text-bg">{{ initials }}</span>
+                            <span class="font-heading text-[13px] font-semibold">{{ firstName }}</span>
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+                        </button>
+                        <div v-if="menuOpen" class="absolute top-[calc(100%+7px)] right-0 z-50 w-[232px] overflow-hidden rounded-md border border-divider bg-bg shadow-lg">
+                            <div class="border-b border-divider px-[14px] py-3">
+                                <div class="font-heading text-[13.5px] font-bold">{{ account.name }}</div>
+                                <div class="muted text-xs">{{ detail }}</div>
+                            </div>
+                            <Link
+                                v-for="m in menu"
+                                :key="m.href"
+                                :href="m.href"
+                                class="rowlink flex w-full justify-between gap-[10px] border-b border-divider px-[14px] py-[10px] text-left text-[13.5px] text-ink hover:text-ink hover:no-underline"
+                            >
+                                <span>{{ m.label }}</span>
+                                <span class="muted text-xs">{{ m.meta }}</span>
+                            </Link>
+                            <Link
+                                href="/logout"
+                                method="post"
+                                as="button"
+                                class="rowlink block w-full px-[14px] py-[10px] text-left text-[13.5px]"
+                            >Log out</Link>
+                        </div>
                     </div>
                 </div>
             </div>
