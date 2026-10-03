@@ -36,7 +36,7 @@ const stats = computed(() => [
 ]);
 
 const doors = [
-    { title: 'See where they are', body: 'Every campus on a real map of Florida. Photos, town vibe, housing — find out if you can picture yourself there.', cta: 'Open the map', href: '/map', tint: 'bg-accent-100', badge: 'bg-accent', ctaColor: 'text-accent-700', icon: 'palm' },
+    { title: 'Browse the campuses', body: 'Every campus on a real map of Florida. Photos, town vibe, housing — find out if you can picture yourself there.', cta: 'See all campuses', href: '/map', tint: 'bg-accent-100', badge: 'bg-accent', ctaColor: 'text-accent-700', icon: 'palm' },
     { title: 'Browse the degrees', body: 'What you would actually study, how long it takes, what it costs, and which Florida schools offer it.', cta: 'See all degrees', href: '/degrees', tint: 'bg-sun-100', badge: 'bg-sun', ctaColor: '', icon: 'orange' },
     { title: 'Start from the job', body: 'Pick the life you want first. We will work backwards to the degree and the schools that get you there.', cta: 'See all careers', href: '/careers', tint: 'bg-coral-100', badge: 'bg-coral', ctaColor: 'text-coral-700', icon: 'sun' },
 ];
