@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { geoMercator, geoPath } from 'd3-geo';
+import { geoContains, geoMercator, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import florida from '@/data/florida.geo.json';
@@ -75,15 +75,18 @@ function draw() {
     const maxE = Math.max(...campuses.map((c) => c.students), 1);
     const guides = mk('g', {}, root);
     const pins = mk('g', {}, root);
+    // the house sits above the campus dots: in college towns it shares a spot with them
+    const homeLayer = mk('g', { 'pointer-events': 'none' }, root);
     const labels = mk('g', {}, root);
     const placed = [];
+    const pinSpots = [];
     const labelStyle = { stroke: BG, 'stroke-width': 3.5 * u, 'paint-order': 'stroke', 'stroke-linejoin': 'round', fill: INK, 'font-family': 'Figtree, system-ui, sans-serif' };
 
     // hometown marker, so distance from home reads at a glance
     let hp = null;
     if (props.home) {
         hp = proj([props.home.lon, props.home.lat]);
-        const hg = mk('g', {}, guides);
+        const hg = mk('g', {}, homeLayer);
         mk('circle', { cx: hp[0], cy: hp[1], r: 13 * u, fill: INK, opacity: 0.07 }, hg);
         mk('path', {
             d: `M${hp[0] - 6 * u} ${hp[1] - 0.5 * u} L${hp[0]} ${hp[1] - 6 * u} L${hp[0] + 6 * u} ${hp[1] - 0.5 * u}`,
@@ -106,6 +109,7 @@ function draw() {
         const size = (props.mode === 'filter' ? 6 + 12 * Math.sqrt(c.students / maxE) : active ? 15 : 10) * u;
         const half = size / 2;
         const dot = props.sectors[c.type]?.color || ACCENT;
+        pinSpots.push({ x: p[0], y: p[1], r: half, dim });
 
         const g = mk('g', { style: 'cursor:pointer' }, pins);
         g.style.opacity = dim ? 0.18 : 1;
@@ -156,6 +160,97 @@ function draw() {
         g.addEventListener('mouseenter', () => emit('hover', c.id));
         g.addEventListener('mouseleave', () => emit('hover', null));
     });
+
+    if (hp) drawHomeCallout(root, mk, { proj, hp, u, k, tx, ty, w, h, INK, pinSpots, placed });
+}
+
+/**
+ * A "You live here" tag with a leader line to the house. Florida's shape
+ * means the open space is somewhere different for every hometown (the Gulf
+ * west of Sarasota, the Atlantic east of Miami, empty map above Tallahassee),
+ * so try spots all around the house, near and far, and keep the one that is
+ * fully on screen and clear of campus dots and labels, preferring open water
+ * and a short line.
+ */
+function drawHomeCallout(root, mk, { proj, hp, u, k, tx, ty, w, h, INK, pinSpots, placed }) {
+    const toScreen = (x, y) => [x * k + tx, y * k + ty];
+    const [hx, hy] = toScreen(hp[0], hp[1]);
+    // zoomed or panned so the house is off screen: nothing to point at
+    if (hx < 0 || hx > w || hy < 0 || hy > h) return;
+
+    const g = mk('g', { 'pointer-events': 'none' }, root);
+    const text = mk('text', {
+        'font-family': 'Figtree, system-ui, sans-serif', 'font-size': 12 * u, 'font-weight': 700,
+        fill: '#fff', 'text-anchor': 'middle', 'dominant-baseline': 'central',
+    }, g);
+    text.textContent = 'You live here';
+    const tw = text.getBBox().width;
+    const hw = tw / 2 + 9 * u;
+    const hh = 11 * u;
+
+    const insideFlorida = (x, y) => {
+        const ll = proj.invert([x, y]);
+        return ll && geoContains(florida, ll);
+    };
+    // distance from point (px, py) to the segment a→b
+    const segDist = (px, py, ax, ay, bx, by) => {
+        const dx = bx - ax, dy = by - ay;
+        const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
+        return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+    };
+    // costs: covering a campus dot is the worst thing the tag can do, so it
+    // outweighs both sitting on land and needing a longer line
+    const score = (cx, cy, ring) => {
+        const x0 = cx - hw, x1 = cx + hw, y0 = cy - hh, y1 = cy + hh;
+        let s = ring * 1.5;
+        const [sx0, sy0] = toScreen(x0, y0);
+        const [sx1, sy1] = toScreen(x1, y1);
+        if (sx0 < 4 || sy0 < 4 || sx1 > w - 4 || sy1 > h - 4) s += 1000;
+        for (const fx of [0, 0.5, 1]) {
+            for (const fy of [0, 0.5, 1]) if (insideFlorida(x0 + (x1 - x0) * fx, y0 + (y1 - y0) * fy)) s += 1;
+        }
+        for (const q of pinSpots) {
+            const m = q.r + 6 * u;
+            if (q.x > x0 - m && q.x < x1 + m && q.y > y0 - m && q.y < y1 + m) s += q.dim ? 3 : 25;
+            // the line shouldn't run through other campuses on its way in
+            else if (!q.dim && Math.hypot(q.x - hp[0], q.y - hp[1]) > 14 * u && segDist(q.x, q.y, hp[0], hp[1], cx, cy) < q.r + 3 * u) s += 6;
+        }
+        // campus labels (anchor points with roughly 40px of text beside them)
+        // and the house's own city label
+        for (const q of placed) {
+            const lx0 = q.right ? q.x - 20 * u : q.x - 40 * u, lx1 = q.right ? q.x + 40 * u : q.x + 20 * u;
+            if (lx1 > x0 - 4 * u && lx0 < x1 + 4 * u && q.y + 4 * u > y0 && q.y - 14 * u < y1) s += 8;
+        }
+        return s;
+    };
+
+    // eight directions at four distances; ties keep the nearer, earlier spot
+    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
+    const gaps = [40, 75, 115, 160];
+    let best = null;
+    gaps.forEach((gp, ring) => {
+        for (const [dx, dy] of dirs) {
+            const cx = hp[0] + dx * (gp * u + hw);
+            const cy = hp[1] + dy * (gp * u * (dx ? 0.7 : 1) + hh);
+            const sc = score(cx, cy, ring);
+            if (!best || sc < best.sc) best = { cx, cy, sc };
+        }
+    });
+
+    // leader line: from just outside the house to the edge of the tag
+    const vx = hp[0] - best.cx, vy = hp[1] - best.cy;
+    const t = Math.min(vx ? hw / Math.abs(vx) : Infinity, vy ? hh / Math.abs(vy) : Infinity);
+    const ex = best.cx + vx * t, ey = best.cy + vy * t;
+    const len = Math.hypot(vx, vy) || 1;
+    const sx = hp[0] - (vx / len) * 12 * u, sy = hp[1] - (vy / len) * 12 * u;
+    const line = mk('line', { x1: sx, y1: sy, x2: ex, y2: ey, stroke: INK, 'stroke-width': 1.5 * u, 'stroke-linecap': 'round' }, g);
+    mk('circle', { cx: sx, cy: sy, r: 2.2 * u, fill: INK }, g);
+    const box = mk('rect', { x: best.cx - hw, y: best.cy - hh, width: hw * 2, height: hh * 2, rx: 8 * u, fill: INK }, g);
+    // keep the line and box beneath the text
+    g.insertBefore(line, text);
+    g.insertBefore(box, text);
+    text.setAttribute('x', best.cx);
+    text.setAttribute('y', best.cy);
 }
 
 onMounted(() => {
