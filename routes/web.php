@@ -1,0 +1,44 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BrowseController;
+use App\Http\Controllers\PlanController;
+use App\Http\Controllers\SavedController;
+use App\Http\Controllers\SettingsController;
+use Illuminate\Support\Facades\Route;
+
+Route::controller(BrowseController::class)->group(function () {
+    Route::get('/', 'home')->name('home');
+    Route::get('/map', 'map')->name('map');
+    Route::get('/colleges/{college}', 'college')->name('colleges.show');
+    Route::get('/degrees', 'degrees')->name('degrees.index');
+    Route::get('/degrees/{degree}', 'degree')->name('degrees.show');
+    Route::get('/careers', 'careers')->name('careers.index');
+    Route::get('/careers/{career}', 'career')->name('careers.show');
+    Route::get('/search', 'search')->name('search');
+});
+
+Route::middleware('guest')->controller(AuthController::class)->group(function () {
+    Route::get('/login', 'showLogin')->name('login');
+    Route::post('/login', 'login');
+    Route::get('/register', 'showRegister')->name('register');
+    Route::post('/register', 'register');
+});
+
+// Save works signed out too: it parks the pick and sends them to register.
+Route::post('/saved/colleges/{college}', [SavedController::class, 'toggleCollege'])->name('saved.colleges.toggle');
+Route::post('/saved/degrees/{degree}', [SavedController::class, 'toggleDegree'])->name('saved.degrees.toggle');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/saved/colleges', [SavedController::class, 'colleges'])->name('saved.colleges');
+    Route::get('/saved/degrees', [SavedController::class, 'degrees'])->name('saved.degrees');
+
+    Route::get('/plan', [PlanController::class, 'show'])->name('plan');
+    Route::put('/plan', [PlanController::class, 'update'])->name('plan.update');
+    Route::post('/plan/tasks/{task}', [PlanController::class, 'toggleTask'])->name('plan.tasks.toggle');
+
+    Route::get('/settings', [SettingsController::class, 'edit'])->name('settings');
+    Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
+});

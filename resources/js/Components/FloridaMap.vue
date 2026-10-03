@@ -1,0 +1,213 @@
+<script setup>
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { geoMercator, geoPath } from 'd3-geo';
+import { select } from 'd3-selection';
+import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
+import florida from '@/data/florida.geo.json';
+
+// Real Florida geometry (us-atlas / Natural Earth) drawn with d3-geo.
+// Drag, double-click, ctrl/⌘+wheel and the on-map buttons zoom and pan; a
+// plain wheel is left alone so the page keeps scrolling. Pins and labels hold
+// their pixel size at every zoom level.
+const props = defineProps({
+    colleges: { type: Array, required: true },
+    sectors: { type: Object, required: true },
+    // 'filter' sizes dots by enrollment; 'pins' draws equal pins
+    mode: { type: String, default: 'filter' },
+    highlight: { type: Array, default: () => [] },
+    selected: { type: String, default: '' },
+    home: { type: Object, default: null },
+});
+const emit = defineEmits(['pick', 'hover']);
+
+const host = ref(null);
+const svgEl = ref(null);
+const zoomed = ref(false);
+let transform = zoomIdentity;
+let zoomer = null;
+let ro = null;
+
+const NS = 'http://www.w3.org/2000/svg';
+const tok = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+
+function zoomBy(f) {
+    select(svgEl.value).call(zoomer.scaleBy, f);
+}
+function resetZoom() {
+    select(svgEl.value).call(zoomer.transform, zoomIdentity);
+}
+
+function draw() {
+    const svg = svgEl.value;
+    const w = host.value?.clientWidth;
+    const h = host.value?.clientHeight;
+    if (!svg || !w || !h) return;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    zoomer.translateExtent([[0, 0], [w, h]]);
+
+    const INK = tok('--color-ink', '#1c2426');
+    const ACCENT = tok('--color-accent', '#0f7d80');
+    const LAND = tok('--color-surface', '#ecefef');
+    const BG = tok('--color-bg', '#f6f7f7');
+
+    const hlSet = props.highlight.length ? new Set(props.highlight) : null;
+    const pad = Math.max(14, Math.min(w, h) * 0.05);
+    const proj = geoMercator().fitExtent([[pad, pad * 0.7], [w - pad, h - pad * 1.4]], florida);
+    const path = geoPath(proj);
+
+    // everything is drawn in projection space inside a transformed root <g>;
+    // constant-size elements divide their size by k so they stay put visually
+    const { k, x: tx, y: ty } = transform;
+    const u = 1 / k;
+    zoomed.value = k > 1.01;
+
+    const mk = (tag, attrs, parent) => {
+        const el = document.createElementNS(NS, tag);
+        for (const a in attrs) el.setAttribute(a, attrs[a]);
+        parent.appendChild(el);
+        return el;
+    };
+    const root = mk('g', { transform: `translate(${tx},${ty}) scale(${k})` }, svg);
+    mk('path', { d: path(florida), fill: LAND, stroke: 'none' }, root);
+
+    const campuses = props.colleges;
+    const maxE = Math.max(...campuses.map((c) => c.students), 1);
+    const guides = mk('g', {}, root);
+    const pins = mk('g', {}, root);
+    const labels = mk('g', {}, root);
+    const placed = [];
+    const labelStyle = { stroke: BG, 'stroke-width': 3.5 * u, 'paint-order': 'stroke', 'stroke-linejoin': 'round', fill: INK, 'font-family': 'Figtree, system-ui, sans-serif' };
+
+    // hometown marker, so distance from home reads at a glance
+    let hp = null;
+    if (props.home) {
+        hp = proj([props.home.lon, props.home.lat]);
+        const hg = mk('g', {}, guides);
+        mk('circle', { cx: hp[0], cy: hp[1], r: 13 * u, fill: INK, opacity: 0.07 }, hg);
+        mk('path', {
+            d: `M${hp[0] - 6 * u} ${hp[1] - 0.5 * u} L${hp[0]} ${hp[1] - 6 * u} L${hp[0] + 6 * u} ${hp[1] - 0.5 * u}`,
+            fill: 'none', stroke: INK, 'stroke-width': 1.8 * u, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        }, hg);
+        mk('rect', {
+            x: hp[0] - 4 * u, y: hp[1] - 0.5 * u, width: 8 * u, height: 6 * u,
+            fill: BG, stroke: INK, 'stroke-width': 1.8 * u, 'stroke-linejoin': 'round',
+        }, hg);
+        const ht = mk('text', { ...labelStyle, x: hp[0], y: hp[1] + 19 * u, 'text-anchor': 'middle', 'font-size': 11 * u, 'font-weight': 700 }, hg);
+        ht.textContent = props.home.city || 'Home';
+        placed.push({ x: hp[0], y: hp[1] + 19 * u, right: true }, { x: hp[0], y: hp[1] + 19 * u, right: false });
+    }
+
+    campuses.forEach((c) => {
+        const p = proj([c.lon, c.lat]);
+        if (!p) return;
+        const dim = hlSet && !hlSet.has(c.id);
+        const active = props.selected === c.id;
+        const size = (props.mode === 'filter' ? 6 + 12 * Math.sqrt(c.students / maxE) : active ? 15 : 10) * u;
+        const half = size / 2;
+        const dot = props.sectors[c.type]?.color || ACCENT;
+
+        const g = mk('g', { style: 'cursor:pointer' }, pins);
+        g.style.opacity = dim ? 0.18 : 1;
+        mk('circle', { cx: p[0], cy: p[1], r: half, fill: dot, stroke: BG, 'stroke-width': (active ? 3 : 1.5) * u }, g);
+        // generous invisible hit area
+        mk('rect', { x: p[0] - 16 * u, y: p[1] - 16 * u, width: 32 * u, height: 32 * u, fill: 'transparent' }, g);
+        const title = mk('title', {}, g);
+        title.textContent = c.name;
+
+        // labels only for the bigger campuses once the map is crowded
+        const showLabel = !dim && (campuses.length <= 14 || active || k > 1.6 || c.students > maxE * 0.45);
+        if (showLabel) {
+            // flip side based on where the pin lands on screen, not in projection space
+            const right = p[0] * k + tx < w - 95;
+            const lx = right ? p[0] + half + 7 * u : p[0] - half - 7 * u;
+            // greedy vertical nudge, trying up as well as down, so the dense
+            // Tampa–Sarasota–Lakeland cluster stays legible
+            const clashes = (y) => placed.some((q) => Math.abs(q.y - y) < 15 * u && Math.abs(q.x - lx) < 150 * u && q.right === right);
+            let ly = p[1] + 4 * u;
+            if (clashes(ly)) {
+                for (let step = 1; step <= 12; step++) {
+                    if (!clashes(p[1] + (4 + step * 15) * u)) { ly = p[1] + (4 + step * 15) * u; break; }
+                    if (!clashes(p[1] + (4 - step * 15) * u)) { ly = p[1] + (4 - step * 15) * u; break; }
+                }
+            }
+            placed.push({ x: lx, y: ly, right });
+            if (Math.abs(ly - (p[1] + 4 * u)) > 10 * u) {
+                mk('line', {
+                    x1: p[0] + (right ? half : -half), y1: p[1], x2: lx - (right ? 3 : -3) * u, y2: ly - 4 * u,
+                    stroke: INK, 'stroke-width': 0.75 * u, opacity: 0.5,
+                }, labels);
+            }
+            const t = mk('text', {
+                ...labelStyle, x: lx, y: ly, 'text-anchor': right ? 'start' : 'end',
+                'font-size': (active ? 14 : 12) * u, 'font-weight': active ? 800 : 600, 'letter-spacing': '0.01em',
+            }, labels);
+            t.textContent = c.short;
+        }
+
+        // thin tie-line from home to the campus you have selected
+        if (hp && active) {
+            mk('line', {
+                x1: hp[0], y1: hp[1], x2: p[0], y2: p[1], stroke: dot, 'stroke-width': 1.25 * u,
+                'stroke-dasharray': `${4 * u} ${4 * u}`, opacity: 0.8,
+            }, guides);
+        }
+        g.addEventListener('click', () => emit('pick', c.id));
+        g.addEventListener('mouseenter', () => emit('hover', c.id));
+        g.addEventListener('mouseleave', () => emit('hover', null));
+    });
+}
+
+onMounted(() => {
+    zoomer = d3zoom()
+        .scaleExtent([1, 12])
+        // a mid-page panel, not a full-screen map: a plain wheel must keep
+        // scrolling the page, so wheel-zoom needs ctrl/⌘
+        .filter((ev) => (ev.type !== 'wheel' || ev.ctrlKey || ev.metaKey) && !ev.button)
+        .on('start', () => (svgEl.value.style.cursor = 'grabbing'))
+        .on('zoom', (ev) => {
+            transform = ev.transform;
+            draw();
+        })
+        .on('end', () => (svgEl.value.style.cursor = 'grab'));
+    select(svgEl.value).call(zoomer).on('dblclick.zoom', null);
+    svgEl.value.addEventListener('dblclick', (ev) => {
+        ev.preventDefault();
+        zoomBy(ev.shiftKey ? 1 / 2 : 2);
+    });
+    ro = new ResizeObserver(draw);
+    ro.observe(host.value);
+    draw();
+});
+onBeforeUnmount(() => ro?.disconnect());
+
+watch(() => [props.colleges, props.highlight, props.selected, props.home, props.mode], draw, { deep: true });
+</script>
+
+<template>
+    <div ref="host" class="relative size-full">
+        <svg ref="svgEl" width="100%" height="100%" class="block cursor-grab overflow-hidden" role="img" aria-label="Map of Florida campuses"></svg>
+        <div class="absolute top-2 right-2 z-[2] flex flex-col gap-1">
+            <button type="button" class="map-btn" title="Zoom in" aria-label="Zoom in" @click="zoomBy(1.6)">+</button>
+            <button type="button" class="map-btn" title="Zoom out" aria-label="Zoom out" @click="zoomBy(1 / 1.6)">&minus;</button>
+            <button v-if="zoomed" type="button" class="map-btn" title="Reset zoom" aria-label="Reset zoom" @click="resetZoom">&#8634;</button>
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.map-btn {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font: 600 15px/1 Figtree, system-ui, sans-serif;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+}
+.map-btn:hover {
+    border-color: var(--color-neutral-400);
+}
+</style>

@@ -1,0 +1,119 @@
+<script setup>
+import { computed, ref } from 'vue';
+import { Head, Link } from '@inertiajs/vue3';
+import FilterPopover from '@/Components/FilterPopover.vue';
+import { useFlorida, yearsNum } from '@/composables/useFlorida';
+
+const { degrees, colleges, payLine, payLow, payHigh, jobTitles, isSavedDegree, toggleSaveDegree } = useFlorida();
+
+const PAGE = 24;
+const field = ref('All');
+const sort = ref('az');
+const limit = ref(PAGE);
+
+const fields = computed(() => ['All', ...[...new Set(degrees.value.map((d) => d.field))].sort()]);
+const sortNames = { relevance: 'By field', pay: 'Highest pay', fastest: 'Quickest to finish', campuses: 'Most campuses', az: 'A–Z' };
+const sorters = {
+    relevance: (a, b) => a.field.localeCompare(b.field) || a.name.localeCompare(b.name),
+    pay: (a, b) => payHigh(b) - payHigh(a) || payLow(b) - payLow(a),
+    fastest: (a, b) => yearsNum(a) - yearsNum(b) || a.name.localeCompare(b.name),
+    campuses: (a, b) => b.colleges.length - a.colleges.length || a.name.localeCompare(b.name),
+    az: (a, b) => a.name.localeCompare(b.name),
+};
+
+// sort before batching, so "load more" walks a stable order
+const sorted = computed(() =>
+    (field.value === 'All' ? degrees.value : degrees.value.filter((d) => d.field === field.value))
+        .slice()
+        .sort(sorters[sort.value]),
+);
+const shown = computed(() => sorted.value.slice(0, limit.value));
+const remaining = computed(() => sorted.value.length - shown.value.length);
+const showingLabel = computed(() => `Showing ${shown.value.length} of ${sorted.value.length} ${sorted.value.length === 1 ? 'degree' : 'degrees'}`);
+const hasFilter = computed(() => field.value !== 'All' || sort.value !== 'az');
+
+function setField(f) {
+    field.value = f;
+    limit.value = PAGE;
+}
+function setSort(s) {
+    sort.value = s;
+    limit.value = PAGE;
+}
+function reset() {
+    field.value = 'All';
+    sort.value = 'az';
+    limit.value = PAGE;
+}
+</script>
+
+<template>
+    <Head title="Degrees" />
+    <div class="mx-auto max-w-[1280px] px-5 pt-[22px]">
+        <h1 class="mb-[6px] text-[34px]">What you could study</h1>
+        <p class="mb-4 text-sm opacity-70">
+            {{ degrees.length }} programs across {{ colleges.length }} Florida campuses. Every one lists the jobs it leads to and the campuses that offer it.
+        </p>
+        <div class="flex flex-wrap items-center gap-2 border-y border-divider py-3">
+            <FilterPopover
+                label="Field"
+                :summary="field === 'All' ? 'All fields' : field"
+                :options="fields.map((f) => ({ key: f, name: f === 'All' ? 'All fields' : f, on: field === f }))"
+                @pick="setField"
+            />
+            <FilterPopover
+                label="Sort"
+                :summary="sortNames[sort]"
+                :options="Object.keys(sortNames).map((k) => ({ key: k, name: sortNames[k], on: sort === k }))"
+                @pick="setSort"
+            />
+            <div class="min-w-[30px] flex-1"></div>
+            <span class="muted text-[12.5px]">{{ showingLabel }}</span>
+            <button v-if="hasFilter" type="button" class="btn btn-ghost text-[12.5px]" @click="reset">Reset</button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-[repeat(auto-fill,minmax(310px,1fr))] gap-2">
+            <div v-for="d in shown" :key="d.id" class="relative flex">
+                <Link
+                    :href="`/degrees/${d.id}`"
+                    class="lift flex min-w-0 flex-1 flex-col gap-[9px] border border-divider p-[18px] text-left"
+                >
+                    <span class="block pr-[82px] font-heading text-[11px] font-semibold tracking-[0.1em] text-accent-500 uppercase">{{ d.field }}</span>
+                    <span class="block pr-[82px] font-heading text-[21px] leading-[1.1] font-extrabold">{{ d.name }}</span>
+                    <span class="muted block text-[12.5px]">{{ d.credential }}</span>
+                    <span class="muted block text-[13px] leading-[1.45]">Leads to {{ jobTitles(d) }}.</span>
+                    <span class="mt-auto block pt-3">
+                        <span class="flex items-baseline justify-between gap-3 border-t border-divider pt-[9px]">
+                            <span class="muted text-[11.5px]">Typical pay</span>
+                            <span class="text-right font-heading text-[13.5px] font-bold text-accent-700">{{ payLine(d) }}</span>
+                        </span>
+                        <span class="mt-[6px] flex items-baseline justify-between gap-3 border-t border-divider pt-[7px]">
+                            <span class="muted text-[11.5px]">Time to finish</span>
+                            <span class="text-right font-heading text-[13.5px] font-bold">{{ d.years }}</span>
+                        </span>
+                        <span class="mt-[6px] flex items-baseline justify-between gap-3 border-t border-divider pt-[7px]">
+                            <span class="muted text-[11.5px]">Florida campuses</span>
+                            <span class="text-right font-heading text-[13.5px] font-bold">{{ d.colleges.length }}</span>
+                        </span>
+                    </span>
+                </Link>
+                <button
+                    type="button"
+                    class="save-mark absolute top-3 right-3"
+                    :class="{ 'is-on': isSavedDegree(d.id) }"
+                    :title="isSavedDegree(d.id) ? `Remove ${d.name} from saved degrees` : `Save ${d.name}`"
+                    :aria-label="isSavedDegree(d.id) ? `Remove ${d.name} from saved degrees` : `Save ${d.name}`"
+                    @click="toggleSaveDegree(d.id)"
+                >{{ isSavedDegree(d.id) ? '✓ Saved' : '+ Save' }}</button>
+            </div>
+        </div>
+
+        <div v-if="remaining > 0" class="flex flex-col items-center gap-2 pt-[26px] pb-2">
+            <button type="button" class="btn btn-secondary" @click="limit += PAGE">Load {{ Math.min(PAGE, remaining) }} more</button>
+            <span class="muted text-xs">{{ showingLabel }}</span>
+        </div>
+        <div v-else-if="sorted.length > PAGE" class="muted pt-[26px] pb-2 text-center text-[12.5px]">
+            That is every degree that matches. Narrow it with a field or a sort to find your way in.
+        </div>
+    </div>
+</template>
