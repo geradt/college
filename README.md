@@ -1,4 +1,4 @@
-# Florida Futures
+# Florida Career Paths
 
 Helps students explore Florida colleges and universities from three angles: where the campuses are, what you can study, and which jobs those degrees lead to. It runs on the VILT stack, which here means Vue 3, Inertia 2, Laravel 12 and Tailwind 4. The UI is a port of the "Florida Futures" Claude Design prototype.
 

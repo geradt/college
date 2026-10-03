@@ -2,7 +2,7 @@ import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import AppLayout from './Layouts/AppLayout.vue';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Florida Futures';
+const appName = import.meta.env.VITE_APP_NAME || 'Florida Career Paths';
 
 createInertiaApp({
     title: (title) => (title ? `${title} · ${appName}` : appName),
