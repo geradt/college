@@ -1,6 +1,6 @@
 <script setup>
-// The orange wordmark. Each word gets its own colour: ink, teal, orange.
-// `onDark` swaps in lighter tints for the dark footer.
+// The orange wordmark: "Florida" in ink, "Career Paths" in teal, so the mark
+// stays at two colours plus the orange. `onDark` swaps in lighter tints.
 defineProps({
     onDark: { type: Boolean, default: false },
     size: { type: Number, default: 30 },
@@ -18,8 +18,7 @@ defineProps({
         <!-- gap, not spaces: Vue drops whitespace between these spans -->
         <span class="inline-flex gap-[0.25em] whitespace-nowrap">
             <span>Florida</span>
-            <span :class="onDark ? 'text-accent-300' : 'text-accent'">Career</span>
-            <span :class="onDark ? 'text-orange' : 'text-orange-600'">Paths</span>
+            <span :class="onDark ? 'text-accent-300' : 'text-accent'">Career Paths</span>
         </span>
     </span>
 </template>
