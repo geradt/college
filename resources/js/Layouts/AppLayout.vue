@@ -107,7 +107,7 @@ const trayRows = computed(() =>
 );
 
 const navLinks = [
-    { label: 'Campus map', href: '/map' },
+    { label: 'Campuses', href: '/map' },
     { label: 'Degrees', href: '/degrees' },
     { label: 'Careers', href: '/careers' },
 ];
