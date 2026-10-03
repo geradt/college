@@ -117,7 +117,7 @@ const navLinks = [
     <div class="flex min-h-screen flex-col bg-bg text-ink">
         <header class="sticky top-0 z-30 border-b border-divider bg-[color-mix(in_srgb,color-mix(in_srgb,var(--color-bg)_92%,#1f4c5c)_92%,transparent)] backdrop-blur-md">
             <div class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-[14px] px-5 py-3">
-                <Link href="/" class="text-[20px] text-ink hover:text-ink hover:no-underline" aria-label="Florida Futures home">
+                <Link href="/" class="text-[20px] text-ink hover:text-ink hover:no-underline" aria-label="Florida Career Paths home">
                     <BrandMark />
                 </Link>
                 <nav class="flex items-center gap-[2px]">
