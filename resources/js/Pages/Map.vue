@@ -166,9 +166,18 @@ const metaLine = (c) =>
             </div>
 
             <div class="pt-[10px] pb-5 lg:order-1 lg:border-r lg:border-divider lg:pr-5">
-                <div v-if="sel" class="mb-[18px] py-4">
-                    <div class="kicker mb-[6px]">Selected campus</div>
-                    <div class="mb-[6px] font-heading text-[22px] leading-[1.1] font-extrabold">{{ sel.name }}</div>
+                <div v-if="sel" class="relative mb-[18px] py-4">
+                    <button
+                        type="button"
+                        class="absolute top-3 right-0 grid size-8 place-items-center rounded-full border border-divider bg-white text-ink transition-colors hover:border-neutral-400 hover:bg-neutral-100"
+                        aria-label="Close selected campus"
+                        title="Close"
+                        @click="selectedId = null"
+                    >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                    </button>
+                    <div class="kicker mb-[6px] pr-10">Selected campus</div>
+                    <div class="mb-[6px] pr-10 font-heading text-[22px] leading-[1.1] font-extrabold">{{ sel.name }}</div>
                     <div class="mb-[6px]"><SectorBadge :college="sel" size="md" /></div>
                     <div class="muted mb-2 text-[13px]">{{ sel.city }} &middot; {{ num(sel.students) }} students &middot; {{ sel.setting }}</div>
                     <div v-if="signedIn" class="mb-[10px] flex items-center gap-[7px]">
@@ -191,10 +200,19 @@ const metaLine = (c) =>
                 <div
                     v-for="c in listed"
                     :key="c.id"
-                    class="mb-[6px] flex items-center gap-2 rounded-sm border py-[2px] pr-[10px] pl-[14px]"
-                    :class="selectedId === c.id ? 'border-accent bg-accent-100' : 'border-divider bg-white'"
+                    class="mb-[6px] flex items-center gap-2 rounded-sm border py-[2px] pr-[10px] pl-[14px] transition-[background-color,border-color,box-shadow] duration-150"
+                    :class="selectedId === c.id
+                        ? 'border-accent bg-accent-100'
+                        : 'border-divider bg-white has-[.campus-pick:hover]:border-accent-300 has-[.campus-pick:hover]:bg-[color-mix(in_srgb,var(--color-accent-100)_55%,white)] has-[.campus-pick:hover]:shadow-sm has-[.campus-pick:focus-visible]:border-accent-300 has-[.campus-pick:focus-visible]:bg-[color-mix(in_srgb,var(--color-accent-100)_55%,white)]'"
                 >
-                    <button type="button" class="min-w-0 flex-1 bg-transparent py-2 pr-[6px] text-left" @click="selectedId = c.id">
+                    <!-- hover lights up the row only for this button, not for Compare -->
+                    <button
+                        type="button"
+                        class="campus-pick min-w-0 flex-1 cursor-pointer bg-transparent py-2 pr-[6px] text-left"
+                        :aria-pressed="selectedId === c.id"
+                        :aria-label="`Show ${c.name}`"
+                        @click="selectedId = c.id"
+                    >
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="font-heading text-[14.5px] font-semibold">{{ c.name }}</span>
                             <SectorBadge :college="c" />
