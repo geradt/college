@@ -11,6 +11,8 @@ const props = defineProps({
     hint: { type: String, default: '↑↓ to move, Enter to pick, Esc to close' },
     label: { type: String, required: true },
     startOpen: { type: Boolean, default: false },
+    // red border, for a form field that failed validation
+    invalid: { type: Boolean, default: false },
 });
 const emit = defineEmits(['pick']);
 
@@ -79,6 +81,8 @@ defineExpose({ focus: () => input.value?.focus() });
             ref="input"
             v-model="query"
             class="input"
+            :class="{ 'border-danger!': invalid }"
+            :aria-invalid="invalid || undefined"
             role="combobox"
             :aria-label="label"
             :aria-expanded="open"

@@ -26,7 +26,9 @@ class AccountTest extends TestCase
                 'name' => 'What should we call you?',
                 'email' => 'That does not look like an email address.',
                 'password' => 'Use at least 8 characters.',
+                'high_school_id' => 'Pick your high school. We use it to measure how far each campus is from home.',
             ]);
+        $this->assertGuest();
     }
 
     public function test_saving_while_signed_out_keeps_the_pick_through_registration(): void
@@ -36,11 +38,49 @@ class AccountTest extends TestCase
 
         $this->post('/register', [
             'name' => 'Sam Rivera', 'email' => 'sam@example.com', 'password' => 'longenough1',
+            'high_school_id' => HighSchool::value('id'),
         ])->assertRedirect('/saved/colleges');
 
         $sam = User::where('email', 'sam@example.com')->first();
         $this->assertAuthenticatedAs($sam);
         $this->assertSame(['uf'], $sam->savedColleges()->pluck('colleges.id')->all());
+    }
+
+    public function test_registering_sets_the_hometown_from_the_school(): void
+    {
+        $school = HighSchool::where('name', 'Leon High School')->first();
+
+        $this->post('/register', [
+            'name' => 'Ana Ortiz', 'email' => 'ana@example.com', 'password' => 'longenough1',
+            'high_school_id' => $school->id, 'grad_year' => (string) date('Y'),
+        ])->assertRedirect('/');
+
+        $ana = User::where('email', 'ana@example.com')->first();
+        $this->assertSame($school->id, $ana->high_school_id);
+        $this->assertSame('Tallahassee', $ana->home()['city']);
+
+        $this->get('/')->assertInertia(fn (Assert $page) => $page
+            ->where('account.school.name', 'Leon High School')
+            ->where('account.home.city', 'Tallahassee'));
+    }
+
+    public function test_registering_rejects_a_school_that_is_not_on_the_list(): void
+    {
+        $this->post('/register', [
+            'name' => 'Ana Ortiz', 'email' => 'ana@example.com', 'password' => 'longenough1',
+            'high_school_id' => 999999,
+        ])->assertSessionHasErrors(['high_school_id' => 'Pick your high school from the list.']);
+
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'ana@example.com']);
+    }
+
+    public function test_register_page_lists_the_high_schools(): void
+    {
+        $this->get('/register')->assertInertia(fn (Assert $page) => $page
+            ->component('Auth/Register')
+            ->has('highSchools', 111)
+            ->has('highSchools.0', fn (Assert $h) => $h->hasAll(['id', 'name', 'city'])));
     }
 
     public function test_login_with_a_pending_degree_lands_on_saved_degrees(): void

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HighSchool;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,6 +23,7 @@ class AuthController extends Controller
         return Inertia::render('Auth/Register', [
             'pending' => $request->session()->get('pending_save.type'),
             'gradYears' => self::gradYears(),
+            'highSchools' => HighSchool::orderBy('name')->get(['id', 'name', 'city']),
         ]);
     }
 
@@ -51,6 +53,8 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8'],
+            // the school sets their hometown, which every distance is measured from
+            'high_school_id' => ['required', 'integer', Rule::exists('high_schools', 'id')],
             'grad_year' => ['nullable', Rule::in(self::gradYears())],
         ], [
             'name.required' => 'What should we call you?',
@@ -59,6 +63,9 @@ class AuthController extends Controller
             'email.unique' => 'There is already an account with that email. Log in instead.',
             'password.min' => 'Use at least 8 characters.',
             'password.required' => 'Use at least 8 characters.',
+            'high_school_id.required' => 'Pick your high school. We use it to measure how far each campus is from home.',
+            'high_school_id.integer' => 'Pick your high school from the list.',
+            'high_school_id.exists' => 'Pick your high school from the list.',
         ]);
 
         $user = User::create([

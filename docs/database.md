@@ -181,7 +181,7 @@ Model: `App\Models\User`. Laravel's standard columns plus the student profile, a
 | `remember_token` | `rememberToken` (`string`) | `varchar` | 100 | yes | `NULL` | Set when "Keep me signed in" is ticked. |
 | `created_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | Set by Eloquent. |
 | `updated_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | Set by Eloquent. |
-| `high_school_id` | `foreignId` (`unsignedBigInteger`) | `integer` | 64-bit | yes | `NULL` | → `high_schools.id`, `ON DELETE SET NULL`. Their hometown, unless `home_override` is set. |
+| `high_school_id` | `foreignId` (`unsignedBigInteger`) | `integer` | 64-bit | yes | `NULL` | → `high_schools.id`, `ON DELETE SET NULL`. Their hometown, unless `home_override` is set. Registration requires it, but the column stays nullable so a school can be deleted, and so accounts created before that rule still load. |
 | `home_override` | `string` | `varchar` | 255 | yes | `NULL` | City name for students who live somewhere other than their school's town. Validation only accepts a city that appears in `high_schools.city`; there is no foreign key. When both this and `high_school_id` are empty, `User::home()` falls back to Sarasota. |
 | `grad_year` | `string` | `varchar` | 4 | yes | `NULL` | e.g. `"2028"`. Validation accepts the current year minus 4 through plus 8. |
 | `plan_degree_id` | `string` | `varchar` | 255 | yes | `NULL` | → `degrees.id`, `ON DELETE SET NULL`. The one degree the "My plan" page is built around. |

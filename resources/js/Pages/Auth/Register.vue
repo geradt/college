@@ -2,15 +2,24 @@
 import { computed, ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AccountPerks from '@/Components/AccountPerks.vue';
+import Combobox from '@/Components/Combobox.vue';
 
 const props = defineProps({
     // 'campus' or 'degree' when a Save press sent them here
     pending: { type: String, default: null },
     gradYears: { type: Array, required: true },
+    highSchools: { type: Array, required: true },
 });
 
-const form = useForm({ name: '', email: '', password: '', grad_year: '' });
+const form = useForm({ name: '', email: '', password: '', high_school_id: null, grad_year: '' });
 const show = ref(false);
+
+const schoolItems = computed(() => props.highSchools.map((h) => ({ key: h.id, name: h.name, sub: `${h.city}, FL` })));
+const school = computed(() => props.highSchools.find((h) => h.id === form.high_school_id));
+function pickSchool(id) {
+    form.high_school_id = id;
+    form.clearErrors('high_school_id');
+}
 
 // password strength, shown once they start typing
 const strength = computed(() => {
@@ -22,7 +31,8 @@ const strength = computed(() => {
     return { label: 'Weak', pct: 45, color: 'var(--color-accent-400)' };
 });
 
-const submit = () => form.post('/register', { onFinish: () => form.reset('password') });
+// keep the password on a validation error so fixing one field doesn't mean retyping it
+const submit = () => form.post('/register');
 </script>
 
 <template>
@@ -59,6 +69,20 @@ const submit = () => form.post('/register', { onFinish: () => form.reset('passwo
                     </span>
                     <span v-if="form.errors.password" class="mt-[5px] block text-xs text-danger">{{ form.errors.password }}</span>
                 </label>
+                <div>
+                    <span class="mb-[5px] block font-heading text-[12.5px] font-semibold">High school</span>
+                    <Combobox
+                        label="High school"
+                        :items="schoolItems"
+                        :selected-key="form.high_school_id"
+                        :placeholder="school ? school.name : 'Start typing your school’s name'"
+                        :invalid="!!form.errors.high_school_id"
+                        no-match="No Florida high school matches that. Check the spelling, or try your town."
+                        @pick="pickSchool"
+                    />
+                    <span v-if="school" class="muted mt-[5px] block text-xs">{{ school.name }} &middot; {{ school.city }}, FL. Distances to each campus are measured from here.</span>
+                    <span v-if="form.errors.high_school_id" class="mt-[5px] block text-xs text-danger">{{ form.errors.high_school_id }}</span>
+                </div>
                 <label class="block">
                     <span class="mb-[5px] block font-heading text-[12.5px] font-semibold">Graduating class <span class="muted font-normal">(optional)</span></span>
                     <select v-model="form.grad_year" class="input">
