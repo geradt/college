@@ -1,5 +1,5 @@
 <script setup>
-// The orange wordmark. Each word gets its own colour: ink, teal, coral.
+// The orange wordmark. Each word gets its own colour: ink, teal, orange.
 // `onDark` swaps in lighter tints for the dark footer.
 defineProps({
     onDark: { type: Boolean, default: false },
@@ -19,7 +19,7 @@ defineProps({
         <span class="inline-flex gap-[0.25em] whitespace-nowrap">
             <span>Florida</span>
             <span :class="onDark ? 'text-accent-300' : 'text-accent'">Career</span>
-            <span :class="onDark ? 'text-coral-400' : 'text-coral-600'">Paths</span>
+            <span :class="onDark ? 'text-orange' : 'text-orange-600'">Paths</span>
         </span>
     </span>
 </template>
