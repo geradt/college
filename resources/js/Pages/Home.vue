@@ -46,10 +46,10 @@ const doors = [
     <Head title="What do you want to be?" />
     <div class="mx-auto max-w-[1280px] px-5">
         <section
-            class="relative mt-5 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-end gap-9 overflow-hidden rounded-lg bg-accent p-[clamp(28px,5vw,56px)] pb-[clamp(70px,8vw,96px)] text-white"
+            class="relative mt-5 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-end gap-x-12 gap-y-10 overflow-hidden rounded-lg bg-accent p-[clamp(28px,5vw,56px)] pt-[clamp(44px,6vw,80px)] pb-[clamp(76px,9vw,108px)] text-white"
         >
-            <!-- sun -->
-            <svg aria-hidden="true" viewBox="0 0 400 400" class="pointer-events-none absolute -top-[90px] -right-[70px] size-[380px]">
+            <!-- sun; smaller and tucked into the corner below desktop width so it stays clear of the headline -->
+            <svg aria-hidden="true" viewBox="0 0 400 400" class="pointer-events-none absolute -top-[130px] -right-[90px] size-[220px] lg:-top-[90px] lg:-right-[70px] lg:size-[380px]">
                 <g fill="var(--color-sun)">
                     <circle cx="200" cy="200" r="104" />
                     <g stroke="var(--color-sun)" stroke-width="14" stroke-linecap="round">
@@ -78,21 +78,18 @@ const doors = [
             </svg>
 
             <div class="relative">
-                <div class="mb-[22px] inline-flex items-center gap-2 rounded-full bg-white/15 px-[14px] py-[6px] text-[13px] font-bold">
-                    Every college and university in Florida &middot; free to explore
-                </div>
-                <h1 class="mb-5 max-w-[11em] text-[clamp(44px,7.4vw,96px)] leading-[0.92] tracking-[-0.045em] text-white">What do you want to be when you grow up?</h1>
-                <p class="mb-[26px] max-w-[32em] text-[18px] leading-normal text-white">
+                <h1 class="mb-7 max-w-[11em] text-[clamp(44px,7.4vw,96px)] leading-[0.92] tracking-[-0.045em] text-white">What do you want to be when you grow up?</h1>
+                <p class="mb-9 max-w-[32em] text-[18px] leading-[1.6] text-white">
                     Start anywhere — a job that sounds good, a degree you keep hearing about, or a campus you could picture yourself
                     living on. We will show you the path between them, all inside the state of Florida.
                 </p>
-                <div class="flex flex-wrap gap-[10px]">
+                <div class="flex flex-wrap gap-3">
                     <Link href="/careers" class="btn btn-sun px-[22px] py-[13px] text-[15px] hover:no-underline">Find my career &rarr;</Link>
                     <Link href="/map" class="btn border-[1.5px] border-white px-[22px] py-[13px] text-[15px] text-white hover:text-white hover:no-underline">Open the map</Link>
                 </div>
             </div>
-            <div class="relative z-[1] grid max-w-[320px] gap-[10px] justify-self-start ml-[clamp(0px,4vw,56px)] mr-[clamp(0px,10vw,140px)]">
-                <div v-for="s in stats" :key="s.label" class="flex items-center justify-between gap-[14px] rounded-md px-5 py-[14px] shadow-md" :class="s.card">
+            <div class="relative z-[1] grid max-w-[320px] gap-[14px] justify-self-start ml-[clamp(0px,4vw,56px)] mr-[clamp(0px,10vw,140px)]">
+                <div v-for="s in stats" :key="s.label" class="flex items-center justify-between gap-[14px] rounded-md px-5 py-4 shadow-md" :class="s.card">
                     <span class="flex items-center gap-3">
                         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" :stroke="s.stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="flex-none">
                             <template v-if="s.icon === 'campus'">
