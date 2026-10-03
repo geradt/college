@@ -85,7 +85,7 @@ const doors = [
                 </p>
                 <div class="flex flex-wrap gap-3">
                     <Link href="/careers" class="btn btn-sun px-[22px] py-[13px] text-[15px] hover:no-underline">Find my career &rarr;</Link>
-                    <Link href="/map" class="btn border-[1.5px] border-white px-[22px] py-[13px] text-[15px] text-white hover:text-white hover:no-underline">Open the map</Link>
+                    <Link href="/map" class="btn border-[1.5px] border-white px-[22px] py-[13px] text-[15px] text-white hover:text-white hover:no-underline">Find a campus &rarr;</Link>
                 </div>
             </div>
             <div class="relative z-[1] grid max-w-[320px] gap-[14px] justify-self-start ml-[clamp(0px,4vw,56px)] mr-[clamp(0px,10vw,140px)]">
