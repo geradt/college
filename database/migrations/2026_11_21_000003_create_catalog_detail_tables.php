@@ -1,0 +1,133 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * Links between catalog rows, and the detail rows that hang off them.
+ * Deleting a college or degree removes its links and details too.
+ */
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('college_degree', function (Blueprint $table) {
+            $table->string('degree_id', 40);
+            $table->string('college_id', 40);
+            $table->unsignedSmallInteger('position');
+            $table->primary(['degree_id', 'college_id']);
+            $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
+            $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
+        });
+
+        Schema::create('career_degree', function (Blueprint $table) {
+            $table->string('degree_id', 40);
+            $table->string('career_id', 40);
+            $table->unsignedSmallInteger('position');
+            $table->primary(['degree_id', 'career_id']);
+            $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
+            $table->foreign('career_id')->references('id')->on('careers')->cascadeOnDelete();
+        });
+
+        // 2+2 routes, e.g. busadmin-aa leads to busadmin-bs.
+        Schema::create('degree_pathways', function (Blueprint $table) {
+            $table->string('from_degree_id', 40);
+            $table->string('to_degree_id', 40);
+            $table->string('note', 255)->nullable();
+            $table->primary(['from_degree_id', 'to_degree_id']);
+            $table->foreign('from_degree_id')->references('id')->on('degrees')->cascadeOnDelete();
+            $table->foreign('to_degree_id')->references('id')->on('degrees')->cascadeOnDelete();
+        });
+
+        Schema::create('degree_courses', function (Blueprint $table) {
+            $table->id();
+            $table->string('degree_id', 40);
+            $table->string('name', 120);
+            $table->unsignedTinyInteger('position');
+            $table->unique(['degree_id', 'position']);
+            $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
+        });
+
+        Schema::create('degree_stories', function (Blueprint $table) {
+            $table->id();
+            $table->string('degree_id', 40);
+            $table->string('person_name', 80);
+            $table->string('hometown', 80);
+            $table->string('college_id', 40)->nullable();
+            $table->unsignedSmallInteger('grad_year')->nullable();
+            $table->text('quote');
+            $table->string('current_role', 160);
+            $table->unsignedTinyInteger('position');
+            $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
+            $table->foreign('college_id')->references('id')->on('colleges')->nullOnDelete();
+        });
+
+        Schema::create('college_strengths', function (Blueprint $table) {
+            $table->string('college_id', 40);
+            $table->string('metric_id', 20);
+            $table->unsignedTinyInteger('score'); // 1 fair, 2 solid, 3 strong, 4 standout
+            $table->primary(['college_id', 'metric_id']);
+            $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
+            $table->foreign('metric_id')->references('id')->on('strength_metrics')->cascadeOnDelete();
+        });
+
+        // Files live in S3: rows store a disk and object key, or a YouTube
+        // link for a video tour. Exactly one of the two, enforced in the app.
+        Schema::create('college_media', function (Blueprint $table) {
+            $table->id();
+            $table->string('college_id', 40);
+            $table->string('kind', 20); // campus | dorm | town | video
+            $table->string('disk', 20)->nullable();
+            $table->string('path', 255)->nullable();
+            $table->string('external_url', 255)->nullable();
+            $table->string('mime_type', 60)->nullable();
+            $table->unsignedBigInteger('size_bytes')->nullable();
+            $table->unsignedSmallInteger('width')->nullable();
+            $table->unsignedSmallInteger('height')->nullable();
+            $table->string('alt_text', 255)->nullable();
+            $table->string('credit', 120)->nullable();
+            $table->unsignedTinyInteger('position');
+            $table->timestamps();
+            $table->unique(['disk', 'path']);
+            $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
+        });
+
+        Schema::create('college_deadlines', function (Blueprint $table) {
+            $table->id();
+            $table->string('college_id', 40);
+            $table->string('entry_term', 10); // fall | spring | summer
+            $table->unsignedSmallInteger('entry_year');
+            $table->string('kind', 30); // early_action | regular | priority
+            $table->date('due_on');
+            $table->string('source_url', 255)->nullable();
+            $table->unique(['college_id', 'entry_term', 'entry_year', 'kind']);
+            $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
+        });
+
+        Schema::create('college_events', function (Blueprint $table) {
+            $table->id();
+            $table->string('college_id', 40);
+            $table->string('kind', 20); // open_house | visit_day
+            $table->string('title', 120);
+            $table->dateTime('starts_at');
+            $table->dateTime('ends_at')->nullable();
+            $table->string('url', 255)->nullable();
+            $table->index(['college_id', 'starts_at']);
+            $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('college_events');
+        Schema::dropIfExists('college_deadlines');
+        Schema::dropIfExists('college_media');
+        Schema::dropIfExists('college_strengths');
+        Schema::dropIfExists('degree_stories');
+        Schema::dropIfExists('degree_courses');
+        Schema::dropIfExists('degree_pathways');
+        Schema::dropIfExists('career_degree');
+        Schema::dropIfExists('college_degree');
+    }
+};

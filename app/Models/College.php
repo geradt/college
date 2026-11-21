@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** A college or university. Its main campus address lives here; branches in college_campuses. */
 class College extends Model
 {
     public $incrementing = false;
-
-    public $timestamps = false;
 
     protected $keyType = 'string';
 
@@ -17,11 +18,57 @@ class College extends Model
 
     protected function casts(): array
     {
-        return ['lat' => 'float', 'lon' => 'float', 'students' => 'integer', 'tuition' => 'integer'];
+        return [
+            'lat' => 'float',
+            'lon' => 'float',
+            'enrollment' => 'integer',
+            'undergrad_enrollment' => 'integer',
+            'tuition_in_state' => 'integer',
+            'tuition_out_of_state' => 'integer',
+            'admit_rate' => 'float',
+            'avg_gpa' => 'float',
+            'open_admission' => 'boolean',
+        ];
+    }
+
+    public function sector(): BelongsTo
+    {
+        return $this->belongsTo(Sector::class);
+    }
+
+    public function city(): BelongsTo
+    {
+        return $this->belongsTo(City::class);
+    }
+
+    public function campuses(): HasMany
+    {
+        return $this->hasMany(CollegeCampus::class)->orderBy('position');
     }
 
     public function degrees(): BelongsToMany
     {
-        return $this->belongsToMany(Degree::class);
+        return $this->belongsToMany(Degree::class)->withPivot('position');
+    }
+
+    /** Scores on the strengths table, with the 1 to 4 score on the pivot. */
+    public function strengths(): BelongsToMany
+    {
+        return $this->belongsToMany(StrengthMetric::class, 'college_strengths', 'college_id', 'metric_id')->withPivot('score');
+    }
+
+    public function media(): HasMany
+    {
+        return $this->hasMany(CollegeMedia::class)->orderBy('position');
+    }
+
+    public function deadlines(): HasMany
+    {
+        return $this->hasMany(CollegeDeadline::class)->orderBy('due_on');
+    }
+
+    public function events(): HasMany
+    {
+        return $this->hasMany(CollegeEvent::class)->orderBy('starts_at');
     }
 }

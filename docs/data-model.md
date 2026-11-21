@@ -1,0 +1,568 @@
+# Florida Career Paths: Data Model
+
+Last updated 2026-11-21. Started as a Claude Docs draft; this file is now the copy to edit.
+
+## Overview
+
+The UI needs 26 tables, not counting Laravel's own (sessions, cache, jobs, password resets). Nine of them exist today. The rest come from splitting packed text fields into real columns, moving lookups out of config files, and holding data the UI already promises but nothing stores yet, like application deadlines and campus photos.
+
+I built this by reading every page, component and helper in `resources/js` and writing down each value a student can see. Each value then got a home: a column, a lookup table, or a note that the app computes it on the fly.
+
+How to read the rest:
+
+- **Data point inventory.** Every value on screen, grouped by entity, with the pages that show it and where it would live.
+- **Table definitions.** One table per database table, with type, length, nullability, keys, a description and a real sample value from `database/data/florida.json`.
+- **Gaps and decisions.** Where this design differs from the current schema, and the questions I couldn't settle from the UI alone.
+- **Relationships.** A diagram of how the tables connect, at the end.
+
+Types are written as Laravel migration types with the SQL they produce, so the design works on SQLite today and on MySQL or Postgres later. Tables marked **new** don't exist yet. Tables marked **changed** exist and would need a migration.
+
+## Data point inventory
+
+The UI shows 67 distinct values. 55 are stored and 12 are computed from stored values. Rows marked *computed* need no column.
+
+### Colleges
+
+| Data point | Example on screen | Where it shows | Stored in |
+| --- | --- | --- | --- |
+| Name | University of Florida | Map list and card, college page, degree campus cards, strengths table, compare, saved, plan, search | `colleges.name` |
+| Short name | UF | Compare tray chips, plan "Visit UF" task | `colleges.short_name` |
+| Sector label | Public university | Sector badge on every campus row, map legend, map type filter | `sectors.label` |
+| Sector short label | Private | Small badges in lists | `sectors.short_label` |
+| Sector colour | Teal dot | Map dots, badges, legend | `config/florida.php` (presentation) |
+| Public or private | Private | Picks "In-state tuition" or "Tuition (sticker)" and the cost and admission paragraphs | `sectors.control` |
+| City | Gainesville | Almost every campus row | `cities.name` via `colleges.city_id` |
+| Region | North Central | College page header, map region filter, compare "Where" | `regions.name` via `the town's county` |
+| Location | 29.6436, -82.3549 | Map dot, miles from home | `colleges.lat`, `colleges.lon` |
+| Enrollment | 55,200 students | Map dot size, size filter, college facts, compare, saved, search | `colleges.enrollment` |
+| Setting | Big college town | College facts, map card, compare | `colleges.setting` |
+| Annual tuition | $6,380 / year | College facts, saved, compare, degree and plan cost lines | `colleges.tuition_in_state` |
+| Out-of-state tuition | Not shown yet | Added in the tuition decision | `colleges.tuition_out_of_state` |
+| Tuition year | Not shown yet | Next to every tuition figure, so students know how current it is | `colleges.tuition_year` |
+| Net price calculator | "use them early, not late" | Degree page "Time and cost" tells students to use one; this makes it a link | `colleges.net_price_calculator_url` |
+| Admit rate | 23% | College facts, degree campus cards, plan rows, compare, saved | `colleges.admit_rate` |
+| Average GPA | 4.4 | Same places as admit rate | `colleges.avg_gpa` |
+| Open admission | Open admission | Same places, in place of rate and GPA | `colleges.open_admission` |
+| Vibe | The state's flagship. Football Saturdays... | College page lead, map card | `colleges.vibe` |
+| Housing | Guaranteed first-year housing... | College page "Living there", compare | `colleges.housing` |
+| Campus photo | Placeholder slot | College page gallery, map card | `college_media` |
+| Dorm room photo | Placeholder slot | College page gallery | `college_media` |
+| Town photo | Placeholder slot | College page gallery | `college_media` |
+| Video tour | Placeholder slot | College page, full width | `college_media` |
+| Strength scores | Research: standout | Home strengths table, 12 public universities | `college_strengths` |
+| Application deadline | Not shown yet | Promised by the deadline email setting and the plan's last task | `college_deadlines` |
+| Open house | Not shown yet | Promised by the open house email setting | `college_events` |
+| Degrees offered | 17 degrees mapped here | College page, compare, saved | *computed* from `college_degree` |
+| Miles from home | 162 mi from Sarasota | College facts, map list, plan, saved | *computed* from both locations |
+| Drive line | an easy weekend drive | Map card | *computed* from miles |
+| Cost paragraph | $6,380 a year in tuition for Florida residents... | College page "Paying for it" | *computed* from tuition and control |
+| Admission paragraph | Admit rate 23% · avg GPA 4.4. Nothing here is a cutoff... | College page "Getting in" | *computed* from admissions and control |
+
+### Degrees
+
+| Data point | Example on screen | Where it shows | Stored in |
+| --- | --- | --- | --- |
+| Name | Nursing | Degree list and page, career page, plan, saved, search, college page | `degrees.name` |
+| Credential | BSN | Next to every degree name | `degrees.credential_code` |
+| Field | Health | Degree list kicker and filter, saved degrees grouping, college page | `fields.name` via `degrees.field_id` |
+| Time to finish | 4 years, 8-18 months | Degree list and page, plan, saved, search, "Quickest to finish" sort | `degrees.duration_label`, plus min and max months |
+| Why | The most direct high-paying degree in Florida... | Degree page lead, career page, plan | `degrees.why` |
+| Courses | Anatomy & Physiology | Degree page "Classes you would take" | `degree_courses` |
+| Graduate story | Jasmine R., from Ocala, UCF '23, quote, now an ICU nurse | Degree page "Someone who did it" (21 of 32 degrees) | `degree_stories` |
+| Careers it leads to | Registered Nurse, Nurse Practitioner | Degree list "Leads to", degree page, plan | `career_degree`, ordered |
+| Campuses offering it | 38 campuses | Degree list and page, map highlight, plan, saved, search | `college_degree`, ordered |
+| Typical pay | $59,100 to $163,400 | Degree list and page, plan, saved, "Highest pay" sort | *computed*: lowest and highest pay of its careers |
+| Campus count | 38 | Degree list, page, plan, saved | *computed* |
+| Cost line | 4 years full-time. At the public campuses, in-state tuition runs... | Degree page, plan | *computed* from duration and campus tuition |
+| Related degrees | If you like this, also look at | Degree page | *computed* from shared field and careers |
+
+### Careers
+
+| Data point | Example on screen | Where it shows | Stored in |
+| --- | --- | --- | --- |
+| Title | Registered Nurse | Careers table, career page, degree page, home featured jobs, search | `careers.title` |
+| Description | Care for patients in hospitals, clinics... | Career page lead, degree page job rows | `careers.description` |
+| Day on the job | Twelve-hour shifts, three days a week... | Career page "What the day is like" | `careers.day_description` |
+| Pay low and high | $59,100 to $110,300 | Careers table, career page, degree page, home, search | `careers.pay_low`, `careers.pay_high` |
+| Median pay | $79,900 | Not printed; sorts home featured jobs | `careers.pay_median` |
+| Outlook | High demand | Careers table and sort, career page, degree page, home, search | `outlooks.label` via `careers.outlook_id` |
+| Outlook note | on Space Coast | One career today: "High demand on Space Coast" | `careers.outlook_note` |
+| Degrees that lead here | Nursing, Nursing +1 more | Careers table, career page "How you get there" | *computed* from `career_degree` |
+
+### High schools and towns
+
+| Data point | Example on screen | Where it shows | Stored in |
+| --- | --- | --- | --- |
+| School name | Riverview High School | Register and settings pickers, account menu | `high_schools.name` |
+| School town | Sarasota, FL | Pickers, settings | `cities.name` via `high_schools.city_id` |
+| School location | 27.3011, -82.5286 | Home marker on map, every miles figure | `high_schools.lat`, `high_schools.lon` |
+| Hometown list | Sarasota | Settings "I live in a different town" picker | `cities` |
+| School count | 862 Florida high schools | Settings copy | *computed* |
+
+### Students
+
+| Data point | Example on screen | Where it shows | Stored in |
+| --- | --- | --- | --- |
+| Name | Maya Delgado | Account menu, settings | `users.name` |
+| First name and initials | Maya, MD | Header account button | *computed* from name |
+| Email | maya.delgado@example.com | Settings, login | `users.email` |
+| Password | Strength meter only | Register, login | `users.password` (hashed) |
+| High school | Riverview High School | Settings, account menu | `users.high_school_id` |
+| Hometown override | Bradenton | Settings, house marker, miles figures | `users.home_city_id` |
+| Graduating class | Class of 2028 | Account menu, settings | `users.grad_year` |
+| Saved campuses | 4 | Account menu count, saved page, plan shortlist, save buttons | `saved_colleges` |
+| Saved degrees | 7 | Account menu count, saved page, save buttons | `saved_degrees` |
+| Plan degree | Nursing | Account menu, plan page, "This is my plan" buttons | `users.plan_degree_id` |
+| Plan tasks done | 1 of 5 done | Plan checklist | `user_plan_tasks` |
+| Email preferences | Deadlines on, digest off | Settings switches | `users.notify_deadlines`, `notify_open_houses`, `notify_digest` |
+
+Three things on screen stay out of the database on purpose. The compare tray lives in the browser's session storage, the filters and sorts live in the page, and the home page hero counts (44 campuses, 32 degrees, 36 careers) are row counts.
+
+## Relationships
+
+```mermaid
+erDiagram
+    regions ||--o{ counties : groups
+    counties ||--o{ cities : contains
+    cities ||--o{ colleges : hosts
+    cities ||--o{ high_schools : hosts
+    sectors ||--o{ colleges : classifies
+    colleges ||--o{ college_campuses : "has branch"
+    colleges ||--o{ college_degree : offers
+    degrees ||--o{ college_degree : "offered at"
+    degrees ||--o{ career_degree : "leads to"
+    careers ||--o{ career_degree : "reached by"
+    outlooks ||--o{ careers : rates
+    fields ||--o{ degrees : groups
+    credentials ||--o{ degrees : "awarded by"
+    degrees ||--o{ degree_pathways : "leads on to"
+    degrees ||--o{ degree_courses : lists
+    degrees ||--o{ degree_stories : "told by"
+    colleges ||--o{ college_strengths : "scored on"
+    strength_metrics ||--o{ college_strengths : measures
+    colleges ||--o{ college_media : "shown in"
+    colleges ||--o{ college_deadlines : sets
+    colleges ||--o{ college_events : hosts
+    high_schools |o--o{ users : "attended by"
+    cities |o--o{ users : "home of"
+    degrees |o--o{ users : "is plan of"
+    users ||--o{ saved_colleges : saves
+    users ||--o{ saved_degrees : saves
+    users ||--o{ user_plan_tasks : ticks
+```
+
+Colleges, degrees and careers meet through two join tables. Everything else is a lookup above them or a detail row below. Student tables only point into the catalog and never change it.
+
+## Table definitions
+
+Catalog rows keep readable string ids like `uf` and `nursing-bsn`, because those ids are already in every URL. Tables with hundreds of rows and no URLs (cities, high schools, users) use auto-increment ids. Money is whole US dollars per year. Coordinates are `decimal(9,6)`, about 10 cm of precision.
+
+### Lookup tables
+
+#### sectors (new)
+
+The three kinds of school. Replaces the `sectors` keys in `config/florida.php`. Colours stay in config, keyed by `sectors.id`, since they are styling.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | string → VARCHAR | 40 | no | PK | Matches the sector values in the real college file: state_university, state_college, private_college_university | state_university |
+| label | string → VARCHAR | 40 | no |  | Full badge text | Public university |
+| short_label | string → VARCHAR | 20 | no |  | Small badge text in lists | Public university |
+| control | string → VARCHAR | 10 | no |  | `public` or `private`. Drives tuition wording | public |
+| position | unsignedTinyInteger → TINYINT |  | no |  | Legend and filter order | 1 |
+
+#### regions (new)
+
+11 regions today, used by the map filter. Each one is a group of counties.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | string → VARCHAR | 40 | no | PK | Slug | north-central |
+| name | string → VARCHAR | 40 | no | unique | Display name | North Central |
+
+#### cities (new)
+
+One row per Florida town. Campuses, high schools and hometown overrides all point here. Today the hometown override is a town name matched against `high_schools.city`, so a town without a high school can't be picked.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK |  | 214 |
+| name | string → VARCHAR | 80 | no | unique with county_id | Town name | Sarasota |
+| county_id | unsignedTinyInteger → TINYINT |  | no | FK counties, unique with name | County the town is in. Its region comes from here | 58 |
+| lat | decimal → DECIMAL | 9,6 | no |  | Town centre latitude | 27.336400 |
+| lon | decimal → DECIMAL | 9,6 | no |  | Town centre longitude | -82.530700 |
+
+#### counties (new)
+
+Florida's 67 counties, each in one region. Campuses and high schools get their region through town, then county. The id is the FLDOE district number, which is also each county's school district, so the high school file joins on it directly.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | unsignedTinyInteger → TINYINT |  | no | PK | FLDOE district number, 1 to 67 in alphabetical order | 58 |
+| name | string → VARCHAR | 40 | no | unique | County name | Sarasota |
+| fips_code | char → CHAR | 5 | no | unique | Census code, for matching boundary and census data | 12115 |
+| region_id | string → VARCHAR | 40 | no | FK regions | Region the county belongs to | southwest |
+
+#### fields (new)
+
+The 11 fields of study. The degree filter and the saved degrees grouping read from here.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | string → VARCHAR | 40 | no | PK | Slug | public-service |
+| name | string → VARCHAR | 40 | no | unique | Display name | Public Service |
+| position | unsignedTinyInteger → TINYINT |  | no |  | Sort order | 6 |
+
+#### credentials (new)
+
+The award a degree gives. Each degree has exactly one. Today `degrees.credential` packs several into one string, like `AS / BS`.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| code | string → VARCHAR | 12 | no | PK | Short code shown on screen | BSN |
+| name | string → VARCHAR | 80 | no |  | Full name | Bachelor of Science in Nursing |
+| level | string → VARCHAR | 20 | no |  | `certificate`, `associate` or `bachelor` | bachelor |
+| typical_months | unsignedSmallInteger → SMALLINT |  | yes |  | Usual full-time length for this award | 48 |
+
+#### outlooks (new)
+
+Job outlook labels. The rank replaces the regex in `Careers.vue` that sorts by outlook.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | string → VARCHAR | 40 | no | PK | Slug | high-demand |
+| label | string → VARCHAR | 40 | no |  | Display text | High demand |
+| rank | unsignedTinyInteger → TINYINT |  | no |  | 0 is strongest. Very high demand 0, Constant openings 1, High demand 2, Growing 3, Steady 4, Competitive 5 | 2 |
+
+#### strength_metrics (new)
+
+The five columns of the home page strengths table. Replaces `strengths.metrics` in config.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | string → VARCHAR | 20 | no | PK | Slug | research |
+| label | string → VARCHAR | 40 | no |  | Column header | Research & labs |
+| note | string → VARCHAR | 255 | no |  | Header tooltip | Funded research, lab access, chances to work on a real study as an undergrad. |
+| position | unsignedTinyInteger → TINYINT |  | no |  | Column order | 1 |
+
+### Catalog tables
+
+#### colleges (changed)
+
+One row per campus. Splits the packed `admit` string into three columns, swaps the free-text city, region and type for foreign keys, and renames `students` so its meaning is obvious. Tuition splits into in-state and out-of-state, both with fees included, plus the year they're for.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | string → VARCHAR | 40 | no | PK | Slug used in `/colleges/{id}` | uf |
+| name | string → VARCHAR | 120 | no |  | Full name | University of Florida |
+| short_name | string → VARCHAR | 20 | no |  | Abbreviation for chips and the plan's visit task. Was `short` | UF |
+| sector_id | string → VARCHAR | 40 | no | FK sectors | Kind of school. Was `type` | state_university |
+| city_id | foreignId → BIGINT |  | no | FK cities | Main campus town. Region comes through its county | 96 |
+| street | string → VARCHAR | 120 | no |  | Main campus street address | University of Florida (the file has no street number for UF) |
+| zip | string → VARCHAR | 10 | no |  |  | 32611 |
+| phone | string → VARCHAR | 20 | yes |  | Main admissions or switchboard number | (352) 392-3261 |
+| website_url | string → VARCHAR | 255 | no |  | "Visit website" link on the college page | https://www.ufl.edu |
+| lat | decimal → DECIMAL | 9,6 | no |  | Main campus latitude | 29.643600 |
+| lon | decimal → DECIMAL | 9,6 | no |  | Main campus longitude | -82.354900 |
+| enrollment | unsignedInteger → INT |  | no |  | Total students. Sets map dot size and the size filter. The real file says 60187 for UF. Was `students` | 55200 |
+| undergrad_enrollment | unsignedInteger → INT |  | no |  | Undergraduate students, the number a high schooler cares about | 41109 |
+| setting | string → VARCHAR | 40 | no |  | Short description of the place | Big college town |
+| tuition_in_state | unsignedInteger → INT |  | no |  | Tuition plus required fees, full-time undergrad, dollars a year, Florida-resident rate. Sticker price for private schools. Was `tuition` | 6380 |
+| tuition_out_of_state | unsignedInteger → INT |  | no |  | Same at the non-resident rate. Equal to in-state for private schools | 28658 |
+| tuition_year | string → VARCHAR | 7 | no |  | Academic year both figures are for | 2025-26 |
+| net_price_calculator_url | string → VARCHAR | 255 | no |  | The school's net price calculator. Every school taking federal aid must publish one | UF's link, as listed in IPEDS |
+| admit_rate | decimal → DECIMAL | 4,1 | yes |  | Percent admitted. Null for open admission | 23.0 |
+| avg_gpa | decimal → DECIMAL | 3,2 | yes |  | Average weighted GPA of admitted students | 4.40 |
+| open_admission | boolean → TINYINT(1) |  | no |  | True for open-admission schools, which today means the state colleges. Default false | false |
+| vibe | text → TEXT |  | no |  | One or two sentences on what the place is like | The state's flagship. Football Saturdays, research labs, a town that revolves around campus. |
+| housing | text → TEXT |  | no |  | Housing summary | Guaranteed first-year housing; most upperclassmen live in Midtown apartments. |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
+
+The screen text "Admit rate 23% · avg GPA 4.4" or "Open admission" gets rebuilt from the three admission columns.
+
+#### college_campuses (new)
+
+Branch campuses, from the `locations` list in the real college file: 25 branches across 6 schools. The main campus stays on `colleges`. The map keeps one dot per school for now.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK |  | 1 |
+| college_id | string → VARCHAR | 40 | no | FK colleges |  | usf |
+| name | string → VARCHAR | 120 | no |  | Branch name without the college | St. Petersburg |
+| street | string → VARCHAR | 120 | no |  |  | 140 7th Avenue South |
+| city_id | foreignId → BIGINT |  | no | FK cities |  | 231 |
+| zip | string → VARCHAR | 10 | no |  |  | 33701 |
+| phone | string → VARCHAR | 20 | yes |  |  | (727) 553-4873 |
+| lat | decimal → DECIMAL | 9,6 | no |  |  | 27.764000 |
+| lon | decimal → DECIMAL | 9,6 | no |  |  | -82.635500 |
+| position | unsignedTinyInteger → TINYINT |  | no |  | Display order | 1 |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
+
+#### degrees (changed)
+
+One row per program of study. The credential string, the course list and the graduate story move to their own tables. Length gets numbers next to the label, so sorting by quickest to finish stops parsing text.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | string → VARCHAR | 40 | no | PK | Slug used in `/degrees/{id}` | nursing-bsn |
+| name | string → VARCHAR | 120 | no |  | Program name | Nursing |
+| field_id | string → VARCHAR | 40 | no | FK fields | Field of study | health |
+| credential_code | string → VARCHAR | 12 | no | FK credentials | The one award this degree gives | BSN |
+| duration_label | string → VARCHAR | 40 | no |  | Time to finish as shown | 4 years |
+| duration_min_months | unsignedSmallInteger → SMALLINT |  | no |  | Shortest full-time route | 48 |
+| duration_max_months | unsignedSmallInteger → SMALLINT |  | no |  | Longest full-time route | 48 |
+| why | text → TEXT |  | no |  | Why someone would pick it | The most direct high-paying degree in Florida. Clinical rotations start early and hospitals hire before you graduate. |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
+
+#### careers (changed)
+
+One row per job. Outlook becomes a foreign key plus an optional note, and `fl_median` and `day` get clearer names. Pay comes from the federal Occupational Employment and Wage Statistics survey for Florida, matched on `soc_code`. The typical range shown on screen is the middle half of Florida workers in that job.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | string → VARCHAR | 40 | no | PK | Slug used in `/careers/{id}` | rn |
+| title | string → VARCHAR | 120 | no |  | Job title | Registered Nurse |
+| soc_code | char → CHAR | 7 | no | unique | BLS occupation code. One per career | 29-1141 |
+| pay_low | unsignedInteger → INT |  | no |  | 25th percentile Florida pay, dollars a year | 59100 |
+| pay_median | unsignedInteger → INT |  | no |  | 50th percentile. Was `fl_median` | 79900 |
+| pay_high | unsignedInteger → INT |  | no |  | 75th percentile | 110300 |
+| pay_year | unsignedSmallInteger → SMALLINT |  | no |  | Survey year. Lets the UI say "Florida pay, May 2025" instead of "estimates" | 2025 |
+| outlook_id | string → VARCHAR | 40 | no | FK outlooks | Hiring outlook | high-demand |
+| outlook_note | string → VARCHAR | 60 | yes |  | Qualifier shown after the label | on Space Coast |
+| description | text → TEXT |  | no |  | What the job is | Care for patients in hospitals, clinics, schools, or homes. Floridians retire here, which keeps demand permanently high. |
+| day_description | text → TEXT |  | no |  | What a working day is like. Was `day` | Twelve-hour shifts, three days a week is common. |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
+
+#### high_schools (changed)
+
+The schools students pick at registration. Town becomes a foreign key, and FLDOE's own school id becomes a unique key so reseeding never changes a school's `id`.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK | Stays the same across reseeds | 87 |
+| district_number | unsignedTinyInteger → TINYINT |  | no | unique with school_number | FLDOE district. Not a county FK, because districts 81, 85 and 86 are college-run schools | 58 |
+| school_number | char → CHAR | 4 | no | unique with district_number | FLDOE school number within the district. Alone it repeats across districts | 0021 |
+| name | string → VARCHAR | 120 | no |  | School name | Riverview High School |
+| city_id | foreignId → BIGINT |  | no | FK cities | Town | 214 |
+| lat | decimal → DECIMAL | 9,6 | no |  | School latitude. Default home for its students | 27.301100 |
+| lon | decimal → DECIMAL | 9,6 | no |  | School longitude | -82.528600 |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
+
+### Link and detail tables
+
+#### college_degree (unchanged)
+
+Which campuses offer which degree. `position` keeps the order the degree page lists them in.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| degree_id | string → VARCHAR | 40 | no | PK, FK degrees |  | nursing-bsn |
+| college_id | string → VARCHAR | 40 | no | PK, FK colleges |  | uf |
+| position | unsignedSmallInteger → SMALLINT |  | no |  | Display order on the degree page | 0 |
+
+#### career_degree (unchanged)
+
+Which careers a degree leads to, in display order.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| degree_id | string → VARCHAR | 40 | no | PK, FK degrees |  | nursing-bsn |
+| career_id | string → VARCHAR | 40 | no | PK, FK careers |  | rn |
+| position | unsignedSmallInteger → SMALLINT |  | no |  | Display order on the degree page | 0 |
+
+#### degree_pathways (new)
+
+Routes from one degree to the next, like the 2+2 transfer from a state college AA to a university BS. The degree page uses this to say "Start with the AA at a state college, then transfer."
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| from_degree_id | string → VARCHAR | 40 | no | PK, FK degrees | The first degree | busadmin-aa |
+| to_degree_id | string → VARCHAR | 40 | no | PK, FK degrees | The degree it leads to | busadmin-bs |
+| note | string → VARCHAR | 255 | yes |  | One line on how the step works | An AA from any Florida College System school guarantees a place at a state university. |
+
+A degree can't lead to itself. Validation checks that `from_degree_id` and `to_degree_id` differ.
+
+#### degree_courses (new)
+
+"Classes you would take" on the degree page. Replaces the `courses` JSON column.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK |  | 1 |
+| degree_id | string → VARCHAR | 40 | no | FK degrees, unique with position |  | nursing-bsn |
+| name | string → VARCHAR | 120 | no |  | Course name | Pharmacology |
+| position | unsignedTinyInteger → TINYINT |  | no | unique with degree_id | Display order | 1 |
+
+#### degree_stories (new)
+
+"Someone who did it" on the degree page. Replaces the `story` JSON column. 21 of the 32 degrees have one. The page shows the lowest `position`, so a degree can hold more than one later. The "UCF '23" line comes from `college_id` and `grad_year`.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK |  | 1 |
+| degree_id | string → VARCHAR | 40 | no | FK degrees |  | nursing-bsn |
+| person_name | string → VARCHAR | 80 | no |  | First name and initial | Jasmine R. |
+| hometown | string → VARCHAR | 80 | no |  | Where they grew up, as quoted | Ocala |
+| college_id | string → VARCHAR | 40 | yes | FK colleges | Where they studied | ucf |
+| grad_year | unsignedSmallInteger → SMALLINT |  | yes |  | Year they finished | 2023 |
+| quote | text → TEXT |  | no |  | Their words | I was scared of the science classes. Turns out you learn them by doing them. |
+| current_role | string → VARCHAR | 160 | no |  | What they do now | ICU nurse at AdventHealth Orlando |
+| position | unsignedTinyInteger → TINYINT |  | no |  | Lowest is shown | 0 |
+
+#### college_strengths (new)
+
+The home page strengths table, one score per campus per metric. Replaces `strengths.scores` in config. Only the 12 public universities have rows.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| college_id | string → VARCHAR | 40 | no | PK, FK colleges |  | uf |
+| metric_id | string → VARCHAR | 20 | no | PK, FK strength_metrics |  | research |
+| score | unsignedTinyInteger → TINYINT |  | no |  | 1 fair, 2 solid, 3 strong, 4 standout | 4 |
+
+#### college_media (new)
+
+The photo and video slots that show grey placeholders today: campus photo, dorm room, the town nearby, and the video tour. Files live in S3. Each row stores the Laravel disk name and the object key, never a full URL, so moving buckets or adding a CDN means changing `config/filesystems.php`, not the data. The app builds each URL with `Storage::disk($media->disk)->url($media->path)`.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK |  | 1 |
+| college_id | string → VARCHAR | 40 | no | FK colleges |  | uf |
+| kind | string → VARCHAR | 20 | no |  | `campus`, `dorm`, `town` or `video` | campus |
+| disk | string → VARCHAR | 20 | yes |  | Laravel filesystem disk. `s3` for uploads, null for an external video | s3 |
+| path | string → VARCHAR | 255 | yes | unique with disk | Object key in the bucket, shaped `colleges/{college_id}/{kind}-{position}.{ext}`. Null for an external video | colleges/uf/campus-0.jpg |
+| external_url | string → VARCHAR | 255 | yes |  | YouTube link for a video tour. Set instead of `disk` and `path` | https://www.youtube.com/watch?v=dQw4w9WgXcQ |
+| mime_type | string → VARCHAR | 60 | yes |  | Content type of an uploaded file | image/jpeg |
+| size_bytes | unsignedBigInteger → BIGINT |  | yes |  | Size of an uploaded file. BIGINT because a video tour can pass 4 GB | 482113 |
+| width | unsignedSmallInteger → SMALLINT |  | yes |  | Pixels. Lets the page reserve space so the layout doesn't jump while images load | 2400 |
+| height | unsignedSmallInteger → SMALLINT |  | yes |  | Pixels | 1600 |
+| alt_text | string → VARCHAR | 255 | yes |  | Image description. Null for video | Century Tower above the Plaza of the Americas |
+| credit | string → VARCHAR | 120 | yes |  | Photographer or licence line | University of Florida |
+| position | unsignedTinyInteger → TINYINT |  | no |  | Order within a kind | 0 |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  | When it was added | 2026-11-21 10:30:00 |
+
+Every row has either `disk` and `path` or `external_url`, never both and never neither. Validation enforces that, and only `video` rows may use `external_url`. The page embeds a YouTube link with the privacy-friendly `youtube-nocookie.com` player.
+
+Deleting a row should delete its S3 object too. A `deleted` event on the model handles that, so the bucket doesn't fill with orphaned files.
+
+#### college_deadlines (new)
+
+Application deadlines. The deadline email setting and the plan's "note application deadlines" task both assume this exists. The student's graduating class picks which entry year applies.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK |  | 1 |
+| college_id | string → VARCHAR | 40 | no | FK colleges |  | uf |
+| entry_term | string → VARCHAR | 10 | no |  | `fall`, `spring` or `summer` | fall |
+| entry_year | unsignedSmallInteger → SMALLINT |  | no |  | Year the student would start | 2028 |
+| kind | string → VARCHAR | 30 | no |  | `early_action`, `regular` or `priority` | early_action |
+| due_on | date → DATE |  | no |  | Deadline | 2027-11-01 |
+| source_url | string → VARCHAR | 255 | yes |  | Admissions page the date came from | https://admissions.ufl.edu |
+
+#### college_events (new)
+
+Open houses and campus visit days, for the open house email setting.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK |  | 1 |
+| college_id | string → VARCHAR | 40 | no | FK colleges |  | uf |
+| kind | string → VARCHAR | 20 | no |  | `open_house` or `visit_day` | open_house |
+| title | string → VARCHAR | 120 | no |  | Event name | Fall Preview Day |
+| starts_at | dateTime → DATETIME |  | no |  | Start, Florida local time | 2027-10-16 09:00:00 |
+| ends_at | dateTime → DATETIME |  | yes |  | End | 2027-10-16 14:00:00 |
+| url | string → VARCHAR | 255 | yes |  | Sign-up page | https://admissions.ufl.edu/visit |
+
+### Student tables
+
+#### users (changed)
+
+Laravel's users table plus the student profile. The two JSON columns become a table and three booleans, and the hometown override becomes a foreign key.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | id → BIGINT |  | no | PK |  | 1 |
+| name | string → VARCHAR | 255 | no |  | Full name | Maya Delgado |
+| email | string → VARCHAR | 255 | no | unique | Login and email address | maya.delgado@example.com |
+| email_verified_at | timestamp → TIMESTAMP |  | yes |  | Laravel default, unused today |  |
+| password | string → VARCHAR | 255 | no |  | Bcrypt hash | $2y$12$... |
+| remember_token | string → VARCHAR | 100 | yes |  | Laravel "remember me" |  |
+| high_school_id | foreignId → BIGINT |  | yes | FK high_schools, null on delete | Required at registration. Nullable so deleting a school doesn't delete students | 87 |
+| home_city_id | foreignId → BIGINT |  | yes | FK cities | Set only when the student lives in a different town from their school. Was `home_override`, a town name |  |
+| grad_year | unsignedSmallInteger → SMALLINT |  | yes |  | Graduating class. Was a 4-character string | 2028 |
+| plan_degree_id | string → VARCHAR | 40 | yes | FK degrees, null on delete | The one degree the plan is built around | nursing-bsn |
+| notify_deadlines | boolean → TINYINT(1) |  | no |  | Application deadline emails. Default true | true |
+| notify_open_houses | boolean → TINYINT(1) |  | no |  | Open house emails. Default true | true |
+| notify_digest | boolean → TINYINT(1) |  | no |  | Monthly email. Default false | false |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
+
+Home location resolves in this order: `home_city_id` if set, then the high school's coordinates.
+
+#### saved_colleges (unchanged)
+
+The student's campus shortlist. `created_at` gives the order.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| user_id | foreignId → BIGINT |  | no | PK, FK users |  | 1 |
+| college_id | string → VARCHAR | 40 | no | PK, FK colleges |  | usf |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  | When it was saved | 2026-10-02 18:41:00 |
+
+#### saved_degrees (unchanged)
+
+The student's saved degrees.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| user_id | foreignId → BIGINT |  | no | PK, FK users |  | 1 |
+| degree_id | string → VARCHAR | 40 | no | PK, FK degrees |  | nursing-bsn |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  | When it was saved | 2026-10-02 18:43:00 |
+
+#### user_plan_tasks (new)
+
+Which plan checklist items the student has ticked, and under which plan degree. Replaces the `plan_done` JSON column. A row means done. Switching plans shows the new plan's ticks, and switching back restores the old ones. `bright` and `apply` are about the student rather than the degree, so they count as done if ticked under any plan. The five task texts stay in `Plan.vue` because they're written around the plan degree.
+
+| Column | Type | Length | Null | Key | Description | Sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| user_id | foreignId → BIGINT |  | no | PK, FK users |  | 1 |
+| degree_id | string → VARCHAR | 40 | no | PK, FK degrees, cascade on delete | The plan degree when it was ticked | nursing-bsn |
+| task | string → VARCHAR | 20 | no | PK | `bright`, `visit`, `courses`, `talk` or `apply` | visit |
+| completed_at | timestamp → TIMESTAMP |  | no |  | When it was ticked | 2026-10-05 16:12:00 |
+
+## Gaps and decisions
+
+Most of the work is splitting packed strings and JSON into columns. Nothing the UI shows is lost, and every screen string can be rebuilt from the new columns.
+
+### Changes from the current schema
+
+| Today | Proposed | Why |
+| --- | --- | --- |
+| `colleges.admit` "Admit rate 23% · avg GPA 4.4" | `admit_rate`, `avg_gpa`, `open_admission` | Lets you sort and filter by selectivity, and fixes typos in one place |
+| `colleges.type`, `region`, `city` strings | `sector_id`, `city_id, with region through the county` | A typo today makes a new filter option |
+| `config/florida.php` sectors and strengths | `sectors`, `strength_metrics`, `college_strengths` | Data that changes on reseed shouldn't live in config |
+| `degrees.credential` "AS / BS" | `credential``_code + degree_pathways` | Each campus links to the award it actually gives |
+| `degrees.years` "8-18 months" | `duration_label` + min and max months | `yearsNum()` parses text today to sort and price |
+| `degrees.courses`, `degrees.story` JSON | `degree_courses`, `degree_stories` | Editable rows, and the story links to a real campus |
+| `careers.growth` free text | `outlook_id` + `outlook_note` | The outlook sort uses a regex on the label today |
+| `high_schools.city` string | `city_id` | Shared town list with campuses |
+| `users.home_override` town name | `home_city_id` | Today it only accepts towns that have a high school |
+| `users.plan_done`, `users.notify` JSON | `user_plan_tasks`, three booleans | Queryable. Needed to find who gets which email |
+| `users.grad_year` string(4) | SMALLINT | It's a number, and deadlines compare against it |
+
+### Decisions
+
+| Decided | Decision | Consequence |
+| --- | --- | --- |
+| 2026-11-21 | **One credential per degree, with pathways.** Each degree row carries a single `credential_code`, and colleges link to the exact degree they award. | The 8 degrees with combined credentials (AA / BS, AS / BS, AS / Certificate, AS / BFA, BA / BS) split into about 16 rows. `degree_pathways` keeps the 2+2 routes visible. Split degrees get new ids (`busadmin` becomes `busadmin-aa` and `busadmin-bs`), so saved degrees and plans on the old ids need moving to one of the new ones. |
+| 2026-11-21 | **Campus media lives in S3.** Rows store a disk and path, or a YouTube link for video tours. | Photos still need a source and licences. |
+| 2026-11-21 | **Region comes from the county.** A new counties table holds each county's region, and towns point at counties. Colleges lose region_id. | High schools get a region for free, and a campus's region can't disagree with its town. The FLDOE file has three districts that aren't counties (81 TSC, 85 MDC Charters, 86 PHSC K12), so those schools take the county of their town instead. |
+| 2026-11-21 | **Bring in the real college file's extra fields.** Colleges gain street, ZIP, phone, website, and undergrad enrollment. Branch campuses get a college_campuses table. | The college page gets an address block and a website link, which the UI doesn't show yet. |
+| 2026-11-21 | **High schools are keyed on FLDOE's id.** `high_schools` gains `district_number` and `school_number`, unique together. Seeders upsert on that pair. | A school's `id` never changes on reseed, so `users.high_school_id` stays valid. Schools that drop out of a later FLDOE file stay in the table so students keep their school. |
+| 2026-11-21 | **Wages come from BLS data for Florida.** `careers` gains `soc_code` (unique) and `pay_year`. Low, median and high are the 25th, 50th and 75th percentiles. Outlook stays hand-set. | Refreshing pay each year becomes a lookup by code. Each career maps to exactly one code, so a title that spans several codes gets narrowed. The sample pay figures above are still the prototype's placeholders. |
+| 2026-11-21 | **Two tuition figures, fees included, with the year.** `tuition_annual` becomes `tuition_in_state` and `tuition_out_of_state`, both tuition plus required fees for a full-time undergrad. `tuition_year` and `net_price_calculator_url` are added. Average net price is skipped for now. | Most schools publish both rates. Private schools charge one price, so both columns match. The UI can show the year next to every price, and the degree page's "use the net-price calculator" advice becomes a link. |
+| 2026-11-21 | **Plan progress is kept per degree.** `user_plan_tasks` gains `degree_id`, and the key becomes (user_id, degree_id, task). `bright` and `apply` count as done under any plan. | Switching plans never loses progress, which matches the plan page's promise that picking one doesn't lock anything in. Ticks for a degree go only if the degree leaves the catalog. |
+| 2026-11-21 | **Media, deadlines and events are gathered by hand.** Campus and town photos come from Wikimedia Commons, with the credit line in `credit`. Dorm photos need the school's permission. Video tours are YouTube links from each school's official channel, stored in `external_url`. Deadlines come from each admissions page once a year, with the page in `source_url`. Open houses wait until the open house emails exist. | No schema change. `college_events` stays empty for now. The 28 state colleges are open admission, so their deadlines are term start dates and go fast. |
+| 2026-11-21 | **Required columns stay required. The data files get filled before loading.** Seeders only read and reshape data. | docs/data-sources.md in the repo lists every gap by table and source file. The 26 schools missing from the prototype need ids, coordinates and the descriptive fields. |
+
+### Open questions
+
+None. Every question raised so far has a decision above.

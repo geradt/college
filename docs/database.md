@@ -1,6 +1,6 @@
 # Database schema
 
-This is the schema as of migration `2026_10_01_000003_create_saved_tables`. It covers every table the app creates. The live database is SQLite at `database/database.sqlite`, and the migrations in `database/migrations/` are the source of truth. When a migration changes, update this file in the same commit.
+This is the schema as of migration `2026_11_21_000004_create_student_tables`. It covers every table the app creates. The live database is SQLite at `database/database.sqlite`, and the migrations in `database/migrations/` are the source of truth. When a migration changes, update this file in the same commit. Where each table's data comes from, and what the data files still lack, is in [data-sources.md](data-sources.md).
 
 ## How to read the column tables
 
@@ -8,160 +8,456 @@ Each table lists two types for every column. **Laravel type** is what the migrat
 
 SQLite is loose about types, which matters in four places:
 
-- It ignores lengths. `string` defaults to 255 characters in Laravel, and that limit is real on MySQL, but SQLite will accept a longer value. Validation in the controllers is what actually enforces lengths.
+- It ignores lengths. A `string(40)` column is `VARCHAR(40)` on MySQL, but SQLite will accept a longer value. Validation in the app is what actually enforces lengths.
 - It ignores `unsigned`. Negative numbers are not rejected at the database level.
-- `json` columns are stored as `text`. The Eloquent models cast them to arrays, so app code never sees the raw string.
-- `decimal(9, 6)` is stored as `numeric`. Coordinates come back as floats through the model casts.
+- `boolean` is stored as `tinyint(1)`, 0 or 1. The models cast it to `true` or `false`.
+- `decimal` is stored as `numeric`. Coordinates, admit rates and GPAs come back as floats through the model casts.
 
-Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constraints` in `config/database.php`, which reads `DB_FOREIGN_KEYS` and defaults to true. So the `ON DELETE` rules below apply to anything that goes through the app, including tinker and seeders. A raw `sqlite3` shell does not enforce them unless you run `PRAGMA foreign_keys = ON;` first.
+Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constraints` in `config/database.php`, which reads `DB_FOREIGN_KEYS` and defaults to true. So the `ON DELETE` rules below apply to anything that goes through the app, including tinker and seeders. A raw `sqlite3` shell does not enforce them unless you run `PRAGMA foreign_keys = ON;` first. A foreign key with no `ON DELETE` rule blocks deleting the row it points at.
 
 "Nullable: no" with no default means the app must supply a value on insert.
 
 ## Overview
 
-| Table | Purpose | Rows after `migrate:fresh --seed` |
-|---|---|---|
-| [`colleges`](#colleges) | Florida campuses, public and private | 44 |
-| [`degrees`](#degrees) | Degree programs | 32 |
-| [`careers`](#careers) | Jobs the degrees lead to | 36 |
-| [`college_degree`](#college_degree) | Which campuses offer which degree | 484 |
-| [`career_degree`](#career_degree) | Which careers a degree leads to | 57 |
-| [`high_schools`](#high_schools) | Florida high schools, used to work out a student's hometown | 111 |
-| [`users`](#users) | Student accounts, profile and plan | 1 demo user |
-| [`saved_colleges`](#saved_colleges) | A student's saved campuses | 4 for the demo user |
-| [`saved_degrees`](#saved_degrees) | A student's saved degrees | 7 for the demo user |
-| [`password_reset_tokens`](#password_reset_tokens) | Laravel password reset tokens | 0 |
-| [`sessions`](#sessions) | Database session store | varies |
-| [`cache`](#cache) | Database cache store | varies |
-| [`cache_locks`](#cache_locks) | Cache lock store | varies |
-| [`jobs`](#jobs) | Queued jobs | varies |
-| [`job_batches`](#job_batches) | Queued job batches | varies |
-| [`failed_jobs`](#failed_jobs) | Jobs that failed | varies |
-| `migrations` | Laravel's migration log | 6 |
-
-The first six tables are the **catalog**. `CatalogSeeder` loads them from `database/data/florida.json`, and the app treats them as read-only. `App\Support\Catalog` caches the whole catalog under the key `catalog.v1`. Reseeding clears that cache entry. If you edit catalog rows any other way, run `php artisan cache:clear` or the site will keep serving the old data.
-
-Salary and outlook figures in `careers` are realistic placeholders, not live state wage data.
+| Table | Purpose |
+|---|---|
+| [`sectors`](#sectors) | The three kinds of school. |
+| [`regions`](#regions) | Map regions such as "Tampa Bay". |
+| [`counties`](#counties) | Florida's 67 counties. |
+| [`cities`](#cities) | Florida towns. |
+| [`fields`](#fields) | Fields of study. |
+| [`credentials`](#credentials) | Awards a degree can give. |
+| [`outlooks`](#outlooks) | Hiring outlook labels for careers. |
+| [`strength_metrics`](#strength_metrics) | Columns of the home page strengths table. |
+| [`colleges`](#colleges) | Every college and university in the catalog. |
+| [`college_campuses`](#college_campuses) | Branch campuses, such as USF St. Petersburg. |
+| [`degrees`](#degrees) | Programs of study. |
+| [`careers`](#careers) | Jobs the degrees lead to. |
+| [`high_schools`](#high_schools) | Florida public high schools. |
+| [`college_degree`](#college_degree) | Which colleges offer which degree. |
+| [`career_degree`](#career_degree) | Which careers a degree leads to. |
+| [`degree_pathways`](#degree_pathways) | Routes from one degree to the next, such as a state college AA into a university BS. |
+| [`degree_courses`](#degree_courses) | "Classes you would take" on the degree page. |
+| [`degree_stories`](#degree_stories) | "Someone who did it" on the degree page. |
+| [`college_strengths`](#college_strengths) | Home page strengths table: one score per college per metric. |
+| [`college_media`](#college_media) | Campus photos and video tours. |
+| [`college_deadlines`](#college_deadlines) | Application deadlines. |
+| [`college_events`](#college_events) | Open houses and visit days. |
+| [`users`](#users) | Laravel's users table plus the student profile. |
+| [`saved_colleges`](#saved_colleges) | A student's saved colleges. |
+| [`saved_degrees`](#saved_degrees) | A student's saved degrees. |
+| [`user_plan_tasks`](#user_plan_tasks) | Ticked plan checklist items, each recorded against the plan degree it was ticked under, so switching plans and back restores that plan's progress. |
+| [`password_reset_tokens`](#password_reset_tokens) | Laravel password reset tokens. |
+| `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs` | [Framework tables](#framework-tables). |
+| `migrations` | Laravel's migration log. |
 
 ## Relationships
 
 ```mermaid
 erDiagram
+    regions ||--o{ counties : "groups"
+    counties ||--o{ cities : "contains"
+    cities ||--o{ colleges : "hosts"
+    cities ||--o{ college_campuses : "hosts"
+    cities ||--o{ high_schools : "hosts"
+    sectors ||--o{ colleges : "classifies"
+    colleges ||--o{ college_campuses : "has branch"
     colleges ||--o{ college_degree : "offers"
-    degrees  ||--o{ college_degree : "offered at"
-    degrees  ||--o{ career_degree  : "leads to"
-    careers  ||--o{ career_degree  : "reached by"
+    degrees ||--o{ college_degree : "offered at"
+    degrees ||--o{ career_degree : "leads to"
+    careers ||--o{ career_degree : "reached by"
+    outlooks ||--o{ careers : "rates"
+    fields ||--o{ degrees : "groups"
+    credentials ||--o{ degrees : "awarded by"
+    degrees ||--o{ degree_pathways : "leads on to"
+    degrees ||--o{ degree_courses : "lists"
+    degrees ||--o{ degree_stories : "told by"
+    colleges |o--o{ degree_stories : "studied at"
+    colleges ||--o{ college_strengths : "scored on"
+    strength_metrics ||--o{ college_strengths : "measures"
+    colleges ||--o{ college_media : "shown in"
+    colleges ||--o{ college_deadlines : "sets"
+    colleges ||--o{ college_events : "hosts"
     high_schools |o--o{ users : "attended by"
-    degrees  |o--o{ users : "is plan of"
-    users    ||--o{ saved_colleges : "saves"
+    cities |o--o{ users : "home of"
+    degrees |o--o{ users : "is plan of"
+    users ||--o{ saved_colleges : "saves"
     colleges ||--o{ saved_colleges : "saved in"
-    users    ||--o{ saved_degrees : "saves"
-    degrees  ||--o{ saved_degrees : "saved in"
-    users    |o--o{ sessions : "has"
+    users ||--o{ saved_degrees : "saves"
+    degrees ||--o{ saved_degrees : "saved in"
+    users ||--o{ user_plan_tasks : "ticks"
 ```
 
-Catalog tables use readable string keys such as `uf`, `nursing-bsn` and `rn`. These keys appear in URLs such as `/colleges/uf`, so changing one breaks links and saved lists. `users` and `high_schools` use auto-increment integers.
+Catalog tables use readable string keys such as `uf`, `nursing-bsn` and `rn`, because those keys appear in URLs. `counties` uses the FLDOE district number. Everything else uses auto-increment integers.
+
+---
+
+## Lookup tables
+
+Small reference tables. They change only when the catalog is reseeded.
+
+### `sectors`
+
+Model: `App\Models\Sector`. The three kinds of school. Ids match the `sector` values in `docs/florida_colleges_sus_fcs_icuf.json`. Badge and map colours stay in `config/florida.php`, keyed by these ids.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `string` | `varchar` | 40 | no | none | **Primary key.** Slug: `state_university`, `state_college` or `private_college_university`. |
+| `label` | `string` | `varchar` | 40 | no | none | Full badge text, e.g. "Public university". |
+| `short_label` | `string` | `varchar` | 20 | no | none | Small badge text in lists, e.g. "Private". |
+| `control` | `string` | `varchar` | 10 | no | none | `public` or `private`. Picks the tuition wording on the college page. |
+| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Legend and filter order. |
+
+Indexes: primary key on `id`.
+
+### `regions`
+
+Model: `App\Models\Region`. Map regions such as "Tampa Bay". Each is a group of whole counties.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `string` | `varchar` | 40 | no | none | **Primary key.** Slug, e.g. `north-central`. |
+| `name` | `string` | `varchar` | 40 | no | none | Display name. Drives the map's Region filter. |
+
+Indexes: primary key on `id`; unique `regions_name_unique` on (`name`).
+
+### `counties`
+
+Model: `App\Models\County`. Florida's 67 counties. Campuses and high schools get their region through town, then county.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | **Primary key.** FLDOE district number, 1 to 67 in alphabetical order. Each county is its own school district, so the high school file joins on it. |
+| `name` | `string` | `varchar` | 40 | no | none | e.g. "Sarasota". |
+| `fips_code` | `char` | `varchar` | 5 | no | none | Census code, e.g. `12115`. |
+| `region_id` | `string` | `varchar` | 40 | no | none | → `regions.id`. Region the county belongs to. |
+
+Indexes: primary key on `id`; unique `counties_fips_code_unique` on (`fips_code`); unique `counties_name_unique` on (`name`).
+
+### `cities`
+
+Model: `App\Models\City`. Florida towns. Campuses, branch campuses, high schools and hometown overrides all point here.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
+| `name` | `string` | `varchar` | 80 | no | none | e.g. "Sarasota". |
+| `county_id` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | → `counties.id`. Tells apart towns that share a name. |
+| `lat` | `decimal` | `numeric` | 9, 6 | no | none | Town centre. Cast to `float`. |
+| `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
+
+Indexes: primary key on `id`; unique `cities_name_county_id_unique` on (`name`, `county_id`).
+
+### `fields`
+
+Model: `App\Models\Field`. Fields of study. The Degrees page filter and the saved degrees grouping read these.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `string` | `varchar` | 40 | no | none | **Primary key.** Slug, e.g. `public-service`. |
+| `name` | `string` | `varchar` | 40 | no | none | e.g. "Public Service". |
+| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Sort order. |
+
+Indexes: primary key on `id`; unique `fields_name_unique` on (`name`).
+
+### `credentials`
+
+Model: `App\Models\Credential`. Awards a degree can give. Each degree gives exactly one.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `code` | `string` | `varchar` | 12 | no | none | **Primary key.** Short code shown on screen, e.g. `BSN`, `AA`, `Certificate`. |
+| `name` | `string` | `varchar` | 80 | no | none | e.g. "Bachelor of Science in Nursing". |
+| `level` | `string` | `varchar` | 20 | no | none | `certificate`, `associate` or `bachelor`. |
+| `typical_months` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` | Usual full-time length. |
+
+Indexes: primary key on `code`.
+
+### `outlooks`
+
+Model: `App\Models\Outlook`. Hiring outlook labels for careers.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `string` | `varchar` | 40 | no | none | **Primary key.** Slug, e.g. `high-demand`. |
+| `label` | `string` | `varchar` | 40 | no | none | e.g. "High demand". |
+| `rank` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Sort order on the Careers page. 0 is strongest. |
+
+Indexes: primary key on `id`.
+
+### `strength_metrics`
+
+Model: `App\Models\StrengthMetric`. Columns of the home page strengths table.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `string` | `varchar` | 20 | no | none | **Primary key.** Slug, e.g. `research`. |
+| `label` | `string` | `varchar` | 40 | no | none | Column header, e.g. "Research & labs". |
+| `note` | `string` | `varchar` | 255 | no | none | Header tooltip. |
+| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Column order. |
+
+Indexes: primary key on `id`.
 
 ---
 
 ## Catalog tables
 
+What students browse. Catalog ids are slugs that appear in URLs, so changing one breaks links and saved lists.
+
 ### `colleges`
 
-Model: `App\Models\College`. Every public university, state college and private university in the dataset.
+Model: `App\Models\College`. Every college and university in the catalog. The main campus address lives here; branch campuses are in `college_campuses`.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `id` | `string` | `varchar` | 255 | no | none | **Primary key.** Slug, e.g. `uf`, `valencia`. |
-| `name` | `string` | `varchar` | 255 | no | none | Full name, e.g. "University of Florida". |
-| `short` | `string` | `varchar` | 255 | no | none | Short label used on map pins and in the compare tray, e.g. "UF". |
-| `type` | `string` | `varchar` | 255 | no | none | Sector key. One of `University`, `State College`, `Private University`. Colours and labels for each live in `config/florida.php` under `sectors`. |
-| `city` | `string` | `varchar` | 255 | no | none | |
-| `region` | `string` | `varchar` | 255 | no | none | e.g. "North Central", "Tampa Bay". Drives the map's Region filter. |
-| `lat` | `decimal` | `numeric` | 9, 6 | no | none | Latitude. Cast to `float`. |
-| `lon` | `decimal` | `numeric` | 9, 6 | no | none | Longitude. Cast to `float`. |
-| `students` | `unsignedInteger` | `integer` | 32-bit | no | none | Enrollment headcount. Sizes the map dots and drives the Size filter. |
-| `setting` | `string` | `varchar` | 255 | no | none | e.g. "Big college town". |
-| `tuition` | `unsignedInteger` | `integer` | 32-bit | no | none | Whole US dollars per year. In-state rate for public schools, sticker price for private ones. |
-| `admit` | `string` | `varchar` | 255 | no | none | Display string, e.g. "Admit rate 23% · avg GPA 4.4" or "Open admission". |
-| `vibe` | `text` | `text` | 64 KB | no | none | One- or two-sentence description. |
-| `housing` | `text` | `text` | 64 KB | no | none | |
+| `id` | `string` | `varchar` | 40 | no | none | **Primary key.** Slug used in `/colleges/{id}`, e.g. `uf`. |
+| `name` | `string` | `varchar` | 120 | no | none | e.g. "University of Florida". |
+| `short_name` | `string` | `varchar` | 20 | no | none | e.g. "UF". Compare tray chips and the plan's visit task. |
+| `sector_id` | `string` | `varchar` | 40 | no | none | → `sectors.id`. |
+| `city_id` | `foreignId` | `integer` | 64-bit | no | none | → `cities.id`. Main campus town. Region comes through its county. |
+| `street` | `string` | `varchar` | 120 | no | none | Main campus street address. |
+| `zip` | `string` | `varchar` | 10 | no | none |  |
+| `phone` | `string` | `varchar` | 20 | **yes** | `NULL` | Main admissions or switchboard number. |
+| `website_url` | `string` | `varchar` | 255 | no | none | Linked from the college page. |
+| `lat` | `decimal` | `numeric` | 9, 6 | no | none | Main campus. Places the map dot. Cast to `float`. |
+| `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
+| `enrollment` | `unsignedInteger` | `integer` | 32-bit | no | none | Total headcount. Sizes the map dot and drives the Size filter. |
+| `undergrad_enrollment` | `unsignedInteger` | `integer` | 32-bit | no | none | Undergraduate headcount. |
+| `setting` | `string` | `varchar` | 40 | no | none | e.g. "Big college town". |
+| `tuition_in_state` | `unsignedInteger` | `integer` | 32-bit | no | none | Tuition plus required fees for a full-time undergrad, whole dollars a year, at the Florida-resident rate. Private schools charge everyone the sticker price. |
+| `tuition_out_of_state` | `unsignedInteger` | `integer` | 32-bit | no | none | Same, at the non-resident rate. Equal to `tuition_in_state` for private schools. |
+| `tuition_year` | `string` | `varchar` | 7 | no | none | Academic year both figures are for, e.g. `2025-26`. Shown next to the price. |
+| `net_price_calculator_url` | `string` | `varchar` | 255 | no | none | The school's net price calculator, which every school taking federal aid must publish. The degree page links to it. |
+| `admit_rate` | `decimal` | `numeric` | 4, 1 | **yes** | `NULL` | Percent admitted. `NULL` for open admission. |
+| `avg_gpa` | `decimal` | `numeric` | 3, 2 | **yes** | `NULL` | Average weighted GPA of admitted students. |
+| `open_admission` | `boolean` | `tinyint(1)` | n/a | no | `false` | The UI shows "Open admission" in place of rate and GPA. |
+| `vibe` | `text` | `text` | 64 KB | no | none | One or two sentences on the place. |
+| `housing` | `text` | `text` | 64 KB | no | none | Housing summary. |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 
-Indexes: primary key on `id`. No timestamps.
+Indexes: primary key on `id`.
+
+### `college_campuses`
+
+Model: `App\Models\CollegeCampus`. Branch campuses, such as USF St. Petersburg.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
+| `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
+| `name` | `string` | `varchar` | 120 | no | none | Branch name without the college, e.g. "St. Petersburg". |
+| `street` | `string` | `varchar` | 120 | no | none |  |
+| `city_id` | `foreignId` | `integer` | 64-bit | no | none | → `cities.id`. |
+| `zip` | `string` | `varchar` | 10 | no | none |  |
+| `phone` | `string` | `varchar` | 20 | **yes** | `NULL` |  |
+| `lat` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
+| `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
+| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Display order. |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+
+Indexes: primary key on `id`.
 
 ### `degrees`
 
-Model: `App\Models\Degree`.
+Model: `App\Models\Degree`. Programs of study. Each gives exactly one credential; 2+2 routes such as an AA into a BS are in `degree_pathways`.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `id` | `string` | `varchar` | 255 | no | none | **Primary key.** Slug, e.g. `nursing-bsn`, `cs`. |
-| `name` | `string` | `varchar` | 255 | no | none | e.g. "Nursing". |
-| `credential` | `string` | `varchar` | 255 | no | none | e.g. `BSN`, `AS / BS`, `Certificate`. |
-| `field` | `string` | `varchar` | 255 | no | none | One of 11 fields such as `Health`, `Computing`, `Trades`. Drives the Degrees page Field filter. |
-| `years` | `string` | `varchar` | 255 | no | none | Free text such as "4 years", "2 or 4 years", "8-18 months". The front end parses it for sorting and cost estimates. See `yearsNum()` in `resources/js/composables/useFlorida.js`. |
-| `why` | `text` | `text` | 64 KB | no | none | Pitch sentence shown under the degree name. |
-| `courses` | `json` | `text` | n/a | no | none | Cast to `array`. A list of course names, e.g. `["Anatomy & Physiology", "Pharmacology"]`. |
-| `story` | `json` | `text` | n/a | **yes** | `NULL` | Cast to `array`. A graduate story: `{"name", "from", "school", "quote", "now"}`, all strings. When it is null, the degree page shows a placeholder. |
+| `id` | `string` | `varchar` | 40 | no | none | **Primary key.** Slug used in `/degrees/{id}`, e.g. `nursing-bsn`. |
+| `name` | `string` | `varchar` | 120 | no | none | e.g. "Nursing". |
+| `credential_code` | `string` | `varchar` | 12 | no | none | → `credentials.code`. |
+| `field_id` | `string` | `varchar` | 40 | no | none | → `fields.id`. |
+| `duration_label` | `string` | `varchar` | 40 | no | none | Time to finish as shown, e.g. "8-18 months". |
+| `duration_min_months` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Shortest full-time route. Used for sorting and cost estimates. |
+| `duration_max_months` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Longest full-time route. |
+| `why` | `text` | `text` | 64 KB | no | none | Why someone would pick it. |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 
-Indexes: primary key on `id`. No timestamps.
+Indexes: primary key on `id`.
 
 ### `careers`
 
-Model: `App\Models\Career`.
+Model: `App\Models\Career`. Jobs the degrees lead to. Pay is whole dollars a year in Florida, from the BLS Occupational Employment and Wage Statistics survey. The typical range is the middle half of Florida workers in the job.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `id` | `string` | `varchar` | 255 | no | none | **Primary key.** Slug, e.g. `rn`. |
-| `title` | `string` | `varchar` | 255 | no | none | e.g. "Registered Nurse". |
-| `fl_median` | `unsignedInteger` | `integer` | 32-bit | no | none | Florida median pay, whole dollars. |
-| `pay_low` | `unsignedInteger` | `integer` | 32-bit | no | none | Low end of the typical pay range. The seeder sets it to the median × 0.74, rounded to the nearest $100. |
-| `pay_high` | `unsignedInteger` | `integer` | 32-bit | no | none | High end of the range. Median × 1.38, rounded to the nearest $100. |
-| `growth` | `string` | `varchar` | 255 | no | none | Outlook label, e.g. "High demand", "Very high demand". The Careers page sorts on keywords in this text. |
-| `description` | `text` | `text` | 64 KB | no | none | Short job description. The front end calls it `desc`. |
-| `day` | `text` | `text` | 64 KB | no | none | "What the day is like". Sent only to the career detail page. |
+| `id` | `string` | `varchar` | 40 | no | none | **Primary key.** Slug used in `/careers/{id}`, e.g. `rn`. |
+| `title` | `string` | `varchar` | 120 | no | none | e.g. "Registered Nurse". |
+| `soc_code` | `char` | `varchar` | 7 | no | none | BLS occupation code, e.g. `29-1141`. Joins the career to Florida wage data. |
+| `pay_low` | `unsignedInteger` | `integer` | 32-bit | no | none | 25th percentile. Low end of "typical pay". |
+| `pay_median` | `unsignedInteger` | `integer` | 32-bit | no | none | 50th percentile. Sorts the home page's featured jobs. |
+| `pay_high` | `unsignedInteger` | `integer` | 32-bit | no | none | 75th percentile. High end of "typical pay". |
+| `pay_year` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Survey year the three pay figures come from, e.g. 2025. |
+| `outlook_id` | `string` | `varchar` | 40 | no | none | → `outlooks.id`. |
+| `outlook_note` | `string` | `varchar` | 60 | **yes** | `NULL` | Qualifier after the label, e.g. "on Space Coast". |
+| `description` | `text` | `text` | 64 KB | no | none | What the job is. |
+| `day_description` | `text` | `text` | 64 KB | no | none | What a working day is like. |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 
-Indexes: primary key on `id`. No timestamps.
+Indexes: primary key on `id`; unique `careers_soc_code_unique` on (`soc_code`).
+
+### `high_schools`
+
+Model: `App\Models\HighSchool`. Florida public high schools. A student's school sets their default home for every "miles from home" figure. Seeders match schools on (`district_number`, `school_number`) and update them in place. A school that drops out of a later FLDOE file stays in the table, so students who picked it keep their school.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** Stable across reseeds, because seeders upsert on the FLDOE pair below. |
+| `district_number` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | FLDOE district, e.g. 58 for Sarasota. 1 to 67 are counties; 81, 85 and 86 are college-run schools, so this is not a foreign key. |
+| `school_number` | `char` | `varchar` | 4 | no | none | FLDOE school number within the district, e.g. `0021`. Leading zeros kept. |
+| `name` | `string` | `varchar` | 120 | no | none | e.g. "Riverview High School". |
+| `city_id` | `foreignId` | `integer` | 64-bit | no | none | → `cities.id`. |
+| `lat` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
+| `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+
+Indexes: primary key on `id`; unique `high_schools_district_number_school_number_unique` on (`district_number`, `school_number`).
+
+---
+
+## Link and detail tables
+
+Links between catalog rows and the detail rows hanging off them. Deleting a college or degree deletes these too.
 
 ### `college_degree`
 
-Links each degree to the campuses that offer it. `Degree::colleges()` and `College::degrees()` read it.
+Which colleges offer which degree.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `degree_id` | `string` | `varchar` | 255 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
-| `college_id` | `string` | `varchar` | 255 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
-| `position` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Display order within a degree, starting at 0. `Degree::colleges()` orders by it. The plan page shows the first four when a student has saved none. |
+| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
+| `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
+| `position` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Display order on the degree page, from 0. |
 
 Indexes: composite primary key on (`degree_id`, `college_id`).
 
 ### `career_degree`
 
-Links each degree to the careers it leads to.
+Which careers a degree leads to.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `degree_id` | `string` | `varchar` | 255 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
-| `career_id` | `string` | `varchar` | 255 | no | none | → `careers.id`, `ON DELETE CASCADE`. |
-| `position` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Display order within a degree, starting at 0. |
+| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
+| `career_id` | `string` | `varchar` | 40 | no | none | → `careers.id`, `ON DELETE CASCADE`. |
+| `position` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Display order on the degree page, from 0. |
 
 Indexes: composite primary key on (`degree_id`, `career_id`).
 
-### `high_schools`
+### `degree_pathways`
 
-Model: `App\Models\HighSchool`. A placeholder roster of Florida high schools with coordinates. Every "miles from home" figure is measured from the school a student picks in settings.
+Routes from one degree to the next, such as a state college AA into a university BS. Read through `Degree::nextDegrees()` and `Degree::previousDegrees()`.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `from_degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. The first degree. |
+| `to_degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. The degree it leads to. Must differ from `from_degree_id`, checked in the app. |
+| `note` | `string` | `varchar` | 255 | **yes** | `NULL` | One line on how the step works. |
+
+Indexes: composite primary key on (`from_degree_id`, `to_degree_id`).
+
+### `degree_courses`
+
+Model: `App\Models\DegreeCourse`. "Classes you would take" on the degree page.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
 | `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
-| `name` | `string` | `varchar` | 255 | no | none | e.g. "Riverview High School". |
-| `city` | `string` | `varchar` | 255 | no | none | Indexed. The list of distinct cities is also the list of valid `users.home_override` values. |
-| `lat` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
-| `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
+| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
+| `name` | `string` | `varchar` | 120 | no | none | e.g. "Pharmacology". |
+| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Display order. |
 
-Indexes: primary key on `id`; `high_schools_city_index` on `city`.
+Indexes: primary key on `id`; unique `degree_courses_degree_id_position_unique` on (`degree_id`, `position`).
 
-`CatalogSeeder` deletes and reinserts every high school, so their ids change on each reseed. Users point at schools by id, so reseeding without `migrate:fresh` sets every user's `high_school_id` to `NULL` through the foreign key.
+### `degree_stories`
+
+Model: `App\Models\DegreeStory`. "Someone who did it" on the degree page. The page shows the lowest `position`.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
+| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
+| `person_name` | `string` | `varchar` | 80 | no | none | First name and initial. |
+| `hometown` | `string` | `varchar` | 80 | no | none | As quoted. Not linked to `cities`. |
+| `college_id` | `string` | `varchar` | 40 | **yes** | `NULL` | → `colleges.id`, `ON DELETE SET NULL`. Where they studied. With `grad_year` it makes the "UCF '23" line. |
+| `grad_year` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` |  |
+| `quote` | `text` | `text` | 64 KB | no | none |  |
+| `current_role` | `string` | `varchar` | 160 | no | none | e.g. "ICU nurse at AdventHealth Orlando". |
+| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none |  |
+
+Indexes: primary key on `id`.
+
+### `college_strengths`
+
+Home page strengths table: one score per college per metric. Read through `College::strengths()`, with the score on the pivot.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
+| `metric_id` | `string` | `varchar` | 20 | no | none | → `strength_metrics.id`, `ON DELETE CASCADE`. |
+| `score` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | 1 fair, 2 solid, 3 strong, 4 standout. |
+
+Indexes: composite primary key on (`college_id`, `metric_id`).
+
+### `college_media`
+
+Model: `App\Models\CollegeMedia`. Campus photos and video tours. Uploaded files live on the `s3` disk; a video tour can instead be a YouTube link. Every row has either `disk` and `path` or `external_url`, never both, and only `video` rows use `external_url`. The app checks this. `CollegeMedia::url()` returns the right URL for either, and deleting a row deletes its S3 object.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
+| `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
+| `kind` | `string` | `varchar` | 20 | no | none | `campus`, `dorm`, `town` or `video`. |
+| `disk` | `string` | `varchar` | 20 | **yes** | `NULL` | Laravel filesystem disk, normally `s3`. |
+| `path` | `string` | `varchar` | 255 | **yes** | `NULL` | Object key, e.g. `colleges/uf/campus-0.jpg`. |
+| `external_url` | `string` | `varchar` | 255 | **yes** | `NULL` | YouTube link for a video tour. |
+| `mime_type` | `string` | `varchar` | 60 | **yes** | `NULL` |  |
+| `size_bytes` | `unsignedBigInteger` | `integer` | 64-bit | **yes** | `NULL` | 64-bit because a video can pass 4 GB. |
+| `width` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` | Pixels. Lets the page reserve space while the image loads. |
+| `height` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` |  |
+| `alt_text` | `string` | `varchar` | 255 | **yes** | `NULL` |  |
+| `credit` | `string` | `varchar` | 120 | **yes** | `NULL` | Photographer or licence line. |
+| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Order within a kind. |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+
+Indexes: primary key on `id`; unique `college_media_disk_path_unique` on (`disk`, `path`).
+
+### `college_deadlines`
+
+Model: `App\Models\CollegeDeadline`. Application deadlines. A student's graduating class picks the entry year that applies to them.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
+| `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
+| `entry_term` | `string` | `varchar` | 10 | no | none | `fall`, `spring` or `summer`. |
+| `entry_year` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Year the student would start. |
+| `kind` | `string` | `varchar` | 30 | no | none | `early_action`, `regular` or `priority`. |
+| `due_on` | `date` | `date` | n/a | no | none |  |
+| `source_url` | `string` | `varchar` | 255 | **yes** | `NULL` | Admissions page the date came from. |
+
+Indexes: primary key on `id`; unique `college_deadlines_college_id_entry_term_entry_year_kind_unique` on (`college_id`, `entry_term`, `entry_year`, `kind`).
+
+### `college_events`
+
+Model: `App\Models\CollegeEvent`. Open houses and visit days.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
+| `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
+| `kind` | `string` | `varchar` | 20 | no | none | `open_house` or `visit_day`. |
+| `title` | `string` | `varchar` | 120 | no | none |  |
+| `starts_at` | `dateTime` | `datetime` | n/a | no | none | Florida local time. |
+| `ends_at` | `dateTime` | `datetime` | n/a | **yes** | `NULL` |  |
+| `url` | `string` | `varchar` | 255 | **yes** | `NULL` | Sign-up page. |
+
+Indexes: primary key on `id`; `college_events_college_id_starts_at_index` on (`college_id`, `starts_at`).
 
 ---
 
@@ -169,54 +465,66 @@ Indexes: primary key on `id`; `high_schools_city_index` on `city`.
 
 ### `users`
 
-Model: `App\Models\User`. Laravel's standard columns plus the student profile, added by `2026_10_01_000002_add_profile_to_users_table`.
+Model: `App\Models\User`. Laravel's users table plus the student profile. `User::toAccount()` builds the shape the front end reads.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
 | `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
-| `name` | `string` | `varchar` | 255 | no | none | Full name. Initials and first name in the header come from this. |
-| `email` | `string` | `varchar` | 255 | no | none | Unique (`users_email_unique`). |
-| `email_verified_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | Not used yet; there is no email verification flow. |
-| `password` | `string` | `varchar` | 255 | no | none | Bcrypt hash. The model's `hashed` cast hashes on assignment. |
-| `remember_token` | `rememberToken` (`string`) | `varchar` | 100 | yes | `NULL` | Set when "Keep me signed in" is ticked. |
-| `created_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | Set by Eloquent. |
-| `updated_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | Set by Eloquent. |
-| `high_school_id` | `foreignId` (`unsignedBigInteger`) | `integer` | 64-bit | yes | `NULL` | → `high_schools.id`, `ON DELETE SET NULL`. Their hometown, unless `home_override` is set. Registration requires it, but the column stays nullable so a school can be deleted, and so accounts created before that rule still load. |
-| `home_override` | `string` | `varchar` | 255 | yes | `NULL` | City name for students who live somewhere other than their school's town. Validation only accepts a city that appears in `high_schools.city`; there is no foreign key. When both this and `high_school_id` are empty, `User::home()` falls back to Sarasota. |
-| `grad_year` | `string` | `varchar` | 4 | yes | `NULL` | e.g. `"2028"`. Validation accepts the current year minus 4 through plus 8. |
-| `plan_degree_id` | `string` | `varchar` | 255 | yes | `NULL` | → `degrees.id`, `ON DELETE SET NULL`. The one degree the "My plan" page is built around. |
-| `plan_done` | `json` | `text` | n/a | yes | `NULL` | Cast to `array`. Checklist state keyed by task id: `{"bright": bool, "visit": bool, "courses": bool, "talk": bool, "apply": bool}`. Missing keys mean not done. Valid task ids are in `PlanController::TASKS`. |
-| `notify` | `json` | `text` | n/a | yes | `NULL` | Cast to `array`. Email preferences: `{"deadlines": bool, "openhouse": bool, "digest": bool}`. Registration sets `deadlines` and `openhouse` on and `digest` off. Keys are listed in `User::NOTIFICATIONS`. |
+| `name` | `string` | `varchar` | 255 | no | none |  |
+| `email` | `string` | `varchar` | 255 | no | none | Login. |
+| `email_verified_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` | Unused until email verification is turned on. |
+| `password` | `string` | `varchar` | 255 | no | none | Hashed through the `hashed` cast. |
+| `remember_token` | `string` | `varchar` | 100 | **yes** | `NULL` |  |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `high_school_id` | `foreignId` | `integer` | 64-bit | **yes** | `NULL` | → `high_schools.id`, `ON DELETE SET NULL`. Required at registration. Nullable so deleting a school keeps the student. |
+| `home_city_id` | `foreignId` | `integer` | 64-bit | **yes** | `NULL` | → `cities.id`, `ON DELETE SET NULL`. Set only when the student lives in a different town from their school. Otherwise home is the school's location. |
+| `grad_year` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` | Graduating class, e.g. 2028. |
+| `plan_degree_id` | `string` | `varchar` | 40 | **yes** | `NULL` | → `degrees.id`, `ON DELETE SET NULL`. The one degree the plan page is built around. |
+| `notify_deadlines` | `boolean` | `tinyint(1)` | n/a | no | `true` | Application deadline emails. |
+| `notify_open_houses` | `boolean` | `tinyint(1)` | n/a | no | `true` | Open house emails. |
+| `notify_digest` | `boolean` | `tinyint(1)` | n/a | no | `false` | Monthly email. |
 
-Indexes: primary key on `id`; `users_email_unique` on `email`.
+Indexes: primary key on `id`; unique `users_email_unique` on (`email`).
 
 ### `saved_colleges`
 
-A student's saved campuses. It joins `users` to `colleges`, and `User::savedColleges()` reads it.
+A student's saved colleges. `created_at` gives the order.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `user_id` | `foreignId` (`unsignedBigInteger`) | `integer` | 64-bit | no | none | → `users.id`, `ON DELETE CASCADE`. |
-| `college_id` | `string` | `varchar` | 255 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
-| `created_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | When it was saved. Lists are ordered by this. |
-| `updated_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | |
+| `user_id` | `foreignId` | `integer` | 64-bit | no | none | → `users.id`, `ON DELETE CASCADE`. |
+| `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 
-Indexes: composite primary key on (`user_id`, `college_id`), so a campus can only be saved once per user.
+Indexes: composite primary key on (`user_id`, `college_id`).
 
 ### `saved_degrees`
 
-A student's saved degrees, accessed through `User::savedDegrees()`. Same shape as `saved_colleges`.
+A student's saved degrees.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `user_id` | `foreignId` (`unsignedBigInteger`) | `integer` | 64-bit | no | none | → `users.id`, `ON DELETE CASCADE`. |
-| `degree_id` | `string` | `varchar` | 255 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
-| `created_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | When it was saved. |
-| `updated_at` | `timestamp` | `datetime` | n/a | yes | `NULL` | |
+| `user_id` | `foreignId` | `integer` | 64-bit | no | none | → `users.id`, `ON DELETE CASCADE`. |
+| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
+| `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
+| `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 
 Indexes: composite primary key on (`user_id`, `degree_id`).
 
-A signed-out Save does not write here. It goes into the session as `pending_save` and is written once the student registers or logs in.
+### `user_plan_tasks`
+
+Model: `App\Models\UserPlanTask`. Ticked plan checklist items, each recorded against the plan degree it was ticked under, so switching plans and back restores that plan's progress. `bright` and `apply` are about the student, so `User::planTasksDone()` counts them as done if ticked under any degree. The task text lives in `Plan.vue`. Eloquent can't address a three-column key, so write these through `$user->planTasks()`.
+
+| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `user_id` | `foreignId` | `integer` | 64-bit | no | none | → `users.id`, `ON DELETE CASCADE`. |
+| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. The plan degree when the task was ticked. |
+| `task` | `string` | `varchar` | 20 | no | none | `bright`, `visit`, `courses`, `talk` or `apply`. |
+| `completed_at` | `timestamp` | `datetime` | n/a | no | none | When it was ticked. |
+
+Indexes: composite primary key on (`user_id`, `degree_id`, `task`).
 
 ### `password_reset_tokens`
 
