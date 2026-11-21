@@ -152,34 +152,34 @@ Source: config, `strengths.metrics`.
 
 ### `colleges`
 
-Source: the colleges file. Every column below has a field there, blank (`null`) where the value is still missing. The id, short name, coordinates, setting, admissions, vibe and housing of 44 schools were copied in from the prototype, so the gaps are the other 26.
+Source: the colleges file. Every column below has a field there, blank (`null`) where the value is still missing. Fill each one from a real source. The prototype covers 44 of the schools, but its values were written for design review and aren't sourced, so use it only as a reference.
 
 | Column | Source field | Status | Notes |
 | --- | --- | --- | --- |
-| `id` | `id` | Partial | 44 of 70. The 26 new colleges need a URL slug. |
+| `id` | `id` | **Missing** | A URL slug. Reuse the prototype's id for its 44 schools (`uf`, `usf`), since the demo student's saved colleges point at them. |
 | `name` | colleges file `name` | Ready | |
-| `short_name` | `short_name` | Partial | 44 of 70. 26 need one. |
+| `short_name` | `short_name` | **Missing** | The 12 universities already have one in `abbreviation`. |
 | `sector_id` | `sector` | Ready | |
 | `city_id` | `city` | Derive | Look up in `cities`. |
 | `street` | `street` | Partial | 64 of 70. Missing for Florida Polytechnic, Ave Maria, Everglades, Herzing, Keiser and Indian River State. Five more hold only the school's name with no street number: FAMU, FIU, FSU, UF and University of Miami. |
 | `zip` | `zip` | Partial | 64 of 70, same six. |
 | `phone` | `phone` | Partial | 63 of 70. Nullable, so gaps are allowed. FAU's `561297300` is missing a digit. |
 | `website_url` | `website` | Ready | |
-| `lat`, `lon` | `lat`, `lon` | Partial | 44 of 70. |
+| `lat`, `lon` | `lat`, `lon` | **Missing** | Main campus coordinates. |
 | `enrollment` | `student_count` | Partial | 41 of 70 are non-zero: all 12 universities, 10 of 28 state colleges, 19 of 30 private. The prototype's `students` are rounded estimates, so use them only as a fallback. |
 | `undergrad_enrollment` | `undergrad_count` | Partial | 41 of 70, same gaps as enrollment. |
-| `setting` | `setting` | Partial | 44 of 70. |
+| `setting` | `setting` | **Missing** | A short label like "Big college town". |
 | `tuition_in_state` | `tuition_in_state` | **Missing** | Tuition plus required fees, as a number. The prototype's `cost` text, like "$6,380 in-state tuition", is tuition only, so it wasn't copied. Private schools use their sticker price. |
 | `tuition_out_of_state` | `tuition_out_of_state` | **Missing** | Non-resident tuition plus required fees. For private schools, the same as in-state. |
 | `tuition_year` | `tuition_year` | **Missing** | The academic year the two figures are for, e.g. `2025-26`. |
 | `net_price_calculator_url` | `net_price_calculator_url` | **Missing** | Every school taking federal aid publishes one. IPEDS lists each school's link. |
-| `admit_rate` | `admit_rate` | Partial | 44 of 70 done, 20 of them with a rate. Percent, e.g. `23.0`. Null for open admission. |
-| `avg_gpa` | `avg_gpa` | Partial | Same 44. Null for open admission. |
-| `open_admission` | `open_admission` | Partial | 44 of 70, 24 of them true. |
-| `vibe` | `vibe` | Partial | 44 of 70. |
-| `housing` | `housing` | Partial | 44 of 70. |
+| `admit_rate` | `admit_rate` | **Missing** | Percent, e.g. `23.0`. Null for open admission. |
+| `avg_gpa` | `avg_gpa` | **Missing** | e.g. `4.4`. Null for open admission. |
+| `open_admission` | `open_admission` | **Missing** | `true` or `false`. |
+| `vibe` | `vibe` | **Missing** | A sentence or two on campus life. |
+| `housing` | `housing` | **Missing** | A sentence on where students live. |
 
-Before loading, the 26 new colleges need an id, short name, coordinates, enrollment, setting, admissions, vibe and housing. All 70 need both tuition figures, the tuition year and the net price calculator link.
+Before loading, all 70 colleges need an id, short name, coordinates, setting, admissions, both tuition figures, the tuition year, the net price calculator link, vibe and housing. 29 also need enrollment.
 
 ### `college_campuses`
 
