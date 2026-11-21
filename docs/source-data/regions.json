@@ -2,25 +2,18 @@
   "title": "Map regions",
   "generated_on": "2026-11-21",
   "notes": [
-    "The 11 region names the map filter uses today. counties.json says which counties belong to each."
+    "The 7 regions the map filter uses. Each is a group of whole counties, listed in counties.json.",
+    "Northwest is the Panhandle, Central runs from Daytona and the Space Coast through Orlando to Lakeland and Sebring, and South takes the Treasure Coast down to the Keys."
   ],
   "fields": {
     "id": "Slug of the name.",
     "name": "Display name, up to 40 characters."
   },
-  "count": 11,
+  "count": 7,
   "regions": [
     {
-      "id": "central",
-      "name": "Central"
-    },
-    {
-      "id": "central-east",
-      "name": "Central East"
-    },
-    {
-      "id": "heartland",
-      "name": "Heartland"
+      "id": "northwest",
+      "name": "Northwest"
     },
     {
       "id": "north-central",
@@ -31,28 +24,20 @@
       "name": "Northeast"
     },
     {
-      "id": "panhandle",
-      "name": "Panhandle"
-    },
-    {
-      "id": "south",
-      "name": "South"
-    },
-    {
-      "id": "southwest",
-      "name": "Southwest"
-    },
-    {
-      "id": "space-coast",
-      "name": "Space Coast"
+      "id": "central",
+      "name": "Central"
     },
     {
       "id": "tampa-bay",
       "name": "Tampa Bay"
     },
     {
-      "id": "treasure-coast",
-      "name": "Treasure Coast"
+      "id": "southwest",
+      "name": "Southwest"
+    },
+    {
+      "id": "south",
+      "name": "South"
     }
   ]
 }

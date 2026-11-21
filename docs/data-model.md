@@ -170,7 +170,7 @@ The three kinds of school. Replaces the `sectors` keys in `config/florida.php`. 
 
 #### regions (new)
 
-11 regions today, used by the map filter. Each one is a group of counties.
+7 regions, used by the map filter. Each one is a group of whole counties.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -543,6 +543,7 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-21 | **Campus media lives in S3.** Rows store a disk and path, or a YouTube link for video tours. | Photos still need a source and licences. |
 | 2026-11-21 | **Region comes from the county.** A new counties table holds each county's region, and campuses and high schools point at counties. Colleges lose region_id. | High schools get a region for free. The FLDOE file has three districts that aren't counties (81 TSC, 85 MDC Charters, 86 PHSC K12), so those schools take the county of their town instead. |
 | 2026-11-21 | **No towns table. Home is the high school.** Colleges, branch campuses and high schools keep the town as plain text for display and link to their county. The Settings hometown override goes away, and the house marker sits on the student's school. | No 275-town list to build, geocode and keep matched. Distances for a student who lives far from their school are off by that gap. Settings.vue and SettingsController drop the override when they're rewritten. |
+| 2026-11-21 | **Seven regions instead of 11.** Northwest (the Panhandle), North Central, Northeast, Central, Tampa Bay, Southwest and South. Every county belongs to one. | Panhandle becomes Northwest. Central East, Space Coast and Heartland fold into Central, and Treasure Coast folds into South. Central holds 21 of the 70 colleges and South 16. The prototype's 44 colleges use the new names too, so the map filter shows 7 options today. |
 | 2026-11-21 | **Bring in the real college file's extra fields.** Colleges gain street, ZIP, phone, website, and undergrad enrollment. Branch campuses get a college_campuses table. | The college page gets an address block and a website link, which the UI doesn't show yet. |
 | 2026-11-21 | **High schools are keyed on FLDOE's id.** `high_schools` gains `district_number` and `school_number`, unique together. Seeders upsert on that pair. | A school's `id` never changes on reseed, so `users.high_school_id` stays valid. Schools that drop out of a later FLDOE file stay in the table so students keep their school. |
 | 2026-11-21 | **Wages come from BLS data for Florida.** `careers` gains `soc_code` (unique) and `pay_year`. Low, median and high are the 25th, 50th and 75th percentiles. Outlook stays hand-set. | Refreshing pay each year becomes a lookup by code. Each career maps to exactly one code, so a title that spans several codes gets narrowed. The sample pay figures above are still the prototype's placeholders. |
