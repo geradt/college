@@ -49,7 +49,7 @@ Seeders have to load the tables in this order because of foreign keys.
 | 2 | `regions` | 11 | Ready |
 | 3 | `counties` | 67 | Missing: each county's region |
 | 4 | `fields` | 11 | Ready |
-| 5 | `credentials` | 8 | Partial: Certificate needs a name |
+| 5 | `credentials` | 8 | Ready |
 | 6 | `outlooks` | 6 | Ready |
 | 7 | `strength_metrics` | 5 | Ready |
 | 8 | `colleges` | 70 | Partial: facts from the real file are in, everything else is blank |
@@ -98,7 +98,7 @@ Seeders have to load the tables in this order because of foreign keys.
 
 ### `credentials`
 
-`credentials.json`. Ready apart from one decision. Certificate has no `name` yet, because Florida has two kinds: the career certificate (clock hours, often at technical colleges) and the college credit certificate. Keep one code or split it in two. Associate and bachelor rows have `typical_months` filled. Certificates are blank, which the column allows.
+`credentials.json`. Ready. One `Certificate` code covers both of Florida's kinds, the career certificate and the college credit certificate, because the same program can be either kind at different schools. `degree_pathways` shows which certificates lead into a degree. Associate and bachelor rows have `typical_months` filled. Certificate is blank, which the column allows.
 
 ## Catalog tables
 
