@@ -5,7 +5,8 @@
     "id is the FLDOE district number. Districts 81, 85 and 86 are college-run schools, not counties, so they are left out.",
     "fips_code is the Census code. They run alphabetically in odd numbers from 12001 (Alachua) to 12133 (Washington), except Miami-Dade, which is 12086.",
     "region_id puts every county in one of the 7 regions in regions.json.",
-    "region_id puts every county in one of the 7 regions in regions.json."
+    "region_id puts every county in one of the 7 regions in regions.json.",
+    "region_id puts every county in one of the 8 regions in regions.json."
   ],
   "fields": {
     "id": "FLDOE district number, 1 to 67.",
@@ -43,7 +44,7 @@
       "id": 5,
       "name": "Brevard",
       "fips_code": "12009",
-      "region_id": "central"
+      "region_id": "east-central"
     },
     {
       "id": 6,
@@ -67,7 +68,7 @@
       "id": 9,
       "name": "Citrus",
       "fips_code": "12017",
-      "region_id": "tampa-bay"
+      "region_id": "west-central"
     },
     {
       "id": 10,
@@ -175,7 +176,7 @@
       "id": 27,
       "name": "Hernando",
       "fips_code": "12053",
-      "region_id": "tampa-bay"
+      "region_id": "west-central"
     },
     {
       "id": 28,
@@ -187,7 +188,7 @@
       "id": 29,
       "name": "Hillsborough",
       "fips_code": "12057",
-      "region_id": "tampa-bay"
+      "region_id": "west-central"
     },
     {
       "id": 30,
@@ -319,13 +320,13 @@
       "id": 51,
       "name": "Pasco",
       "fips_code": "12101",
-      "region_id": "tampa-bay"
+      "region_id": "west-central"
     },
     {
       "id": 52,
       "name": "Pinellas",
       "fips_code": "12103",
-      "region_id": "tampa-bay"
+      "region_id": "west-central"
     },
     {
       "id": 53,
@@ -397,7 +398,7 @@
       "id": 64,
       "name": "Volusia",
       "fips_code": "12127",
-      "region_id": "central"
+      "region_id": "east-central"
     },
     {
       "id": 65,

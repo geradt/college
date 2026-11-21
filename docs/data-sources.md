@@ -23,7 +23,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 25 branch campuses |
 | `high-schools.json` | `high_schools` | 862 schools |
 | `sectors.json` | `sectors` | 3 |
-| `regions.json` | `regions` | 7 |
+| `regions.json` | `regions` | 8 |
 | `counties.json` | `counties` | 67 |
 | `fields.json` | `fields` | 11 |
 | `credentials.json` | `credentials` | 8 |
@@ -46,7 +46,7 @@ Seeders have to load the tables in this order because of foreign keys.
 | # | Table | Rows | Status |
 | --- | --- | --- | --- |
 | 1 | `sectors` | 3 | Ready |
-| 2 | `regions` | 7 | Ready |
+| 2 | `regions` | 8 | Ready |
 | 3 | `counties` | 67 | Ready |
 | 4 | `fields` | 11 | Ready |
 | 5 | `credentials` | 8 | Ready |
@@ -79,7 +79,7 @@ Seeders have to load the tables in this order because of foreign keys.
 
 ### `regions`
 
-`regions.json`. Ready. The 7 regions the map filter uses. Each is a group of whole counties.
+`regions.json`. Ready. The 8 regions the map filter uses. Each is a group of whole counties.
 
 ### `counties`
 
@@ -90,7 +90,7 @@ Seeders have to load the tables in this order because of foreign keys.
 | `id` | Ready | FLDOE district number, 1 to 67. |
 | `name` | Ready | From the high schools file, except Calhoun (no high school in the file) and Miami-Dade (FLDOE calls the district Dade). |
 | `fips_code` | Ready | Census code. Check a few against the Census list. |
-| `region_id` | Ready | Every county is in one of the 7 regions. |
+| `region_id` | Ready | Every county is in one of the 8 regions. |
 
 ### `fields`, `outlooks`, `strength_metrics`
 

@@ -22,7 +22,7 @@ Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constra
 | Table | Purpose |
 |---|---|
 | [`sectors`](#sectors) | The three kinds of school. |
-| [`regions`](#regions) | Map regions such as "Tampa Bay". |
+| [`regions`](#regions) | Map regions such as "West Central". |
 | [`counties`](#counties) | Florida's 67 counties. |
 | [`fields`](#fields) | Fields of study. |
 | [`credentials`](#credentials) | Awards a degree can give. |
@@ -109,7 +109,7 @@ Indexes: primary key on `id`.
 
 ### `regions`
 
-Model: `App\Models\Region`. Map regions such as "Tampa Bay". Each is a group of whole counties.
+Model: `App\Models\Region`. Map regions such as "West Central". Each is a group of whole counties.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|

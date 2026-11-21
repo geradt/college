@@ -2,14 +2,14 @@
   "title": "Map regions",
   "generated_on": "2026-11-21",
   "notes": [
-    "The 7 regions the map filter uses. Each is a group of whole counties, listed in counties.json.",
-    "Northwest is the Panhandle, Central runs from Daytona and the Space Coast through Orlando to Lakeland and Sebring, and South takes the Treasure Coast down to the Keys."
+    "The 8 regions the map filter uses. Each is a group of whole counties, listed in counties.json.",
+    "They form three rows: Northwest, North Central and Northeast across the top; West Central (Tampa Bay), Central (Orlando to Sebring) and East Central (Daytona and the Space Coast) through the middle; Southwest and South below. South takes the Treasure Coast down to the Keys."
   ],
   "fields": {
     "id": "Slug of the name.",
     "name": "Display name, up to 40 characters."
   },
-  "count": 7,
+  "count": 8,
   "regions": [
     {
       "id": "northwest",
@@ -24,12 +24,16 @@
       "name": "Northeast"
     },
     {
+      "id": "west-central",
+      "name": "West Central"
+    },
+    {
       "id": "central",
       "name": "Central"
     },
     {
-      "id": "tampa-bay",
-      "name": "Tampa Bay"
+      "id": "east-central",
+      "name": "East Central"
     },
     {
       "id": "southwest",
