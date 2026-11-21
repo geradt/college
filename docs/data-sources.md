@@ -152,34 +152,34 @@ Source: config, `strengths.metrics`.
 
 ### `colleges`
 
-Sources: the colleges file for the 70 schools and their facts, and the prototype for the descriptive fields of 44 of them. Two prototype names differ from the colleges file: "Florida A&M University" is "Florida Agricultural and Mechanical University", and "Hillsborough Community College" is now "Hillsborough College".
+Source: the colleges file. Every column below has a field there, blank (`null`) where the value is still missing. The id, short name, coordinates, setting, admissions, vibe and housing of 44 schools were copied in from the prototype, so the gaps are the other 26.
 
 | Column | Source field | Status | Notes |
 | --- | --- | --- | --- |
-| `id` | prototype `id` | Partial | 44 of 70. The 26 new colleges need a URL slug. |
+| `id` | `id` | Partial | 44 of 70. The 26 new colleges need a URL slug. |
 | `name` | colleges file `name` | Ready | |
-| `short_name` | colleges file `abbreviation`, prototype `short` | Partial | The colleges file has 12 of 70, the prototype 44. 26 need one. |
-| `sector_id` | colleges file `sector` | Ready | |
-| `city_id` | colleges file `city` | Derive | Look up in `cities`. |
-| `street` | colleges file `street` | Partial | 64 of 70. Missing for Florida Polytechnic, Ave Maria, Everglades, Herzing, Keiser and Indian River State. Five more hold only the school's name with no street number: FAMU, FIU, FSU, UF and University of Miami. |
-| `zip` | colleges file `zip` | Partial | 64 of 70, same six. |
-| `phone` | colleges file `phone` | Partial | 63 of 70. Nullable, so gaps are allowed. |
-| `website_url` | colleges file `website` | Ready | |
-| `lat`, `lon` | prototype `lat`, `lon` | Partial | 44 of 70. |
-| `enrollment` | colleges file `student_count` | Partial | 41 of 70 are non-zero: all 12 universities, 10 of 28 state colleges, 19 of 30 private. The prototype's `students` are rounded estimates, so use them only as a fallback. |
-| `undergrad_enrollment` | colleges file `undergrad_count` | Partial | 41 of 70, same gaps as enrollment. |
-| `setting` | prototype `setting` | Partial | 44 of 70. |
-| `tuition_in_state` | prototype `cost` | Partial | 44 of 70, stored as text like "$6,380 in-state tuition". Those figures are tuition only and from the prototype, so recheck them all as tuition plus required fees, and store a number. Private schools use their sticker price. |
-| `tuition_out_of_state` | | **Missing** | Non-resident tuition plus required fees. For private schools, the same as in-state. |
-| `tuition_year` | | **Missing** | The academic year the two figures are for, e.g. `2025-26`. |
-| `net_price_calculator_url` | | **Missing** | Every school taking federal aid publishes one. IPEDS lists each school's link. |
-| `admit_rate` | prototype `admit` | Partial | 44 of 70. Stored as text like "Admit rate 23% · avg GPA 4.4". Split it into a number in the file. |
-| `avg_gpa` | prototype `admit` | Partial | Same text as above. |
-| `open_admission` | prototype `admit` | Partial | True where the text is "Open admission". |
-| `vibe` | prototype `vibe` | Partial | 44 of 70. |
-| `housing` | prototype `housing` | Partial | 44 of 70. |
+| `short_name` | `short_name` | Partial | 44 of 70. 26 need one. |
+| `sector_id` | `sector` | Ready | |
+| `city_id` | `city` | Derive | Look up in `cities`. |
+| `street` | `street` | Partial | 64 of 70. Missing for Florida Polytechnic, Ave Maria, Everglades, Herzing, Keiser and Indian River State. Five more hold only the school's name with no street number: FAMU, FIU, FSU, UF and University of Miami. |
+| `zip` | `zip` | Partial | 64 of 70, same six. |
+| `phone` | `phone` | Partial | 63 of 70. Nullable, so gaps are allowed. FAU's `561297300` is missing a digit. |
+| `website_url` | `website` | Ready | |
+| `lat`, `lon` | `lat`, `lon` | Partial | 44 of 70. |
+| `enrollment` | `student_count` | Partial | 41 of 70 are non-zero: all 12 universities, 10 of 28 state colleges, 19 of 30 private. The prototype's `students` are rounded estimates, so use them only as a fallback. |
+| `undergrad_enrollment` | `undergrad_count` | Partial | 41 of 70, same gaps as enrollment. |
+| `setting` | `setting` | Partial | 44 of 70. |
+| `tuition_in_state` | `tuition_in_state` | **Missing** | Tuition plus required fees, as a number. The prototype's `cost` text, like "$6,380 in-state tuition", is tuition only, so it wasn't copied. Private schools use their sticker price. |
+| `tuition_out_of_state` | `tuition_out_of_state` | **Missing** | Non-resident tuition plus required fees. For private schools, the same as in-state. |
+| `tuition_year` | `tuition_year` | **Missing** | The academic year the two figures are for, e.g. `2025-26`. |
+| `net_price_calculator_url` | `net_price_calculator_url` | **Missing** | Every school taking federal aid publishes one. IPEDS lists each school's link. |
+| `admit_rate` | `admit_rate` | Partial | 44 of 70 done, 20 of them with a rate. Percent, e.g. `23.0`. Null for open admission. |
+| `avg_gpa` | `avg_gpa` | Partial | Same 44. Null for open admission. |
+| `open_admission` | `open_admission` | Partial | 44 of 70, 24 of them true. |
+| `vibe` | `vibe` | Partial | 44 of 70. |
+| `housing` | `housing` | Partial | 44 of 70. |
 
-All non-nullable columns need values for the 26 new colleges before loading: id, short name, coordinates, enrollment, setting, both tuition figures, admissions, vibe and housing. All 70 need the tuition year and net price calculator link. Simplest is to add them to the colleges file, so one file holds every college.
+Before loading, the 26 new colleges need an id, short name, coordinates, enrollment, setting, admissions, vibe and housing. All 70 need both tuition figures, the tuition year and the net price calculator link.
 
 ### `college_campuses`
 
@@ -193,7 +193,7 @@ Source: colleges file, `colleges[].locations`. 25 branch campuses across 6 colle
 | `city_id` | `city` | Derive | Look up in `cities`. |
 | `zip` | `zip` | Ready | |
 | `phone` | `phone` | Ready | |
-| `lat`, `lon` | | **Missing** | |
+| `lat`, `lon` | `lat`, `lon` | **Missing** | Blank in each location. |
 | `position` | | Derive | Order in the list. |
 
 ### `degrees`
@@ -240,7 +240,7 @@ Source: high schools file. The prototype's 111 schools get replaced; 69 of them 
 | `school_number` | `school_number` | Ready | Keep the leading zeros. Unique together with the district across all 862 schools. |
 | `name` | `name` | Ready | 862 schools. |
 | `city_id` | `city` | Derive | Look up in `cities`. One school has no town. |
-| `lat`, `lon` | | **Missing** | Needs geocoding from `address`. The prototype has coordinates for 111 schools, 69 of which match. |
+| `lat`, `lon` | `lat`, `lon` | **Missing** | Blank in each school. Needs geocoding from `address`. The prototype has coordinates for 111 schools, 69 of which match. |
 
 The seeder upserts on (`district_number`, `school_number`) and never deletes, so a school's `id` stays the same and students who picked a school that later drops out of the file keep it.
 
