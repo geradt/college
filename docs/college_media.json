@@ -1,0 +1,297 @@
+{
+  "title": "College photos and video tours",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "One entry per college. Add items to media.",
+    "Photos: campus and town shots from Wikimedia Commons, with the credit line it asks for. Dorm photos need the school's permission. The seeder uploads each file to S3.",
+    "Video tours: a YouTube link from the school's official channel, in external_url, with file left null.",
+    "Each college needs at least one campus photo."
+  ],
+  "fields": {
+    "college": "College name exactly as in the colleges file.",
+    "media": "Items: {\"kind\" (campus, dorm, town or video), \"file\" (path to the image under docs/media, or null), \"external_url\" (YouTube link, or null), \"alt_text\", \"credit\", \"source_url\" (where the photo came from)}. Exactly one of file and external_url."
+  },
+  "count": 70,
+  "colleges": [
+    {
+      "college": "Florida Agricultural and Mechanical University",
+      "media": []
+    },
+    {
+      "college": "Florida Atlantic University",
+      "media": []
+    },
+    {
+      "college": "Florida Gulf Coast University",
+      "media": []
+    },
+    {
+      "college": "Florida International University",
+      "media": []
+    },
+    {
+      "college": "Florida Polytechnic University",
+      "media": []
+    },
+    {
+      "college": "Florida State University",
+      "media": []
+    },
+    {
+      "college": "New College of Florida",
+      "media": []
+    },
+    {
+      "college": "University of Central Florida",
+      "media": []
+    },
+    {
+      "college": "University of Florida",
+      "media": []
+    },
+    {
+      "college": "University of North Florida",
+      "media": []
+    },
+    {
+      "college": "University of South Florida",
+      "media": []
+    },
+    {
+      "college": "University of West Florida",
+      "media": []
+    },
+    {
+      "college": "Broward College",
+      "media": []
+    },
+    {
+      "college": "Chipola College",
+      "media": []
+    },
+    {
+      "college": "College of Central Florida",
+      "media": []
+    },
+    {
+      "college": "Daytona State College",
+      "media": []
+    },
+    {
+      "college": "Eastern Florida State College",
+      "media": []
+    },
+    {
+      "college": "Florida Gateway College",
+      "media": []
+    },
+    {
+      "college": "Florida SouthWestern State College",
+      "media": []
+    },
+    {
+      "college": "Florida State College at Jacksonville",
+      "media": []
+    },
+    {
+      "college": "Gulf Coast State College",
+      "media": []
+    },
+    {
+      "college": "Hillsborough College",
+      "media": []
+    },
+    {
+      "college": "Indian River State College",
+      "media": []
+    },
+    {
+      "college": "Lake-Sumter State College",
+      "media": []
+    },
+    {
+      "college": "Miami Dade College",
+      "media": []
+    },
+    {
+      "college": "North Florida College",
+      "media": []
+    },
+    {
+      "college": "Northwest Florida State College",
+      "media": []
+    },
+    {
+      "college": "Palm Beach State College",
+      "media": []
+    },
+    {
+      "college": "Pasco-Hernando State College",
+      "media": []
+    },
+    {
+      "college": "Pensacola State College",
+      "media": []
+    },
+    {
+      "college": "Polk State College",
+      "media": []
+    },
+    {
+      "college": "Santa Fe College",
+      "media": []
+    },
+    {
+      "college": "Seminole State College of Florida",
+      "media": []
+    },
+    {
+      "college": "South Florida State College",
+      "media": []
+    },
+    {
+      "college": "St. Johns River State College",
+      "media": []
+    },
+    {
+      "college": "St. Petersburg College",
+      "media": []
+    },
+    {
+      "college": "State College of Florida, Manatee-Sarasota",
+      "media": []
+    },
+    {
+      "college": "Tallahassee State College",
+      "media": []
+    },
+    {
+      "college": "The College of the Florida Keys",
+      "media": []
+    },
+    {
+      "college": "Valencia College",
+      "media": []
+    },
+    {
+      "college": "AdventHealth University",
+      "media": []
+    },
+    {
+      "college": "Ave Maria University",
+      "media": []
+    },
+    {
+      "college": "Barry University",
+      "media": []
+    },
+    {
+      "college": "Beacon College",
+      "media": []
+    },
+    {
+      "college": "Bethune-Cookman University",
+      "media": []
+    },
+    {
+      "college": "Eckerd College",
+      "media": []
+    },
+    {
+      "college": "Edward Waters University",
+      "media": []
+    },
+    {
+      "college": "Embry-Riddle Aeronautical University",
+      "media": []
+    },
+    {
+      "college": "Everglades University",
+      "media": []
+    },
+    {
+      "college": "Flagler College",
+      "media": []
+    },
+    {
+      "college": "Florida College",
+      "media": []
+    },
+    {
+      "college": "Florida Institute of Technology",
+      "media": []
+    },
+    {
+      "college": "Florida Memorial University",
+      "media": []
+    },
+    {
+      "college": "Florida Southern College",
+      "media": []
+    },
+    {
+      "college": "Herzing University",
+      "media": []
+    },
+    {
+      "college": "Jacksonville University",
+      "media": []
+    },
+    {
+      "college": "Keiser University",
+      "media": []
+    },
+    {
+      "college": "Lynn University",
+      "media": []
+    },
+    {
+      "college": "Nova Southeastern University",
+      "media": []
+    },
+    {
+      "college": "Palm Beach Atlantic University",
+      "media": []
+    },
+    {
+      "college": "Ringling College of Art and Design",
+      "media": []
+    },
+    {
+      "college": "Rollins College",
+      "media": []
+    },
+    {
+      "college": "Saint Leo University",
+      "media": []
+    },
+    {
+      "college": "Southeastern University",
+      "media": []
+    },
+    {
+      "college": "St. Thomas University",
+      "media": []
+    },
+    {
+      "college": "Stetson University",
+      "media": []
+    },
+    {
+      "college": "University of Miami",
+      "media": []
+    },
+    {
+      "college": "University of Tampa",
+      "media": []
+    },
+    {
+      "college": "Warner University",
+      "media": []
+    },
+    {
+      "college": "Webber International University",
+      "media": []
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "College strengths",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "One row per state university. The config scores were placeholders for design review, so every score is blank.",
+    "Scores run 1 fair, 2 solid, 3 strong, 4 standout. Record the source for each metric in the notes here when you fill them."
+  ],
+  "fields": {
+    "college": "College name exactly as in the colleges file.",
+    "research": "Score 1 to 4 for Research & labs.",
+    "afford": "Score 1 to 4 for Affordability.",
+    "classes": "Score 1 to 4 for Small classes.",
+    "ontime": "Score 1 to 4 for Finishing on time.",
+    "pay": "Score 1 to 4 for Pay after graduating."
+  },
+  "count": 12,
+  "college_strengths": [
+    {
+      "college": "Florida Agricultural and Mechanical University",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "Florida Atlantic University",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "Florida Gulf Coast University",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "Florida International University",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "Florida Polytechnic University",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "Florida State University",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "New College of Florida",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "University of Central Florida",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "University of Florida",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "University of North Florida",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "University of South Florida",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    },
+    {
+      "college": "University of West Florida",
+      "research": null,
+      "afford": null,
+      "classes": null,
+      "ontime": null,
+      "pay": null
+    }
+  ]
+}

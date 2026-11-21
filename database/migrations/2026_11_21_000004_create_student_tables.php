@@ -15,8 +15,6 @@ return new class extends Migration
         Schema::table('users', function (Blueprint $table) {
             // required at registration; nullable so deleting a school keeps the student
             $table->foreignId('high_school_id')->nullable()->constrained()->nullOnDelete();
-            // set only when the student lives in a different town from their school
-            $table->foreignId('home_city_id')->nullable()->constrained('cities')->nullOnDelete();
             $table->unsignedSmallInteger('grad_year')->nullable();
             $table->string('plan_degree_id', 40)->nullable();
             $table->boolean('notify_deadlines')->default(true);
@@ -63,7 +61,6 @@ return new class extends Migration
 
         Schema::table('users', function (Blueprint $table) {
             $table->dropForeign(['plan_degree_id']);
-            $table->dropConstrainedForeignId('home_city_id');
             $table->dropConstrainedForeignId('high_school_id');
             $table->dropColumn(['grad_year', 'plan_degree_id', 'notify_deadlines', 'notify_open_houses', 'notify_digest']);
         });

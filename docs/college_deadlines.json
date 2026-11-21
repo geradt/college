@@ -1,0 +1,295 @@
+{
+  "title": "Application deadlines",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "One entry per college. Add items to deadlines. Collect them once a year from each admissions page.",
+    "The 28 state colleges are open admission, so their dates are the application deadline for each term start."
+  ],
+  "fields": {
+    "college": "College name exactly as in the colleges file.",
+    "deadlines": "Items: {\"entry_term\" (fall, spring or summer), \"entry_year\", \"kind\" (early_action, regular or priority), \"due_on\" (YYYY-MM-DD), \"source_url\" (the admissions page)}."
+  },
+  "count": 70,
+  "colleges": [
+    {
+      "college": "Florida Agricultural and Mechanical University",
+      "deadlines": []
+    },
+    {
+      "college": "Florida Atlantic University",
+      "deadlines": []
+    },
+    {
+      "college": "Florida Gulf Coast University",
+      "deadlines": []
+    },
+    {
+      "college": "Florida International University",
+      "deadlines": []
+    },
+    {
+      "college": "Florida Polytechnic University",
+      "deadlines": []
+    },
+    {
+      "college": "Florida State University",
+      "deadlines": []
+    },
+    {
+      "college": "New College of Florida",
+      "deadlines": []
+    },
+    {
+      "college": "University of Central Florida",
+      "deadlines": []
+    },
+    {
+      "college": "University of Florida",
+      "deadlines": []
+    },
+    {
+      "college": "University of North Florida",
+      "deadlines": []
+    },
+    {
+      "college": "University of South Florida",
+      "deadlines": []
+    },
+    {
+      "college": "University of West Florida",
+      "deadlines": []
+    },
+    {
+      "college": "Broward College",
+      "deadlines": []
+    },
+    {
+      "college": "Chipola College",
+      "deadlines": []
+    },
+    {
+      "college": "College of Central Florida",
+      "deadlines": []
+    },
+    {
+      "college": "Daytona State College",
+      "deadlines": []
+    },
+    {
+      "college": "Eastern Florida State College",
+      "deadlines": []
+    },
+    {
+      "college": "Florida Gateway College",
+      "deadlines": []
+    },
+    {
+      "college": "Florida SouthWestern State College",
+      "deadlines": []
+    },
+    {
+      "college": "Florida State College at Jacksonville",
+      "deadlines": []
+    },
+    {
+      "college": "Gulf Coast State College",
+      "deadlines": []
+    },
+    {
+      "college": "Hillsborough College",
+      "deadlines": []
+    },
+    {
+      "college": "Indian River State College",
+      "deadlines": []
+    },
+    {
+      "college": "Lake-Sumter State College",
+      "deadlines": []
+    },
+    {
+      "college": "Miami Dade College",
+      "deadlines": []
+    },
+    {
+      "college": "North Florida College",
+      "deadlines": []
+    },
+    {
+      "college": "Northwest Florida State College",
+      "deadlines": []
+    },
+    {
+      "college": "Palm Beach State College",
+      "deadlines": []
+    },
+    {
+      "college": "Pasco-Hernando State College",
+      "deadlines": []
+    },
+    {
+      "college": "Pensacola State College",
+      "deadlines": []
+    },
+    {
+      "college": "Polk State College",
+      "deadlines": []
+    },
+    {
+      "college": "Santa Fe College",
+      "deadlines": []
+    },
+    {
+      "college": "Seminole State College of Florida",
+      "deadlines": []
+    },
+    {
+      "college": "South Florida State College",
+      "deadlines": []
+    },
+    {
+      "college": "St. Johns River State College",
+      "deadlines": []
+    },
+    {
+      "college": "St. Petersburg College",
+      "deadlines": []
+    },
+    {
+      "college": "State College of Florida, Manatee-Sarasota",
+      "deadlines": []
+    },
+    {
+      "college": "Tallahassee State College",
+      "deadlines": []
+    },
+    {
+      "college": "The College of the Florida Keys",
+      "deadlines": []
+    },
+    {
+      "college": "Valencia College",
+      "deadlines": []
+    },
+    {
+      "college": "AdventHealth University",
+      "deadlines": []
+    },
+    {
+      "college": "Ave Maria University",
+      "deadlines": []
+    },
+    {
+      "college": "Barry University",
+      "deadlines": []
+    },
+    {
+      "college": "Beacon College",
+      "deadlines": []
+    },
+    {
+      "college": "Bethune-Cookman University",
+      "deadlines": []
+    },
+    {
+      "college": "Eckerd College",
+      "deadlines": []
+    },
+    {
+      "college": "Edward Waters University",
+      "deadlines": []
+    },
+    {
+      "college": "Embry-Riddle Aeronautical University",
+      "deadlines": []
+    },
+    {
+      "college": "Everglades University",
+      "deadlines": []
+    },
+    {
+      "college": "Flagler College",
+      "deadlines": []
+    },
+    {
+      "college": "Florida College",
+      "deadlines": []
+    },
+    {
+      "college": "Florida Institute of Technology",
+      "deadlines": []
+    },
+    {
+      "college": "Florida Memorial University",
+      "deadlines": []
+    },
+    {
+      "college": "Florida Southern College",
+      "deadlines": []
+    },
+    {
+      "college": "Herzing University",
+      "deadlines": []
+    },
+    {
+      "college": "Jacksonville University",
+      "deadlines": []
+    },
+    {
+      "college": "Keiser University",
+      "deadlines": []
+    },
+    {
+      "college": "Lynn University",
+      "deadlines": []
+    },
+    {
+      "college": "Nova Southeastern University",
+      "deadlines": []
+    },
+    {
+      "college": "Palm Beach Atlantic University",
+      "deadlines": []
+    },
+    {
+      "college": "Ringling College of Art and Design",
+      "deadlines": []
+    },
+    {
+      "college": "Rollins College",
+      "deadlines": []
+    },
+    {
+      "college": "Saint Leo University",
+      "deadlines": []
+    },
+    {
+      "college": "Southeastern University",
+      "deadlines": []
+    },
+    {
+      "college": "St. Thomas University",
+      "deadlines": []
+    },
+    {
+      "college": "Stetson University",
+      "deadlines": []
+    },
+    {
+      "college": "University of Miami",
+      "deadlines": []
+    },
+    {
+      "college": "University of Tampa",
+      "deadlines": []
+    },
+    {
+      "college": "Warner University",
+      "deadlines": []
+    },
+    {
+      "college": "Webber International University",
+      "deadlines": []
+    }
+  ]
+}

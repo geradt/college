@@ -36,9 +36,9 @@ class College extends Model
         return $this->belongsTo(Sector::class);
     }
 
-    public function city(): BelongsTo
+    public function county(): BelongsTo
     {
-        return $this->belongsTo(City::class);
+        return $this->belongsTo(County::class);
     }
 
     public function campuses(): HasMany

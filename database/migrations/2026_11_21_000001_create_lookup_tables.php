@@ -36,16 +36,6 @@ return new class extends Migration
             $table->foreign('region_id')->references('id')->on('regions');
         });
 
-        Schema::create('cities', function (Blueprint $table) {
-            $table->id();
-            $table->string('name', 80);
-            $table->unsignedTinyInteger('county_id');
-            $table->decimal('lat', 9, 6);
-            $table->decimal('lon', 9, 6);
-            $table->foreign('county_id')->references('id')->on('counties');
-            $table->unique(['name', 'county_id']);
-        });
-
         Schema::create('fields', function (Blueprint $table) {
             $table->string('id', 40)->primary();
             $table->string('name', 40)->unique();
@@ -79,7 +69,6 @@ return new class extends Migration
         Schema::dropIfExists('outlooks');
         Schema::dropIfExists('credentials');
         Schema::dropIfExists('fields');
-        Schema::dropIfExists('cities');
         Schema::dropIfExists('counties');
         Schema::dropIfExists('regions');
         Schema::dropIfExists('sectors');

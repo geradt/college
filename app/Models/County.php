@@ -20,8 +20,13 @@ class County extends Model
         return $this->belongsTo(Region::class);
     }
 
-    public function cities(): HasMany
+    public function colleges(): HasMany
     {
-        return $this->hasMany(City::class);
+        return $this->hasMany(College::class);
+    }
+
+    public function highSchools(): HasMany
+    {
+        return $this->hasMany(HighSchool::class);
     }
 }

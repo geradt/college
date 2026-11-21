@@ -1,0 +1,65 @@
+{
+  "title": "Fields of study",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "The 11 fields the degree filter uses today, in display order."
+  ],
+  "fields": [
+    {
+      "id": "health",
+      "name": "Health",
+      "position": 1
+    },
+    {
+      "id": "computing",
+      "name": "Computing",
+      "position": 2
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "position": 3
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "position": 4
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "position": 5
+    },
+    {
+      "id": "public-service",
+      "name": "Public Service",
+      "position": 6
+    },
+    {
+      "id": "trades",
+      "name": "Trades",
+      "position": 7
+    },
+    {
+      "id": "aviation",
+      "name": "Aviation",
+      "position": 8
+    },
+    {
+      "id": "creative",
+      "name": "Creative",
+      "position": 9
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "position": 10
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitality",
+      "position": 11
+    }
+  ],
+  "count": 11
+}

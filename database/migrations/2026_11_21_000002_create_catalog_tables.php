@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('name', 120);
             $table->string('short_name', 20);
             $table->string('sector_id', 40);
-            $table->foreignId('city_id')->constrained();
+            $table->string('city', 80); // display only; region comes from the county
+            $table->unsignedTinyInteger('county_id');
             $table->string('street', 120);
             $table->string('zip', 10);
             $table->string('phone', 20)->nullable();
@@ -41,6 +42,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('sector_id')->references('id')->on('sectors');
+            $table->foreign('county_id')->references('id')->on('counties');
         });
 
         // Branch campuses. The main campus lives on `colleges` itself.
@@ -49,7 +51,8 @@ return new class extends Migration
             $table->string('college_id', 40);
             $table->string('name', 120);
             $table->string('street', 120);
-            $table->foreignId('city_id')->constrained();
+            $table->string('city', 80); // display only; region comes from the county
+            $table->unsignedTinyInteger('county_id');
             $table->string('zip', 10);
             $table->string('phone', 20)->nullable();
             $table->decimal('lat', 9, 6);
@@ -58,6 +61,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
+            $table->foreign('county_id')->references('id')->on('counties');
         });
 
         Schema::create('degrees', function (Blueprint $table) {
@@ -96,17 +100,20 @@ return new class extends Migration
 
         // district_number + school_number is FLDOE's own id for a school.
         // Seeders upsert on it so a school's id, which users point at, never
-        // changes. Not a county FK: districts 81, 85 and 86 are college-run.
+        // changes. county_id equals district_number except in districts 81,
+        // 85 and 86, which are college-run. A student's home is their school.
         Schema::create('high_schools', function (Blueprint $table) {
             $table->id();
             $table->unsignedTinyInteger('district_number');
             $table->char('school_number', 4);
             $table->string('name', 120);
-            $table->foreignId('city_id')->constrained();
+            $table->string('city', 80); // display only; region comes from the county
+            $table->unsignedTinyInteger('county_id');
             $table->decimal('lat', 9, 6);
             $table->decimal('lon', 9, 6);
             $table->timestamps();
             $table->unique(['district_number', 'school_number']);
+            $table->foreign('county_id')->references('id')->on('counties');
         });
     }
 

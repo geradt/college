@@ -1,0 +1,45 @@
+{
+  "title": "Job outlooks",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "The six labels the careers page uses. rank is the sort order Careers.vue uses today, 0 strongest."
+  ],
+  "fields": {
+    "id": "Slug of the label.",
+    "label": "Display text, up to 40 characters.",
+    "rank": "0 is strongest."
+  },
+  "count": 6,
+  "outlooks": [
+    {
+      "id": "very-high-demand",
+      "label": "Very high demand",
+      "rank": 0
+    },
+    {
+      "id": "constant-openings",
+      "label": "Constant openings",
+      "rank": 1
+    },
+    {
+      "id": "high-demand",
+      "label": "High demand",
+      "rank": 2
+    },
+    {
+      "id": "growing",
+      "label": "Growing",
+      "rank": 3
+    },
+    {
+      "id": "steady",
+      "label": "Steady",
+      "rank": 4
+    },
+    {
+      "id": "competitive",
+      "label": "Competitive",
+      "rank": 5
+    }
+  ]
+}

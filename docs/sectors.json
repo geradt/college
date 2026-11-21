@@ -1,0 +1,38 @@
+{
+  "title": "School sectors",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "From config/florida.php. Colours stay in config, keyed by id."
+  ],
+  "fields": {
+    "id": "Matches colleges[].sector in the colleges file.",
+    "label": "Full badge text, up to 40 characters.",
+    "short_label": "Small badge text, up to 20 characters.",
+    "control": "public or private.",
+    "position": "Legend and filter order."
+  },
+  "count": 3,
+  "sectors": [
+    {
+      "id": "state_university",
+      "label": "Public university",
+      "short_label": "Public university",
+      "control": "public",
+      "position": 1
+    },
+    {
+      "id": "state_college",
+      "label": "State college",
+      "short_label": "State college",
+      "control": "public",
+      "position": 2
+    },
+    {
+      "id": "private_college_university",
+      "label": "Private university",
+      "short_label": "Private",
+      "control": "private",
+      "position": 3
+    }
+  ]
+}

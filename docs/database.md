@@ -24,7 +24,6 @@ Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constra
 | [`sectors`](#sectors) | The three kinds of school. |
 | [`regions`](#regions) | Map regions such as "Tampa Bay". |
 | [`counties`](#counties) | Florida's 67 counties. |
-| [`cities`](#cities) | Florida towns. |
 | [`fields`](#fields) | Fields of study. |
 | [`credentials`](#credentials) | Awards a degree can give. |
 | [`outlooks`](#outlooks) | Hiring outlook labels for careers. |
@@ -56,10 +55,9 @@ Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constra
 ```mermaid
 erDiagram
     regions ||--o{ counties : "groups"
-    counties ||--o{ cities : "contains"
-    cities ||--o{ colleges : "hosts"
-    cities ||--o{ college_campuses : "hosts"
-    cities ||--o{ high_schools : "hosts"
+    counties ||--o{ colleges : "hosts"
+    counties ||--o{ college_campuses : "hosts"
+    counties ||--o{ high_schools : "hosts"
     sectors ||--o{ colleges : "classifies"
     colleges ||--o{ college_campuses : "has branch"
     colleges ||--o{ college_degree : "offers"
@@ -79,7 +77,6 @@ erDiagram
     colleges ||--o{ college_deadlines : "sets"
     colleges ||--o{ college_events : "hosts"
     high_schools |o--o{ users : "attended by"
-    cities |o--o{ users : "home of"
     degrees |o--o{ users : "is plan of"
     users ||--o{ saved_colleges : "saves"
     colleges ||--o{ saved_colleges : "saved in"
@@ -123,7 +120,7 @@ Indexes: primary key on `id`; unique `regions_name_unique` on (`name`).
 
 ### `counties`
 
-Model: `App\Models\County`. Florida's 67 counties. Campuses and high schools get their region through town, then county.
+Model: `App\Models\County`. Florida's 67 counties. Campuses and high schools point here and get their region from it.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
@@ -133,20 +130,6 @@ Model: `App\Models\County`. Florida's 67 counties. Campuses and high schools get
 | `region_id` | `string` | `varchar` | 40 | no | none | → `regions.id`. Region the county belongs to. |
 
 Indexes: primary key on `id`; unique `counties_fips_code_unique` on (`fips_code`); unique `counties_name_unique` on (`name`).
-
-### `cities`
-
-Model: `App\Models\City`. Florida towns. Campuses, branch campuses, high schools and hometown overrides all point here.
-
-| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
-|---|---|---|---|---|---|---|
-| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
-| `name` | `string` | `varchar` | 80 | no | none | e.g. "Sarasota". |
-| `county_id` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | → `counties.id`. Tells apart towns that share a name. |
-| `lat` | `decimal` | `numeric` | 9, 6 | no | none | Town centre. Cast to `float`. |
-| `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
-
-Indexes: primary key on `id`; unique `cities_name_county_id_unique` on (`name`, `county_id`).
 
 ### `fields`
 
@@ -214,7 +197,8 @@ Model: `App\Models\College`. Every college and university in the catalog. The ma
 | `name` | `string` | `varchar` | 120 | no | none | e.g. "University of Florida". |
 | `short_name` | `string` | `varchar` | 20 | no | none | e.g. "UF". Compare tray chips and the plan's visit task. |
 | `sector_id` | `string` | `varchar` | 40 | no | none | → `sectors.id`. |
-| `city_id` | `foreignId` | `integer` | 64-bit | no | none | → `cities.id`. Main campus town. Region comes through its county. |
+| `city` | `string` | `varchar` | 80 | no | none | Town name, display only. |
+| `county_id` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | → `counties.id`. Region comes from the county. |
 | `street` | `string` | `varchar` | 120 | no | none | Main campus street address. |
 | `zip` | `string` | `varchar` | 10 | no | none |  |
 | `phone` | `string` | `varchar` | 20 | **yes** | `NULL` | Main admissions or switchboard number. |
@@ -248,7 +232,8 @@ Model: `App\Models\CollegeCampus`. Branch campuses, such as USF St. Petersburg.
 | `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
 | `name` | `string` | `varchar` | 120 | no | none | Branch name without the college, e.g. "St. Petersburg". |
 | `street` | `string` | `varchar` | 120 | no | none |  |
-| `city_id` | `foreignId` | `integer` | 64-bit | no | none | → `cities.id`. |
+| `city` | `string` | `varchar` | 80 | no | none | Town name, display only. |
+| `county_id` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | → `counties.id`. Region comes from the county. |
 | `zip` | `string` | `varchar` | 10 | no | none |  |
 | `phone` | `string` | `varchar` | 20 | **yes** | `NULL` |  |
 | `lat` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
@@ -302,7 +287,7 @@ Indexes: primary key on `id`; unique `careers_soc_code_unique` on (`soc_code`).
 
 ### `high_schools`
 
-Model: `App\Models\HighSchool`. Florida public high schools. A student's school sets their default home for every "miles from home" figure. Seeders match schools on (`district_number`, `school_number`) and update them in place. A school that drops out of a later FLDOE file stays in the table, so students who picked it keep their school.
+Model: `App\Models\HighSchool`. Florida public high schools. A student's school is their home, the starting point for every "miles from home" figure. Seeders match schools on (`district_number`, `school_number`) and update them in place. A school that drops out of a later FLDOE file stays in the table, so students who picked it keep their school.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
@@ -310,7 +295,8 @@ Model: `App\Models\HighSchool`. Florida public high schools. A student's school 
 | `district_number` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | FLDOE district, e.g. 58 for Sarasota. 1 to 67 are counties; 81, 85 and 86 are college-run schools, so this is not a foreign key. |
 | `school_number` | `char` | `varchar` | 4 | no | none | FLDOE school number within the district, e.g. `0021`. Leading zeros kept. |
 | `name` | `string` | `varchar` | 120 | no | none | e.g. "Riverview High School". |
-| `city_id` | `foreignId` | `integer` | 64-bit | no | none | → `cities.id`. |
+| `city` | `string` | `varchar` | 80 | no | none | Town name, display only. |
+| `county_id` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | → `counties.id`. Region comes from the county. |
 | `lat` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
 | `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
 | `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
@@ -382,7 +368,7 @@ Model: `App\Models\DegreeStory`. "Someone who did it" on the degree page. The pa
 | `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
 | `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
 | `person_name` | `string` | `varchar` | 80 | no | none | First name and initial. |
-| `hometown` | `string` | `varchar` | 80 | no | none | As quoted. Not linked to `cities`. |
+| `hometown` | `string` | `varchar` | 80 | no | none | As quoted. |
 | `college_id` | `string` | `varchar` | 40 | **yes** | `NULL` | → `colleges.id`, `ON DELETE SET NULL`. Where they studied. With `grad_year` it makes the "UCF '23" line. |
 | `grad_year` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` |  |
 | `quote` | `text` | `text` | 64 KB | no | none |  |
@@ -478,7 +464,6 @@ Model: `App\Models\User`. Laravel's users table plus the student profile. `User:
 | `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 | `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 | `high_school_id` | `foreignId` | `integer` | 64-bit | **yes** | `NULL` | → `high_schools.id`, `ON DELETE SET NULL`. Required at registration. Nullable so deleting a school keeps the student. |
-| `home_city_id` | `foreignId` | `integer` | 64-bit | **yes** | `NULL` | → `cities.id`, `ON DELETE SET NULL`. Set only when the student lives in a different town from their school. Otherwise home is the school's location. |
 | `grad_year` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` | Graduating class, e.g. 2028. |
 | `plan_degree_id` | `string` | `varchar` | 40 | **yes** | `NULL` | → `degrees.id`, `ON DELETE SET NULL`. The one degree the plan page is built around. |
 | `notify_deadlines` | `boolean` | `tinyint(1)` | n/a | no | `true` | Application deadline emails. |

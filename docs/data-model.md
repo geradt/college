@@ -4,7 +4,7 @@ Last updated 2026-11-21. Started as a Claude Docs draft; this file is now the co
 
 ## Overview
 
-The UI needs 26 tables, not counting Laravel's own (sessions, cache, jobs, password resets). Nine of them exist today. The rest come from splitting packed text fields into real columns, moving lookups out of config files, and holding data the UI already promises but nothing stores yet, like application deadlines and campus photos.
+The UI needs 25 tables, not counting Laravel's own (sessions, cache, jobs, password resets). Nine of them exist today. The rest come from splitting packed text fields into real columns, moving lookups out of config files, and holding data the UI already promises but nothing stores yet, like application deadlines and campus photos.
 
 I built this by reading every page, component and helper in `resources/js` and writing down each value a student can see. Each value then got a home: a column, a lookup table, or a note that the app computes it on the fly.
 
@@ -31,8 +31,8 @@ The UI shows 67 distinct values. 55 are stored and 12 are computed from stored v
 | Sector short label | Private | Small badges in lists | `sectors.short_label` |
 | Sector colour | Teal dot | Map dots, badges, legend | `config/florida.php` (presentation) |
 | Public or private | Private | Picks "In-state tuition" or "Tuition (sticker)" and the cost and admission paragraphs | `sectors.control` |
-| City | Gainesville | Almost every campus row | `cities.name` via `colleges.city_id` |
-| Region | North Central | College page header, map region filter, compare "Where" | `regions.name` via `the town's county` |
+| City | Gainesville | Almost every campus row | `colleges.city` |
+| Region | North Central | College page header, map region filter, compare "Where" | `regions.name` via `colleges.county_id` |
 | Location | 29.6436, -82.3549 | Map dot, miles from home | `colleges.lat`, `colleges.lon` |
 | Enrollment | 55,200 students | Map dot size, size filter, college facts, compare, saved, search | `colleges.enrollment` |
 | Setting | Big college town | College facts, map card, compare | `colleges.setting` |
@@ -89,14 +89,13 @@ The UI shows 67 distinct values. 55 are stored and 12 are computed from stored v
 | Outlook note | on Space Coast | One career today: "High demand on Space Coast" | `careers.outlook_note` |
 | Degrees that lead here | Nursing, Nursing +1 more | Careers table, career page "How you get there" | *computed* from `career_degree` |
 
-### High schools and towns
+### High schools
 
 | Data point | Example on screen | Where it shows | Stored in |
 | --- | --- | --- | --- |
 | School name | Riverview High School | Register and settings pickers, account menu | `high_schools.name` |
-| School town | Sarasota, FL | Pickers, settings | `cities.name` via `high_schools.city_id` |
+| School town | Sarasota, FL | Pickers, settings | `high_schools.city` |
 | School location | 27.3011, -82.5286 | Home marker on map, every miles figure | `high_schools.lat`, `high_schools.lon` |
-| Hometown list | Sarasota | Settings "I live in a different town" picker | `cities` |
 | School count | 862 Florida high schools | Settings copy | *computed* |
 
 ### Students
@@ -108,7 +107,6 @@ The UI shows 67 distinct values. 55 are stored and 12 are computed from stored v
 | Email | maya.delgado@example.com | Settings, login | `users.email` |
 | Password | Strength meter only | Register, login | `users.password` (hashed) |
 | High school | Riverview High School | Settings, account menu | `users.high_school_id` |
-| Hometown override | Bradenton | Settings, house marker, miles figures | `users.home_city_id` |
 | Graduating class | Class of 2028 | Account menu, settings | `users.grad_year` |
 | Saved campuses | 4 | Account menu count, saved page, plan shortlist, save buttons | `saved_colleges` |
 | Saved degrees | 7 | Account menu count, saved page, save buttons | `saved_degrees` |
@@ -123,9 +121,9 @@ Three things on screen stay out of the database on purpose. The compare tray liv
 ```mermaid
 erDiagram
     regions ||--o{ counties : groups
-    counties ||--o{ cities : contains
-    cities ||--o{ colleges : hosts
-    cities ||--o{ high_schools : hosts
+    counties ||--o{ colleges : hosts
+    counties ||--o{ college_campuses : hosts
+    counties ||--o{ high_schools : hosts
     sectors ||--o{ colleges : classifies
     colleges ||--o{ college_campuses : "has branch"
     colleges ||--o{ college_degree : offers
@@ -144,7 +142,6 @@ erDiagram
     colleges ||--o{ college_deadlines : sets
     colleges ||--o{ college_events : hosts
     high_schools |o--o{ users : "attended by"
-    cities |o--o{ users : "home of"
     degrees |o--o{ users : "is plan of"
     users ||--o{ saved_colleges : saves
     users ||--o{ saved_degrees : saves
@@ -155,7 +152,7 @@ Colleges, degrees and careers meet through two join tables. Everything else is a
 
 ## Table definitions
 
-Catalog rows keep readable string ids like `uf` and `nursing-bsn`, because those ids are already in every URL. Tables with hundreds of rows and no URLs (cities, high schools, users) use auto-increment ids. Money is whole US dollars per year. Coordinates are `decimal(9,6)`, about 10 cm of precision.
+Catalog rows keep readable string ids like `uf` and `nursing-bsn`, because those ids are already in every URL. Tables with hundreds of rows and no URLs (high schools, users) use auto-increment ids. Money is whole US dollars per year. Coordinates are `decimal(9,6)`, about 10 cm of precision.
 
 ### Lookup tables
 
@@ -180,21 +177,9 @@ The three kinds of school. Replaces the `sectors` keys in `config/florida.php`. 
 | id | string → VARCHAR | 40 | no | PK | Slug | north-central |
 | name | string → VARCHAR | 40 | no | unique | Display name | North Central |
 
-#### cities (new)
-
-One row per Florida town. Campuses, high schools and hometown overrides all point here. Today the hometown override is a town name matched against `high_schools.city`, so a town without a high school can't be picked.
-
-| Column | Type | Length | Null | Key | Description | Sample |
-| --- | --- | --- | --- | --- | --- | --- |
-| id | id → BIGINT |  | no | PK |  | 214 |
-| name | string → VARCHAR | 80 | no | unique with county_id | Town name | Sarasota |
-| county_id | unsignedTinyInteger → TINYINT |  | no | FK counties, unique with name | County the town is in. Its region comes from here | 58 |
-| lat | decimal → DECIMAL | 9,6 | no |  | Town centre latitude | 27.336400 |
-| lon | decimal → DECIMAL | 9,6 | no |  | Town centre longitude | -82.530700 |
-
 #### counties (new)
 
-Florida's 67 counties, each in one region. Campuses and high schools get their region through town, then county. The id is the FLDOE district number, which is also each county's school district, so the high school file joins on it directly.
+Florida's 67 counties, each in one region. Campuses and high schools point here directly and get their region from it. The id is the FLDOE district number, which is also each county's school district, so the high school file joins on it directly.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -257,7 +242,8 @@ One row per campus. Splits the packed `admit` string into three columns, swaps t
 | name | string → VARCHAR | 120 | no |  | Full name | University of Florida |
 | short_name | string → VARCHAR | 20 | no |  | Abbreviation for chips and the plan's visit task. Was `short` | UF |
 | sector_id | string → VARCHAR | 40 | no | FK sectors | Kind of school. Was `type` | state_university |
-| city_id | foreignId → BIGINT |  | no | FK cities | Main campus town. Region comes through its county | 96 |
+| city | string → VARCHAR | 80 | no |  | Main campus town, display only | Gainesville |
+| county_id | unsignedTinyInteger → TINYINT |  | no | FK counties | County the main campus is in. Region comes from here | 1 |
 | street | string → VARCHAR | 120 | no |  | Main campus street address | University of Florida (the file has no street number for UF) |
 | zip | string → VARCHAR | 10 | no |  |  | 32611 |
 | phone | string → VARCHAR | 20 | yes |  | Main admissions or switchboard number | (352) 392-3261 |
@@ -290,7 +276,8 @@ Branch campuses, from the `locations` list in the real college file: 25 branches
 | college_id | string → VARCHAR | 40 | no | FK colleges |  | usf |
 | name | string → VARCHAR | 120 | no |  | Branch name without the college | St. Petersburg |
 | street | string → VARCHAR | 120 | no |  |  | 140 7th Avenue South |
-| city_id | foreignId → BIGINT |  | no | FK cities |  | 231 |
+| city | string → VARCHAR | 80 | no |  | Town, display only | St. Petersburg |
+| county_id | unsignedTinyInteger → TINYINT |  | no | FK counties |  | 52 |
 | zip | string → VARCHAR | 10 | no |  |  | 33701 |
 | phone | string → VARCHAR | 20 | yes |  |  | (727) 553-4873 |
 | lat | decimal → DECIMAL | 9,6 | no |  |  | 27.764000 |
@@ -335,7 +322,7 @@ One row per job. Outlook becomes a foreign key plus an optional note, and `fl_me
 
 #### high_schools (changed)
 
-The schools students pick at registration. Town becomes a foreign key, and FLDOE's own school id becomes a unique key so reseeding never changes a school's `id`.
+The schools students pick at registration. Each one gains its county, and FLDOE's own school id becomes a unique key so reseeding never changes a school's `id`.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -343,8 +330,9 @@ The schools students pick at registration. Town becomes a foreign key, and FLDOE
 | district_number | unsignedTinyInteger → TINYINT |  | no | unique with school_number | FLDOE district. Not a county FK, because districts 81, 85 and 86 are college-run schools | 58 |
 | school_number | char → CHAR | 4 | no | unique with district_number | FLDOE school number within the district. Alone it repeats across districts | 0021 |
 | name | string → VARCHAR | 120 | no |  | School name | Riverview High School |
-| city_id | foreignId → BIGINT |  | no | FK cities | Town | 214 |
-| lat | decimal → DECIMAL | 9,6 | no |  | School latitude. Default home for its students | 27.301100 |
+| city | string → VARCHAR | 80 | no |  | Town, display only | Sarasota |
+| county_id | unsignedTinyInteger → TINYINT |  | no | FK counties | Same as district_number for districts 1 to 67. Schools in 81, 85 and 86 take their town's county | 58 |
+| lat | decimal → DECIMAL | 9,6 | no |  | School latitude. The house marker for its students | 27.301100 |
 | lon | decimal → DECIMAL | 9,6 | no |  | School longitude | -82.528600 |
 | created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
 
@@ -476,7 +464,7 @@ Open houses and campus visit days, for the open house email setting.
 
 #### users (changed)
 
-Laravel's users table plus the student profile. The two JSON columns become a table and three booleans, and the hometown override becomes a foreign key.
+Laravel's users table plus the student profile. The two JSON columns become a table and three booleans, and the hometown override goes away.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -487,7 +475,6 @@ Laravel's users table plus the student profile. The two JSON columns become a ta
 | password | string → VARCHAR | 255 | no |  | Bcrypt hash | $2y$12$... |
 | remember_token | string → VARCHAR | 100 | yes |  | Laravel "remember me" |  |
 | high_school_id | foreignId → BIGINT |  | yes | FK high_schools, null on delete | Required at registration. Nullable so deleting a school doesn't delete students | 87 |
-| home_city_id | foreignId → BIGINT |  | yes | FK cities | Set only when the student lives in a different town from their school. Was `home_override`, a town name |  |
 | grad_year | unsignedSmallInteger → SMALLINT |  | yes |  | Graduating class. Was a 4-character string | 2028 |
 | plan_degree_id | string → VARCHAR | 40 | yes | FK degrees, null on delete | The one degree the plan is built around | nursing-bsn |
 | notify_deadlines | boolean → TINYINT(1) |  | no |  | Application deadline emails. Default true | true |
@@ -495,7 +482,7 @@ Laravel's users table plus the student profile. The two JSON columns become a ta
 | notify_digest | boolean → TINYINT(1) |  | no |  | Monthly email. Default false | false |
 | created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
 
-Home location resolves in this order: `home_city_id` if set, then the high school's coordinates.
+A student's home is their high school's coordinates. The map puts the house marker there, and every miles figure starts from it.
 
 #### saved_colleges (unchanged)
 
@@ -537,14 +524,14 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | Today | Proposed | Why |
 | --- | --- | --- |
 | `colleges.admit` "Admit rate 23% · avg GPA 4.4" | `admit_rate`, `avg_gpa`, `open_admission` | Lets you sort and filter by selectivity, and fixes typos in one place |
-| `colleges.type`, `region`, `city` strings | `sector_id`, `city_id, with region through the county` | A typo today makes a new filter option |
+| `colleges.type`, `region` strings | `sector_id`, and `county_id` with region through the county | A typo today makes a new filter option |
 | `config/florida.php` sectors and strengths | `sectors`, `strength_metrics`, `college_strengths` | Data that changes on reseed shouldn't live in config |
-| `degrees.credential` "AS / BS" | `credential``_code + degree_pathways` | Each campus links to the award it actually gives |
+| `degrees.credential` "AS / BS" | `credential_code` + `degree_pathways` | Each campus links to the award it actually gives |
 | `degrees.years` "8-18 months" | `duration_label` + min and max months | `yearsNum()` parses text today to sort and price |
 | `degrees.courses`, `degrees.story` JSON | `degree_courses`, `degree_stories` | Editable rows, and the story links to a real campus |
 | `careers.growth` free text | `outlook_id` + `outlook_note` | The outlook sort uses a regex on the label today |
-| `high_schools.city` string | `city_id` | Shared town list with campuses |
-| `users.home_override` town name | `home_city_id` | Today it only accepts towns that have a high school |
+| `high_schools` without a county | `county_id` | Gives each school a region |
+| `users.home_override` town name | dropped | Home is always the student's high school |
 | `users.plan_done`, `users.notify` JSON | `user_plan_tasks`, three booleans | Queryable. Needed to find who gets which email |
 | `users.grad_year` string(4) | SMALLINT | It's a number, and deadlines compare against it |
 
@@ -554,7 +541,8 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | --- | --- | --- |
 | 2026-11-21 | **One credential per degree, with pathways.** Each degree row carries a single `credential_code`, and colleges link to the exact degree they award. | The 8 degrees with combined credentials (AA / BS, AS / BS, AS / Certificate, AS / BFA, BA / BS) split into about 16 rows. `degree_pathways` keeps the 2+2 routes visible. Split degrees get new ids (`busadmin` becomes `busadmin-aa` and `busadmin-bs`), so saved degrees and plans on the old ids need moving to one of the new ones. |
 | 2026-11-21 | **Campus media lives in S3.** Rows store a disk and path, or a YouTube link for video tours. | Photos still need a source and licences. |
-| 2026-11-21 | **Region comes from the county.** A new counties table holds each county's region, and towns point at counties. Colleges lose region_id. | High schools get a region for free, and a campus's region can't disagree with its town. The FLDOE file has three districts that aren't counties (81 TSC, 85 MDC Charters, 86 PHSC K12), so those schools take the county of their town instead. |
+| 2026-11-21 | **Region comes from the county.** A new counties table holds each county's region, and campuses and high schools point at counties. Colleges lose region_id. | High schools get a region for free. The FLDOE file has three districts that aren't counties (81 TSC, 85 MDC Charters, 86 PHSC K12), so those schools take the county of their town instead. |
+| 2026-11-21 | **No towns table. Home is the high school.** Colleges, branch campuses and high schools keep the town as plain text for display and link to their county. The Settings hometown override goes away, and the house marker sits on the student's school. | No 275-town list to build, geocode and keep matched. Distances for a student who lives far from their school are off by that gap. Settings.vue and SettingsController drop the override when they're rewritten. |
 | 2026-11-21 | **Bring in the real college file's extra fields.** Colleges gain street, ZIP, phone, website, and undergrad enrollment. Branch campuses get a college_campuses table. | The college page gets an address block and a website link, which the UI doesn't show yet. |
 | 2026-11-21 | **High schools are keyed on FLDOE's id.** `high_schools` gains `district_number` and `school_number`, unique together. Seeders upsert on that pair. | A school's `id` never changes on reseed, so `users.high_school_id` stays valid. Schools that drop out of a later FLDOE file stay in the table so students keep their school. |
 | 2026-11-21 | **Wages come from BLS data for Florida.** `careers` gains `soc_code` (unique) and `pay_year`. Low, median and high are the 25th, 50th and 75th percentiles. Outlook stays hand-set. | Refreshing pay each year becomes a lookup by code. Each career maps to exactly one code, so a title that spans several codes gets narrowed. The sample pay figures above are still the prototype's placeholders. |

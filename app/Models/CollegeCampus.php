@@ -20,8 +20,8 @@ class CollegeCampus extends Model
         return $this->belongsTo(College::class);
     }
 
-    public function city(): BelongsTo
+    public function county(): BelongsTo
     {
-        return $this->belongsTo(City::class);
+        return $this->belongsTo(County::class);
     }
 }

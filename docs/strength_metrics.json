@@ -1,0 +1,46 @@
+{
+  "title": "Strength metrics",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "The five columns of the home page strengths table, from config/florida.php."
+  ],
+  "fields": {
+    "id": "Slug, up to 20 characters.",
+    "label": "Column header, up to 40 characters.",
+    "note": "Header tooltip, up to 255 characters.",
+    "position": "Column order."
+  },
+  "count": 5,
+  "strength_metrics": [
+    {
+      "id": "research",
+      "label": "Research & labs",
+      "note": "Funded research, lab access, chances to work on a real study as an undergrad.",
+      "position": 1
+    },
+    {
+      "id": "afford",
+      "label": "Affordability",
+      "note": "Net cost after typical Florida aid, including Bright Futures.",
+      "position": 2
+    },
+    {
+      "id": "classes",
+      "label": "Small classes",
+      "note": "How often you are in a room small enough that the professor knows your name.",
+      "position": 3
+    },
+    {
+      "id": "ontime",
+      "label": "Finishing on time",
+      "note": "Share of students who finish in four years without extra semesters.",
+      "position": 4
+    },
+    {
+      "id": "pay",
+      "label": "Pay after graduating",
+      "note": "Median earnings of graduates a few years out, across all majors.",
+      "position": 5
+    }
+  ]
+}

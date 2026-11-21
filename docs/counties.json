@@ -1,0 +1,420 @@
+{
+  "title": "Florida counties",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "id is the FLDOE district number. Districts 81, 85 and 86 are college-run schools, not counties, so they are left out.",
+    "fips_code is the Census code. They run alphabetically in odd numbers from 12001 (Alachua) to 12133 (Washington), except Miami-Dade, which is 12086.",
+    "region_id is blank. Every county needs one, including counties with no campus."
+  ],
+  "fields": {
+    "id": "FLDOE district number, 1 to 67.",
+    "name": "County name.",
+    "fips_code": "5-digit Census code.",
+    "region_id": "An id from regions.json."
+  },
+  "count": 67,
+  "counties": [
+    {
+      "id": 1,
+      "name": "Alachua",
+      "fips_code": "12001",
+      "region_id": null
+    },
+    {
+      "id": 2,
+      "name": "Baker",
+      "fips_code": "12003",
+      "region_id": null
+    },
+    {
+      "id": 3,
+      "name": "Bay",
+      "fips_code": "12005",
+      "region_id": null
+    },
+    {
+      "id": 4,
+      "name": "Bradford",
+      "fips_code": "12007",
+      "region_id": null
+    },
+    {
+      "id": 5,
+      "name": "Brevard",
+      "fips_code": "12009",
+      "region_id": null
+    },
+    {
+      "id": 6,
+      "name": "Broward",
+      "fips_code": "12011",
+      "region_id": null
+    },
+    {
+      "id": 7,
+      "name": "Calhoun",
+      "fips_code": "12013",
+      "region_id": null
+    },
+    {
+      "id": 8,
+      "name": "Charlotte",
+      "fips_code": "12015",
+      "region_id": null
+    },
+    {
+      "id": 9,
+      "name": "Citrus",
+      "fips_code": "12017",
+      "region_id": null
+    },
+    {
+      "id": 10,
+      "name": "Clay",
+      "fips_code": "12019",
+      "region_id": null
+    },
+    {
+      "id": 11,
+      "name": "Collier",
+      "fips_code": "12021",
+      "region_id": null
+    },
+    {
+      "id": 12,
+      "name": "Columbia",
+      "fips_code": "12023",
+      "region_id": null
+    },
+    {
+      "id": 13,
+      "name": "Miami-Dade",
+      "fips_code": "12086",
+      "region_id": null
+    },
+    {
+      "id": 14,
+      "name": "DeSoto",
+      "fips_code": "12027",
+      "region_id": null
+    },
+    {
+      "id": 15,
+      "name": "Dixie",
+      "fips_code": "12029",
+      "region_id": null
+    },
+    {
+      "id": 16,
+      "name": "Duval",
+      "fips_code": "12031",
+      "region_id": null
+    },
+    {
+      "id": 17,
+      "name": "Escambia",
+      "fips_code": "12033",
+      "region_id": null
+    },
+    {
+      "id": 18,
+      "name": "Flagler",
+      "fips_code": "12035",
+      "region_id": null
+    },
+    {
+      "id": 19,
+      "name": "Franklin",
+      "fips_code": "12037",
+      "region_id": null
+    },
+    {
+      "id": 20,
+      "name": "Gadsden",
+      "fips_code": "12039",
+      "region_id": null
+    },
+    {
+      "id": 21,
+      "name": "Gilchrist",
+      "fips_code": "12041",
+      "region_id": null
+    },
+    {
+      "id": 22,
+      "name": "Glades",
+      "fips_code": "12043",
+      "region_id": null
+    },
+    {
+      "id": 23,
+      "name": "Gulf",
+      "fips_code": "12045",
+      "region_id": null
+    },
+    {
+      "id": 24,
+      "name": "Hamilton",
+      "fips_code": "12047",
+      "region_id": null
+    },
+    {
+      "id": 25,
+      "name": "Hardee",
+      "fips_code": "12049",
+      "region_id": null
+    },
+    {
+      "id": 26,
+      "name": "Hendry",
+      "fips_code": "12051",
+      "region_id": null
+    },
+    {
+      "id": 27,
+      "name": "Hernando",
+      "fips_code": "12053",
+      "region_id": null
+    },
+    {
+      "id": 28,
+      "name": "Highlands",
+      "fips_code": "12055",
+      "region_id": null
+    },
+    {
+      "id": 29,
+      "name": "Hillsborough",
+      "fips_code": "12057",
+      "region_id": null
+    },
+    {
+      "id": 30,
+      "name": "Holmes",
+      "fips_code": "12059",
+      "region_id": null
+    },
+    {
+      "id": 31,
+      "name": "Indian River",
+      "fips_code": "12061",
+      "region_id": null
+    },
+    {
+      "id": 32,
+      "name": "Jackson",
+      "fips_code": "12063",
+      "region_id": null
+    },
+    {
+      "id": 33,
+      "name": "Jefferson",
+      "fips_code": "12065",
+      "region_id": null
+    },
+    {
+      "id": 34,
+      "name": "Lafayette",
+      "fips_code": "12067",
+      "region_id": null
+    },
+    {
+      "id": 35,
+      "name": "Lake",
+      "fips_code": "12069",
+      "region_id": null
+    },
+    {
+      "id": 36,
+      "name": "Lee",
+      "fips_code": "12071",
+      "region_id": null
+    },
+    {
+      "id": 37,
+      "name": "Leon",
+      "fips_code": "12073",
+      "region_id": null
+    },
+    {
+      "id": 38,
+      "name": "Levy",
+      "fips_code": "12075",
+      "region_id": null
+    },
+    {
+      "id": 39,
+      "name": "Liberty",
+      "fips_code": "12077",
+      "region_id": null
+    },
+    {
+      "id": 40,
+      "name": "Madison",
+      "fips_code": "12079",
+      "region_id": null
+    },
+    {
+      "id": 41,
+      "name": "Manatee",
+      "fips_code": "12081",
+      "region_id": null
+    },
+    {
+      "id": 42,
+      "name": "Marion",
+      "fips_code": "12083",
+      "region_id": null
+    },
+    {
+      "id": 43,
+      "name": "Martin",
+      "fips_code": "12085",
+      "region_id": null
+    },
+    {
+      "id": 44,
+      "name": "Monroe",
+      "fips_code": "12087",
+      "region_id": null
+    },
+    {
+      "id": 45,
+      "name": "Nassau",
+      "fips_code": "12089",
+      "region_id": null
+    },
+    {
+      "id": 46,
+      "name": "Okaloosa",
+      "fips_code": "12091",
+      "region_id": null
+    },
+    {
+      "id": 47,
+      "name": "Okeechobee",
+      "fips_code": "12093",
+      "region_id": null
+    },
+    {
+      "id": 48,
+      "name": "Orange",
+      "fips_code": "12095",
+      "region_id": null
+    },
+    {
+      "id": 49,
+      "name": "Osceola",
+      "fips_code": "12097",
+      "region_id": null
+    },
+    {
+      "id": 50,
+      "name": "Palm Beach",
+      "fips_code": "12099",
+      "region_id": null
+    },
+    {
+      "id": 51,
+      "name": "Pasco",
+      "fips_code": "12101",
+      "region_id": null
+    },
+    {
+      "id": 52,
+      "name": "Pinellas",
+      "fips_code": "12103",
+      "region_id": null
+    },
+    {
+      "id": 53,
+      "name": "Polk",
+      "fips_code": "12105",
+      "region_id": null
+    },
+    {
+      "id": 54,
+      "name": "Putnam",
+      "fips_code": "12107",
+      "region_id": null
+    },
+    {
+      "id": 55,
+      "name": "St. Johns",
+      "fips_code": "12109",
+      "region_id": null
+    },
+    {
+      "id": 56,
+      "name": "St. Lucie",
+      "fips_code": "12111",
+      "region_id": null
+    },
+    {
+      "id": 57,
+      "name": "Santa Rosa",
+      "fips_code": "12113",
+      "region_id": null
+    },
+    {
+      "id": 58,
+      "name": "Sarasota",
+      "fips_code": "12115",
+      "region_id": null
+    },
+    {
+      "id": 59,
+      "name": "Seminole",
+      "fips_code": "12117",
+      "region_id": null
+    },
+    {
+      "id": 60,
+      "name": "Sumter",
+      "fips_code": "12119",
+      "region_id": null
+    },
+    {
+      "id": 61,
+      "name": "Suwannee",
+      "fips_code": "12121",
+      "region_id": null
+    },
+    {
+      "id": 62,
+      "name": "Taylor",
+      "fips_code": "12123",
+      "region_id": null
+    },
+    {
+      "id": 63,
+      "name": "Union",
+      "fips_code": "12125",
+      "region_id": null
+    },
+    {
+      "id": 64,
+      "name": "Volusia",
+      "fips_code": "12127",
+      "region_id": null
+    },
+    {
+      "id": 65,
+      "name": "Wakulla",
+      "fips_code": "12129",
+      "region_id": null
+    },
+    {
+      "id": 66,
+      "name": "Walton",
+      "fips_code": "12131",
+      "region_id": null
+    },
+    {
+      "id": 67,
+      "name": "Washington",
+      "fips_code": "12133",
+      "region_id": null
+    }
+  ]
+}

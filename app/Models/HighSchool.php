@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * A Florida public high school. Its location is a student's default home.
+ * A Florida public high school. Its location is the student's home.
  * (district_number, school_number) is FLDOE's id for it: seeders upsert on
  * that pair and never delete, so users.high_school_id stays valid.
  */
@@ -19,8 +19,8 @@ class HighSchool extends Model
         return ['lat' => 'float', 'lon' => 'float', 'district_number' => 'integer'];
     }
 
-    public function city(): BelongsTo
+    public function county(): BelongsTo
     {
-        return $this->belongsTo(City::class);
+        return $this->belongsTo(County::class);
     }
 }

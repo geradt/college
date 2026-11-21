@@ -1,0 +1,750 @@
+{
+  "title": "Degrees",
+  "generated_on": "2026-11-21",
+  "notes": [
+    "The 32 prototype degrees, with the 8 combined ones split into one row per credential: busadmin, crimjust, fireems, pilot, avmaint, digmedia, graphdes, agbus. A split degree gets the credential as a suffix, e.g. busadmin-aa and busadmin-bs.",
+    "Kept from the prototype: id, name, field and the careers each degree leads to. Split rows both keep the original careers list, so trim it where one credential does not lead there.",
+    "duration is filled only where the credential fixes it: 2 years for an associate, 4 for a bachelor. Certificates are blank.",
+    "Blank because the prototype values were written for design review: why, colleges, courses and stories. The prototype in database/data/florida.json still has them for reference.",
+    "next_degrees links an associate row to the bachelor row it splits from (the 2+2 route). Add any others, such as an AS that transfers into a different BS."
+  ],
+  "fields": {
+    "id": "URL slug, up to 40 characters.",
+    "name": "Display name, up to 120 characters.",
+    "credential_code": "A code from credentials.json.",
+    "field_id": "An id from fields.json.",
+    "duration_label": "Display text, e.g. \"8-18 months\".",
+    "duration_min_months": "Shortest full-time length.",
+    "duration_max_months": "Longest full-time length.",
+    "why": "One or two sentences on why to pick this degree.",
+    "careers": "Career ids from careers.json, most relevant first.",
+    "colleges": "College names exactly as in the colleges file, for every school that awards this exact credential.",
+    "courses": "Course names in display order, up to 120 characters each.",
+    "stories": "Graduate stories: {\"person_name\", \"hometown\", \"college\" (name, or null), \"grad_year\" (or null), \"quote\", \"current_role\"}. Real people, with their permission.",
+    "next_degrees": "Degree ids this one leads to."
+  },
+  "count": 40,
+  "degrees": [
+    {
+      "id": "nursing-bsn",
+      "name": "Nursing",
+      "credential_code": "BSN",
+      "field_id": "health",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "rn",
+        "npract"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "nursing-asn",
+      "name": "Nursing",
+      "credential_code": "AS",
+      "field_id": "health",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "rn"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "radtech",
+      "name": "Radiologic Technology",
+      "credential_code": "AS",
+      "field_id": "health",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "radtech"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "denthyg",
+      "name": "Dental Hygiene",
+      "credential_code": "AS",
+      "field_id": "health",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "dhyg"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "pta",
+      "name": "Physical Therapist Assistant",
+      "credential_code": "AS",
+      "field_id": "health",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "pt-asst"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "socialwork",
+      "name": "Social Work",
+      "credential_code": "BSW",
+      "field_id": "public-service",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "swk"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "elemed",
+      "name": "Elementary Education",
+      "credential_code": "BS",
+      "field_id": "education",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "teacher"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "cs",
+      "name": "Computer Science",
+      "credential_code": "BS",
+      "field_id": "computing",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "swe",
+        "datasci",
+        "cyber"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "cyber",
+      "name": "Cybersecurity",
+      "credential_code": "BS",
+      "field_id": "computing",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "cyber",
+        "netadmin"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "it-as",
+      "name": "Information Technology",
+      "credential_code": "AS",
+      "field_id": "computing",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "netadmin",
+        "cyber"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "mecheng",
+      "name": "Mechanical Engineering",
+      "credential_code": "BS",
+      "field_id": "engineering",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "mecheng",
+        "aeroeng"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "civeng",
+      "name": "Civil Engineering",
+      "credential_code": "BS",
+      "field_id": "engineering",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "civeng",
+        "constmgr"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "eleceng",
+      "name": "Electrical & Computer Engineering",
+      "credential_code": "BS",
+      "field_id": "engineering",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "eleceng",
+        "swe",
+        "aeroeng"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "aero",
+      "name": "Aerospace Engineering",
+      "credential_code": "BS",
+      "field_id": "engineering",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "aeroeng",
+        "mecheng"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "acct",
+      "name": "Accounting",
+      "credential_code": "BS",
+      "field_id": "business",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "acct",
+        "fin"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "credential_code": "BS",
+      "field_id": "business",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "fin",
+        "acct"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "mktg",
+      "name": "Marketing",
+      "credential_code": "BS",
+      "field_id": "business",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "mktg",
+        "uxdes",
+        "hrmgr"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "busadmin-aa",
+      "name": "Business Administration",
+      "credential_code": "AA",
+      "field_id": "business",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "hrmgr",
+        "mktg",
+        "fin"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": [
+        "busadmin-bs"
+      ]
+    },
+    {
+      "id": "busadmin-bs",
+      "name": "Business Administration",
+      "credential_code": "BS",
+      "field_id": "business",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "hrmgr",
+        "mktg",
+        "fin"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "hosp",
+      "name": "Hospitality Management",
+      "credential_code": "BS",
+      "field_id": "hospitality",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "hotelmgr",
+        "eventmgr",
+        "mktg"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "marbio",
+      "name": "Marine Biology",
+      "credential_code": "BS",
+      "field_id": "science",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "marbio",
+        "envsci"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "envsci",
+      "name": "Environmental Science",
+      "credential_code": "BS",
+      "field_id": "science",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "envsci",
+        "marbio"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "crimjust-aa",
+      "name": "Criminal Justice",
+      "credential_code": "AA",
+      "field_id": "public-service",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "policeofc",
+        "crimanalyst"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": [
+        "crimjust-bs"
+      ]
+    },
+    {
+      "id": "crimjust-bs",
+      "name": "Criminal Justice",
+      "credential_code": "BS",
+      "field_id": "public-service",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "policeofc",
+        "crimanalyst"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "fireems-as",
+      "name": "Fire Science & EMS",
+      "credential_code": "AS",
+      "field_id": "public-service",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "firefighter"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "fireems-cert",
+      "name": "Fire Science & EMS",
+      "credential_code": "Certificate",
+      "field_id": "public-service",
+      "duration_label": null,
+      "duration_min_months": null,
+      "duration_max_months": null,
+      "why": null,
+      "careers": [
+        "firefighter"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "pilot-as",
+      "name": "Professional Pilot / Aeronautics",
+      "credential_code": "AS",
+      "field_id": "aviation",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "pilot"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": [
+        "pilot-bs"
+      ]
+    },
+    {
+      "id": "pilot-bs",
+      "name": "Professional Pilot / Aeronautics",
+      "credential_code": "BS",
+      "field_id": "aviation",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "pilot"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "avmaint-as",
+      "name": "Aviation Maintenance",
+      "credential_code": "AS",
+      "field_id": "aviation",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "avmech"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "avmaint-cert",
+      "name": "Aviation Maintenance",
+      "credential_code": "Certificate",
+      "field_id": "aviation",
+      "duration_label": null,
+      "duration_min_months": null,
+      "duration_max_months": null,
+      "why": null,
+      "careers": [
+        "avmech"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "welding",
+      "name": "Welding Technology",
+      "credential_code": "Certificate",
+      "field_id": "trades",
+      "duration_label": null,
+      "duration_min_months": null,
+      "duration_max_months": null,
+      "why": null,
+      "careers": [
+        "welder"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "hvac",
+      "name": "HVAC / Air Conditioning Technology",
+      "credential_code": "Certificate",
+      "field_id": "trades",
+      "duration_label": null,
+      "duration_min_months": null,
+      "duration_max_months": null,
+      "why": null,
+      "careers": [
+        "hvactech"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "constmgmt",
+      "name": "Construction Management",
+      "credential_code": "BS",
+      "field_id": "trades",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "constmgr",
+        "civeng"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "digmedia-ba",
+      "name": "Digital Media & Animation",
+      "credential_code": "BA",
+      "field_id": "creative",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "animator",
+        "graphdes",
+        "uxdes"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "digmedia-bs",
+      "name": "Digital Media & Animation",
+      "credential_code": "BS",
+      "field_id": "creative",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "animator",
+        "graphdes",
+        "uxdes"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "graphdes-as",
+      "name": "Graphic Design",
+      "credential_code": "AS",
+      "field_id": "creative",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "graphdes",
+        "uxdes"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": [
+        "graphdes-bfa"
+      ]
+    },
+    {
+      "id": "graphdes-bfa",
+      "name": "Graphic Design",
+      "credential_code": "BFA",
+      "field_id": "creative",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "graphdes",
+        "uxdes"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "vettech",
+      "name": "Veterinary Technology",
+      "credential_code": "AS",
+      "field_id": "science",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "vetassist"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    },
+    {
+      "id": "agbus-as",
+      "name": "Agribusiness & Equine Studies",
+      "credential_code": "AS",
+      "field_id": "science",
+      "duration_label": "2 years",
+      "duration_min_months": 24,
+      "duration_max_months": 24,
+      "why": null,
+      "careers": [
+        "agmgr"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": [
+        "agbus-bs"
+      ]
+    },
+    {
+      "id": "agbus-bs",
+      "name": "Agribusiness & Equine Studies",
+      "credential_code": "BS",
+      "field_id": "science",
+      "duration_label": "4 years",
+      "duration_min_months": 48,
+      "duration_max_months": 48,
+      "why": null,
+      "careers": [
+        "agmgr"
+      ],
+      "colleges": [],
+      "courses": [],
+      "stories": [],
+      "next_degrees": []
+    }
+  ]
+}
