@@ -6,6 +6,7 @@
     "fips_code is the Census code. They run alphabetically in odd numbers from 12001 (Alachua) to 12133 (Washington), except Miami-Dade, which is 12086.",
     "region_id puts every county in one of the 7 regions in regions.json.",
     "region_id puts every county in one of the 7 regions in regions.json.",
+    "region_id puts every county in one of the 8 regions in regions.json.",
     "region_id puts every county in one of the 8 regions in regions.json."
   ],
   "fields": {
@@ -50,7 +51,7 @@
       "id": 6,
       "name": "Broward",
       "fips_code": "12011",
-      "region_id": "south"
+      "region_id": "southeast"
     },
     {
       "id": 7,
@@ -92,7 +93,7 @@
       "id": 13,
       "name": "Miami-Dade",
       "fips_code": "12086",
-      "region_id": "south"
+      "region_id": "southeast"
     },
     {
       "id": 14,
@@ -200,7 +201,7 @@
       "id": 31,
       "name": "Indian River",
       "fips_code": "12061",
-      "region_id": "south"
+      "region_id": "southeast"
     },
     {
       "id": 32,
@@ -272,13 +273,13 @@
       "id": 43,
       "name": "Martin",
       "fips_code": "12085",
-      "region_id": "south"
+      "region_id": "southeast"
     },
     {
       "id": 44,
       "name": "Monroe",
       "fips_code": "12087",
-      "region_id": "south"
+      "region_id": "southeast"
     },
     {
       "id": 45,
@@ -296,7 +297,7 @@
       "id": 47,
       "name": "Okeechobee",
       "fips_code": "12093",
-      "region_id": "south"
+      "region_id": "southeast"
     },
     {
       "id": 48,
@@ -314,7 +315,7 @@
       "id": 50,
       "name": "Palm Beach",
       "fips_code": "12099",
-      "region_id": "south"
+      "region_id": "southeast"
     },
     {
       "id": 51,
@@ -350,7 +351,7 @@
       "id": 56,
       "name": "St. Lucie",
       "fips_code": "12111",
-      "region_id": "south"
+      "region_id": "southeast"
     },
     {
       "id": 57,

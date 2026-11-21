@@ -3,7 +3,7 @@
   "generated_on": "2026-11-21",
   "notes": [
     "The 8 regions the map filter uses. Each is a group of whole counties, listed in counties.json.",
-    "They form three rows: Northwest, North Central and Northeast across the top; West Central (Tampa Bay), Central (Orlando to Sebring) and East Central (Daytona and the Space Coast) through the middle; Southwest and South below. South takes the Treasure Coast down to the Keys."
+    "They form three rows: Northwest, North Central and Northeast across the top; West Central (Tampa Bay), Central (Orlando to Sebring) and East Central (Daytona and the Space Coast) through the middle; Southwest and Southeast below. Southeast takes the Treasure Coast down to the Keys."
   ],
   "fields": {
     "id": "Slug of the name.",
@@ -40,8 +40,8 @@
       "name": "Southwest"
     },
     {
-      "id": "south",
-      "name": "South"
+      "id": "southeast",
+      "name": "Southeast"
     }
   ]
 }
