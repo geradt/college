@@ -16,12 +16,12 @@ The schema is in [database.md](database.md). This file covers the 25 app tables 
 
 ## Source files
 
-Every file is in `docs/`. Each one has a `notes` list explaining where its values came from and what's still open. The files generated for the data load also have a `fields` object that says what goes in each field. A blank field is `null`, and an empty list is `[]`.
+Every file is in `docs/source_data/`. Each one has a `notes` list explaining where its values came from and what's still open. The files generated for the data load also have a `fields` object that says what goes in each field. A blank field is `null`, and an empty list is `[]`.
 
 | File | Feeds | Rows |
 | --- | --- | --- |
-| `florida_colleges_sus_fcs_icuf.json` | `colleges`, `college_campuses` | 70 colleges, 25 branch campuses |
-| `florida_high_schools.json` | `high_schools` | 862 schools |
+| `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 25 branch campuses |
+| `high_schools.json` | `high_schools` | 862 schools |
 | `sectors.json` | `sectors` | 3 |
 | `regions.json` | `regions` | 11 |
 | `counties.json` | `counties` | 67 |

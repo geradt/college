@@ -35,7 +35,7 @@
     "Student counts were added from the State University System of Florida headcount enrollment by student type dashboard (https://www.flbog.edu/resources/data-analytics/dashboards/headcount-enrollment-by-student-type/).",
     "Fall 2025 enrollment backfill for formerly-zero FCS/ICUF counts from college fact books, news, IPEDS filings, and FloridaShines (FLVC); only zeros updated; Pensacola early snapshot and low-confidence ICUF figures left at 0.",
     "Blank fields for the data load (see docs/data-sources.md): id, short_name, lat, lon, setting, tuition_in_state, tuition_out_of_state, tuition_year, net_price_calculator_url, admit_rate, avg_gpa, open_admission, vibe and housing on each college, and lat and lon on each location. Tuition is tuition plus required fees for a full-time undergrad, in whole dollars a year; tuition_year looks like 2025-26. admit_rate is a percent (23.0), avg_gpa a number (4.4), and both stay null for open-admission schools.",
-    "county_id is the FLDOE district number of the county the campus is in (see docs/counties.json). It was looked up from the town, using the county most of that town's high schools are in. A town on a county line can come out wrong, so check it."
+    "county_id is the FLDOE district number of the county the campus is in (see counties.json). It was looked up from the town, using the county most of that town's high schools are in. A town on a county line can come out wrong, so check it."
   ],
   "counts": {
     "total": 70,
