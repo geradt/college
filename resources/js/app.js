@@ -5,7 +5,9 @@ import AppLayout from './Layouts/AppLayout.vue';
 const appName = import.meta.env.VITE_APP_NAME || 'Florida Career Paths';
 
 createInertiaApp({
-    title: (title) => (title ? `${title} · ${appName}` : appName),
+    // pages get "Page · Site"; a page whose title already leads with the
+    // site name (the homepage) is used as-is
+    title: (title) => (!title ? appName : title.startsWith(appName) ? title : `${title} · ${appName}`),
     resolve: (name) => {
         const pages = import.meta.glob('./Pages/**/*.vue', { eager: true });
         const page = pages[`./Pages/${name}.vue`];
