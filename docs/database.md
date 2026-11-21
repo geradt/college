@@ -95,7 +95,7 @@ Small reference tables. They change only when the catalog is reseeded.
 
 ### `sectors`
 
-Model: `App\Models\Sector`. The three kinds of school. Ids match the `sector` values in `docs/source_data/colleges.json`. Badge and map colours stay in `config/florida.php`, keyed by these ids.
+Model: `App\Models\Sector`. The three kinds of school. Ids match the `sector` values in `docs/source-data/colleges.json`. Badge and map colours stay in `config/florida.php`, keyed by these ids.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|

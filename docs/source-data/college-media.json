@@ -9,7 +9,7 @@
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
-    "media": "Items: {\"kind\" (campus, dorm, town or video), \"file\" (path to the image under docs/source_data/media, or null), \"external_url\" (YouTube link, or null), \"alt_text\", \"credit\", \"source_url\" (where the photo came from)}. Exactly one of file and external_url."
+    "media": "Items: {\"kind\" (campus, dorm, town or video), \"file\" (path to the image under docs/source-data/media, or null), \"external_url\" (YouTube link, or null), \"alt_text\", \"credit\", \"source_url\" (where the photo came from)}. Exactly one of file and external_url."
   },
   "count": 70,
   "colleges": [

@@ -16,28 +16,28 @@ The schema is in [database.md](database.md). This file covers the 25 app tables 
 
 ## Source files
 
-Every file is in `docs/source_data/`. Each one has a `notes` list explaining where its values came from and what's still open. The files generated for the data load also have a `fields` object that says what goes in each field. A blank field is `null`, and an empty list is `[]`.
+Every file is in `docs/source-data/`. Each one has a `notes` list explaining where its values came from and what's still open. The files generated for the data load also have a `fields` object that says what goes in each field. A blank field is `null`, and an empty list is `[]`.
 
 | File | Feeds | Rows |
 | --- | --- | --- |
 | `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 25 branch campuses |
-| `high_schools.json` | `high_schools` | 862 schools |
+| `high-schools.json` | `high_schools` | 862 schools |
 | `sectors.json` | `sectors` | 3 |
 | `regions.json` | `regions` | 11 |
 | `counties.json` | `counties` | 67 |
 | `fields.json` | `fields` | 11 |
 | `credentials.json` | `credentials` | 8 |
 | `outlooks.json` | `outlooks` | 6 |
-| `strength_metrics.json` | `strength_metrics` | 5 |
+| `strength-metrics.json` | `strength_metrics` | 5 |
 | `degrees.json` | `degrees`, `college_degree`, `career_degree`, `degree_pathways`, `degree_courses`, `degree_stories` | 40 degrees |
 | `careers.json` | `careers` | 36 |
-| `college_strengths.json` | `college_strengths` | 12 universities |
-| `college_media.json` | `college_media` | 70 colleges |
-| `college_deadlines.json` | `college_deadlines` | 70 colleges |
+| `college-strengths.json` | `college_strengths` | 12 universities |
+| `college-media.json` | `college_media` | 70 colleges |
+| `college-deadlines.json` | `college_deadlines` | 70 colleges |
 
 The college and high school files are real data from FLBOG, FLDOE and ICUF. The rest were started from the design prototype in `database/data/florida.json` and from `config/florida.php`. From those, they keep only names, ids and the app's own labels. The prototype's facts and copy were written for design review, so those fields start blank. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
 
-The detail files (`college_strengths`, `college_media`, `college_deadlines`) and the `colleges` list in `degrees.json` name a college by its `name` in the colleges file, because college ids are still blank. The seeder maps names to ids.
+The detail files (`college-strengths.json`, `college-media.json`, `college-deadlines.json`) and the `colleges` list in `degrees.json` name a college by its `name` in the colleges file, because college ids are still blank. The seeder maps names to ids.
 
 ## Summary
 
@@ -94,7 +94,7 @@ Seeders have to load the tables in this order because of foreign keys.
 
 ### `fields`, `outlooks`, `strength_metrics`
 
-`fields.json`, `outlooks.json` and `strength_metrics.json`. Ready. These are the app's own labels, sort orders and tooltips, copied from the prototype and config.
+`fields.json`, `outlooks.json` and `strength-metrics.json`. Ready. These are the app's own labels, sort orders and tooltips, copied from the prototype and config.
 
 ### `credentials`
 
@@ -201,18 +201,18 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 ### `college_strengths`
 
-`college_strengths.json`. **Missing.** One row per state university with a blank score for each of the 5 metrics. Scores run 1 to 4. The config scores were placeholders.
+`college-strengths.json`. **Missing.** One row per state university with a blank score for each of the 5 metrics. Scores run 1 to 4. The config scores were placeholders.
 
 ### `college_media`
 
-`college_media.json`. **Missing.** Add items to each college's `media` list. Each college needs at least one campus photo.
+`college-media.json`. **Missing.** Add items to each college's `media` list. Each college needs at least one campus photo.
 
 - **Photos.** Campus and town shots come from Wikimedia Commons, with the credit line it asks for. Dorm photos need the school's permission. The seeder uploads each file to S3.
 - **Video tours.** A YouTube link from the school's official channel, in `external_url`.
 
 ### `college_deadlines`
 
-`college_deadlines.json`. **Missing.** Add items to each college's `deadlines` list, from its admissions page, once a year. The 28 state colleges are open admission, so their dates are each term's application deadline.
+`college-deadlines.json`. **Missing.** Add items to each college's `deadlines` list, from its admissions page, once a year. The 28 state colleges are open admission, so their dates are each term's application deadline.
 
 ### `college_events`
 
