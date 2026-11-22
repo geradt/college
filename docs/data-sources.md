@@ -55,7 +55,7 @@ Seeders have to load the tables in this order because of foreign keys.
 | 7 | `strength_metrics` | 5 | Ready |
 | 8 | `colleges` | 70 | Ready, with gaps in nullable fields |
 | 9 | `college_campuses` | 21 | Ready |
-| 10 | `degrees` | 423 | Partial: why is blank for all |
+| 10 | `degrees` | 423 | Ready |
 | 11 | `careers` | 798 | Ready, 48 without Florida pay |
 | 12 | `high_schools` | 861 | Ready |
 | 13 | `college_programs` | 1,906 so far | Partial: 14 of 70 colleges |
@@ -152,7 +152,7 @@ Colleges file, `colleges[].locations`. 21 branch campuses across 6 colleges. Fou
 | `credential_code` | `credential_code` | Ready | |
 | `field_id` | `field_id` | Ready | Assigned by keyword for the new rows, so skim it. |
 | `duration_label`, `duration_min_months`, `duration_max_months` | same | Ready | 4 years for a bachelor, 5 for BArch. |
-| `why` | `why` | **Missing** | One or two sentences on why to pick the degree. |
+| `why` | `why` | Ready | A one- or two-sentence pitch, drafted from the program descriptions and reviewed. It names no school, since every college offering the degree shares it. |
 
 ### `careers`
 
