@@ -1,8 +1,8 @@
 {
   "title": "Fields of study",
-  "generated_on": "2026-11-21",
+  "generated_on": "2026-11-22",
   "notes": [
-    "The 11 fields the degree filter uses today, in display order."
+    "The fields the degree filter uses, in display order. Humanities and Social Science were added for majors like English, history and psychology."
   ],
   "fields": [
     {
@@ -59,7 +59,17 @@
       "id": "hospitality",
       "name": "Hospitality",
       "position": 11
+    },
+    {
+      "id": "humanities",
+      "name": "Humanities",
+      "position": 12
+    },
+    {
+      "id": "social-science",
+      "name": "Social Science",
+      "position": 13
     }
   ],
-  "count": 11
+  "count": 13
 }

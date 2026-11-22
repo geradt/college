@@ -52,7 +52,7 @@ The UI shows 67 distinct values. 55 are stored and 12 are computed from stored v
 | Strength scores | Research: standout | Home strengths table, 12 public universities | `college_strengths` |
 | Application deadline | Not shown yet | Promised by the deadline email setting and the plan's last task | `college_deadlines` |
 | Open house | Not shown yet | Promised by the open house email setting | `college_events` |
-| Degrees offered | 17 degrees mapped here | College page, compare, saved | *computed* from `college_degree` |
+| Degrees offered | 17 degrees mapped here | College page, compare, saved | *computed* from `college_programs` |
 | Miles from home | 162 mi from Sarasota | College facts, map list, plan, saved | *computed* from both locations |
 | Drive line | an easy weekend drive | Map card | *computed* from miles |
 | Cost paragraph | $6,380 a year in tuition for Florida residents... | College page "Paying for it" | *computed* from tuition and control |
@@ -70,7 +70,8 @@ The UI shows 67 distinct values. 55 are stored and 12 are computed from stored v
 | Courses | Anatomy & Physiology | Degree page "Classes you would take" | `degree_courses` |
 | Graduate story | Jasmine R., from Ocala, UCF '23, quote, now an ICU nurse | Degree page "Someone who did it" (21 of 32 degrees) | `degree_stories` |
 | Careers it leads to | Registered Nurse, Nurse Practitioner | Degree list "Leads to", degree page, plan | `career_degree`, ordered |
-| Campuses offering it | 38 campuses | Degree list and page, map highlight, plan, saved, search | `college_degree`, ordered |
+| Campuses offering it | 38 campuses | Degree list and page, map highlight, plan, saved, search | `college_programs` |
+| Each school's version | UCF "Nursing (BSN) - Accelerated Second Degree BSN", 120 credits, program link | Degree page, college page | `college_programs` |
 | Typical pay | $59,100 to $163,400 | Degree list and page, plan, saved, "Highest pay" sort | *computed*: lowest and highest pay of its careers |
 | Campus count | 38 | Degree list, page, plan, saved | *computed* |
 | Cost line | 4 years full-time. At the public campuses, in-state tuition runs... | Degree page, plan | *computed* from duration and campus tuition |
@@ -126,8 +127,8 @@ erDiagram
     counties ||--o{ high_schools : hosts
     sectors ||--o{ colleges : classifies
     colleges ||--o{ college_campuses : "has branch"
-    colleges ||--o{ college_degree : offers
-    degrees ||--o{ college_degree : "offered at"
+    colleges ||--o{ college_programs : offers
+    degrees ||--o{ college_programs : "offered as"
     degrees ||--o{ career_degree : "leads to"
     careers ||--o{ career_degree : "reached by"
     outlooks ||--o{ careers : rates
@@ -190,7 +191,7 @@ Florida's 67 counties, each in one region. Campuses and high schools point here 
 
 #### fields (new)
 
-The 11 fields of study. The degree filter and the saved degrees grouping read from here.
+The 13 fields of study. The degree filter and the saved degrees grouping read from here.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -338,15 +339,23 @@ The schools students pick at registration. Each one gains its county, and FLDOE'
 
 ### Link and detail tables
 
-#### college_degree (unchanged)
+#### college_programs (new, replaces college_degree)
 
-Which campuses offer which degree. `position` keeps the order the degree page lists them in.
+Each college's own version of a degree, and the many-to-many link between colleges and degrees. One college can list several programs for one degree, such as UCF's traditional and accelerated nursing tracks. In Laravel, `$college->degrees()` and `$degree->colleges()` both run through this table and return each row once.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
-| degree_id | string → VARCHAR | 40 | no | PK, FK degrees |  | nursing-bsn |
-| college_id | string → VARCHAR | 40 | no | PK, FK colleges |  | uf |
-| position | unsignedSmallInteger → SMALLINT |  | no |  | Display order on the degree page | 0 |
+| id | id → BIGINT |  | no | PK |  | 1 |
+| college_id | string → VARCHAR | 40 | no | FK colleges |  | ucf |
+| degree_id | string → VARCHAR | 40 | no | FK degrees |  | nursing-bsn |
+| name | string → VARCHAR | 160 | no |  | As the school names it, including any track | Nursing (BSN) - Accelerated Second Degree BSN |
+| credential | string → VARCHAR | 80 | no |  | As the school prints it | BSN |
+| department | string → VARCHAR | 120 | yes |  | School or college within the university | College of Nursing |
+| credits | unsignedSmallInteger → SMALLINT |  | yes |  | Credit hours to graduate | 120 |
+| url | string → VARCHAR | 255 | no |  | The program page | https://www.ucf.edu/degree/nursing-bsn/ |
+| description | text → TEXT |  | yes |  | The school's own description |  |
+| online | boolean → TINYINT |  | yes |  | Fully online. Null when the school's file doesn't say | false |
+| created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
 
 #### career_degree (unchanged)
 
@@ -550,6 +559,8 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-21 | **Two tuition figures, fees included, with the year.** `tuition_annual` becomes `tuition_in_state` and `tuition_out_of_state`, both tuition plus required fees for a full-time undergrad. `tuition_year` and `net_price_calculator_url` are added. Average net price is skipped for now. | Most schools publish both rates. Private schools charge one price, so both columns match. The UI can show the year next to every price, and the degree page's "use the net-price calculator" advice becomes a link. |
 | 2026-11-21 | **Plan progress is kept per degree.** `user_plan_tasks` gains `degree_id`, and the key becomes (user_id, degree_id, task). `bright` and `apply` count as done under any plan. | Switching plans never loses progress, which matches the plan page's promise that picking one doesn't lock anything in. Ticks for a degree go only if the degree leaves the catalog. |
 | 2026-11-21 | **Media, deadlines and events are gathered by hand.** Campus and town photos come from Wikimedia Commons, with the credit line in `credit`. Dorm photos need the school's permission. Video tours are YouTube links from each school's official channel, stored in `external_url`. Deadlines come from each admissions page once a year, with the page in `source_url`. Open houses wait until the open house emails exist. | No schema change. `college_events` stays empty for now. The 28 state colleges are open admission, so their deadlines are term start dates and go fast. |
+| 2026-11-22 | **Programs replace the college_degree pivot.** `degrees` is the generic list students browse, such as Nursing BSN. `college_programs` holds each school's own version and is the link between colleges and degrees, so there is no separate pivot. | A pivot next to it would store "UCF offers nursing" twice, and the two would drift. The degree page loses its hand-set college order; sort by distance or name instead. Count colleges per degree with `withCollegesCount()`, since a plain `withCount` counts programs. |
+| 2026-11-22 | **A degree is a major plus a credential.** Tracks and concentrations roll up into their major, and names are normalized across schools. | 423 degrees from 1,906 programs at 14 colleges. The credential is the family a student knows (BS), and the program keeps the school's exact letters (B.S.E.E.). Six codes were added: BBA, BM, BArch, BAS, BGS and BDes. |
 | 2026-11-21 | **One Certificate credential.** It covers both the career certificate and the college credit certificate. | The same program can be either kind at different schools, so splitting would duplicate degree rows. `degree_pathways` shows which certificates lead into a degree. Split it if technical colleges are added. |
 | 2026-11-21 | **Required columns stay required. The data files get filled before loading.** Seeders only read and reshape data. | docs/data-sources.md in the repo lists every gap by table and source file. The 26 schools missing from the prototype need ids, coordinates and the descriptive fields. |
 

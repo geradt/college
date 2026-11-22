@@ -33,7 +33,7 @@ Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constra
 | [`degrees`](#degrees) | Programs of study. |
 | [`careers`](#careers) | Jobs the degrees lead to. |
 | [`high_schools`](#high_schools) | Florida public high schools. |
-| [`college_degree`](#college_degree) | Which colleges offer which degree. |
+| [`college_programs`](#college_programs) | Each college's version of a degree, and the link between colleges and degrees. |
 | [`career_degree`](#career_degree) | Which careers a degree leads to. |
 | [`degree_pathways`](#degree_pathways) | Routes from one degree to the next, such as a state college AA into a university BS. |
 | [`degree_courses`](#degree_courses) | "Classes you would take" on the degree page. |
@@ -60,8 +60,8 @@ erDiagram
     counties ||--o{ high_schools : "hosts"
     sectors ||--o{ colleges : "classifies"
     colleges ||--o{ college_campuses : "has branch"
-    colleges ||--o{ college_degree : "offers"
-    degrees ||--o{ college_degree : "offered at"
+    colleges ||--o{ college_programs : "offers"
+    degrees ||--o{ college_programs : "offered as"
     degrees ||--o{ career_degree : "leads to"
     careers ||--o{ career_degree : "reached by"
     outlooks ||--o{ careers : "rates"
@@ -310,17 +310,25 @@ Indexes: primary key on `id`; unique `high_schools_district_number_school_number
 
 Links between catalog rows and the detail rows hanging off them. Deleting a college or degree deletes these too.
 
-### `college_degree`
+### `college_programs`
 
-Which colleges offer which degree.
+Each college's own version of a degree, and the link between colleges and degrees. One college can have several programs for one degree, such as separate nursing tracks.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
+| `id` | `id` | `integer` | 64-bit | no | auto-increment | Primary key. |
 | `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
-| `position` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Display order on the degree page, from 0. |
+| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
+| `name` | `string` | `varchar` | 160 | no | none | As the school names it, including any track. |
+| `credential` | `string` | `varchar` | 80 | no | none | As the school prints it, e.g. B.S.E.E. |
+| `department` | `string` | `varchar` | 120 | yes | `NULL` | School or college within the university. |
+| `credits` | `unsignedSmallInteger` | `integer` | 16-bit | yes | `NULL` | Credit hours to graduate. |
+| `url` | `string` | `varchar` | 255 | no | none | The program page. |
+| `description` | `text` | `text` | none | yes | `NULL` | The school's own description. |
+| `online` | `boolean` | `tinyint(1)` | none | yes | `NULL` | Fully online. Null when unknown. |
+| `created_at`, `updated_at` | `timestamps` | `datetime` | none | yes | `NULL` | |
 
-Indexes: composite primary key on (`degree_id`, `college_id`).
+Indexes: primary key on `id`; `college_programs_degree_id_college_id_index` on (`degree_id`, `college_id`); `college_programs_college_id_index` on (`college_id`).
 
 ### `career_degree`
 

@@ -25,19 +25,20 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `sectors.json` | `sectors` | 3 |
 | `regions.json` | `regions` | 8 |
 | `counties.json` | `counties` | 67 |
-| `fields.json` | `fields` | 11 |
-| `credentials.json` | `credentials` | 8 |
+| `fields.json` | `fields` | 13 |
+| `credentials.json` | `credentials` | 14 |
 | `outlooks.json` | `outlooks` | 6 |
 | `strength-metrics.json` | `strength_metrics` | 5 |
-| `degrees.json` | `degrees`, `college_degree`, `career_degree`, `degree_pathways`, `degree_courses`, `degree_stories` | 40 degrees |
+| `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_courses`, `degree_stories` | 423 degrees |
+| `college-programs.json` | `college_programs` | 1,906 programs at 14 colleges |
 | `careers.json` | `careers` | 36 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
 | `college-deadlines.json` | `college_deadlines` | 70 colleges |
 
-The college and high school files are real data from FLBOG, FLDOE and ICUF. The rest were started from the design prototype in `database/data/florida.json` and from `config/florida.php`. From those, they keep only names, ids and the app's own labels. The prototype's facts and copy were written for design review, so those fields start blank. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
+The college and high school files are real data from FLBOG, FLDOE and ICUF. The degree and program files come from the per-college majors files in `~/Code/colleges`, which cover 14 colleges so far. The rest were started from the design prototype in `database/data/florida.json` and from `config/florida.php`. From those, they keep only names, ids and the app's own labels. The prototype's facts and copy were written for design review, so those fields start blank. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
 
-The detail files (`college-strengths.json`, `college-media.json`, `college-deadlines.json`) and the `colleges` list in `degrees.json` name a college by its `name` in the colleges file, because college ids are still blank. The seeder maps names to ids.
+The detail files (`college-strengths.json`, `college-media.json`, `college-deadlines.json`) and `college-programs.json` name a college by its `name` in the colleges file, because college ids are still blank. The seeder maps names to ids.
 
 ## Summary
 
@@ -48,18 +49,18 @@ Seeders have to load the tables in this order because of foreign keys.
 | 1 | `sectors` | 3 | Ready |
 | 2 | `regions` | 8 | Ready |
 | 3 | `counties` | 67 | Ready |
-| 4 | `fields` | 11 | Ready |
-| 5 | `credentials` | 8 | Ready |
+| 4 | `fields` | 13 | Ready |
+| 5 | `credentials` | 14 | Ready |
 | 6 | `outlooks` | 6 | Ready |
 | 7 | `strength_metrics` | 5 | Ready |
 | 8 | `colleges` | 70 | Partial: facts from the real file are in, everything else is blank |
 | 9 | `college_campuses` | 25 | Missing: coordinates |
-| 10 | `degrees` | 40 | Partial: why is blank for all, duration for 4 |
+| 10 | `degrees` | 423 | Partial: why is blank for all |
 | 11 | `careers` | 36 | Partial: 31 occupation codes in, pay and copy blank |
 | 12 | `high_schools` | 862 | Missing: coordinates |
-| 13 | `college_degree` | about 500 | Missing |
-| 14 | `career_degree` | 71 | Ready, but check the split degrees |
-| 15 | `degree_pathways` | 5 | Ready, add any others |
+| 13 | `college_programs` | 1,906 so far | Partial: 14 of 70 colleges |
+| 14 | `career_degree` | 45 | Partial: only the 21 degrees from the prototype |
+| 15 | `degree_pathways` | 0 | Missing until state college files |
 | 16 | `degree_courses` | about 200 | Missing |
 | 17 | `degree_stories` | varies | Missing |
 | 18 | `college_strengths` | 60 | Missing |
@@ -94,11 +95,11 @@ Seeders have to load the tables in this order because of foreign keys.
 
 ### `fields`, `outlooks`, `strength_metrics`
 
-`fields.json`, `outlooks.json` and `strength-metrics.json`. Ready. These are the app's own labels, sort orders and tooltips, copied from the prototype and config.
+`fields.json`, `outlooks.json` and `strength-metrics.json`. Ready. These are the app's own labels, sort orders and tooltips, copied from the prototype and config. Fields gained Humanities and Social Science for majors like English and psychology.
 
 ### `credentials`
 
-`credentials.json`. Ready. One `Certificate` code covers both of Florida's kinds, the career certificate and the college credit certificate, because the same program can be either kind at different schools. `degree_pathways` shows which certificates lead into a degree. Associate and bachelor rows have `typical_months` filled. Certificate is blank, which the column allows.
+`credentials.json`. Ready. BBA, BM, BArch, BAS, BGS and BDes came in with the university majors files. Other school-specific awards fold into BA or BS, and each program keeps its exact letters. One `Certificate` code covers both of Florida's kinds, the career certificate and the college credit certificate, because the same program can be either kind at different schools. `degree_pathways` shows which certificates lead into a degree. Associate and bachelor rows have `typical_months` filled. Certificate is blank, which the column allows.
 
 ## Catalog tables
 
@@ -148,14 +149,14 @@ Colleges file, `colleges[].locations`. 25 branch campuses across 6 colleges.
 
 ### `degrees`
 
-`degrees.json`. 40 rows: the 32 prototype degrees, with 8 combined ones split into one row per credential (`busadmin` becomes `busadmin-aa` and `busadmin-bs`).
+`degrees.json`. 423 rows, one per major and credential, so Psychology BA and Psychology BS are two rows. Every row comes from the majors files, with tracks and concentrations rolled into their major and names normalized across schools. Every degree has at least one program in `college-programs.json`. New degrees get added as more college files come in.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
 | `id`, `name` | same | Ready | |
 | `credential_code` | `credential_code` | Ready | |
-| `field_id` | `field_id` | Ready | |
-| `duration_label`, `duration_min_months`, `duration_max_months` | same | Partial | Filled where the credential sets the length: 2 years for an associate, 4 for a bachelor. Blank for the 4 certificates: `fireems-cert`, `avmaint-cert`, `welding`, `hvac`. |
+| `field_id` | `field_id` | Ready | Assigned by keyword for the new rows, so skim it. |
+| `duration_label`, `duration_min_months`, `duration_max_months` | same | Ready | 4 years for a bachelor, 5 for BArch. |
 | `why` | `why` | **Missing** | One or two sentences on why to pick the degree. |
 
 ### `careers`
@@ -193,11 +194,24 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 | Table | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `career_degree` | `careers` | Ready | The prototype's links, most relevant first. Both halves of a split degree kept the original list, so trim it where one credential doesn't lead there. |
-| `degree_pathways` | `next_degrees` | Ready | Each associate row points at the bachelor row it was split from, 5 routes in all. Add others, such as an AS that transfers into a different BS. |
-| `college_degree` | `colleges` | **Missing** | College names for every school that awards that exact credential. |
+| `career_degree` | `careers` | Partial | 45 links on the 21 degrees whose ids came from the prototype, blank for the rest. 9 careers no longer link to any degree, such as welder and pilot, because their degrees come from state colleges without files yet. |
+| `degree_pathways` | `next_degrees` | **Missing** | Empty until the state college files add associate degrees that lead into these bachelor's degrees. |
 | `degree_courses` | `courses` | **Missing** | Course names in display order. |
 | `degree_stories` | `stories` | **Missing** | Real graduates, with their permission. The prototype's stories were invented for the design. |
+
+### `college_programs`
+
+`college-programs.json`. 1,906 rows from the per-college majors files, each linked to a degree in `degrees.json`. This one file decides which colleges offer which degree. `degrees.json` has no college list.
+
+| Column | File field | Status | Notes |
+| --- | --- | --- | --- |
+| `college_id` | `college` | Derive | The college name, mapped to its id. |
+| `degree_id` | `degree_id` | Ready | |
+| `name`, `credential`, `department`, `url`, `description` | same | Ready | As the school publishes them. One row has no department. |
+| `credits` | `credits` | Ready | Blank for UF Music Education, which lists 123 for choral and 125 for instrumental. |
+| `online` | `online` | Partial | UF only. Other schools' files don't say. |
+
+Only 14 of the 70 colleges have files so far. Each new file adds programs here and any new degrees to `degrees.json`.
 
 ### `college_strengths`
 
@@ -226,5 +240,5 @@ These come from `DatabaseSeeder`, which creates the demo student Maya Delgado.
 | --- | --- | --- |
 | `users` | Ready | Her high school is Riverview High School in Sarasota. Her home is the school, since the hometown override is gone. |
 | `saved_colleges` | Ready | `uf`, `usf`, `valencia`, `um`. |
-| `saved_degrees` | Partial | Her saved `busadmin` gets split. Point it at `busadmin-bs`. |
+| `saved_degrees` | Partial | Point her saved `busadmin` at `busadmin-bs`. Drop any saved degree that no longer exists. |
 | `user_plan_tasks` | Ready | One row for `visit` under `nursing-bsn`, her plan degree. |

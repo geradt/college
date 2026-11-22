@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 /** A college or university. Its main campus address lives here; branches in college_campuses. */
 class College extends Model
@@ -46,9 +48,27 @@ class College extends Model
         return $this->hasMany(CollegeCampus::class)->orderBy('position');
     }
 
+    /**
+     * Degrees offered here, once each, through college_programs. A degree
+     * can have several programs here, so count with
+     * degrees()->count('degrees.id') or withDegreesCount(), never a plain
+     * count() or withCount('degrees'), which count programs.
+     */
     public function degrees(): BelongsToMany
     {
-        return $this->belongsToMany(Degree::class)->withPivot('position');
+        return $this->belongsToMany(Degree::class, 'college_programs')->distinct();
+    }
+
+    /** Adds degrees_count: how many degrees each college offers. */
+    public function scopeWithDegreesCount(Builder $query): void
+    {
+        $query->withCount(['programs as degrees_count' => fn ($q) => $q->select(DB::raw('count(distinct degree_id)'))]);
+    }
+
+    /** This college's own programs, several per degree when it lists tracks. */
+    public function programs(): HasMany
+    {
+        return $this->hasMany(CollegeProgram::class)->orderBy('name');
     }
 
     /** Scores on the strengths table, with the 1 to 4 score on the pivot. */

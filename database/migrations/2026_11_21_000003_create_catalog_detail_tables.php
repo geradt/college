@@ -12,13 +12,25 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('college_degree', function (Blueprint $table) {
-            $table->string('degree_id', 40);
+        // Each college's own version of a degree, and the link between
+        // colleges and degrees. One college can list several programs for
+        // one degree, e.g. UCF's traditional and accelerated nursing tracks.
+        Schema::create('college_programs', function (Blueprint $table) {
+            $table->id();
             $table->string('college_id', 40);
-            $table->unsignedSmallInteger('position');
-            $table->primary(['degree_id', 'college_id']);
-            $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
+            $table->string('degree_id', 40);
+            $table->string('name', 160); // as the school names it, including any track
+            $table->string('credential', 80); // as the school prints it, e.g. B.S.E.E.
+            $table->string('department', 120)->nullable();
+            $table->unsignedSmallInteger('credits')->nullable();
+            $table->string('url', 255);
+            $table->text('description')->nullable();
+            $table->boolean('online')->nullable(); // null when the school's file doesn't say
+            $table->timestamps();
+            $table->index(['degree_id', 'college_id']);
+            $table->index('college_id');
             $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
+            $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
         });
 
         Schema::create('career_degree', function (Blueprint $table) {
@@ -128,6 +140,6 @@ return new class extends Migration
         Schema::dropIfExists('degree_courses');
         Schema::dropIfExists('degree_pathways');
         Schema::dropIfExists('career_degree');
-        Schema::dropIfExists('college_degree');
+        Schema::dropIfExists('college_programs');
     }
 };
