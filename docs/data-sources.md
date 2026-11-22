@@ -31,6 +31,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `strength-metrics.json` | `strength_metrics` | 5 |
 | `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_courses`, `degree_stories` | 423 degrees |
 | `college-programs.json` | `college_programs` | 1,906 programs at 14 colleges |
+| `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 77 degrees |
 | `careers.json` | `careers` | 798 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
@@ -59,7 +60,7 @@ Seeders have to load the tables in this order because of foreign keys.
 | 11 | `careers` | 798 | Ready, 48 without Florida pay |
 | 12 | `high_schools` | 861 | Ready |
 | 13 | `college_programs` | 1,906 so far | Partial: 14 of 70 colleges |
-| 14 | `career_degree` | 45 | Partial: only the 21 degrees from the prototype |
+| 14 | `career_degree` | 1,283 | Partial: 37 degrees have none |
 | 15 | `degree_pathways` | 0 | Missing until state college files |
 | 16 | `degree_courses` | about 200 | Missing |
 | 17 | `degree_stories` | varies | Missing |
@@ -150,6 +151,7 @@ Colleges file, `colleges[].locations`. 21 branch campuses across 6 colleges. Fou
 | --- | --- | --- | --- |
 | `id`, `name` | same | Ready | |
 | `credential_code` | `credential_code` | Ready | |
+| | `cip_codes` | Ready | Not a column. The federal program codes that drive the career links. The seeder ignores them. |
 | `field_id` | `field_id` | Ready | Assigned by keyword for the new rows, so skim it. |
 | `duration_label`, `duration_min_months`, `duration_max_months` | same | Ready | 4 years for a bachelor, 5 for BArch. |
 | `why` | `why` | Ready | A one- or two-sentence pitch, drafted from the program descriptions and reviewed. It names no school, since every college offering the degree shares it. |
@@ -190,7 +192,7 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 | Table | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `career_degree` | `careers` | Partial | 45 links on the 21 degrees whose ids came from the prototype, blank for the rest. 9 careers no longer link to any degree, such as welder and pilot, because their degrees come from state colleges without files yet. |
+| `career_degree` | `careers` | Partial | 1,283 links on 386 degrees, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. The 37 degrees with none are mostly humanities and area studies, which the crosswalk ties only to college teaching jobs. |
 | `degree_pathways` | `next_degrees` | **Missing** | Empty until the state college files add associate degrees that lead into these bachelor's degrees. |
 | `degree_courses` | `courses` | **Missing** | Course names in display order. |
 | `degree_stories` | `stories` | **Missing** | Real graduates, with their permission. The prototype's stories were invented for the design. |
