@@ -110,10 +110,12 @@ return new class extends Migration
             $table->string('college_id', 40);
             $table->string('entry_term', 10); // fall | spring | summer
             $table->unsignedSmallInteger('entry_year');
-            $table->string('kind', 30); // early_action | regular | priority
+            $table->string('kind', 30); // early_decision | early_action | regular | priority
+            // A college can run several rounds of one kind, e.g. Early Decision I and II.
+            $table->string('label', 60)->nullable();
             $table->date('due_on');
             $table->string('source_url', 255)->nullable();
-            $table->unique(['college_id', 'entry_term', 'entry_year', 'kind']);
+            $table->unique(['college_id', 'entry_term', 'entry_year', 'kind', 'due_on']);
             $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
         });
 

@@ -1,9 +1,15 @@
 {
   "title": "College strengths",
-  "generated_on": "2026-11-21",
+  "generated_on": "2026-11-22",
   "notes": [
-    "One row per state university. The config scores were placeholders for design review, so every score is blank.",
-    "Scores run 1 fair, 2 solid, 3 strong, 4 standout. Record the source for each metric in the notes here when you fill them."
+    "One row per State University System university. Scores are 1 fair, 2 solid, 3 strong, 4 standout.",
+    "Scores are rank-tiered among these 12 schools only. On each metric the schools are ranked by the raw value, then the top 3 receive 4, the next 3 receive 3, the next 3 receive 2, and the bottom 3 receive 1. Higher is better except affordability, where a lower in-state average net price ranks higher. No two schools tied on a raw value used for scoring.",
+    "Research: NSF Higher Education Research and Development (HERD) Survey, FY 2024, Table 5, total R&D expenditures (dollars in thousands). Provisional data published December 23, 2025, NSF 26-304. Source: https://ncses.nsf.gov/pubs/nsf26304/assets/data-tables/tables/nsf26304-tab005.pdf",
+    "Affordability: IPEDS Cost component COST2_2024, variable NPIST2, academic year 2023-24 (provisional release December 2025). Average net price for in-state or in-district, full-time, first-time undergraduates who were awarded grant or scholarship aid from federal, state or local governments, or the institution. Lower net price ranks higher. File: https://nces.ed.gov/ipeds/complete-data-files/COST2_2024.zip",
+    "Small classes: Common Data Set section I3, percent of undergraduate class sections with fewer than 20 students, calculated as (sections with 2-9 students + sections with 10-19 students) / total class sections. Fall 2025 / CDS 2025-26 for 11 schools; Florida Gulf Coast University's latest published CDS is 2024-25 (Fall 2024). Florida Polytechnic University's 2025-26 CDS is posted as a final draft. New College of Florida publishes I3 in its 2025-26 Fact Book (Fall 2025 class sections from the Florida Board of Governors Student Instruction File) rather than a standalone CDS PDF. School CDS sources: FAMU https://www.famu.edu/administration/strategic-planning-analysis-and-institutional-effectiveness/institutional-research/surveys/pdf/cds/CDS_2025-2026.pdf ; FAU https://www.fau.edu/administration/iea/data/cds/cds-2025-2026.pdf ; FGCU https://www.fgcu.edu/planning/institutionalresearch/files/cds-2024-2025-ada.pdf ; FIU https://aim.fiu.edu/cds/CDS2025.pdf ; Florida Poly https://floridapoly.edu/wp-content/uploads/2026/10/CDS-2025-26-Final-Draft.pdf ; FSU https://ir.fsu.edu/commondataset.aspx (section I, 2025-26) ; New College https://www.ncf.edu/wp-content/uploads/2026/06/NCF-Fact-Book-2025-2026-06.29.2026-r1.pdf ; UCF https://analytics.ucf.edu/wp-content/uploads/2026/07/Common-Data-Set-2025-2026.pdf ; UF https://data-apps.ir.aa.ufl.edu/public/cds/CDS 2025-26_v8_08.14.2026.pdf ; UNF https://www.unf.edu/ir/common-data-set/2025.html ; USF https://www.usf.edu/ods/documents/cds/usf-cds-2025-2026-final-v2.pdf ; UWF https://uwf.edu/media/university-of-west-florida/academic-affairs/departments/institutional-research/docs/cds/CDS_2025_2026.pdf",
+    "Finishing on time: IPEDS Graduation Rates derived file DRVGR2024, variable GBA4RTT, bachelor's degree graduation rate within 4 years (100 percent of normal time) for the Fall 2018 full-time, first-time bachelor's-seeking cohort. Provisional release December 2025. File: https://nces.ed.gov/ipeds/complete-data-files/DRVGR2024.zip",
+    "Pay after graduating: College Scorecard Most-Recent-Cohorts Institution file (file dated October 22, 2026; download Most-Recent-Cohorts-Institution_11022026.zip), field MD_EARN_WNE_P10, median earnings of federally aided students who were working and not enrolled, measured 10 years after entry. Documentation dated October 2026 describes the latest entry-cohort median earnings as measured in calendar years 2022 and 2023. Florida Polytechnic University's value is privacy-suppressed (PS), so its pay score is left null; the other 11 schools were ranked as top 3 = 4, next 3 = 3, next 3 = 2, and the remaining 2 = 1. Data: https://collegescorecard.ed.gov/data/ Documentation: https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf",
+    "A blank score has no row in college_strengths. The seeder skips it."
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
@@ -17,99 +23,99 @@
   "college_strengths": [
     {
       "college": "Florida Agricultural and Mechanical University",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 2,
+      "afford": 1,
+      "classes": 2,
+      "ontime": 1,
+      "pay": 1
     },
     {
       "college": "Florida Atlantic University",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 3,
+      "afford": 4,
+      "classes": 3,
+      "ontime": 2,
+      "pay": 3
     },
     {
       "college": "Florida Gulf Coast University",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 2,
+      "afford": 2,
+      "classes": 1,
+      "ontime": 1,
+      "pay": 2
     },
     {
       "college": "Florida International University",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 3,
+      "afford": 3,
+      "classes": 3,
+      "ontime": 3,
+      "pay": 4
     },
     {
       "college": "Florida Polytechnic University",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
+      "research": 1,
+      "afford": 2,
+      "classes": 1,
+      "ontime": 1,
       "pay": null
     },
     {
       "college": "Florida State University",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 4,
+      "afford": 1,
+      "classes": 4,
+      "ontime": 4,
+      "pay": 4
     },
     {
       "college": "New College of Florida",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 1,
+      "afford": 4,
+      "classes": 4,
+      "ontime": 3,
+      "pay": 2
     },
     {
       "college": "University of Central Florida",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 3,
+      "afford": 1,
+      "classes": 1,
+      "ontime": 3,
+      "pay": 3
     },
     {
       "college": "University of Florida",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 4,
+      "afford": 2,
+      "classes": 4,
+      "ontime": 4,
+      "pay": 4
     },
     {
       "college": "University of North Florida",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 1,
+      "afford": 3,
+      "classes": 2,
+      "ontime": 2,
+      "pay": 2
     },
     {
       "college": "University of South Florida",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 4,
+      "afford": 3,
+      "classes": 2,
+      "ontime": 4,
+      "pay": 3
     },
     {
       "college": "University of West Florida",
-      "research": null,
-      "afford": null,
-      "classes": null,
-      "ontime": null,
-      "pay": null
+      "research": 2,
+      "afford": 4,
+      "classes": 3,
+      "ontime": 2,
+      "pay": 1
     }
   ]
 }

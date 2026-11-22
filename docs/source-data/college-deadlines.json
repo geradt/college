@@ -1,63 +1,653 @@
 {
   "title": "Application deadlines",
-  "generated_on": "2026-11-21",
+  "generated_on": "2026-11-22",
   "notes": [
-    "One entry per college. Add items to deadlines. Collect them once a year from each admissions page.",
-    "The 28 state colleges are open admission, so their dates are the application deadline for each term start."
+    "One entry per college. Dates are for the 2027 entry cycle (Spring, Summer, and Fall 2027) and were collected 2026-11-21 from official admissions pages and academic calendars.",
+    "The 28 state colleges are open admission, so their dates are the general or priority application deadline for each term start where published; rolling-admission schools with no fixed date have an empty deadlines list.",
+    "Early decision is included as kind early_decision where a school publishes a binding first-year deadline.",
+    "A college can list more than one date for the same kind and term. Early decision and early action rounds are labeled I and II by date. Repeated regular and priority dates are not labeled yet: check each against its source_url and name them, e.g. \"Final deadline\"."
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
-    "deadlines": "Items: {\"entry_term\" (fall, spring or summer), \"entry_year\", \"kind\" (early_action, regular or priority), \"due_on\" (YYYY-MM-DD), \"source_url\" (the admissions page)}."
+    "deadlines": "Items: {\"entry_term\" (fall, spring or summer), \"entry_year\", \"kind\" (early_decision, early_action, regular or priority), \"label\" (round name such as \"Early Decision II\", or null), \"due_on\" (YYYY-MM-DD), \"source_url\" (the admissions page)}."
   },
   "count": 70,
   "colleges": [
     {
       "college": "Florida Agricultural and Mechanical University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://admissions.famu.edu/student-types/freshman.php"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-02-01",
+          "source_url": "https://admissions.famu.edu/student-types/freshman.php"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-05-01",
+          "source_url": "https://admissions.famu.edu/student-types/freshman.php"
+        }
+      ]
     },
     {
       "college": "Florida Atlantic University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-09-15",
+          "source_url": "https://www.fau.edu/admissions/freshmen/how-to-apply/deadlines/index.php"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.fau.edu/admissions/freshmen/how-to-apply/deadlines/index.php"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.fau.edu/admissions/freshmen/how-to-apply/deadlines/index.php"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-12",
+          "source_url": "https://www.fau.edu/admissions/freshmen/how-to-apply/deadlines/index.php"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.fau.edu/admissions/freshmen/how-to-apply/deadlines/index.php"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.fau.edu/admissions/freshmen/how-to-apply/deadlines/index.php"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-12",
+          "source_url": "https://www.fau.edu/admissions/freshmen/how-to-apply/deadlines/index.php"
+        }
+      ]
     },
     {
       "college": "Florida Gulf Coast University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/applicationdeadlines"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/applicationdeadlines"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/applicationdeadlines"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/applicationdeadlines"
+        }
+      ]
     },
     {
       "college": "Florida International University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-02",
+          "source_url": "https://admissions.fiu.edu/how-to-apply/freshman-applicant/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-16",
+          "source_url": "https://admissions.fiu.edu/how-to-apply/freshman-applicant/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-02",
+          "source_url": "https://admissions.fiu.edu/how-to-apply/freshman-applicant/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-02",
+          "source_url": "https://admissions.fiu.edu/how-to-apply/freshman-applicant/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-16",
+          "source_url": "https://admissions.fiu.edu/how-to-apply/freshman-applicant/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-02",
+          "source_url": "https://admissions.fiu.edu/how-to-apply/freshman-applicant/"
+        }
+      ]
     },
     {
       "college": "Florida Polytechnic University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-03",
+          "source_url": "https://floridapoly.edu/admissions/parents-families/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": "Early Action I",
+          "due_on": "2026-11-15",
+          "source_url": "https://floridapoly.edu/admissions/parents-families/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-12-15",
+          "source_url": "https://floridapoly.edu/admissions/undergraduate-financial-aid/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": "Early Action II",
+          "due_on": "2027-01-15",
+          "source_url": "https://floridapoly.edu/admissions/parents-families/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://floridapoly.edu/admissions/parents-families/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-05-01",
+          "source_url": "https://floridapoly.edu/admissions/parents-families/"
+        }
+      ]
     },
     {
       "college": "Florida State University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
+        }
+      ]
     },
     {
       "college": "New College of Florida",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-01-01",
+          "source_url": "https://catalog.ncf.edu/undergraduate/admission-undergraduate/first-year-students/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://catalog.ncf.edu/undergraduate/admission-undergraduate/first-year-students/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-04-01",
+          "source_url": "https://catalog.ncf.edu/undergraduate/admission-undergraduate/first-year-students/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-07-01",
+          "source_url": "https://catalog.ncf.edu/undergraduate/admission-undergraduate/first-year-students/"
+        }
+      ]
     },
     {
       "college": "University of Central Florida",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.ucf.edu/admissions/undergraduate/freshman/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.ucf.edu/admissions/undergraduate/freshman/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.ucf.edu/admissions/undergraduate/freshman/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.ucf.edu/admissions/undergraduate/freshman/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-05-01",
+          "source_url": "https://www.ucf.edu/admissions/undergraduate/freshman/"
+        }
+      ]
     },
     {
       "college": "University of Florida",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.admissions.ufl.edu/apply/freshman/deadlines"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.admissions.ufl.edu/apply/freshman/deadlines"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.admissions.ufl.edu/apply/freshman/deadlines"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.admissions.ufl.edu/apply/freshman/deadlines"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.admissions.ufl.edu/apply/freshman/deadlines"
+        }
+      ]
     },
     {
       "college": "University of North Florida",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.unf.edu/admissions/deadlines.html"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-09-02",
+          "source_url": "https://www.unf.edu/admissions/freshman.html"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-18",
+          "source_url": "https://www.unf.edu/admissions/deadlines.html"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-16",
+          "source_url": "https://www.unf.edu/admissions/deadlines.html"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.unf.edu/admissions/freshman.html"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-04-01",
+          "source_url": "https://www.unf.edu/admissions/deadlines.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-09-02",
+          "source_url": "https://www.unf.edu/admissions/freshman.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-18",
+          "source_url": "https://www.unf.edu/admissions/deadlines.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-16",
+          "source_url": "https://www.unf.edu/admissions/deadlines.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.unf.edu/admissions/freshman.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-04-01",
+          "source_url": "https://www.unf.edu/admissions/deadlines.html"
+        }
+      ]
     },
     {
       "college": "University of South Florida",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-02",
+          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-16",
+          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-02",
+          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-16",
+          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
+        }
+      ]
     },
     {
       "college": "University of West Florida",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://uwf.edu/admissions/undergraduate/apply/dates-and-deadlines/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://uwf.edu/admissions/undergraduate/apply/dates-and-deadlines/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-04-01",
+          "source_url": "https://uwf.edu/admissions/undergraduate/apply/dates-and-deadlines/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://uwf.edu/admissions/undergraduate/apply/dates-and-deadlines/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-04-01",
+          "source_url": "https://uwf.edu/admissions/undergraduate/apply/dates-and-deadlines/"
+        }
+      ]
     },
     {
       "college": "Broward College",
@@ -65,11 +655,53 @@
     },
     {
       "college": "Chipola College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-04",
+          "source_url": "https://www.chipola.edu/studentservices/academic-calendar/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-04-19",
+          "source_url": "https://www.chipola.edu/studentservices/academic-calendar/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-08-12",
+          "source_url": "https://www.chipola.edu/studentservices/academic-calendar/"
+        }
+      ]
     },
     {
       "college": "College of Central Florida",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-27",
+          "source_url": "https://pr.cf.edu/files/admissions/AdmReg.Calendar.26-27.pdf"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-05-02",
+          "source_url": "https://pr.cf.edu/files/admissions/AdmReg.Calendar.26-27.pdf"
+        }
+      ]
     },
     {
       "college": "Daytona State College",
@@ -77,15 +709,66 @@
     },
     {
       "college": "Eastern Florida State College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-19",
+          "source_url": "https://www.easternflorida.edu/admissions/deadlines/index.php"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-04-15",
+          "source_url": "https://www.easternflorida.edu/admissions/deadlines/index.php"
+        }
+      ]
     },
     {
       "college": "Florida Gateway College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-13",
+          "source_url": "https://www.fgc.edu/students/documents/Calendar2026-2027FINAL.pdf"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-04-02",
+          "source_url": "https://www.fgc.edu/students/documents/Calendar2026-2027FINAL.pdf"
+        }
+      ]
     },
     {
       "college": "Florida SouthWestern State College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-11-20",
+          "source_url": "https://fsw.edu/calendars/academic27/spring2027"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-04-16",
+          "source_url": "https://fsw.edu/calendars/academic27/summer2027"
+        }
+      ]
     },
     {
       "college": "Florida State College at Jacksonville",
@@ -101,11 +784,53 @@
     },
     {
       "college": "Indian River State College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://irsc.edu/admissions/apply/associate-degree/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-03-16",
+          "source_url": "https://irsc.edu/admissions/apply/associate-degree/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-07-15",
+          "source_url": "https://irsc.edu/admissions/apply/associate-degree/"
+        }
+      ]
     },
     {
       "college": "Lake-Sumter State College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-12-16",
+          "source_url": "https://www.lssc.edu/wp-content/uploads/spring-2027-academic-calendar.pdf"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-04-28",
+          "source_url": "https://www.lssc.edu/wp-content/uploads/summer-2027.pdf"
+        }
+      ]
     },
     {
       "college": "Miami Dade College",
@@ -117,11 +842,45 @@
     },
     {
       "college": "Northwest Florida State College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.nwfsc.edu/wp-content/uploads/2026/07/2026-2027_Academic_Calendar_FINAL-1.pdf"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-04-01",
+          "source_url": "https://www.nwfsc.edu/wp-content/uploads/2026/07/2026-2027_Academic_Calendar_FINAL-1.pdf"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-07-01",
+          "source_url": "https://www.nwfsc.edu/wp-content/uploads/2026/05/2027-2028_Academic_Calendar_FINAL-05-20-2026.pdf"
+        }
+      ]
     },
     {
       "college": "Palm Beach State College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-12-18",
+          "source_url": "https://www.pbsc.edu/academic-calendar/spring-2027.php"
+        }
+      ]
     },
     {
       "college": "Pasco-Hernando State College",
@@ -137,11 +896,69 @@
     },
     {
       "college": "Santa Fe College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://www.sfcollege.edu/admissions/additional-information.html"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-04-01",
+          "source_url": "https://www.sfcollege.edu/admissions/additional-information.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-08-01",
+          "source_url": "https://www.sfcollege.edu/admissions/additional-information.html"
+        }
+      ]
     },
     {
       "college": "Seminole State College of Florida",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-30",
+          "source_url": "https://www.seminolestate.edu/catalog/calendar/college-credit/2026-27/ft"
+        },
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-01-04",
+          "source_url": "https://www.seminolestate.edu/catalog/calendar/college-credit/2026-27/ft"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-03-29",
+          "source_url": "https://www.seminolestate.edu/catalog/calendar/college-credit/2026-27/ft"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-05-03",
+          "source_url": "https://www.seminolestate.edu/catalog/calendar/college-credit/2026-27/ft"
+        }
+      ]
     },
     {
       "college": "South Florida State College",
@@ -149,7 +966,24 @@
     },
     {
       "college": "St. Johns River State College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-11-30",
+          "source_url": "https://www.sjrstate.edu/academcal"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-04-14",
+          "source_url": "https://www.sjrstate.edu/academcal"
+        }
+      ]
     },
     {
       "college": "St. Petersburg College",
@@ -157,7 +991,24 @@
     },
     {
       "college": "State College of Florida, Manatee-Sarasota",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-01-08",
+          "source_url": "https://www.scf.edu/academics/academic-calendar/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-05-14",
+          "source_url": "https://www.scf.edu/academics/academic-calendar/"
+        }
+      ]
     },
     {
       "college": "Tallahassee State College",
@@ -165,7 +1016,24 @@
     },
     {
       "college": "The College of the Florida Keys",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-24",
+          "source_url": "https://www.cfk.edu/forms/CFK%20Operational%20calendar%202026-2027v6.pdf"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-05-05",
+          "source_url": "https://www.cfk.edu/forms/CFK%20Operational%20calendar%202026-2027v6.pdf"
+        }
+      ]
     },
     {
       "college": "Valencia College",
@@ -173,11 +1041,45 @@
     },
     {
       "college": "AdventHealth University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.ahu.edu/admissions"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.ahu.edu/admissions"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-07-01",
+          "source_url": "https://www.ahu.edu/admissions"
+        }
+      ]
     },
     {
       "college": "Ave Maria University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-10-15",
+          "source_url": "https://www.avemaria.edu/early-admissions"
+        }
+      ]
     },
     {
       "college": "Barry University",
@@ -189,11 +1091,53 @@
     },
     {
       "college": "Bethune-Cookman University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-15",
+          "source_url": "https://www.cookman.edu/admissionsaid/admissions/deadlines/admissions-dates-and-deadlines.html"
+        },
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-15",
+          "source_url": "https://www.cookman.edu/admissionsaid/admissions/deadlines/admissions-dates-and-deadlines.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-05-01",
+          "source_url": "https://www.cookman.edu/admissionsaid/admissions/deadlines/admissions-dates-and-deadlines.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-08-01",
+          "source_url": "https://www.cookman.edu/admissionsaid/admissions/deadlines/admissions-dates-and-deadlines.html"
+        }
+      ]
     },
     {
       "college": "Eckerd College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-15",
+          "source_url": "https://www.eckerd.edu/admissions/first-year/"
+        }
+      ]
     },
     {
       "college": "Edward Waters University",
@@ -201,7 +1145,16 @@
     },
     {
       "college": "Embry-Riddle Aeronautical University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://erau.edu/apply"
+        }
+      ]
     },
     {
       "college": "Everglades University",
@@ -209,11 +1162,37 @@
     },
     {
       "college": "Flagler College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.flagler.edu/admissions-aid/application-process/first-year-applicants/deadlines-key-dates"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.flagler.edu/admissions-aid/application-process/first-year-applicants/deadlines-key-dates"
+        }
+      ]
     },
     {
       "college": "Florida College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-03-15",
+          "source_url": "https://floridacollege.edu/admissions/"
+        }
+      ]
     },
     {
       "college": "Florida Institute of Technology",
@@ -221,11 +1200,69 @@
     },
     {
       "college": "Florida Memorial University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.fmu.edu/wp-content/uploads/2026/09/Undergraduate-Catalog-2026-2027-Updated-090226.pdf"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.fmu.edu/wp-content/uploads/2026/09/Undergraduate-Catalog-2026-2027-Updated-090226.pdf"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-02-01",
+          "source_url": "https://www.fmu.edu/wp-content/uploads/2026/09/Undergraduate-Catalog-2026-2027-Updated-090226.pdf"
+        }
+      ]
     },
     {
       "college": "Florida Southern College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://flsouthern.edu/admissions-and-aid/undergraduate/first-year-students/apply-early.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://flsouthern.edu/admissions-and-aid/undergraduate/index.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://flsouthern.edu/admissions-and-aid/undergraduate/index.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://flsouthern.edu/admissions-and-aid/undergraduate/index.html"
+        }
+      ]
     },
     {
       "college": "Herzing University",
@@ -233,19 +1270,127 @@
     },
     {
       "college": "Jacksonville University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.ju.edu/admissions/undergraduate/faq.php"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-06-01",
+          "source_url": "https://www.ju.edu/admissions/undergraduate/faq.php"
+        }
+      ]
     },
     {
       "college": "Keiser University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-11-15",
+          "source_url": "https://residential.keiseruniversity.edu/admissions/undergraduate/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-03-15",
+          "source_url": "https://residential.keiseruniversity.edu/admissions/undergraduate/"
+        }
+      ]
     },
     {
       "college": "Lynn University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://www.lynn.edu/academics/catalog/admission/undergraduate-day/first-year"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.lynn.edu/academics/catalog/admission/undergraduate-day/first-year"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": "Early Action I",
+          "due_on": "2026-11-15",
+          "source_url": "https://www.lynn.edu/academics/catalog/admission/undergraduate-day/first-year"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": "Early Action II",
+          "due_on": "2027-01-15",
+          "source_url": "https://www.lynn.edu/academics/catalog/admission/undergraduate-day/first-year"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-02-01",
+          "source_url": "https://www.lynn.edu/academics/catalog/admission/undergraduate-day/first-year"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-03-01",
+          "source_url": "https://www.lynn.edu/academics/catalog/admission/undergraduate-day/first-year"
+        }
+      ]
     },
     {
       "college": "Nova Southeastern University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://undergrad.nova.edu/admissions/freshman.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://undergrad.nova.edu/admissions/freshman.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-02-01",
+          "source_url": "https://undergrad.nova.edu/admissions/freshman.html"
+        }
+      ]
     },
     {
       "college": "Palm Beach Atlantic University",
@@ -253,11 +1398,93 @@
     },
     {
       "college": "Ringling College of Art and Design",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2027-02-15",
+          "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-05-01",
+          "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
+        }
+      ]
     },
     {
       "college": "Rollins College",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-12-10",
+          "source_url": "https://www.rollins.edu/apply/first-time/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": "Early Decision I",
+          "due_on": "2026-11-15",
+          "source_url": "https://www.rollins.edu/apply/first-time/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-15",
+          "source_url": "https://www.rollins.edu/apply/first-time/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": "Early Decision II",
+          "due_on": "2027-01-05",
+          "source_url": "https://www.rollins.edu/apply/first-time/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-02-01",
+          "source_url": "https://www.rollins.edu/apply/first-time/"
+        }
+      ]
     },
     {
       "college": "Saint Leo University",
@@ -265,7 +1492,16 @@
     },
     {
       "college": "Southeastern University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": null,
+          "due_on": "2026-12-01",
+          "source_url": "https://seu.edu/about/faqs/"
+        }
+      ]
     },
     {
       "college": "St. Thomas University",
@@ -273,15 +1509,106 @@
     },
     {
       "college": "Stetson University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": "Early Decision I",
+          "due_on": "2026-11-01",
+          "source_url": "https://www.stetson.edu/administration/admissions/first-year-requirements.php"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-15",
+          "source_url": "https://www.stetson.edu/administration/admissions/first-year-requirements.php"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": "Early Decision II",
+          "due_on": "2027-01-05",
+          "source_url": "https://www.stetson.edu/administration/admissions/first-year-requirements.php"
+        }
+      ]
     },
     {
       "college": "University of Miami",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.admissions.miami.edu/undergraduate/application-process/options-and-deadlines/index.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": "Early Decision I",
+          "due_on": "2026-11-01",
+          "source_url": "https://www.admissions.miami.edu/undergraduate/application-process/options-and-deadlines/index.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.admissions.miami.edu/undergraduate/application-process/options-and-deadlines/index.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": "Early Decision II",
+          "due_on": "2027-01-05",
+          "source_url": "https://www.admissions.miami.edu/undergraduate/application-process/options-and-deadlines/index.html"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-01-05",
+          "source_url": "https://www.admissions.miami.edu/undergraduate/application-process/options-and-deadlines/index.html"
+        }
+      ]
     },
     {
       "college": "University of Tampa",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_decision",
+          "label": null,
+          "due_on": "2026-11-01",
+          "source_url": "https://www.ut.edu/apply/first-year"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "early_action",
+          "label": null,
+          "due_on": "2026-11-15",
+          "source_url": "https://www.ut.edu/apply/first-year"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "regular",
+          "label": null,
+          "due_on": "2027-01-15",
+          "source_url": "https://www.ut.edu/apply/first-year"
+        }
+      ]
     },
     {
       "college": "Warner University",

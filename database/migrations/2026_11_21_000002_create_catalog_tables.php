@@ -25,8 +25,9 @@ return new class extends Migration
             $table->string('website_url', 255);
             $table->decimal('lat', 9, 6);
             $table->decimal('lon', 9, 6);
-            $table->unsignedInteger('enrollment');
-            $table->unsignedInteger('undergrad_enrollment');
+            // null when no confident figure was found; the app hides it
+            $table->unsignedInteger('enrollment')->nullable();
+            $table->unsignedInteger('undergrad_enrollment')->nullable();
             $table->string('setting', 40);
             // Tuition plus required fees, full-time undergrad, whole dollars a
             // year. Private schools charge everyone the same, so both match.
@@ -83,12 +84,14 @@ return new class extends Migration
             $table->string('id', 40)->primary();
             $table->string('title', 120);
             // BLS occupation code, e.g. 29-1141. Pay comes from the BLS
-            // Occupational Employment and Wage Statistics for Florida.
+            // Occupational Employment and Wage Statistics for Florida. The
+            // four pay columns are null together where BLS publishes no
+            // Florida annual wage.
             $table->char('soc_code', 7)->unique();
-            $table->unsignedInteger('pay_low'); // 25th percentile
-            $table->unsignedInteger('pay_median'); // 50th percentile
-            $table->unsignedInteger('pay_high'); // 75th percentile
-            $table->unsignedSmallInteger('pay_year'); // survey year, e.g. 2025
+            $table->unsignedInteger('pay_low')->nullable(); // 25th percentile
+            $table->unsignedInteger('pay_median')->nullable(); // 50th percentile
+            $table->unsignedInteger('pay_high')->nullable(); // 75th percentile
+            $table->unsignedSmallInteger('pay_year')->nullable(); // survey year, e.g. 2025
             $table->string('outlook_id', 40);
             $table->string('outlook_note', 60)->nullable();
             $table->text('description');

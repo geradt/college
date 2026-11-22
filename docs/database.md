@@ -205,8 +205,8 @@ Model: `App\Models\College`. Every college and university in the catalog. The ma
 | `website_url` | `string` | `varchar` | 255 | no | none | Linked from the college page. |
 | `lat` | `decimal` | `numeric` | 9, 6 | no | none | Main campus. Places the map dot. Cast to `float`. |
 | `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
-| `enrollment` | `unsignedInteger` | `integer` | 32-bit | no | none | Total headcount. Sizes the map dot and drives the Size filter. |
-| `undergrad_enrollment` | `unsignedInteger` | `integer` | 32-bit | no | none | Undergraduate headcount. |
+| `enrollment` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | Total headcount. Null when unknown. Sizes the map dot and drives the Size filter. |
+| `undergrad_enrollment` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | Undergraduate headcount. |
 | `setting` | `string` | `varchar` | 40 | no | none | e.g. "Big college town". |
 | `tuition_in_state` | `unsignedInteger` | `integer` | 32-bit | no | none | Tuition plus required fees for a full-time undergrad, whole dollars a year, at the Florida-resident rate. Private schools charge everyone the sticker price. |
 | `tuition_out_of_state` | `unsignedInteger` | `integer` | 32-bit | no | none | Same, at the non-resident rate. Equal to `tuition_in_state` for private schools. |
@@ -272,10 +272,10 @@ Model: `App\Models\Career`. Jobs the degrees lead to. Pay is whole dollars a yea
 | `id` | `string` | `varchar` | 40 | no | none | **Primary key.** Slug used in `/careers/{id}`, e.g. `rn`. |
 | `title` | `string` | `varchar` | 120 | no | none | e.g. "Registered Nurse". |
 | `soc_code` | `char` | `varchar` | 7 | no | none | BLS occupation code, e.g. `29-1141`. Joins the career to Florida wage data. |
-| `pay_low` | `unsignedInteger` | `integer` | 32-bit | no | none | 25th percentile. Low end of "typical pay". |
-| `pay_median` | `unsignedInteger` | `integer` | 32-bit | no | none | 50th percentile. Sorts the home page's featured jobs. |
-| `pay_high` | `unsignedInteger` | `integer` | 32-bit | no | none | 75th percentile. High end of "typical pay". |
-| `pay_year` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Survey year the three pay figures come from, e.g. 2025. |
+| `pay_low` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | 25th percentile. The four pay columns are null together where BLS publishes no Florida annual wage. Low end of "typical pay". |
+| `pay_median` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | 50th percentile. Sorts the home page's featured jobs. |
+| `pay_high` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | 75th percentile. High end of "typical pay". |
+| `pay_year` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` | Survey year the three pay figures come from, e.g. 2025. |
 | `outlook_id` | `string` | `varchar` | 40 | no | none | → `outlooks.id`. |
 | `outlook_note` | `string` | `varchar` | 60 | **yes** | `NULL` | Qualifier after the label, e.g. "on Space Coast". |
 | `description` | `text` | `text` | 64 KB | no | none | What the job is. |
@@ -431,11 +431,12 @@ Model: `App\Models\CollegeDeadline`. Application deadlines. A student's graduati
 | `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
 | `entry_term` | `string` | `varchar` | 10 | no | none | `fall`, `spring` or `summer`. |
 | `entry_year` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Year the student would start. |
-| `kind` | `string` | `varchar` | 30 | no | none | `early_action`, `regular` or `priority`. |
+| `kind` | `string` | `varchar` | 30 | no | none | `early_decision`, `early_action`, `regular` or `priority`. |
+| `label` | `string` | `varchar` | 60 | **yes** | `NULL` | Round name when a college runs several of one kind, e.g. Early Decision II. |
 | `due_on` | `date` | `date` | n/a | no | none |  |
 | `source_url` | `string` | `varchar` | 255 | **yes** | `NULL` | Admissions page the date came from. |
 
-Indexes: primary key on `id`; unique `college_deadlines_college_id_entry_term_entry_year_kind_unique` on (`college_id`, `entry_term`, `entry_year`, `kind`).
+Indexes: primary key on `id`; unique `college_deadlines_college_id_entry_term_entry_year_kind_due_on_unique` on (`college_id`, `entry_term`, `entry_year`, `kind`, `due_on`).
 
 ### `college_events`
 

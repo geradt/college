@@ -251,8 +251,8 @@ One row per campus. Splits the packed `admit` string into three columns, swaps t
 | website_url | string → VARCHAR | 255 | no |  | "Visit website" link on the college page | https://www.ufl.edu |
 | lat | decimal → DECIMAL | 9,6 | no |  | Main campus latitude | 29.643600 |
 | lon | decimal → DECIMAL | 9,6 | no |  | Main campus longitude | -82.354900 |
-| enrollment | unsignedInteger → INT |  | no |  | Total students. Sets map dot size and the size filter. The real file says 60187 for UF. Was `students` | 55200 |
-| undergrad_enrollment | unsignedInteger → INT |  | no |  | Undergraduate students, the number a high schooler cares about | 41109 |
+| enrollment | unsignedInteger → INT |  | yes |  | Total students. Null where no confident figure was found. Sets map dot size and the size filter. The real file says 60187 for UF. Was `students` | 55200 |
+| undergrad_enrollment | unsignedInteger → INT |  | yes |  | Undergraduate students, the number a high schooler cares about | 41109 |
 | setting | string → VARCHAR | 40 | no |  | Short description of the place | Big college town |
 | tuition_in_state | unsignedInteger → INT |  | no |  | Tuition plus required fees, full-time undergrad, dollars a year, Florida-resident rate. Sticker price for private schools. Was `tuition` | 6380 |
 | tuition_out_of_state | unsignedInteger → INT |  | no |  | Same at the non-resident rate. Equal to in-state for private schools | 28658 |
@@ -311,10 +311,10 @@ One row per job. Outlook becomes a foreign key plus an optional note, and `fl_me
 | id | string → VARCHAR | 40 | no | PK | Slug used in `/careers/{id}` | rn |
 | title | string → VARCHAR | 120 | no |  | Job title | Registered Nurse |
 | soc_code | char → CHAR | 7 | no | unique | BLS occupation code. One per career | 29-1141 |
-| pay_low | unsignedInteger → INT |  | no |  | 25th percentile Florida pay, dollars a year | 59100 |
-| pay_median | unsignedInteger → INT |  | no |  | 50th percentile. Was `fl_median` | 79900 |
-| pay_high | unsignedInteger → INT |  | no |  | 75th percentile | 110300 |
-| pay_year | unsignedSmallInteger → SMALLINT |  | no |  | Survey year. Lets the UI say "Florida pay, May 2025" instead of "estimates" | 2025 |
+| pay_low | unsignedInteger → INT |  | yes |  | 25th percentile Florida pay, dollars a year. The four pay columns are null together where BLS publishes no Florida annual wage | 59100 |
+| pay_median | unsignedInteger → INT |  | yes |  | 50th percentile. Was `fl_median` | 79900 |
+| pay_high | unsignedInteger → INT |  | yes |  | 75th percentile | 110300 |
+| pay_year | unsignedSmallInteger → SMALLINT |  | yes |  | Survey year. Lets the UI say "Florida pay, May 2025" instead of "estimates" | 2025 |
 | outlook_id | string → VARCHAR | 40 | no | FK outlooks | Hiring outlook | high-demand |
 | outlook_note | string → VARCHAR | 60 | yes |  | Qualifier shown after the label | on Space Coast |
 | description | text → TEXT |  | no |  | What the job is | Care for patients in hospitals, clinics, schools, or homes. Floridians retire here, which keeps demand permanently high. |
@@ -451,7 +451,8 @@ Application deadlines. The deadline email setting and the plan's "note applicati
 | college_id | string → VARCHAR | 40 | no | FK colleges |  | uf |
 | entry_term | string → VARCHAR | 10 | no |  | `fall`, `spring` or `summer` | fall |
 | entry_year | unsignedSmallInteger → SMALLINT |  | no |  | Year the student would start | 2028 |
-| kind | string → VARCHAR | 30 | no |  | `early_action`, `regular` or `priority` | early_action |
+| kind | string → VARCHAR | 30 | no |  | `early_decision`, `early_action`, `regular` or `priority` | early_action |
+| label | string → VARCHAR | 60 | yes |  | Round name when a college runs several of one kind | Early Decision II |
 | due_on | date → DATE |  | no |  | Deadline | 2027-11-01 |
 | source_url | string → VARCHAR | 255 | yes |  | Admissions page the date came from | https://admissions.ufl.edu |
 
@@ -559,6 +560,8 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-21 | **Two tuition figures, fees included, with the year.** `tuition_annual` becomes `tuition_in_state` and `tuition_out_of_state`, both tuition plus required fees for a full-time undergrad. `tuition_year` and `net_price_calculator_url` are added. Average net price is skipped for now. | Most schools publish both rates. Private schools charge one price, so both columns match. The UI can show the year next to every price, and the degree page's "use the net-price calculator" advice becomes a link. |
 | 2026-11-21 | **Plan progress is kept per degree.** `user_plan_tasks` gains `degree_id`, and the key becomes (user_id, degree_id, task). `bright` and `apply` count as done under any plan. | Switching plans never loses progress, which matches the plan page's promise that picking one doesn't lock anything in. Ticks for a degree go only if the degree leaves the catalog. |
 | 2026-11-21 | **Media, deadlines and events are gathered by hand.** Campus and town photos come from Wikimedia Commons, with the credit line in `credit`. Dorm photos need the school's permission. Video tours are YouTube links from each school's official channel, stored in `external_url`. Deadlines come from each admissions page once a year, with the page in `source_url`. Open houses wait until the open house emails exist. | No schema change. `college_events` stays empty for now. The 28 state colleges are open admission, so their deadlines are term start dates and go fast. |
+| 2026-11-22 | **Enrollment and career pay can be blank.** `enrollment`, `undergrad_enrollment` and the four `careers` pay columns are nullable. | 29 colleges have no confident enrollment figure and 48 careers have no published Florida wage. A blank hides the figure; a 0 would print "0 students". Pay ranges and the "Highest pay" sort skip careers without pay. |
+| 2026-11-22 | **A college can have several deadlines of one kind.** `college_deadlines` gains `label` and `early_decision`, and the unique key adds `due_on`. | Rollins, Stetson and Miami run two early decision rounds, and several universities list two regular dates. |
 | 2026-11-22 | **Programs replace the college_degree pivot.** `degrees` is the generic list students browse, such as Nursing BSN. `college_programs` holds each school's own version and is the link between colleges and degrees, so there is no separate pivot. | A pivot next to it would store "UCF offers nursing" twice, and the two would drift. The degree page loses its hand-set college order; sort by distance or name instead. Count colleges per degree with `withCollegesCount()`, since a plain `withCount` counts programs. |
 | 2026-11-22 | **A degree is a major plus a credential.** Tracks and concentrations roll up into their major, and names are normalized across schools. | 423 degrees from 1,906 programs at 14 colleges. The credential is the family a student knows (BS), and the program keeps the school's exact letters (B.S.E.E.). Six codes were added: BBA, BM, BArch, BAS, BGS and BDes. |
 | 2026-11-21 | **One Certificate credential.** It covers both the career certificate and the college credit certificate. | The same program can be either kind at different schools, so splitting would duplicate degree rows. `degree_pathways` shows which certificates lead into a degree. Split it if technical colleges are added. |

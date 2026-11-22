@@ -1,13 +1,11 @@
 {
   "title": "Florida counties",
-  "generated_on": "2026-11-21",
+  "generated_on": "2026-11-22",
   "notes": [
     "id is the FLDOE district number. Districts 81, 85 and 86 are college-run schools, not counties, so they are left out.",
     "fips_code is the Census code. They run alphabetically in odd numbers from 12001 (Alachua) to 12133 (Washington), except Miami-Dade, which is 12086.",
-    "region_id puts every county in one of the 7 regions in regions.json.",
-    "region_id puts every county in one of the 7 regions in regions.json.",
     "region_id puts every county in one of the 8 regions in regions.json.",
-    "region_id puts every county in one of the 8 regions in regions.json."
+    "All 67 fips_code values were checked against the Census Bureau 2020 county code list (st12_fl_cou2020.txt) on 2026-11-21."
   ],
   "fields": {
     "id": "FLDOE district number, 1 to 67.",

@@ -20,8 +20,8 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 
 | File | Feeds | Rows |
 | --- | --- | --- |
-| `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 25 branch campuses |
-| `high-schools.json` | `high_schools` | 862 schools |
+| `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 21 branch campuses |
+| `high-schools.json` | `high_schools` | 861 schools |
 | `sectors.json` | `sectors` | 3 |
 | `regions.json` | `regions` | 8 |
 | `counties.json` | `counties` | 67 |
@@ -31,14 +31,14 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `strength-metrics.json` | `strength_metrics` | 5 |
 | `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_courses`, `degree_stories` | 423 degrees |
 | `college-programs.json` | `college_programs` | 1,906 programs at 14 colleges |
-| `careers.json` | `careers` | 36 |
+| `careers.json` | `careers` | 798 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
-| `college-deadlines.json` | `college_deadlines` | 70 colleges |
+| `college-deadlines.json` | `college_deadlines` | 160 deadlines at 45 colleges |
 
-The college and high school files are real data from FLBOG, FLDOE and ICUF. The degree and program files come from the per-college majors files in `~/Code/colleges`, which cover 14 colleges so far. The rest were started from the design prototype in `database/data/florida.json` and from `config/florida.php`. From those, they keep only names, ids and the app's own labels. The prototype's facts and copy were written for design review, so those fields start blank. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
+The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges`, which cover 14 colleges so far. The lookup files keep the app's own labels from the design prototype in `database/data/florida.json` and `config/florida.php`. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
 
-The detail files (`college-strengths.json`, `college-media.json`, `college-deadlines.json`) and `college-programs.json` name a college by its `name` in the colleges file, because college ids are still blank. The seeder maps names to ids.
+The detail files (`college-strengths.json`, `college-media.json`, `college-deadlines.json`) and `college-programs.json` name a college by its `name` in the colleges file. The seeder maps names to ids.
 
 ## Summary
 
@@ -53,19 +53,19 @@ Seeders have to load the tables in this order because of foreign keys.
 | 5 | `credentials` | 14 | Ready |
 | 6 | `outlooks` | 6 | Ready |
 | 7 | `strength_metrics` | 5 | Ready |
-| 8 | `colleges` | 70 | Partial: facts from the real file are in, everything else is blank |
-| 9 | `college_campuses` | 25 | Missing: coordinates |
+| 8 | `colleges` | 70 | Ready, with gaps in nullable fields |
+| 9 | `college_campuses` | 21 | Ready |
 | 10 | `degrees` | 423 | Partial: why is blank for all |
-| 11 | `careers` | 36 | Partial: 31 occupation codes in, pay and copy blank |
-| 12 | `high_schools` | 862 | Missing: coordinates |
+| 11 | `careers` | 798 | Ready, 48 without Florida pay |
+| 12 | `high_schools` | 861 | Ready |
 | 13 | `college_programs` | 1,906 so far | Partial: 14 of 70 colleges |
 | 14 | `career_degree` | 45 | Partial: only the 21 degrees from the prototype |
 | 15 | `degree_pathways` | 0 | Missing until state college files |
 | 16 | `degree_courses` | about 200 | Missing |
 | 17 | `degree_stories` | varies | Missing |
-| 18 | `college_strengths` | 60 | Missing |
+| 18 | `college_strengths` | 59 | Ready, one score blank |
 | 19 | `college_media` | 4 or more per college | Missing |
-| 20 | `college_deadlines` | 1 or more per college | Missing |
+| 20 | `college_deadlines` | 160 | Partial: 25 colleges have none, 15 repeats need a label |
 | 21 | `college_events` | varies | Deferred |
 | 22 | `users` | 1 demo student | Ready |
 | 23 | `saved_colleges` | 4 | Ready |
@@ -90,7 +90,7 @@ Seeders have to load the tables in this order because of foreign keys.
 | --- | --- | --- |
 | `id` | Ready | FLDOE district number, 1 to 67. |
 | `name` | Ready | From the high schools file, except Calhoun (no high school in the file) and Miami-Dade (FLDOE calls the district Dade). |
-| `fips_code` | Ready | Census code. Check a few against the Census list. |
+| `fips_code` | Ready | Census code. All 67 checked against the 2020 Census county list. |
 | `region_id` | Ready | Every county is in one of the 8 regions. |
 
 ### `fields`, `outlooks`, `strength_metrics`
@@ -105,46 +105,41 @@ Seeders have to load the tables in this order because of foreign keys.
 
 ### `colleges`
 
-Colleges file.
+Colleges file. Every column a row needs is filled for all 70 colleges. The gaps left are in nullable columns.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `id` | `id` | **Missing** | A URL slug. Reuse the prototype's id for its 44 schools (`uf`, `usf`), since the demo student's saved colleges point at them. |
+| `id` | `id` | Ready | URL slug. The prototype's 44 ids are kept, so the demo student's saved colleges still resolve. |
 | `name` | `name` | Ready | |
-| `short_name` | `short_name` | **Missing** | The 12 universities already have one in `abbreviation`. |
+| `short_name` | `short_name` | Ready | Up to 20 characters. |
 | `sector_id` | `sector` | Ready | |
 | `city` | `city` | Ready | Display text. |
 | `county_id` | `county_id` | Ready | Looked up from the town. A town on a county line can come out wrong, so check it. |
-| `street` | `street` | Partial | 64 of 70. Missing for Florida Polytechnic, Ave Maria, Everglades, Herzing, Keiser and Indian River State. FAMU, FIU, FSU, UF and University of Miami hold only the school's name with no street number. |
-| `zip` | `zip` | Partial | 64 of 70, same six. |
-| `phone` | `phone` | Partial | 63 of 70. Nullable, so gaps are allowed. FAU's `561297300` is missing a digit. |
+| `street`, `zip` | same | Ready | The five universities that had only their name as the street now have real addresses. |
+| `phone` | `phone` | Ready | |
 | `website_url` | `website` | Ready | |
-| `lat`, `lon` | `lat`, `lon` | **Missing** | Main campus coordinates. |
-| `enrollment` | `student_count` | Partial | 41 of 70 are non-zero: all 12 universities, 10 of 28 state colleges, 19 of 30 private. |
-| `undergrad_enrollment` | `undergrad_count` | Partial | 41 of 70, same gaps. |
-| `setting` | `setting` | **Missing** | A short label like "Big college town". |
-| `tuition_in_state` | `tuition_in_state` | **Missing** | Tuition plus required fees for a full-time undergrad, whole dollars a year. Private schools use their sticker price. |
-| `tuition_out_of_state` | `tuition_out_of_state` | **Missing** | Same, for non-residents. Private schools repeat the in-state figure. |
-| `tuition_year` | `tuition_year` | **Missing** | e.g. `2025-26`. |
-| `net_price_calculator_url` | `net_price_calculator_url` | **Missing** | IPEDS lists each school's link. |
-| `admit_rate` | `admit_rate` | **Missing** | Percent, e.g. `23.0`. Null for open admission. |
-| `avg_gpa` | `avg_gpa` | **Missing** | e.g. `4.4`. Null for open admission. |
-| `open_admission` | `open_admission` | **Missing** | `true` or `false`. |
-| `vibe` | `vibe` | **Missing** | A sentence or two on campus life. |
-| `housing` | `housing` | **Missing** | A sentence on where students live. |
+| `lat`, `lon` | `lat`, `lon` | Ready | IPEDS main campus coordinates. |
+| `enrollment`, `undergrad_enrollment` | `student_count`, `undergrad_count` | Partial | 41 of 70. Blank for 29 colleges where no confident figure was found, most of them state colleges. The app hides enrollment for them. |
+| `setting` | `setting` | Ready | From the IPEDS locale code: Large city, Midsize city, Small city, Suburban, Small town or Rural. |
+| `tuition_in_state`, `tuition_out_of_state`, `tuition_year` | same | Ready | IPEDS 2024-25. Private schools show the same figure twice. |
+| `net_price_calculator_url` | same | Ready | The link IPEDS lists for each school. Several schools host theirs with a vendor, such as College Board. |
+| `admit_rate` | `admit_rate` | Ready | Fall 2024. Blank exactly where `open_admission` is true. |
+| `avg_gpa` | `avg_gpa` | Partial | 23 of 70, from each school's Common Data Set. Blank where a school doesn't publish it. |
+| `open_admission` | `open_admission` | Ready | |
+| `vibe`, `housing` | same | Ready | Short factual summaries. Housing capacity is from IPEDS. |
 
 The file also has `religiously_affiliated`, `map_url` and a few other fields the schema doesn't use. The seeder ignores them.
 
 ### `college_campuses`
 
-Colleges file, `colleges[].locations`. 25 branch campuses across 6 colleges.
+Colleges file, `colleges[].locations`. 21 branch campuses across 6 colleges. Four closed or moved campuses were removed: UCF Palm Bay, Ocala and South Orlando, and USF Sarasota, which moved to New College in July 2026.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `name` | `name` | Ready | Stored as "University of South Florida: Sarasota". The seeder keeps the part after the colon. |
+| `name` | `name` | Ready | Stored as "University of Central Florida: Cocoa". The seeder keeps the part after the colon. |
 | `street`, `city`, `zip`, `phone` | same | Ready | |
 | `county_id` | `county_id` | Ready | Looked up from the town. |
-| `lat`, `lon` | `lat`, `lon` | **Missing** | |
+| `lat`, `lon` | `lat`, `lon` | Ready | Census geocoder. |
 | `college_id`, `position` | | Derive | Parent college and order in the list. |
 
 ### `degrees`
@@ -161,17 +156,16 @@ Colleges file, `colleges[].locations`. 25 branch campuses across 6 colleges.
 
 ### `careers`
 
-`careers.json`.
+`careers.json`. 798 careers: the 36 from the prototype, then one per 2018 SOC code from O*NET 31.0. Military codes and "all other" catch-alls are left out. Only careers a degree links to show up in the app, so the extras are the list the team links degrees to.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `id`, `title` | same | Ready | |
-| `soc_code` | `soc_code` | Partial | 31 of 36. Check each against the BLS list. Blank for Social Worker, Marine Biologist, Crime Analyst, UX / Product Designer and Agribusiness Manager, which span several codes or fit none well. `hrmgr` is titled Human Resources Specialist, so it got the specialists code (13-1071), not the managers code (11-3121). |
-| `pay_low`, `pay_median`, `pay_high` | same | **Missing** | BLS Occupational Employment and Wage Statistics, Florida statewide: the 25th, 50th and 75th percentiles. |
-| `pay_year` | `pay_year` | **Missing** | The survey year. |
-| `outlook_id` | `outlook_id` | **Missing** | An id from `outlooks.json`. |
-| `outlook_note` | `outlook_note` | **Missing** | Optional, e.g. "on Space Coast". |
-| `description`, `day_description` | same | **Missing** | What the job is, and what a typical day looks like. |
+| `id`, `title` | same | Ready | The prototype's 36 keep their short ids (`rn`). The rest are slugs of the O*NET title. |
+| `soc_code` | `soc_code` | Ready | Unique. The 5 that were blank got codes: Social Worker 21-1021, Marine Biologist 19-1023, Crime Analyst 33-3021, UX / Product Designer 15-1255, Agribusiness Manager 11-9013. Crime Analyst is the loosest fit. |
+| `pay_low`, `pay_median`, `pay_high`, `pay_year` | same | Partial | BLS May 2025, Florida statewide, 25th, 50th and 75th percentiles. Blank together for 48 careers where BLS publishes no Florida annual wage. The app says pay isn't published for Florida. |
+| `outlook_id` | `outlook_id` | Ready | Set from FloridaCommerce 2024 to 2034 projections and O*NET Bright Outlook. The rule is in the file's notes. |
+| `outlook_note` | `outlook_note` | Partial | Optional. 69 careers use "National outlook (FL data unpublished)". |
+| `description`, `day_description` | same | Ready | |
 
 ### `high_schools`
 
@@ -182,9 +176,11 @@ High schools file.
 | `district_number` | `district_id` | Ready | Text in the file. The seeder converts it to a number. |
 | `school_number` | `school_number` | Ready | Keep the leading zeros. |
 | `name` | `name` | Ready | |
-| `city` | `city` | Partial | All but Contracted Residential Services. The file uses capitals (`GAINESVILLE`), so the seeder converts them to title case. |
+| `city` | `city` | Ready | The file uses capitals (`GAINESVILLE`), so the seeder converts them to title case. |
 | `county_id` | `county_id` | Ready | Same as the district for districts 1 to 67. The 3 schools in districts 81, 85 and 86 took their town's county. |
-| `lat`, `lon` | `lat`, `lon` | **Missing** | Geocode from `address`. A student's home is their school, so these drive the house marker and every miles figure. |
+| `lat`, `lon` | `lat`, `lon` | Ready | NCES school locations and the Census geocoder. A student's home is their school, so these drive the house marker and every miles figure. |
+
+Contracted Residential Services in Nassau was dropped because it has no address. Seven schools listed at a charter company's office or a P.O. box now have their campus address.
 
 The seeder upserts on (`district_number`, `school_number`) and never deletes, so a school's `id` never changes.
 
@@ -215,7 +211,7 @@ Only 14 of the 70 colleges have files so far. Each new file adds programs here a
 
 ### `college_strengths`
 
-`college-strengths.json`. **Missing.** One row per state university with a blank score for each of the 5 metrics. Scores run 1 to 4. The config scores were placeholders.
+`college-strengths.json`. Ready. The 12 state universities are ranked against each other on each metric: the top 3 score 4, the next 3 score 3, and so on. Sources are in the file's notes. Florida Poly's pay score is blank because College Scorecard suppresses its earnings, so it has no row for that metric.
 
 ### `college_media`
 
@@ -226,7 +222,11 @@ Only 14 of the 70 colleges have files so far. Each new file adds programs here a
 
 ### `college_deadlines`
 
-`college-deadlines.json`. **Missing.** Add items to each college's `deadlines` list, from its admissions page, once a year. The 28 state colleges are open admission, so their dates are each term's application deadline.
+`college-deadlines.json`. Partial. 160 deadlines for the 2027 entry cycle at 45 colleges, each with its admissions page. Collect them again once a year.
+
+- **No dates.** 25 colleges have an empty list: 14 state colleges and 11 private schools that admit on a rolling basis.
+- **Rounds.** A college can list several dates of one kind for a term. Early decision and early action rounds are labeled I and II by date. 15 repeated regular or priority dates have no label yet, at FAMU, FIU, Florida Poly, FSU, New College, UNF, USF, Florida Southern and Ringling. Check each against its `source_url` and name it, e.g. "Final deadline".
+- **Check FSU.** It lists early decision and early action on the same day, for summer as well as fall.
 
 ### `college_events`
 
