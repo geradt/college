@@ -2,86 +2,82 @@
   "title": "Career picks",
   "generated_on": "2026-11-22",
   "notes": [
-    "Hand-picked degree to career links. scripts/link-careers.py puts first at the top of each degree, then crosswalk careers whose title matches the degree, then add, then the rest of the crosswalk, up to 6 in all. Picks are never cut. Edit this file, not the careers list in degrees.json, and re-run the script.",
-    "first holds the design prototype's 45 links on 21 degrees, kept because most are plainly right even where the crosswalk misses them, such as Criminal Justice to Police Officer. add holds the careers that stand in for a catch-all \"All Other\" job group, which the script never links on its own because the crosswalk ties the group to too many majors.",
-    "Not linked: Naturopathic Physicians (Florida stopped licensing new naturopaths in 1959) and three trade jobs no bachelor's leads to, Weatherization Installers, Geothermal Technicians and Biofuels Processing Technicians. Link those when the state college files bring in matching degrees."
+    "Hand-picked degree to career links. scripts/link-careers.py adds these to the careers the federal CIP to SOC crosswalk finds for each degree. Edit this file, not the careers list in degrees.json, and re-run the script.",
+    "Two sources. The design prototype's 45 links on 21 degrees, kept because most are plainly right even where the crosswalk misses them, such as Criminal Justice to Police Officer. And links for the careers that stand in for a catch-all \"All Other\" job group, which the script never links on its own because the crosswalk ties the group to too many majors."
   ],
   "fields": {
     "degree": "A degree id from degrees.json.",
-    "first": "Career ids that lead the list, in order.",
-    "add": "Career ids that are always included, placed after the crosswalk careers whose title matches the degree."
+    "careers": "Career ids from careers.json."
   },
   "count": 77,
   "picks": [
     {
       "degree": "accountancy-and-analytics-bs",
-      "add": [
+      "careers": [
         "fraud-examiners-investigators-analysts"
       ]
     },
     {
       "degree": "accounting-bba",
-      "add": [
+      "careers": [
         "fraud-examiners-investigators-analysts"
       ]
     },
     {
       "degree": "acct",
-      "first": [
+      "careers": [
         "acct",
-        "fin"
-      ],
-      "add": [
+        "fin",
         "fraud-examiners-investigators-analysts"
       ]
     },
     {
       "degree": "advanced-manufacturing-engineering-bs",
-      "add": [
+      "careers": [
         "robotics-engineers"
       ]
     },
     {
       "degree": "aero",
-      "first": [
+      "careers": [
         "aeroeng",
         "mecheng"
       ]
     },
     {
       "degree": "agbus-bs",
-      "first": [
+      "careers": [
         "agmgr"
       ]
     },
     {
       "degree": "art-ba",
-      "add": [
+      "careers": [
         "art-therapists"
       ]
     },
     {
       "degree": "biomedical-sciences-bs",
-      "add": [
+      "careers": [
         "hospitalists"
       ]
     },
     {
       "degree": "biopsychology-ba",
-      "add": [
+      "careers": [
         "neuropsychologists"
       ]
     },
     {
       "degree": "biotechnology-bs",
-      "add": [
+      "careers": [
         "bioinformatics-technicians",
         "quality-control-analysts"
       ]
     },
     {
       "degree": "busadmin-bs",
-      "first": [
+      "careers": [
         "hrmgr",
         "mktg",
         "fin"
@@ -89,88 +85,84 @@
     },
     {
       "degree": "business-technology-bba",
-      "add": [
+      "careers": [
         "information-technology-project-managers"
       ]
     },
     {
       "degree": "business-technology-bs",
-      "add": [
+      "careers": [
         "information-technology-project-managers"
       ]
     },
     {
       "degree": "chemistry-bs",
-      "add": [
+      "careers": [
         "quality-control-analysts"
       ]
     },
     {
       "degree": "civeng",
-      "first": [
+      "careers": [
         "civeng",
-        "constmgr"
-      ],
-      "add": [
+        "constmgr",
         "transportation-planners"
       ]
     },
     {
       "degree": "communication-sciences-and-disorders-ba",
-      "add": [
+      "careers": [
         "speech-language-pathology-assistants"
       ]
     },
     {
       "degree": "communication-sciences-and-disorders-bs",
-      "add": [
+      "careers": [
         "speech-language-pathology-assistants"
       ]
     },
     {
       "degree": "computational-biology-bs",
-      "add": [
+      "careers": [
         "bioinformatics-technicians"
       ]
     },
     {
       "degree": "computer-engineering-bs",
-      "add": [
+      "careers": [
         "robotics-engineers"
       ]
     },
     {
       "degree": "constmgmt",
-      "first": [
+      "careers": [
         "constmgr",
         "civeng"
       ]
     },
     {
       "degree": "crime-science-bs",
-      "add": [
+      "careers": [
         "fraud-examiners-investigators-analysts"
       ]
     },
     {
       "degree": "criminal-justice-ba",
-      "add": [
+      "careers": [
         "retail-loss-prevention-specialists"
       ]
     },
     {
       "degree": "crimjust-bs",
-      "first": [
+      "careers": [
         "policeofc",
-        "crimanalyst"
-      ],
-      "add": [
+        "crimanalyst",
         "retail-loss-prevention-specialists"
       ]
     },
     {
       "degree": "cs",
-      "first": [
+      "careers": [
         "swe",
         "datasci",
         "cyber"
@@ -178,14 +170,14 @@
     },
     {
       "degree": "cyber",
-      "first": [
+      "careers": [
         "cyber",
         "netadmin"
       ]
     },
     {
       "degree": "digmedia-ba",
-      "first": [
+      "careers": [
         "animator",
         "graphdes",
         "uxdes"
@@ -193,142 +185,140 @@
     },
     {
       "degree": "eleceng",
-      "first": [
+      "careers": [
         "eleceng",
         "swe",
-        "aeroeng"
-      ],
-      "add": [
+        "aeroeng",
         "robotics-engineers"
       ]
     },
     {
       "degree": "elemed",
-      "first": [
+      "careers": [
         "teacher"
       ]
     },
     {
       "degree": "engineering-technology-bs",
-      "add": [
+      "careers": [
         "non-destructive-testing-specialists"
       ]
     },
     {
       "degree": "environment-and-society-ba",
-      "add": [
+      "careers": [
         "sustainability-specialists"
       ]
     },
     {
       "degree": "environment-and-society-bs",
-      "add": [
+      "careers": [
         "sustainability-specialists"
       ]
     },
     {
       "degree": "environmental-studies-ba",
-      "add": [
+      "careers": [
         "sustainability-specialists"
       ]
     },
     {
       "degree": "environmental-studies-bs",
-      "add": [
+      "careers": [
         "sustainability-specialists"
       ]
     },
     {
       "degree": "envsci",
-      "first": [
+      "careers": [
         "envsci",
         "marbio"
       ]
     },
     {
       "degree": "exceptional-student-education-bs",
-      "add": [
+      "careers": [
         "adapted-physical-education-specialists"
       ]
     },
     {
       "degree": "exercise-science-bs",
-      "add": [
+      "careers": [
         "fitness-wellness-coordinators"
       ]
     },
     {
       "degree": "finance",
-      "first": [
+      "careers": [
         "fin",
         "acct"
       ]
     },
     {
       "degree": "food-science-bs",
-      "add": [
+      "careers": [
         "quality-control-analysts"
       ]
     },
     {
       "degree": "geography-and-geographic-information-ba",
-      "add": [
+      "careers": [
         "remote-sensing-scientists-technologists"
       ]
     },
     {
       "degree": "geography-bs",
-      "add": [
+      "careers": [
         "remote-sensing-scientists-technologists"
       ]
     },
     {
       "degree": "geomatics-bs",
-      "add": [
+      "careers": [
         "remote-sensing-scientists-technologists"
       ]
     },
     {
       "degree": "geosciences-bs",
-      "add": [
+      "careers": [
         "remote-sensing-scientists-technologists"
       ]
     },
     {
       "degree": "graphdes-bfa",
-      "first": [
+      "careers": [
         "graphdes",
         "uxdes"
       ]
     },
     {
       "degree": "health-administration-bs",
-      "add": [
+      "careers": [
         "compliance-managers",
         "patient-representatives"
       ]
     },
     {
       "degree": "health-education-and-behavior-bs",
-      "add": [
+      "careers": [
         "fitness-wellness-coordinators"
       ]
     },
     {
       "degree": "health-science-ba",
-      "add": [
+      "careers": [
         "patient-representatives"
       ]
     },
     {
       "degree": "health-science-bs",
-      "add": [
+      "careers": [
         "patient-representatives"
       ]
     },
     {
       "degree": "hosp",
-      "first": [
+      "careers": [
         "hotelmgr",
         "eventmgr",
         "mktg"
@@ -336,84 +326,82 @@
     },
     {
       "degree": "information-systems-bba",
-      "add": [
+      "careers": [
         "information-technology-project-managers"
       ]
     },
     {
       "degree": "information-systems-bs",
-      "add": [
+      "careers": [
         "information-technology-project-managers"
       ]
     },
     {
       "degree": "information-technology-ba",
-      "add": [
+      "careers": [
         "information-technology-project-managers"
       ]
     },
     {
       "degree": "information-technology-bs",
-      "add": [
+      "careers": [
         "information-technology-project-managers"
       ]
     },
     {
       "degree": "kinesiology-bs",
-      "add": [
+      "careers": [
         "fitness-wellness-coordinators"
       ]
     },
     {
       "degree": "legal-studies-ba",
-      "add": [
+      "careers": [
         "compliance-managers"
       ]
     },
     {
       "degree": "legal-studies-bba",
-      "add": [
+      "careers": [
         "compliance-managers"
       ]
     },
     {
       "degree": "legal-studies-bs",
-      "add": [
+      "careers": [
         "compliance-managers"
       ]
     },
     {
       "degree": "marbio",
-      "first": [
+      "careers": [
         "marbio",
         "envsci"
       ]
     },
     {
       "degree": "materials-science-and-engineering-bs",
-      "add": [
+      "careers": [
         "non-destructive-testing-specialists"
       ]
     },
     {
       "degree": "mecheng",
-      "first": [
+      "careers": [
         "mecheng",
-        "aeroeng"
-      ],
-      "add": [
+        "aeroeng",
         "robotics-engineers"
       ]
     },
     {
       "degree": "medical-biology-bs",
-      "add": [
+      "careers": [
         "hospitalists"
       ]
     },
     {
       "degree": "mktg",
-      "first": [
+      "careers": [
         "mktg",
         "uxdes",
         "hrmgr"
@@ -421,101 +409,99 @@
     },
     {
       "degree": "neuroscience-bs",
-      "add": [
+      "careers": [
         "neuropsychologists"
       ]
     },
     {
       "degree": "nursing-bsn",
-      "first": [
+      "careers": [
         "rn",
-        "npract"
-      ],
-      "add": [
+        "npract",
         "midwives"
       ]
     },
     {
       "degree": "pharmaceutical-sciences-bs",
-      "add": [
+      "careers": [
         "quality-control-analysts"
       ]
     },
     {
       "degree": "physical-education-ba",
-      "add": [
+      "careers": [
         "adapted-physical-education-specialists"
       ]
     },
     {
       "degree": "physical-education-bs",
-      "add": [
+      "careers": [
         "adapted-physical-education-specialists"
       ]
     },
     {
       "degree": "psychology-ba",
-      "add": [
+      "careers": [
         "art-therapists"
       ]
     },
     {
       "degree": "psychology-bs",
-      "add": [
+      "careers": [
         "neuropsychologists"
       ]
     },
     {
       "degree": "public-safety-bs",
-      "add": [
+      "careers": [
         "retail-loss-prevention-specialists"
       ]
     },
     {
       "degree": "risk-management-and-insurance-bs",
-      "add": [
+      "careers": [
         "compliance-managers"
       ]
     },
     {
       "degree": "socialwork",
-      "first": [
+      "careers": [
         "swk"
       ]
     },
     {
       "degree": "sport-management-bs",
-      "add": [
+      "careers": [
         "fitness-wellness-coordinators"
       ]
     },
     {
       "degree": "sustainability-and-the-built-environ-bs",
-      "add": [
+      "careers": [
         "sustainability-specialists"
       ]
     },
     {
       "degree": "sustainability-ba",
-      "add": [
+      "careers": [
         "sustainability-specialists"
       ]
     },
     {
       "degree": "sustainability-bs",
-      "add": [
+      "careers": [
         "sustainability-specialists"
       ]
     },
     {
       "degree": "sustainable-business-bs",
-      "add": [
+      "careers": [
         "sustainability-specialists"
       ]
     },
     {
       "degree": "urban-planning-bs",
-      "add": [
+      "careers": [
         "transportation-planners"
       ]
     }

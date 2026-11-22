@@ -33,10 +33,10 @@ return new class extends Migration
             $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
         });
 
+        // The app lists a degree's careers by title, so there is no order to store.
         Schema::create('career_degree', function (Blueprint $table) {
             $table->string('degree_id', 40);
             $table->string('career_id', 40);
-            $table->unsignedSmallInteger('position');
             $table->primary(['degree_id', 'career_id']);
             $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
             $table->foreign('career_id')->references('id')->on('careers')->cascadeOnDelete();

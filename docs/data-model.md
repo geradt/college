@@ -69,7 +69,7 @@ The UI shows 67 distinct values. 55 are stored and 12 are computed from stored v
 | Why | The most direct high-paying degree in Florida... | Degree page lead, career page, plan | `degrees.why` |
 | Courses | Anatomy & Physiology | Degree page "Classes you would take" | `degree_courses` |
 | Graduate story | Jasmine R., from Ocala, UCF '23, quote, now an ICU nurse | Degree page "Someone who did it" (21 of 32 degrees) | `degree_stories` |
-| Careers it leads to | Registered Nurse, Nurse Practitioner | Degree list "Leads to", degree page, plan | `career_degree`, ordered |
+| Careers it leads to | Nurse Practitioner, Registered Nurse | Degree list "Leads to", degree page, plan | `career_degree`, by title |
 | Campuses offering it | 38 campuses | Degree list and page, map highlight, plan, saved, search | `college_programs` |
 | Each school's version | UCF "Nursing (BSN) - Accelerated Second Degree BSN", 120 credits, program link | Degree page, college page | `college_programs` |
 | Typical pay | $59,100 to $163,400 | Degree list and page, plan, saved, "Highest pay" sort | *computed*: lowest and highest pay of its careers |
@@ -357,15 +357,14 @@ Each college's own version of a degree, and the many-to-many link between colleg
 | online | boolean → TINYINT |  | yes |  | Fully online. Null when the school's file doesn't say | false |
 | created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
 
-#### career_degree (unchanged)
+#### career_degree (position dropped)
 
-Which careers a degree leads to, in display order.
+Which careers a degree leads to. The app lists them by title.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
 | degree_id | string → VARCHAR | 40 | no | PK, FK degrees |  | nursing-bsn |
 | career_id | string → VARCHAR | 40 | no | PK, FK careers |  | rn |
-| position | unsignedSmallInteger → SMALLINT |  | no |  | Display order on the degree page | 0 |
 
 #### degree_pathways (new)
 
@@ -560,6 +559,7 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-21 | **Two tuition figures, fees included, with the year.** `tuition_annual` becomes `tuition_in_state` and `tuition_out_of_state`, both tuition plus required fees for a full-time undergrad. `tuition_year` and `net_price_calculator_url` are added. Average net price is skipped for now. | Most schools publish both rates. Private schools charge one price, so both columns match. The UI can show the year next to every price, and the degree page's "use the net-price calculator" advice becomes a link. |
 | 2026-11-21 | **Plan progress is kept per degree.** `user_plan_tasks` gains `degree_id`, and the key becomes (user_id, degree_id, task). `bright` and `apply` count as done under any plan. | Switching plans never loses progress, which matches the plan page's promise that picking one doesn't lock anything in. Ticks for a degree go only if the degree leaves the catalog. |
 | 2026-11-21 | **Media, deadlines and events are gathered by hand.** Campus and town photos come from Wikimedia Commons, with the credit line in `credit`. Dorm photos need the school's permission. Video tours are YouTube links from each school's official channel, stored in `external_url`. Deadlines come from each admissions page once a year, with the page in `source_url`. Open houses wait until the open house emails exist. | No schema change. `college_events` stays empty for now. The 28 state colleges are open admission, so their deadlines are term start dates and go fast. |
+| 2026-11-22 | **A degree's careers are listed by title, with no cap.** `career_degree` drops `position`. | Order only mattered while each degree was capped at 6 careers. The crosswalk gives 36 degrees more than 6, up to 30, so a short preview such as the plan page's "Leads to" line should trim the list itself. Careers with no degree stay in the catalog on purpose: they are jobs that don't need a college degree. |
 | 2026-11-22 | **Enrollment and career pay can be blank.** `enrollment`, `undergrad_enrollment` and the four `careers` pay columns are nullable. | 29 colleges have no confident enrollment figure and 48 careers have no published Florida wage. A blank hides the figure; a 0 would print "0 students". Pay ranges and the "Highest pay" sort skip careers without pay. |
 | 2026-11-22 | **A college can have several deadlines of one kind.** `college_deadlines` gains `label` and the kinds `early_decision` and `final`, and the unique key adds `due_on`. | Rollins, Stetson and Miami run two early decision rounds. Many universities add a last date after regular decision, which they call "Final Deadline" or "Rolling Admission". |
 | 2026-11-22 | **Programs replace the college_degree pivot.** `degrees` is the generic list students browse, such as Nursing BSN. `college_programs` holds each school's own version and is the link between colleges and degrees, so there is no separate pivot. | A pivot next to it would store "UCF offers nursing" twice, and the two would drift. The degree page loses its hand-set college order; sort by distance or name instead. Count colleges per degree with `withCollegesCount()`, since a plain `withCount` counts programs. |

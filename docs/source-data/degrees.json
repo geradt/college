@@ -9,7 +9,7 @@
     "field_id was assigned by keyword and is worth a skim. duration is 4 years for a bachelor, 5 for BArch.",
     "Blank for the team: courses and stories. next_degrees is empty until the state college files add associate degrees.",
     "why is a one- or two-sentence pitch shown under the degree name on the degree, career and plan pages, 85 to 190 characters. Drafted on 2026-11-22 from each degree's program descriptions and linked careers, then reviewed. It names no school, so it has to hold for every college offering the degree. Edit freely, keeping that rule.",
-    "careers is built by scripts/link-careers.py from the NCES CIP 2020 to SOC 2018 crosswalk and the hand picks in career-picks.json. Edit career-picks.json and re-run the script rather than editing careers here. The crosswalk leaves out college teaching jobs (they need a doctorate) and \"All Other\" job groups. 37 degrees have no careers, mostly humanities and area studies, which the crosswalk ties only to college teaching."
+    "careers is built by scripts/link-careers.py from the NCES CIP 2020 to SOC 2018 crosswalk and the hand picks in career-picks.json, sorted by title with no cap. Edit career-picks.json and re-run the script rather than editing careers here. The crosswalk leaves out college teaching jobs (they need a doctorate) and \"All Other\" job groups. 37 degrees have no careers, mostly humanities and area studies, which the crosswalk ties only to college teaching."
   ],
   "fields": {
     "id": "URL slug, up to 40 characters.",
@@ -20,7 +20,7 @@
     "duration_min_months": "Shortest full-time length.",
     "duration_max_months": "Longest full-time length.",
     "why": "One or two sentences on why to pick this degree.",
-    "careers": "Career ids from careers.json, most relevant first, up to 6.",
+    "careers": "Career ids from careers.json, sorted by title.",
     "courses": "Course names in display order, up to 120 characters each.",
     "stories": "Graduate stories: {\"person_name\", \"hometown\", \"college\" (name, or null), \"grad_year\" (or null), \"quote\", \"current_role\"}. Real people, with their permission.",
     "next_degrees": "Degree ids this one leads to.",
@@ -42,11 +42,14 @@
       "why": "Accounting with a data twist. You learn the books and the tools to analyze them, which fits audit and finance teams that now run on data.",
       "careers": [
         "acct",
+        "appraisers-of-personal-business-property",
+        "budget-analysts",
+        "credit-analysts",
+        "financial-examiners",
+        "financial-risk-specialists",
         "fraud-examiners-investigators-analysts",
         "tax-examiners-collectors-revenue-agents",
-        "tax-preparers",
-        "budget-analysts",
-        "credit-analysts"
+        "tax-preparers"
       ],
       "courses": [],
       "stories": [],
@@ -66,11 +69,14 @@
       "why": "Accounting inside a full business core, so you also learn management, finance and marketing. A standard route toward the CPA.",
       "careers": [
         "acct",
+        "appraisers-of-personal-business-property",
+        "budget-analysts",
+        "credit-analysts",
+        "financial-examiners",
+        "financial-risk-specialists",
         "fraud-examiners-investigators-analysts",
         "tax-examiners-collectors-revenue-agents",
-        "tax-preparers",
-        "budget-analysts",
-        "credit-analysts"
+        "tax-preparers"
       ],
       "courses": [],
       "stories": [],
@@ -90,11 +96,15 @@
       "why": "Accountants are in very high demand and well paid. This is the classic path toward the CPA exam and license.",
       "careers": [
         "acct",
+        "appraisers-of-personal-business-property",
+        "budget-analysts",
+        "credit-analysts",
         "fin",
+        "financial-examiners",
+        "financial-risk-specialists",
         "fraud-examiners-investigators-analysts",
         "tax-examiners-collectors-revenue-agents",
-        "tax-preparers",
-        "budget-analysts"
+        "tax-preparers"
       ],
       "courses": [],
       "stories": [],
@@ -114,8 +124,8 @@
       "why": "Math and statistics applied to insurance and risk, with more room for electives than the BS. Actuaries pass a series of professional exams to advance.",
       "careers": [
         "actuaries",
-        "insurance-underwriters",
-        "financial-risk-specialists"
+        "financial-risk-specialists",
+        "insurance-underwriters"
       ],
       "courses": [],
       "stories": [],
@@ -135,8 +145,8 @@
       "why": "Heavy on probability, statistics and finance, built to get you started on the actuarial exams that insurers and consulting firms look for.",
       "careers": [
         "actuaries",
-        "insurance-underwriters",
-        "financial-risk-specialists"
+        "financial-risk-specialists",
+        "insurance-underwriters"
       ],
       "courses": [],
       "stories": [],
@@ -155,10 +165,10 @@
       "duration_max_months": 48,
       "why": "Learn how products actually get made, from machining to 3D printing and automated production lines. Built for factory and plant engineering jobs.",
       "careers": [
-        "industrial-engineers",
         "architectural-engineering-managers",
-        "robotics-engineers",
-        "cost-estimators"
+        "cost-estimators",
+        "industrial-engineers",
+        "robotics-engineers"
       ],
       "courses": [],
       "stories": [],
@@ -198,10 +208,10 @@
       "why": "Covers both sides of persuasion, paid ads and earned media, with a liberal arts base. Good if you can write well and like strategy.",
       "careers": [
         "advertising-promotions-managers",
-        "public-relations-managers",
-        "public-relations-specialists",
         "fundraisers",
-        "fundraising-managers"
+        "fundraising-managers",
+        "public-relations-managers",
+        "public-relations-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -222,10 +232,10 @@
       "why": "An integrated take on PR and advertising that leans on research, measurement and campaign planning. Internships matter a lot in this field.",
       "careers": [
         "advertising-promotions-managers",
-        "public-relations-managers",
-        "public-relations-specialists",
         "fundraisers",
-        "fundraising-managers"
+        "fundraising-managers",
+        "public-relations-managers",
+        "public-relations-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -245,8 +255,8 @@
       "why": "Design aircraft, rockets and spacecraft, from airflow and structures to propulsion. Math-heavy and well paid, with steady demand from Florida's space industry.",
       "careers": [
         "aeroeng",
-        "mecheng",
-        "architectural-engineering-managers"
+        "architectural-engineering-managers",
+        "mecheng"
       ],
       "courses": [],
       "stories": [],
@@ -338,9 +348,9 @@
       "duration_max_months": 48,
       "why": "For people who want to teach agriculture or explain food and farming science to the public. Leads to ag teaching, extension work and ag media.",
       "careers": [
-        "news-analysts-reporters-journalists",
         "audio-video-technicians",
-        "farm-home-management-educators"
+        "farm-home-management-educators",
+        "news-analysts-reporters-journalists"
       ],
       "courses": [],
       "stories": [],
@@ -378,11 +388,11 @@
       "duration_max_months": 48,
       "why": "The science of crops and soil. You learn how to grow more food with less water and fertilizer, for jobs in production, research or crop consulting.",
       "careers": [
-        "agricultural-technicians",
-        "soil-plant-scientists",
-        "first-line-supervisors-of-farming",
         "agmgr",
-        "farm-home-management-educators"
+        "agricultural-technicians",
+        "farm-home-management-educators",
+        "first-line-supervisors-of-farming",
+        "soil-plant-scientists"
       ],
       "courses": [],
       "stories": [],
@@ -435,11 +445,11 @@
       "duration_max_months": 48,
       "why": "Livestock biology, nutrition and production, with lots of hands-on animal work. A common starting point for vet school or animal agriculture jobs.",
       "careers": [
-        "animal-scientists",
-        "agricultural-technicians",
-        "first-line-supervisors-of-farming",
         "agmgr",
-        "farm-home-management-educators"
+        "agricultural-technicians",
+        "animal-scientists",
+        "farm-home-management-educators",
+        "first-line-supervisors-of-farming"
       ],
       "courses": [],
       "stories": [],
@@ -459,10 +469,10 @@
       "duration_max_months": 48,
       "why": "Combines animal behavior and biology with questions about how people should treat other species. Leads toward animal training, welfare and conservation work.",
       "careers": [
-        "conservation-scientists",
-        "marbio",
         "biological-technicians",
-        "biologists"
+        "biologists",
+        "conservation-scientists",
+        "marbio"
       ],
       "courses": [],
       "stories": [],
@@ -520,8 +530,8 @@
       "why": "Build AI into connected devices, from sensors to smart systems. You learn machine learning, programming and the security that keeps those devices safe.",
       "careers": [
         "computer-information-research-scientists",
-        "swe",
-        "datasci"
+        "datasci",
+        "swe"
       ],
       "courses": [],
       "stories": [],
@@ -540,11 +550,11 @@
       "duration_max_months": 48,
       "why": "Math aimed at real problems, with room to pair it with another field. A flexible option if you like math but don't want a pure theory track.",
       "careers": [
-        "mathematicians",
         "actuaries",
-        "statisticians",
         "datasci",
-        "natural-sciences-managers"
+        "mathematicians",
+        "natural-sciences-managers",
+        "statisticians"
       ],
       "courses": [],
       "stories": [],
@@ -563,11 +573,11 @@
       "duration_max_months": 48,
       "why": "Rigorous math used for modeling, data and engineering problems. Opens doors in tech, finance and grad school for quantitative fields.",
       "careers": [
-        "mathematicians",
         "actuaries",
-        "statisticians",
         "datasci",
-        "natural-sciences-managers"
+        "mathematicians",
+        "natural-sciences-managers",
+        "statisticians"
       ],
       "courses": [],
       "stories": [],
@@ -703,9 +713,9 @@
       "why": "Studio art with a broader liberal arts mix, leaving space for a minor or second major. Good if you want to make art and keep options open.",
       "careers": [
         "art-therapists",
-        "photographers",
         "craft-artists",
         "fine-artists-inc-painters-sculptors",
+        "photographers",
         "secondary-school-teachers-exc-special"
       ],
       "courses": [],
@@ -725,9 +735,9 @@
       "duration_max_months": 48,
       "why": "An intensive studio degree where most of your credits go to making art. You leave with a serious portfolio for galleries, design work or an MFA.",
       "careers": [
-        "photographers",
         "craft-artists",
         "fine-artists-inc-painters-sculptors",
+        "photographers",
         "secondary-school-teachers-exc-special"
       ],
       "courses": [],
@@ -747,9 +757,9 @@
       "duration_max_months": 48,
       "why": "Build a body of work while studying art history and theory, with more room for applied and technical courses than a studio-heavy BFA.",
       "careers": [
-        "photographers",
         "craft-artists",
         "fine-artists-inc-painters-sculptors",
+        "photographers",
         "secondary-school-teachers-exc-special"
       ],
       "courses": [],
@@ -829,10 +839,10 @@
       "duration_max_months": 48,
       "why": "Learn to read images and objects and place them in history. Leads toward museums, galleries, auction houses or grad school.",
       "careers": [
-        "museum-technicians-conservators",
-        "curators",
         "appraisers-of-personal-business-property",
-        "archivists"
+        "archivists",
+        "curators",
+        "museum-technicians-conservators"
       ],
       "courses": [],
       "stories": [],
@@ -852,8 +862,8 @@
       "why": "AI and analytics applied to business decisions. You learn to build models from data and explain what they mean to the people who use them.",
       "careers": [
         "computer-information-research-scientists",
-        "swe",
-        "datasci"
+        "datasci",
+        "swe"
       ],
       "courses": [],
       "stories": [],
@@ -873,12 +883,12 @@
       "duration_max_months": 48,
       "why": "A business degree centered on AI tools, including machine learning, cloud AI platforms and AI agents. For people who want to run AI projects, not just code them.",
       "careers": [
-        "computer-information-systems-managers",
         "computer-information-research-scientists",
-        "database-architects",
+        "computer-information-systems-managers",
         "computer-programmers",
-        "swe",
-        "datasci"
+        "datasci",
+        "database-architects",
+        "swe"
       ],
       "courses": [],
       "stories": [],
@@ -898,12 +908,12 @@
       "duration_max_months": 48,
       "why": "Hands-on with machine learning, cloud AI platforms and generative AI as businesses use them. More technical depth than the business administration version.",
       "careers": [
-        "computer-information-systems-managers",
         "computer-information-research-scientists",
-        "database-architects",
+        "computer-information-systems-managers",
         "computer-programmers",
-        "swe",
-        "datasci"
+        "datasci",
+        "database-architects",
+        "swe"
       ],
       "courses": [],
       "stories": [],
@@ -999,8 +1009,8 @@
       "why": "Study the universe with a lighter science load than the BS, which leaves room for a second major. Fits science writing, teaching or planetarium work.",
       "careers": [
         "astronomers",
-        "physicists",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "physicists"
       ],
       "courses": [],
       "stories": [],
@@ -1021,8 +1031,8 @@
       "why": "The full physics and math track for studying the universe. Built for students headed to grad school and research in astrophysics.",
       "careers": [
         "astronomers",
-        "physicists",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "physicists"
       ],
       "courses": [],
       "stories": [],
@@ -1099,10 +1109,10 @@
       "why": "The chemistry of living things, with more room for electives than the BS. Works well for pre-med students who want a second interest.",
       "careers": [
         "biochemists-biophysicists",
-        "food-science-technicians",
         "biological-technicians",
-        "natural-sciences-managers",
-        "medical-scientists-exc-epidemiologists"
+        "food-science-technicians",
+        "medical-scientists-exc-epidemiologists",
+        "natural-sciences-managers"
       ],
       "courses": [],
       "stories": [],
@@ -1122,10 +1132,10 @@
       "why": "Deep chemistry and biology lab training on how life works at the molecular level. A strong base for medical school, pharmacy or research.",
       "careers": [
         "biochemists-biophysicists",
-        "food-science-technicians",
         "biological-technicians",
-        "natural-sciences-managers",
-        "medical-scientists-exc-epidemiologists"
+        "food-science-technicians",
+        "medical-scientists-exc-epidemiologists",
+        "natural-sciences-managers"
       ],
       "courses": [],
       "stories": [],
@@ -1144,8 +1154,8 @@
       "duration_max_months": 48,
       "why": "A broad science degree where you choose a focus, such as biology, chemistry or physics, with more liberal arts breadth than the BS.",
       "careers": [
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -1164,8 +1174,8 @@
       "duration_max_months": 48,
       "why": "Pick a concentration across biology, chemistry, physics, math or neuroscience and go deep on labs and research. Fits students heading to med or grad school.",
       "careers": [
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -1186,8 +1196,8 @@
       "why": "Engineering applied to living systems, like food production, water and agriculture. An accredited engineering degree with a biology focus.",
       "careers": [
         "agricultural-engineers",
-        "bioengineers-biomedical-engineers",
-        "architectural-engineering-managers"
+        "architectural-engineering-managers",
+        "bioengineers-biomedical-engineers"
       ],
       "courses": [],
       "stories": [],
@@ -1206,11 +1216,12 @@
       "duration_max_months": 48,
       "why": "Biology with fewer required math and chemistry courses than the BS. Leaves room for a minor, which suits teaching, science writing or policy.",
       "careers": [
+        "agricultural-technicians",
         "biological-technicians",
         "biologists",
-        "forensic-science-technicians",
-        "agricultural-technicians",
         "food-science-technicians",
+        "forensic-science-technicians",
+        "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
       "courses": [],
@@ -1230,11 +1241,12 @@
       "duration_max_months": 48,
       "why": "The most common pre-med major. Heavy lab work in biology and chemistry, and the usual base for medical, dental or graduate school.",
       "careers": [
+        "agricultural-technicians",
         "biological-technicians",
         "biologists",
-        "forensic-science-technicians",
-        "agricultural-technicians",
         "food-science-technicians",
+        "forensic-science-technicians",
+        "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
       "courses": [],
@@ -1273,8 +1285,8 @@
       "duration_max_months": 48,
       "why": "Design medical devices, implants and diagnostic tools using engineering, biology and chemistry. Demanding, and also a route into med school.",
       "careers": [
-        "bioengineers-biomedical-engineers",
-        "architectural-engineering-managers"
+        "architectural-engineering-managers",
+        "bioengineers-biomedical-engineers"
       ],
       "courses": [],
       "stories": [],
@@ -1293,8 +1305,8 @@
       "duration_max_months": 48,
       "why": "Built for pre-health students headed to medical, dental, PA or pharmacy school. Covers the science prerequisites those programs expect.",
       "careers": [
-        "hospitalists",
         "biological-technicians",
+        "hospitalists",
         "medical-scientists-exc-epidemiologists"
       ],
       "courses": [],
@@ -1314,9 +1326,9 @@
       "duration_max_months": 48,
       "why": "Study how the brain and body drive behavior in humans and animals. Leads toward neuroscience grad programs, medicine or research labs.",
       "careers": [
-        "neuropsychologists",
+        "medical-scientists-exc-epidemiologists",
         "natural-sciences-managers",
-        "medical-scientists-exc-epidemiologists"
+        "neuropsychologists"
       ],
       "courses": [],
       "stories": [],
@@ -1336,9 +1348,9 @@
       "why": "Lab-intensive training in using living cells to make medicines and other products. Aimed at jobs in biotech, pharmaceuticals and research labs.",
       "careers": [
         "bioinformatics-technicians",
-        "quality-control-analysts",
         "biologists",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "quality-control-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -1357,11 +1369,11 @@
       "duration_max_months": 48,
       "why": "Train to teach students who are blind or have low vision, including braille and assistive tech. A specialized field where qualified teachers are scarce.",
       "careers": [
-        "special-education-teachers-secondary",
-        "special-education-teachers-middle-school",
-        "special-education-teachers-kindergarten",
         "special-education-teachers-elementary",
-        "special-education-teachers-preschool"
+        "special-education-teachers-kindergarten",
+        "special-education-teachers-middle-school",
+        "special-education-teachers-preschool",
+        "special-education-teachers-secondary"
       ],
       "courses": [],
       "stories": [],
@@ -1380,9 +1392,9 @@
       "duration_max_months": 48,
       "why": "The science of plants, from genetics to ecology. Florida's farms, parks and nurseries need people who understand plant life.",
       "careers": [
-        "soil-plant-scientists",
         "biologists",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "soil-plant-scientists"
       ],
       "courses": [],
       "stories": [],
@@ -1401,12 +1413,25 @@
       "duration_max_months": 48,
       "why": "A broad business degree that lets you specialize in something outside business, like a language or science. Good if you want business skills plus another field.",
       "careers": [
-        "logisticians",
-        "compensation-benefits-job-analysis",
-        "sales-managers",
+        "administrative-services-managers",
+        "chief-executives",
         "compensation-benefits-managers",
+        "compensation-benefits-job-analysis",
+        "constmgr",
+        "cost-estimators",
+        "entertainment-recreation-managers-exc",
+        "facilities-managers",
+        "general-operations-managers",
+        "human-resources-managers",
+        "hrmgr",
+        "industrial-production-managers",
+        "logisticians",
+        "management-analysts",
         "project-management-specialists",
-        "hrmgr"
+        "sales-managers",
+        "social-community-service-managers",
+        "training-development-managers",
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -1425,12 +1450,27 @@
       "duration_max_months": 48,
       "why": "Covers accounting, finance, management and marketing so you can work across a company. Leads to roles like HR, marketing or financial analysis.",
       "careers": [
-        "hrmgr",
-        "mktg",
-        "fin",
-        "logisticians",
+        "administrative-services-managers",
+        "chief-executives",
+        "compensation-benefits-managers",
         "compensation-benefits-job-analysis",
-        "sales-managers"
+        "constmgr",
+        "cost-estimators",
+        "entertainment-recreation-managers-exc",
+        "facilities-managers",
+        "fin",
+        "general-operations-managers",
+        "human-resources-managers",
+        "hrmgr",
+        "industrial-production-managers",
+        "logisticians",
+        "management-analysts",
+        "mktg",
+        "project-management-specialists",
+        "sales-managers",
+        "social-community-service-managers",
+        "training-development-managers",
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -1451,11 +1491,12 @@
       "why": "Learn to turn company data into decisions, inside a full business core. Analytics skills are in demand in almost every industry.",
       "careers": [
         "computer-information-systems-managers",
-        "market-research-analysts-marketing",
-        "management-analysts",
+        "computer-programmers",
+        "datasci",
         "database-architects",
-        "statisticians",
-        "computer-programmers"
+        "management-analysts",
+        "market-research-analysts-marketing",
+        "statisticians"
       ],
       "courses": [],
       "stories": [],
@@ -1476,11 +1517,12 @@
       "why": "Data analysis, statistics and information systems applied to business problems. A step toward data analyst and business intelligence jobs.",
       "careers": [
         "computer-information-systems-managers",
-        "market-research-analysts-marketing",
-        "management-analysts",
+        "computer-programmers",
+        "datasci",
         "database-architects",
-        "statisticians",
-        "computer-programmers"
+        "management-analysts",
+        "market-research-analysts-marketing",
+        "statisticians"
       ],
       "courses": [],
       "stories": [],
@@ -1501,8 +1543,8 @@
       "careers": [
         "fundraising-managers",
         "human-resources-managers",
-        "training-development-managers",
-        "management-analysts"
+        "management-analysts",
+        "training-development-managers"
       ],
       "courses": [],
       "stories": [],
@@ -1522,9 +1564,9 @@
       "why": "Economics training plus the core business courses. Strong prep for finance, consulting, policy work or an MBA.",
       "careers": [
         "economists",
-        "survey-researchers",
         "financial-risk-specialists",
-        "management-analysts"
+        "management-analysts",
+        "survey-researchers"
       ],
       "courses": [],
       "stories": [],
@@ -1544,9 +1586,9 @@
       "why": "Information technology skills inside a business degree. Prepares you to manage tech projects and systems at a company.",
       "careers": [
         "computer-information-systems-managers",
-        "information-technology-project-managers",
+        "computer-programmers",
         "database-architects",
-        "computer-programmers"
+        "information-technology-project-managers"
       ],
       "courses": [],
       "stories": [],
@@ -1566,9 +1608,9 @@
       "why": "Combines IT and management skills for roles that connect a company's tech team with the rest of the business.",
       "careers": [
         "computer-information-systems-managers",
-        "information-technology-project-managers",
+        "computer-programmers",
         "database-architects",
-        "computer-programmers"
+        "information-technology-project-managers"
       ],
       "courses": [],
       "stories": [],
@@ -1587,8 +1629,8 @@
       "duration_max_months": 48,
       "why": "Turns expertise in a trade or industry into a teaching career. You learn to train others in workforce programs, companies or technical schools.",
       "careers": [
-        "career-technical-education-teachers-3",
-        "career-technical-education-teachers-2"
+        "career-technical-education-teachers-2",
+        "career-technical-education-teachers-3"
       ],
       "courses": [],
       "stories": [],
@@ -1609,8 +1651,8 @@
       "careers": [
         "biological-technicians",
         "biologists",
-        "natural-sciences-managers",
-        "medical-scientists-exc-epidemiologists"
+        "medical-scientists-exc-epidemiologists",
+        "natural-sciences-managers"
       ],
       "courses": [],
       "stories": [],
@@ -1629,8 +1671,8 @@
       "duration_max_months": 48,
       "why": "Design the processes that make fuels, plastics, medicines and food at industrial scale. One of the most math- and chemistry-heavy engineering majors.",
       "careers": [
-        "chemical-engineers",
-        "architectural-engineering-managers"
+        "architectural-engineering-managers",
+        "chemical-engineers"
       ],
       "courses": [],
       "stories": [],
@@ -1651,10 +1693,10 @@
       "careers": [
         "chemical-technicians",
         "chemists",
-        "forensic-science-technicians",
         "food-science-technicians",
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "forensic-science-technicians",
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -1675,10 +1717,10 @@
       "careers": [
         "chemical-technicians",
         "chemists",
-        "forensic-science-technicians",
         "food-science-technicians",
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "forensic-science-technicians",
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -1699,10 +1741,10 @@
       "careers": [
         "chemical-technicians",
         "chemists",
-        "forensic-science-technicians",
         "food-science-technicians",
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "forensic-science-technicians",
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -1723,9 +1765,10 @@
       "careers": [
         "chemical-technicians",
         "chemists",
-        "quality-control-analysts",
-        "forensic-science-technicians",
         "food-science-technicians",
+        "forensic-science-technicians",
+        "natural-sciences-managers",
+        "quality-control-analysts",
         "secondary-school-teachers-exc-special"
       ],
       "courses": [],
@@ -1746,10 +1789,10 @@
       "why": "Study how kids and teens grow and learn, with hundreds of hours of fieldwork in the community. Leads to youth programs, nonprofits or teaching.",
       "careers": [
         "childcare-workers",
-        "teaching-assistants-preschool",
-        "teaching-assistants-special-education",
+        "farm-home-management-educators",
         "preschool-teachers-exc-special-education",
-        "farm-home-management-educators"
+        "teaching-assistants-preschool",
+        "teaching-assistants-special-education"
       ],
       "courses": [],
       "stories": [],
@@ -1789,8 +1832,8 @@
       "why": "Study the founding documents, political thought and civic institutions of the U.S. Aimed at law, public service and teaching civics.",
       "careers": [
         "political-scientists",
-        "social-science-research-assistants",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "social-science-research-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -1809,9 +1852,9 @@
       "duration_max_months": 48,
       "why": "Design roads, bridges, water systems and buildings. Civil engineers are in high demand, well paid, and the path leads toward a PE license.",
       "careers": [
+        "architectural-engineering-managers",
         "civeng",
         "constmgr",
-        "architectural-engineering-managers",
         "transportation-planners"
       ],
       "courses": [],
@@ -1917,8 +1960,8 @@
       "duration_max_months": 48,
       "why": "Learn how conflicts start and how to talk them down, with negotiation and mediation skills. Useful in HR, law, social services and management.",
       "careers": [
-        "broadcast-announcers-radio-disc-jockeys",
         "arbitrators-mediators-conciliators",
+        "broadcast-announcers-radio-disc-jockeys",
         "public-relations-managers",
         "public-relations-specialists",
         "writers-authors"
@@ -1941,11 +1984,11 @@
       "duration_max_months": 48,
       "why": "Study how mass media and digital platforms shape what people think. A liberal arts take on media with room for a second interest.",
       "careers": [
-        "public-relations-managers",
-        "news-analysts-reporters-journalists",
         "editors",
-        "writers-authors",
-        "uxdes"
+        "news-analysts-reporters-journalists",
+        "public-relations-managers",
+        "uxdes",
+        "writers-authors"
       ],
       "courses": [],
       "stories": [],
@@ -1965,11 +2008,11 @@
       "duration_max_months": 48,
       "why": "Media and communication studies with more focus on research and analysis of how digital media works and spreads.",
       "careers": [
-        "public-relations-managers",
-        "news-analysts-reporters-journalists",
         "editors",
-        "writers-authors",
-        "uxdes"
+        "news-analysts-reporters-journalists",
+        "public-relations-managers",
+        "uxdes",
+        "writers-authors"
       ],
       "courses": [],
       "stories": [],
@@ -2010,9 +2053,9 @@
       "duration_max_months": 48,
       "why": "The undergrad step toward speech-language pathology or audiology. You will need a master's or doctorate to practice clinically.",
       "careers": [
-        "speech-language-pathology-assistants",
+        "audiologists",
         "speech-language-pathologists",
-        "audiologists"
+        "speech-language-pathology-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -2031,9 +2074,9 @@
       "duration_max_months": 48,
       "why": "Science of speech, language and hearing, built to get you into grad school for speech-language pathology or audiology.",
       "careers": [
-        "speech-language-pathology-assistants",
+        "audiologists",
         "speech-language-pathologists",
-        "audiologists"
+        "speech-language-pathology-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -2069,9 +2112,9 @@
       "duration_max_months": 48,
       "why": "Use code and statistics to make sense of genetic and biological data. A rare mix of biology and programming that biotech and research labs want.",
       "careers": [
+        "bioinformatics-technicians",
         "biological-technicians",
         "biologists",
-        "bioinformatics-technicians",
         "datasci",
         "natural-sciences-managers"
       ],
@@ -2113,12 +2156,13 @@
       "duration_max_months": 48,
       "why": "Where hardware meets software. You design chips, circuits and the code that runs on them. Math- and physics-heavy, with strong job prospects.",
       "careers": [
+        "architectural-engineering-managers",
         "computer-hardware-engineers",
         "computer-network-architects",
-        "swe",
-        "architectural-engineering-managers",
+        "database-architects",
         "robotics-engineers",
-        "database-architects"
+        "swe",
+        "software-quality-assurance-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -2137,11 +2181,11 @@
       "duration_max_months": 48,
       "why": "Focuses on computer hardware, microprocessors and embedded systems. For people who want to build the devices, not just program them.",
       "careers": [
+        "architectural-engineering-managers",
         "computer-hardware-engineers",
         "computer-network-architects",
-        "swe",
-        "architectural-engineering-managers",
         "database-architects",
+        "swe",
         "software-quality-assurance-analysts"
       ],
       "courses": [],
@@ -2161,12 +2205,17 @@
       "duration_max_months": 48,
       "why": "Core programming and algorithms with more room for a second major or minor. A flexible path into software for those with other interests too.",
       "careers": [
-        "computer-network-support-specialists",
         "computer-information-research-scientists",
-        "computer-programmers",
         "computer-information-systems-managers",
-        "web-developers",
-        "cyber"
+        "computer-network-support-specialists",
+        "computer-programmers",
+        "cyber",
+        "datasci",
+        "database-architects",
+        "swe",
+        "software-quality-assurance-analysts",
+        "uxdes",
+        "web-developers"
       ],
       "courses": [],
       "stories": [],
@@ -2185,12 +2234,17 @@
       "duration_max_months": 48,
       "why": "Software engineers, data scientists and cybersecurity analysts are in very high demand and well paid. Expect a lot of math and programming.",
       "careers": [
-        "swe",
-        "datasci",
-        "cyber",
-        "computer-network-support-specialists",
         "computer-information-research-scientists",
-        "computer-programmers"
+        "computer-information-systems-managers",
+        "computer-network-support-specialists",
+        "computer-programmers",
+        "cyber",
+        "datasci",
+        "database-architects",
+        "swe",
+        "software-quality-assurance-analysts",
+        "uxdes",
+        "web-developers"
       ],
       "courses": [],
       "stories": [],
@@ -2210,12 +2264,36 @@
       "duration_max_months": 48,
       "why": "A computer science core plus business courses, built for tech roles that also need business sense, like product management or tech startups.",
       "careers": [
-        "computer-network-support-specialists",
+        "administrative-services-managers",
+        "chief-executives",
+        "compensation-benefits-managers",
+        "compensation-benefits-job-analysis",
         "computer-information-research-scientists",
-        "computer-programmers",
         "computer-information-systems-managers",
-        "web-developers",
-        "logisticians"
+        "computer-network-support-specialists",
+        "computer-programmers",
+        "constmgr",
+        "cost-estimators",
+        "cyber",
+        "datasci",
+        "database-architects",
+        "entertainment-recreation-managers-exc",
+        "facilities-managers",
+        "general-operations-managers",
+        "human-resources-managers",
+        "hrmgr",
+        "industrial-production-managers",
+        "logisticians",
+        "management-analysts",
+        "project-management-specialists",
+        "sales-managers",
+        "social-community-service-managers",
+        "swe",
+        "software-quality-assurance-analysts",
+        "training-development-managers",
+        "transportation-storage-distribution",
+        "uxdes",
+        "web-developers"
       ],
       "courses": [],
       "stories": [],
@@ -2235,12 +2313,18 @@
       "duration_max_months": 48,
       "why": "Combines software, secure computing and criminal justice. Built for digital forensics, cybercrime investigation and security work.",
       "careers": [
-        "computer-network-support-specialists",
         "computer-information-research-scientists",
-        "computer-programmers",
         "computer-information-systems-managers",
-        "web-developers",
-        "cyber"
+        "computer-network-support-specialists",
+        "computer-programmers",
+        "cyber",
+        "datasci",
+        "database-architects",
+        "sociologists",
+        "swe",
+        "software-quality-assurance-analysts",
+        "uxdes",
+        "web-developers"
       ],
       "courses": [],
       "stories": [],
@@ -2259,11 +2343,11 @@
       "duration_max_months": 48,
       "why": "Covers both software and hardware, from algorithms to digital circuits. A broad technical degree for careers across computing.",
       "careers": [
+        "architectural-engineering-managers",
         "computer-hardware-engineers",
         "computer-network-architects",
-        "swe",
-        "architectural-engineering-managers",
         "database-architects",
+        "swe",
         "software-quality-assurance-analysts"
       ],
       "courses": [],
@@ -2284,11 +2368,18 @@
       "duration_max_months": 48,
       "why": "Pairs computing with social science, so you learn to code and to understand how people and societies use technology.",
       "careers": [
-        "computer-network-support-specialists",
         "computer-information-research-scientists",
-        "computer-programmers",
         "computer-information-systems-managers",
+        "computer-network-support-specialists",
+        "computer-programmers",
+        "cyber",
+        "datasci",
+        "database-architects",
+        "secondary-school-teachers-exc-special",
         "social-science-research-assistants",
+        "swe",
+        "software-quality-assurance-analysts",
+        "uxdes",
         "web-developers"
       ],
       "courses": [],
@@ -2328,8 +2419,8 @@
       "duration_max_months": 48,
       "why": "Engineering math and science applied to how big projects get built. You learn structural design along with scheduling, cost control and running a job site.",
       "careers": [
-        "civeng",
         "architectural-engineering-managers",
+        "civeng",
         "cost-estimators"
       ],
       "courses": [],
@@ -2370,8 +2461,8 @@
       "duration_max_months": 48,
       "why": "Run the job from bid to final walkthrough. Construction managers are well paid and in very high demand, and many students work on sites before they graduate.",
       "careers": [
-        "constmgr",
-        "civeng"
+        "civeng",
+        "constmgr"
       ],
       "courses": [],
       "stories": [],
@@ -2412,9 +2503,9 @@
       "why": "Studies crime as a problem to prevent, using data, place and patterns rather than just policing after the fact. Good fit if you like analysis more than patrol.",
       "careers": [
         "crimanalyst",
-        "fraud-examiners-investigators-analysts",
         "first-line-supervisors-of-correctional",
-        "first-line-supervisors-of-police"
+        "first-line-supervisors-of-police",
+        "fraud-examiners-investigators-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -2433,9 +2524,9 @@
       "duration_max_months": 48,
       "why": "Covers police, courts and corrections with room for a minor or a second major. A common pick before law school or a federal agency career.",
       "careers": [
-        "retail-loss-prevention-specialists",
         "first-line-supervisors-of-correctional",
-        "first-line-supervisors-of-police"
+        "first-line-supervisors-of-police",
+        "retail-loss-prevention-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -2454,11 +2545,11 @@
       "duration_max_months": 48,
       "why": "Straight path into policing, corrections or crime analysis. Departments hire constantly, and the degree can count toward promotion once you're in.",
       "careers": [
-        "policeofc",
         "crimanalyst",
-        "retail-loss-prevention-specialists",
         "first-line-supervisors-of-correctional",
-        "first-line-supervisors-of-police"
+        "first-line-supervisors-of-police",
+        "policeofc",
+        "retail-loss-prevention-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -2515,9 +2606,9 @@
       "duration_max_months": 48,
       "why": "Take apart how film, TV, news and social media shape what people believe. Heavy on writing and discussion, with some media production mixed in.",
       "careers": [
-        "public-relations-managers",
-        "news-analysts-reporters-journalists",
         "editors",
+        "news-analysts-reporters-journalists",
+        "public-relations-managers",
         "writers-authors"
       ],
       "courses": [],
@@ -2539,12 +2630,16 @@
       "duration_max_months": 48,
       "why": "Criminology meets computer science. You study digital crime, cyber forensics and network security from the law and human side, with fewer programming courses than the BS.",
       "careers": [
-        "computer-network-architects",
-        "cyber",
-        "computer-network-support-specialists",
         "computer-information-systems-managers",
+        "computer-network-architects",
+        "computer-network-support-specialists",
+        "crimanalyst",
+        "cyber",
         "database-administrators",
-        "netadmin"
+        "database-architects",
+        "netadmin",
+        "private-detectives-investigators",
+        "sociologists"
       ],
       "courses": [],
       "stories": [],
@@ -2565,12 +2660,16 @@
       "duration_max_months": 48,
       "why": "Built jointly by criminology and computer science, with more technical coursework. Aims at digital forensics and cybercrime investigation roles.",
       "careers": [
-        "computer-network-architects",
-        "cyber",
-        "computer-network-support-specialists",
         "computer-information-systems-managers",
+        "computer-network-architects",
+        "computer-network-support-specialists",
+        "crimanalyst",
+        "cyber",
         "database-administrators",
-        "netadmin"
+        "database-architects",
+        "netadmin",
+        "private-detectives-investigators",
+        "sociologists"
       ],
       "courses": [],
       "stories": [],
@@ -2589,12 +2688,13 @@
       "duration_max_months": 48,
       "why": "Learn to find and stop attacks on networks and systems. Cybersecurity analysts are in demand across banks, hospitals, government and defense contractors.",
       "careers": [
-        "cyber",
-        "netadmin",
+        "computer-information-systems-managers",
         "computer-network-architects",
         "computer-network-support-specialists",
-        "computer-information-systems-managers",
-        "database-administrators"
+        "cyber",
+        "database-administrators",
+        "database-architects",
+        "netadmin"
       ],
       "courses": [],
       "stories": [],
@@ -2613,11 +2713,12 @@
       "duration_max_months": 48,
       "why": "Engineering-level security work, designing hardware and software systems that resist attack. Math-heavy and closer to computer engineering than IT.",
       "careers": [
-        "computer-network-architects",
-        "cyber",
-        "computer-network-support-specialists",
         "computer-information-systems-managers",
+        "computer-network-architects",
+        "computer-network-support-specialists",
+        "cyber",
         "database-administrators",
+        "database-architects",
         "netadmin"
       ],
       "courses": [],
@@ -2637,8 +2738,8 @@
       "duration_max_months": 48,
       "why": "Train in technique and choreography while keeping room to pair dance with another major. A fit if you want dance in your life without a conservatory schedule.",
       "careers": [
-        "dancers",
-        "choreographers"
+        "choreographers",
+        "dancers"
       ],
       "courses": [],
       "stories": [],
@@ -2657,8 +2758,8 @@
       "duration_max_months": 48,
       "why": "Conservatory-style training with daily technique classes, rehearsals and performances. Built for students aiming at a professional dance career. Auditions required.",
       "careers": [
-        "dancers",
-        "choreographers"
+        "choreographers",
+        "dancers"
       ],
       "courses": [],
       "stories": [],
@@ -2677,9 +2778,9 @@
       "duration_max_months": 48,
       "why": "Data skills pointed at public problems like health, housing and education. Suits students who want to work for nonprofits or government using numbers.",
       "careers": [
+        "computer-programmers",
         "datasci",
         "management-analysts",
-        "computer-programmers",
         "statisticians"
       ],
       "courses": [],
@@ -2699,11 +2800,12 @@
       "duration_max_months": 48,
       "why": "Data science with room to pair it with another field like economics, biology or politics. Lighter on advanced math than the BS.",
       "careers": [
+        "computer-information-research-scientists",
+        "computer-information-systems-managers",
         "datasci",
         "database-architects",
-        "computer-information-research-scientists",
+        "natural-sciences-managers",
         "swe",
-        "computer-information-systems-managers",
         "statisticians"
       ],
       "courses": [],
@@ -2723,11 +2825,12 @@
       "duration_max_months": 48,
       "why": "Statistics, programming and machine learning to pull answers out of large data sets. Math-heavy, and the skills transfer to almost any industry.",
       "careers": [
+        "computer-information-research-scientists",
+        "computer-information-systems-managers",
         "datasci",
         "database-architects",
-        "computer-information-research-scientists",
+        "natural-sciences-managers",
         "swe",
-        "computer-information-systems-managers",
         "statisticians"
       ],
       "courses": [],
@@ -2747,12 +2850,12 @@
       "duration_max_months": 48,
       "why": "Prepares you to teach deaf and hard-of-hearing students, including sign language and specialized literacy methods. Schools struggle to fill these positions.",
       "careers": [
-        "special-education-teachers-secondary",
-        "special-education-teachers-middle-school",
-        "special-education-teachers-kindergarten",
+        "interpreters-translators",
         "special-education-teachers-elementary",
+        "special-education-teachers-kindergarten",
+        "special-education-teachers-middle-school",
         "special-education-teachers-preschool",
-        "interpreters-translators"
+        "special-education-teachers-secondary"
       ],
       "courses": [],
       "stories": [],
@@ -2771,9 +2874,9 @@
       "duration_max_months": 48,
       "why": "Design approached as problem solving, built around research, data and working with the people you design for. Aims at UX, service and product design roles.",
       "careers": [
-        "set-exhibit-designers",
         "commercial-industrial-designers",
         "graphdes",
+        "set-exhibit-designers",
         "uxdes"
       ],
       "courses": [],
@@ -2813,10 +2916,10 @@
       "duration_max_months": 48,
       "why": "Intensive studio training in animation and digital art. You build a portfolio from your first year, which is what studios hire from.",
       "careers": [
+        "animator",
         "art-directors",
-        "photographers",
         "graphdes",
-        "animator"
+        "photographers"
       ],
       "courses": [],
       "stories": [],
@@ -2835,10 +2938,10 @@
       "duration_max_months": 48,
       "why": "Mixes digital art, storytelling and design with liberal arts breadth. Good if you want to make games, interactive media or visual content without heavy coding.",
       "careers": [
+        "animator",
         "art-directors",
-        "photographers",
         "graphdes",
-        "animator"
+        "photographers"
       ],
       "courses": [],
       "stories": [],
@@ -2857,10 +2960,10 @@
       "duration_max_months": 48,
       "why": "Pairs digital media with real programming. You learn to build games, apps and interactive projects, not just design them.",
       "careers": [
+        "animator",
         "art-directors",
-        "photographers",
         "graphdes",
-        "animator"
+        "photographers"
       ],
       "courses": [],
       "stories": [],
@@ -2919,9 +3022,9 @@
       "duration_max_months": 48,
       "why": "Pick a lane in web, video, graphics or animation and build a portfolio around it. A practical design degree for visual thinkers.",
       "careers": [
-        "graphdes",
         "animator",
         "art-directors",
+        "graphdes",
         "photographers"
       ],
       "courses": [],
@@ -3001,11 +3104,11 @@
       "duration_max_months": 48,
       "why": "Teach and care for children from birth to around age 8. Covers child development, early literacy and play-based learning.",
       "careers": [
-        "teaching-assistants-preschool",
-        "teaching-assistants-special-education",
+        "teacher",
         "kindergarten-teachers-exc-special",
         "preschool-teachers-exc-special-education",
-        "teacher"
+        "teaching-assistants-preschool",
+        "teaching-assistants-special-education"
       ],
       "courses": [],
       "stories": [],
@@ -3024,11 +3127,11 @@
       "duration_max_months": 48,
       "why": "Most tracks lead to Florida teacher certification for pre-K through third grade. You spend real time in classrooms before you graduate.",
       "careers": [
-        "teaching-assistants-preschool",
-        "teaching-assistants-special-education",
+        "teacher",
         "kindergarten-teachers-exc-special",
         "preschool-teachers-exc-special-education",
-        "teacher"
+        "teaching-assistants-preschool",
+        "teaching-assistants-special-education"
       ],
       "courses": [],
       "stories": [],
@@ -3049,11 +3152,11 @@
       "why": "Learn how markets, prices and policy work, with room to explore other subjects. One of the most common pre-law and public policy majors.",
       "careers": [
         "economists",
-        "survey-researchers",
-        "social-science-research-assistants",
         "financial-risk-specialists",
         "management-analysts",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "social-science-research-assistants",
+        "survey-researchers"
       ],
       "courses": [],
       "stories": [],
@@ -3074,11 +3177,11 @@
       "why": "Economics taught inside the business school, alongside accounting, finance and marketing. Aims at corporate and banking jobs rather than research.",
       "careers": [
         "economists",
-        "survey-researchers",
-        "social-science-research-assistants",
         "financial-risk-specialists",
         "management-analysts",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "social-science-research-assistants",
+        "survey-researchers"
       ],
       "courses": [],
       "stories": [],
@@ -3099,11 +3202,11 @@
       "why": "The more mathematical economics path, with calculus, statistics and econometrics. Best prep for economics grad school or analyst jobs.",
       "careers": [
         "economists",
-        "survey-researchers",
-        "social-science-research-assistants",
         "financial-risk-specialists",
         "management-analysts",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "social-science-research-assistants",
+        "survey-researchers"
       ],
       "courses": [],
       "stories": [],
@@ -3123,12 +3226,12 @@
       "duration_max_months": 48,
       "why": "Learn how ecosystems work and how laws and policy protect them. Leans toward policy, advocacy and environmental law.",
       "careers": [
+        "compliance-officers",
+        "conservation-scientists",
         "environmental-science-protection",
         "envsci",
         "forest-conservation-technicians",
-        "compliance-officers",
-        "foresters",
-        "conservation-scientists"
+        "foresters"
       ],
       "courses": [],
       "stories": [],
@@ -3148,12 +3251,12 @@
       "duration_max_months": 48,
       "why": "Ecosystem science with more lab and field coursework, linked to how policy gets made. Suits future environmental scientists and consultants.",
       "careers": [
+        "compliance-officers",
+        "conservation-scientists",
         "environmental-science-protection",
         "envsci",
         "forest-conservation-technicians",
-        "compliance-officers",
-        "foresters",
-        "conservation-scientists"
+        "foresters"
       ],
       "courses": [],
       "stories": [],
@@ -3212,12 +3315,13 @@
       "duration_max_months": 48,
       "why": "Design circuits, power systems, chips and communications. One of the most widely offered engineering degrees in Florida, and graduates are well paid.",
       "careers": [
-        "eleceng",
-        "swe",
         "aeroeng",
-        "electronics-engineers-exc-computer",
+        "architectural-engineering-managers",
         "computer-hardware-engineers",
-        "robotics-engineers"
+        "eleceng",
+        "electronics-engineers-exc-computer",
+        "robotics-engineers",
+        "swe"
       ],
       "courses": [],
       "stories": [],
@@ -3236,12 +3340,12 @@
       "duration_max_months": 48,
       "why": "Hands-on electronics, testing and troubleshooting in labs. More applied than electrical engineering, aimed at technician and field engineer roles.",
       "careers": [
-        "electrical-electronics-repairers-2",
         "aerospace-engineering-operations",
-        "electrical-electronics-drafters",
+        "calibration-technologists-technicians",
         "electrical-electronic-engineering",
-        "electro-mechanical-mechatronics",
-        "calibration-technologists-technicians"
+        "electrical-electronics-drafters",
+        "electrical-electronics-repairers-2",
+        "electro-mechanical-mechatronics"
       ],
       "courses": [],
       "stories": [],
@@ -3361,9 +3465,9 @@
       "why": "Studio degree in animation, visualization or graphic design. Portfolio review is required, and you leave with a body of work for studios and agencies.",
       "careers": [
         "animator",
+        "art-directors",
         "graphdes",
-        "uxdes",
-        "art-directors"
+        "uxdes"
       ],
       "courses": [],
       "stories": [],
@@ -3382,9 +3486,9 @@
       "duration_max_months": 48,
       "why": "Physics depth with engineering problem solving. Good for students who love the theory and want options in research, tech or grad school.",
       "careers": [
-        "physicists",
         "architectural-engineering-managers",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "physicists"
       ],
       "courses": [],
       "stories": [],
@@ -3441,11 +3545,11 @@
       "duration_max_months": 48,
       "why": "Practical engineering work in labs and shops instead of heavy theory. Aims at manufacturing, field service and technical management jobs.",
       "careers": [
-        "civil-engineering-technologists",
         "aerospace-engineering-operations",
+        "civil-engineering-technologists",
         "electrical-electronic-engineering",
-        "non-destructive-testing-specialists",
-        "electro-mechanical-mechatronics"
+        "electro-mechanical-mechatronics",
+        "non-destructive-testing-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -3543,8 +3647,8 @@
       "duration_max_months": 48,
       "why": "Study insects and their role in farming, disease and ecosystems. Leads to pest management, public health, agriculture and research jobs.",
       "careers": [
-        "marbio",
         "biologists",
+        "marbio",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -3604,9 +3708,9 @@
       "duration_max_months": 48,
       "why": "Mixes social and natural science to look at how people and the environment shape each other. More room for policy and culture than the BS.",
       "careers": [
+        "compliance-officers",
         "envsci",
-        "sustainability-specialists",
-        "compliance-officers"
+        "sustainability-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -3625,9 +3729,9 @@
       "duration_max_months": 48,
       "why": "Studies people and the environment with more natural science and data analysis. Suits sustainability, planning and conservation careers.",
       "careers": [
+        "compliance-officers",
         "envsci",
-        "sustainability-specialists",
-        "compliance-officers"
+        "sustainability-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -3646,9 +3750,9 @@
       "duration_max_months": 48,
       "why": "Design systems that clean water, treat waste and control pollution. An accredited engineering path that can lead to a PE license.",
       "careers": [
-        "health-safety-engineers-exc-mining",
+        "architectural-engineering-managers",
         "environmental-engineers",
-        "architectural-engineering-managers"
+        "health-safety-engineers-exc-mining"
       ],
       "courses": [],
       "stories": [],
@@ -3667,12 +3771,14 @@
       "duration_max_months": 48,
       "why": "Apply geology to water, coasts and pollution. Florida's aquifers and shorelines give you real field sites to work on.",
       "careers": [
+        "compliance-officers",
         "environmental-science-protection",
         "envsci",
+        "geographers",
         "geoscientists-exc-hydrologists",
         "hydrologists",
-        "geographers",
-        "compliance-officers"
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -3691,10 +3797,10 @@
       "duration_max_months": 48,
       "why": "Environmental science with more social science and policy. Good if you want to work on conservation or regulation without a lab-heavy load.",
       "careers": [
+        "compliance-officers",
         "environmental-science-protection",
         "envsci",
-        "forest-conservation-technicians",
-        "compliance-officers"
+        "forest-conservation-technicians"
       ],
       "courses": [],
       "stories": [],
@@ -3713,11 +3819,11 @@
       "duration_max_months": 48,
       "why": "Field and lab work on water, soil, wildlife and pollution. Leads to environmental scientist and marine biology work, or grad school.",
       "careers": [
-        "envsci",
-        "marbio",
+        "compliance-officers",
         "environmental-science-protection",
+        "envsci",
         "forest-conservation-technicians",
-        "compliance-officers"
+        "marbio"
       ],
       "courses": [],
       "stories": [],
@@ -3737,12 +3843,12 @@
       "duration_max_months": 48,
       "why": "Science of environmental problems plus the policy side of fixing them. Prepares you for agencies, consulting firms and advocacy groups.",
       "careers": [
+        "compliance-officers",
+        "conservation-scientists",
         "environmental-science-protection",
         "envsci",
         "forest-conservation-technicians",
-        "compliance-officers",
-        "foresters",
-        "conservation-scientists"
+        "foresters"
       ],
       "courses": [],
       "stories": [],
@@ -3761,9 +3867,9 @@
       "duration_max_months": 48,
       "why": "Look at environmental problems through science, politics, ethics and economics. A broad degree for future advocates, planners and policy staff.",
       "careers": [
+        "compliance-officers",
         "envsci",
-        "sustainability-specialists",
-        "compliance-officers"
+        "sustainability-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -3782,9 +3888,9 @@
       "duration_max_months": 48,
       "why": "Environmental studies with more science coursework. Leads to work in conservation, ecosystem restoration and natural resource management.",
       "careers": [
+        "compliance-officers",
         "envsci",
-        "sustainability-specialists",
-        "compliance-officers"
+        "sustainability-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -3822,12 +3928,12 @@
       "duration_max_months": 48,
       "why": "Prepares you to teach students with disabilities. Special education teachers are hard to find, so qualified grads tend to get hired.",
       "careers": [
-        "teaching-assistants-special-education",
-        "special-education-teachers-secondary",
-        "special-education-teachers-middle-school",
-        "special-education-teachers-kindergarten",
         "special-education-teachers-elementary",
-        "special-education-teachers-preschool"
+        "special-education-teachers-kindergarten",
+        "special-education-teachers-middle-school",
+        "special-education-teachers-preschool",
+        "special-education-teachers-secondary",
+        "teaching-assistants-special-education"
       ],
       "courses": [],
       "stories": [],
@@ -3847,11 +3953,12 @@
       "why": "Special education teacher prep, often bundled with reading and ESOL endorsements. Those extras make you more hireable in Florida schools.",
       "careers": [
         "adapted-physical-education-specialists",
-        "teaching-assistants-special-education",
-        "special-education-teachers-secondary",
-        "special-education-teachers-middle-school",
+        "special-education-teachers-elementary",
         "special-education-teachers-kindergarten",
-        "special-education-teachers-elementary"
+        "special-education-teachers-middle-school",
+        "special-education-teachers-preschool",
+        "special-education-teachers-secondary",
+        "teaching-assistants-special-education"
       ],
       "courses": [],
       "stories": [],
@@ -3910,10 +4017,10 @@
       "duration_max_months": 48,
       "why": "The business side of fashion, from product development and buying to retail management. Aims at training programs with apparel brands and retailers.",
       "careers": [
-        "sales-representatives-wholesale-2",
-        "wholesale-retail-buyers-exc-farm",
+        "market-research-analysts-marketing",
         "mktg",
-        "market-research-analysts-marketing"
+        "sales-representatives-wholesale-2",
+        "wholesale-retail-buyers-exc-farm"
       ],
       "courses": [],
       "stories": [],
@@ -3998,12 +4105,17 @@
       "duration_max_months": 48,
       "why": "Learn financial statements, investing and corporate finance with more liberal arts breadth than a business degree.",
       "careers": [
-        "personal-financial-advisors",
+        "appraisers-of-personal-business-property",
+        "budget-analysts",
+        "chief-executives",
+        "compensation-benefits-job-analysis",
+        "credit-analysts",
         "fin",
         "financial-managers",
         "financial-risk-specialists",
+        "general-operations-managers",
         "loan-officers",
-        "compensation-benefits-job-analysis"
+        "personal-financial-advisors"
       ],
       "courses": [],
       "stories": [],
@@ -4022,12 +4134,17 @@
       "duration_max_months": 48,
       "why": "Finance inside the business core, covering how companies raise and invest money. Leads to banking, corporate finance and investment roles.",
       "careers": [
-        "personal-financial-advisors",
+        "appraisers-of-personal-business-property",
+        "budget-analysts",
+        "chief-executives",
+        "compensation-benefits-job-analysis",
+        "credit-analysts",
         "fin",
         "financial-managers",
         "financial-risk-specialists",
+        "general-operations-managers",
         "loan-officers",
-        "compensation-benefits-job-analysis"
+        "personal-financial-advisors"
       ],
       "courses": [],
       "stories": [],
@@ -4046,12 +4163,18 @@
       "duration_max_months": 48,
       "why": "Analyze investments, company finances and markets. Financial analyst jobs pay well, and it is one of the most widely offered business majors in Florida.",
       "careers": [
-        "fin",
         "acct",
-        "personal-financial-advisors",
+        "appraisers-of-personal-business-property",
+        "budget-analysts",
+        "chief-executives",
+        "compensation-benefits-job-analysis",
+        "credit-analysts",
+        "fin",
         "financial-managers",
         "financial-risk-specialists",
-        "loan-officers"
+        "general-operations-managers",
+        "loan-officers",
+        "personal-financial-advisors"
       ],
       "courses": [],
       "stories": [],
@@ -4070,9 +4193,9 @@
       "duration_max_months": 48,
       "why": "Personal financial planning inside a business degree. Covers retirement, taxes, insurance and investments for individual clients.",
       "careers": [
-        "securities-commodities-financial",
+        "credit-counselors",
         "personal-financial-advisors",
-        "credit-counselors"
+        "securities-commodities-financial"
       ],
       "courses": [],
       "stories": [],
@@ -4091,9 +4214,9 @@
       "duration_max_months": 48,
       "why": "Help families plan for retirement, college and taxes. Programs are often CFP Board registered, which sets you up for the Certified Financial Planner exam.",
       "careers": [
-        "securities-commodities-financial",
+        "credit-counselors",
         "personal-financial-advisors",
-        "credit-counselors"
+        "securities-commodities-financial"
       ],
       "courses": [],
       "stories": [],
@@ -4112,12 +4235,17 @@
       "duration_max_months": 48,
       "why": "Where finance meets software, covering digital payments, blockchain and data analytics. Prepares you for banks and financial tech companies.",
       "careers": [
-        "personal-financial-advisors",
+        "appraisers-of-personal-business-property",
+        "budget-analysts",
+        "chief-executives",
+        "compensation-benefits-job-analysis",
+        "credit-analysts",
         "fin",
         "financial-managers",
         "financial-risk-specialists",
+        "general-operations-managers",
         "loan-officers",
-        "compensation-benefits-job-analysis"
+        "personal-financial-advisors"
       ],
       "courses": [],
       "stories": [],
@@ -4177,8 +4305,8 @@
       "duration_max_months": 48,
       "why": "Chemistry and microbiology applied to making food safe and developing new products. Food companies hire for quality control and product development.",
       "careers": [
-        "food-scientists-technologists",
         "food-science-technicians",
+        "food-scientists-technologists",
         "quality-control-analysts"
       ],
       "courses": [],
@@ -4199,8 +4327,8 @@
       "duration_max_months": 48,
       "why": "Lab science for crime investigation, heavy on chemistry and biology. Crime labs favor graduates of accredited programs, so check that when you compare schools.",
       "careers": [
-        "forensic-science-technicians",
         "chemists",
+        "forensic-science-technicians",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -4220,11 +4348,11 @@
       "duration_max_months": 48,
       "why": "Manage forests and natural resources with lots of fieldwork. An accredited forestry degree leads to jobs with land managers, timber companies and agencies.",
       "careers": [
-        "forest-conservation-workers",
-        "forest-conservation-technicians",
-        "foresters",
+        "conservation-scientists",
         "first-line-supervisors-of-farming",
-        "conservation-scientists"
+        "forest-conservation-technicians",
+        "forest-conservation-workers",
+        "foresters"
       ],
       "courses": [],
       "stories": [],
@@ -4263,12 +4391,20 @@
       "duration_max_months": 48,
       "why": "Design your own business program from courses across accounting, marketing, finance and management. For students who don't want to pick one area yet.",
       "careers": [
-        "appraisers-of-personal-business-property",
-        "sales-managers",
-        "project-management-specialists",
         "administrative-services-managers",
+        "appraisers-of-personal-business-property",
+        "chief-executives",
+        "constmgr",
         "cost-estimators",
-        "constmgr"
+        "entertainment-recreation-managers-exc",
+        "facilities-managers",
+        "general-operations-managers",
+        "industrial-production-managers",
+        "management-analysts",
+        "project-management-specialists",
+        "sales-managers",
+        "social-community-service-managers",
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -4287,12 +4423,20 @@
       "duration_max_months": 48,
       "why": "A broad business degree covering every core area, often taught through team projects. Fits students who want management roles without specializing early.",
       "careers": [
-        "appraisers-of-personal-business-property",
-        "sales-managers",
-        "project-management-specialists",
         "administrative-services-managers",
+        "appraisers-of-personal-business-property",
+        "chief-executives",
+        "constmgr",
         "cost-estimators",
-        "constmgr"
+        "entertainment-recreation-managers-exc",
+        "facilities-managers",
+        "general-operations-managers",
+        "industrial-production-managers",
+        "management-analysts",
+        "project-management-specialists",
+        "sales-managers",
+        "social-community-service-managers",
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -4410,8 +4554,8 @@
       "why": "Learn how the Earth works with more room for electives than the BS. Fits science teaching, environmental policy or a second major.",
       "careers": [
         "geological-technicians-exc-hydrologic",
-        "hydrologists",
         "geoscientists-exc-hydrologists",
+        "hydrologists",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -4432,8 +4576,8 @@
       "why": "Rocks, water and earth processes with heavy lab and field work. The standard route to professional geology jobs and grad school.",
       "careers": [
         "geological-technicians-exc-hydrologic",
-        "hydrologists",
         "geoscientists-exc-hydrologists",
+        "hydrologists",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -4453,10 +4597,10 @@
       "duration_max_months": 48,
       "why": "Surveying, mapping and GPS-based spatial analysis. Surveyors need a license, and this degree is built to get you there.",
       "careers": [
-        "surveyors",
         "architectural-engineering-managers",
+        "cartographers-photogrammetrists",
         "remote-sensing-scientists-technologists",
-        "cartographers-photogrammetrists"
+        "surveyors"
       ],
       "courses": [],
       "stories": [],
@@ -4499,9 +4643,9 @@
       "careers": [
         "geological-technicians-exc-hydrologic",
         "geoscientists-exc-hydrologists",
-        "remote-sensing-scientists-technologists",
         "hydrologists",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "remote-sensing-scientists-technologists"
       ],
       "courses": [],
       "stories": [],
@@ -4620,10 +4764,10 @@
       "duration_max_months": 48,
       "why": "Studio-heavy design training built around a professional portfolio, which is what design and UX employers hire from. Expect long critique sessions.",
       "careers": [
-        "graphdes",
-        "uxdes",
         "animator",
-        "art-directors"
+        "art-directors",
+        "graphdes",
+        "uxdes"
       ],
       "courses": [],
       "stories": [],
@@ -4642,10 +4786,10 @@
       "duration_max_months": 48,
       "why": "Typography, layout and media production with more room for general and technical classes than a studio-intensive BFA.",
       "careers": [
-        "graphdes",
         "animator",
-        "uxdes",
-        "art-directors"
+        "art-directors",
+        "graphdes",
+        "uxdes"
       ],
       "courses": [],
       "stories": [],
@@ -4720,8 +4864,8 @@
       "duration_max_months": 48,
       "why": "Learn how hospitals, clinics and senior care facilities are run, from budgets to regulations. A route into health care without clinical work.",
       "careers": [
-        "medical-health-services-managers",
         "compliance-managers",
+        "medical-health-services-managers",
         "patient-representatives"
       ],
       "courses": [],
@@ -4761,8 +4905,8 @@
       "why": "Learn to design programs that change health habits in schools, hospitals and community groups. Leads toward the Certified Health Education Specialist exam.",
       "careers": [
         "community-health-workers",
-        "health-education-specialists",
-        "fitness-wellness-coordinators"
+        "fitness-wellness-coordinators",
+        "health-education-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -4781,8 +4925,8 @@
       "duration_max_months": 48,
       "why": "Where health care meets data. Learn the systems that store and analyze patient information, a growing field as hospitals run more on software.",
       "careers": [
-        "health-information-technologists",
-        "computer-information-research-scientists"
+        "computer-information-research-scientists",
+        "health-information-technologists"
       ],
       "courses": [],
       "stories": [],
@@ -4801,9 +4945,9 @@
       "duration_max_months": 48,
       "why": "Manage medical records and patient data so they stay accurate and secure. Accredited programs prepare you for the RHIA certification exam.",
       "careers": [
-        "medical-records-specialists",
         "health-information-technologists",
-        "medical-health-services-managers"
+        "medical-health-services-managers",
+        "medical-records-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -4917,8 +5061,8 @@
       "why": "Heavy reading and research writing that trains you to build an argument from evidence. A classic route to law school, teaching and public history.",
       "careers": [
         "historians",
-        "tour-guides-escorts",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "tour-guides-escorts"
       ],
       "courses": [],
       "stories": [],
@@ -4938,8 +5082,8 @@
       "why": "The research and writing training of a history major, often with more social science or quantitative coursework required alongside it.",
       "careers": [
         "historians",
-        "tour-guides-escorts",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "tour-guides-escorts"
       ],
       "courses": [],
       "stories": [],
@@ -4958,9 +5102,9 @@
       "duration_max_months": 48,
       "why": "Hospitality and tourism taught with a full business school core, a good fit if you see yourself running the finance side of hotels or resorts.",
       "careers": [
-        "hotelmgr",
         "entertainment-recreation-managers-exc",
-        "food-service-managers"
+        "food-service-managers",
+        "hotelmgr"
       ],
       "courses": [],
       "stories": [],
@@ -4979,11 +5123,11 @@
       "duration_max_months": 48,
       "why": "Florida's tourism economy makes this a practical degree. Expect internships at hotels, resorts and event venues before you graduate.",
       "careers": [
-        "hotelmgr",
-        "eventmgr",
-        "mktg",
         "entertainment-recreation-managers-exc",
-        "food-service-managers"
+        "eventmgr",
+        "food-service-managers",
+        "hotelmgr",
+        "mktg"
       ],
       "courses": [],
       "stories": [],
@@ -5019,12 +5163,15 @@
       "duration_max_months": 48,
       "why": "Learn hiring, pay, labor law and employee relations within a business degree. Leads toward HR roles and SHRM certification.",
       "careers": [
-        "human-resources-assistants-exc-payroll",
-        "hrmgr",
-        "human-resources-managers",
+        "compensation-benefits-managers",
         "compensation-benefits-job-analysis",
+        "compliance-officers",
+        "human-resources-assistants-exc-payroll",
+        "human-resources-managers",
+        "hrmgr",
         "labor-relations-specialists",
-        "compensation-benefits-managers"
+        "training-development-managers",
+        "training-development-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -5043,12 +5190,15 @@
       "duration_max_months": 48,
       "why": "Staffing, training and workplace law for anyone who wants to be the person a company calls about its people.",
       "careers": [
-        "human-resources-assistants-exc-payroll",
-        "hrmgr",
-        "human-resources-managers",
+        "compensation-benefits-managers",
         "compensation-benefits-job-analysis",
+        "compliance-officers",
+        "human-resources-assistants-exc-payroll",
+        "human-resources-managers",
+        "hrmgr",
         "labor-relations-specialists",
-        "compensation-benefits-managers"
+        "training-development-managers",
+        "training-development-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -5067,9 +5217,9 @@
       "duration_max_months": 48,
       "why": "Research how people use technology, then design apps and interfaces around them. A direct path into UX work without a full computer science load.",
       "careers": [
-        "uxdes",
         "computer-information-research-scientists",
-        "computer-information-systems-managers"
+        "computer-information-systems-managers",
+        "uxdes"
       ],
       "courses": [],
       "stories": [],
@@ -5156,9 +5306,9 @@
       "duration_max_months": 48,
       "why": "Engineering for systems rather than machines. You model factories, supply chains and hospitals to make them faster and cheaper. Math and statistics heavy.",
       "careers": [
+        "architectural-engineering-managers",
         "industrial-engineers",
-        "industrial-production-managers",
-        "architectural-engineering-managers"
+        "industrial-production-managers"
       ],
       "courses": [],
       "stories": [],
@@ -5177,8 +5327,8 @@
       "duration_max_months": 48,
       "why": "Learn to design bridges and buildings that are prefabricated and assembled with automation, a newer approach to how large structures get built.",
       "careers": [
-        "civeng",
         "architectural-engineering-managers",
+        "civeng",
         "cost-estimators"
       ],
       "courses": [],
@@ -5200,9 +5350,9 @@
       "careers": [
         "computer-information-research-scientists",
         "computer-information-systems-managers",
-        "uxdes",
         "database-architects",
-        "swe"
+        "swe",
+        "uxdes"
       ],
       "courses": [],
       "stories": [],
@@ -5222,12 +5372,14 @@
       "duration_max_months": 48,
       "why": "A business school degree centered on databases, enterprise software and security. You learn to connect what a company needs with what IT builds.",
       "careers": [
-        "computer-systems-analysts",
+        "computer-information-systems-managers",
         "computer-network-architects",
         "computer-network-support-specialists",
         "computer-programmers",
-        "computer-information-systems-managers",
-        "information-technology-project-managers"
+        "computer-systems-analysts",
+        "database-architects",
+        "information-technology-project-managers",
+        "software-quality-assurance-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -5247,12 +5399,14 @@
       "duration_max_months": 48,
       "why": "Mix programming and databases with business courses so you can manage tech projects. Lighter on theory and math than computer science.",
       "careers": [
-        "computer-systems-analysts",
+        "computer-information-systems-managers",
         "computer-network-architects",
         "computer-network-support-specialists",
         "computer-programmers",
-        "computer-information-systems-managers",
-        "information-technology-project-managers"
+        "computer-systems-analysts",
+        "database-architects",
+        "information-technology-project-managers",
+        "software-quality-assurance-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -5273,10 +5427,14 @@
       "careers": [
         "computer-information-research-scientists",
         "computer-information-systems-managers",
-        "information-technology-project-managers",
-        "computer-systems-analysts",
         "computer-network-architects",
-        "cyber"
+        "computer-systems-analysts",
+        "cyber",
+        "datasci",
+        "database-architects",
+        "information-technology-project-managers",
+        "swe",
+        "software-quality-assurance-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -5297,10 +5455,14 @@
       "careers": [
         "computer-information-research-scientists",
         "computer-information-systems-managers",
-        "information-technology-project-managers",
-        "computer-systems-analysts",
         "computer-network-architects",
-        "cyber"
+        "computer-systems-analysts",
+        "cyber",
+        "datasci",
+        "database-architects",
+        "information-technology-project-managers",
+        "swe",
+        "software-quality-assurance-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -5357,8 +5519,8 @@
       "duration_max_months": 48,
       "why": "A broad science degree spanning several disciplines, useful for science teaching or professional programs that value range over one specialty.",
       "careers": [
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -5377,9 +5539,9 @@
       "duration_max_months": 48,
       "why": "A design degree that crosses visual communication and other design fields, for students who don't want to commit to one medium yet.",
       "careers": [
-        "set-exhibit-designers",
         "commercial-industrial-designers",
         "graphdes",
+        "set-exhibit-designers",
         "uxdes"
       ],
       "courses": [],
@@ -5435,8 +5597,8 @@
       "duration_max_months": 48,
       "why": "Combine economics, sociology, political science and more instead of choosing one. Good for students drawn to big social questions from several angles.",
       "careers": [
-        "social-science-research-assistants",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "social-science-research-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -5455,8 +5617,8 @@
       "duration_max_months": 48,
       "why": "Earn depth in three social sciences at once by stacking minors, a structure that lets you shape the degree around a career goal.",
       "careers": [
-        "social-science-research-assistants",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "social-science-research-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -5740,9 +5902,9 @@
       "duration_max_months": 48,
       "why": "Report, write and produce news for digital and broadcast outlets. Some programs require a separate application, and your published clips become your portfolio.",
       "careers": [
+        "editors",
         "news-analysts-reporters-journalists",
         "proofreaders-copy-markers",
-        "editors",
         "writers-authors"
       ],
       "courses": [],
@@ -5762,9 +5924,9 @@
       "duration_max_months": 48,
       "why": "A professional journalism degree with heavy hands-on reporting, broadcast and multimedia work. Student newsrooms and internships lead to jobs.",
       "careers": [
+        "editors",
         "news-analysts-reporters-journalists",
         "proofreaders-copy-markers",
-        "editors",
         "writers-authors"
       ],
       "courses": [],
@@ -5804,8 +5966,8 @@
       "duration_max_months": 48,
       "why": "Design parks, campuses and waterfronts in a studio-heavy professional program. Accredited degrees lead toward state licensure.",
       "careers": [
-        "landscape-architects",
-        "architectural-engineering-managers"
+        "architectural-engineering-managers",
+        "landscape-architects"
       ],
       "courses": [],
       "stories": [],
@@ -5863,8 +6025,8 @@
       "careers": [
         "fundraising-managers",
         "human-resources-managers",
-        "training-development-managers",
-        "management-analysts"
+        "management-analysts",
+        "training-development-managers"
       ],
       "courses": [],
       "stories": [],
@@ -5885,8 +6047,8 @@
       "careers": [
         "fundraising-managers",
         "human-resources-managers",
-        "training-development-managers",
-        "management-analysts"
+        "management-analysts",
+        "training-development-managers"
       ],
       "courses": [],
       "stories": [],
@@ -5907,8 +6069,8 @@
       "careers": [
         "fundraising-managers",
         "human-resources-managers",
-        "training-development-managers",
-        "management-analysts"
+        "management-analysts",
+        "training-development-managers"
       ],
       "courses": [],
       "stories": [],
@@ -5927,8 +6089,8 @@
       "duration_max_months": 48,
       "why": "Learn how the legal system works and practice legal research and writing. A common pre-law major that also leads to paralegal work.",
       "careers": [
-        "paralegals-legal-assistants",
-        "compliance-managers"
+        "compliance-managers",
+        "paralegals-legal-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -5947,8 +6109,8 @@
       "duration_max_months": 48,
       "why": "Business core plus contracts, regulation and business law, for future managers who will work closely with lawyers or plan on law school.",
       "careers": [
-        "paralegals-legal-assistants",
-        "compliance-managers"
+        "compliance-managers",
+        "paralegals-legal-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -5967,8 +6129,8 @@
       "duration_max_months": 48,
       "why": "A rigorous research and writing curriculum aimed at law school or paralegal careers. Expect lots of case reading and analysis.",
       "careers": [
-        "paralegals-legal-assistants",
-        "compliance-managers"
+        "compliance-managers",
+        "paralegals-legal-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -6038,9 +6200,9 @@
       "duration_max_months": 48,
       "why": "Learn to run senior living communities by combining hospitality, aging studies and health services. A natural fit for a state with so many retirees.",
       "careers": [
-        "hotelmgr",
         "entertainment-recreation-managers-exc",
-        "food-service-managers"
+        "food-service-managers",
+        "hotelmgr"
       ],
       "courses": [],
       "stories": [],
@@ -6117,8 +6279,8 @@
       "duration_max_months": 48,
       "why": "Focused training in running hotels and restaurants, from daily operations to finance. Some programs can be completed fully online.",
       "careers": [
-        "hotelmgr",
-        "food-service-managers"
+        "food-service-managers",
+        "hotelmgr"
       ],
       "courses": [],
       "stories": [],
@@ -6137,12 +6299,25 @@
       "duration_max_months": 48,
       "why": "Business management in a liberal arts setting, with a focus on ethics and hands-on projects rather than a large business school core.",
       "careers": [
-        "logisticians",
-        "compensation-benefits-job-analysis",
-        "sales-managers",
+        "administrative-services-managers",
+        "chief-executives",
         "compensation-benefits-managers",
+        "compensation-benefits-job-analysis",
+        "constmgr",
+        "cost-estimators",
+        "entertainment-recreation-managers-exc",
+        "facilities-managers",
+        "general-operations-managers",
+        "human-resources-managers",
+        "hrmgr",
+        "industrial-production-managers",
+        "logisticians",
+        "management-analysts",
         "project-management-specialists",
-        "hrmgr"
+        "sales-managers",
+        "social-community-service-managers",
+        "training-development-managers",
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -6161,12 +6336,25 @@
       "duration_max_months": 48,
       "why": "The most general business major. Learn to lead people, run operations and shape strategy, plus the full business core.",
       "careers": [
-        "logisticians",
-        "compensation-benefits-job-analysis",
-        "sales-managers",
+        "administrative-services-managers",
+        "chief-executives",
         "compensation-benefits-managers",
+        "compensation-benefits-job-analysis",
+        "constmgr",
+        "cost-estimators",
+        "entertainment-recreation-managers-exc",
+        "facilities-managers",
+        "general-operations-managers",
+        "human-resources-managers",
+        "hrmgr",
+        "industrial-production-managers",
+        "logisticians",
+        "management-analysts",
         "project-management-specialists",
-        "hrmgr"
+        "sales-managers",
+        "social-community-service-managers",
+        "training-development-managers",
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -6185,12 +6373,25 @@
       "duration_max_months": 48,
       "why": "Broad business training with an emphasis on leading people and teams. Flexible enough for corporate, small business or HR paths.",
       "careers": [
-        "logisticians",
-        "compensation-benefits-job-analysis",
-        "sales-managers",
+        "administrative-services-managers",
+        "chief-executives",
         "compensation-benefits-managers",
+        "compensation-benefits-job-analysis",
+        "constmgr",
+        "cost-estimators",
+        "entertainment-recreation-managers-exc",
+        "facilities-managers",
+        "general-operations-managers",
+        "human-resources-managers",
+        "hrmgr",
+        "industrial-production-managers",
+        "logisticians",
+        "management-analysts",
         "project-management-specialists",
-        "hrmgr"
+        "sales-managers",
+        "social-community-service-managers",
+        "training-development-managers",
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -6228,9 +6429,9 @@
       "duration_max_months": 48,
       "why": "Study ocean life with a solid biology base and more room for electives than a BS. Florida's coasts make field trips easy.",
       "careers": [
-        "marbio",
         "biological-technicians",
         "biologists",
+        "marbio",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -6250,10 +6451,10 @@
       "duration_max_months": 48,
       "why": "Lab and field work on ocean ecosystems in a state surrounded by water. The job market is competitive, and research jobs often require grad school.",
       "careers": [
-        "marbio",
-        "envsci",
         "biological-technicians",
         "biologists",
+        "envsci",
+        "marbio",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -6273,10 +6474,10 @@
       "duration_max_months": 48,
       "why": "Study the ocean through physics, chemistry, geology and biology together. Broader than marine biology, with heavy science requirements.",
       "careers": [
-        "marbio",
+        "biologists",
         "envsci",
         "geoscientists-exc-hydrologists",
-        "biologists",
+        "marbio",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -6315,12 +6516,12 @@
       "duration_max_months": 48,
       "why": "Learn consumer behavior, market research and pricing on top of a full business core. Internships and real campaigns on your resume help you stand out.",
       "careers": [
-        "mktg",
-        "market-research-analysts-marketing",
         "advertising-promotions-managers",
-        "sales-managers",
         "fundraisers",
-        "fundraising-managers"
+        "fundraising-managers",
+        "market-research-analysts-marketing",
+        "mktg",
+        "sales-managers"
       ],
       "courses": [],
       "stories": [],
@@ -6339,12 +6540,14 @@
       "duration_max_months": 48,
       "why": "Learn branding, digital marketing and market research with a business core. Marketing managers are well paid, and analytics skills give you an edge.",
       "careers": [
-        "mktg",
-        "uxdes",
+        "advertising-promotions-managers",
+        "fundraisers",
+        "fundraising-managers",
         "hrmgr",
         "market-research-analysts-marketing",
-        "advertising-promotions-managers",
-        "sales-managers"
+        "mktg",
+        "sales-managers",
+        "uxdes"
       ],
       "courses": [],
       "stories": [],
@@ -6363,10 +6566,10 @@
       "duration_max_months": 48,
       "why": "Design new metals, ceramics, polymers and electronic materials. Chemistry and physics heavy, with lab work testing how materials behave and fail.",
       "careers": [
-        "materials-engineers",
         "architectural-engineering-managers",
-        "non-destructive-testing-specialists",
-        "cost-estimators"
+        "cost-estimators",
+        "materials-engineers",
+        "non-destructive-testing-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -6385,11 +6588,11 @@
       "duration_max_months": 48,
       "why": "Rigorous math with tracks that pair it with another field like chemistry. Built for grad school, actuarial work or applied math careers.",
       "careers": [
-        "mathematicians",
-        "statisticians",
         "datasci",
+        "mathematicians",
+        "natural-sciences-managers",
         "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "statisticians"
       ],
       "courses": [],
       "stories": [],
@@ -6408,11 +6611,11 @@
       "duration_max_months": 48,
       "why": "Math training with more room for electives, a second major or teacher preparation than the BS. Builds analytical skills that transfer to many careers.",
       "careers": [
-        "mathematicians",
-        "statisticians",
         "datasci",
+        "mathematicians",
+        "natural-sciences-managers",
         "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "statisticians"
       ],
       "courses": [],
       "stories": [],
@@ -6431,11 +6634,11 @@
       "duration_max_months": 48,
       "why": "Deep proof-based and applied math for grad school, data science, actuarial exams or research. Expect a heavy load of upper-level courses.",
       "careers": [
-        "mathematicians",
-        "statisticians",
         "datasci",
+        "mathematicians",
+        "natural-sciences-managers",
         "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "statisticians"
       ],
       "courses": [],
       "stories": [],
@@ -6494,11 +6697,11 @@
       "duration_max_months": 48,
       "why": "The broadest engineering degree, covering machines, energy and design. High demand and well paid, but expect a steep physics and math load.",
       "careers": [
-        "mecheng",
         "aeroeng",
         "architectural-engineering-managers",
-        "robotics-engineers",
-        "cost-estimators"
+        "cost-estimators",
+        "mecheng",
+        "robotics-engineers"
       ],
       "courses": [],
       "stories": [],
@@ -6575,8 +6778,8 @@
       "why": "A streamlined, rigorous biology track built for students aiming at medical, dental or other health professional schools.",
       "careers": [
         "biological-technicians",
-        "medical-scientists-exc-epidemiologists",
-        "hospitalists"
+        "hospitalists",
+        "medical-scientists-exc-epidemiologists"
       ],
       "courses": [],
       "stories": [],
@@ -6673,9 +6876,9 @@
       "duration_max_months": 48,
       "why": "Study bacteria, viruses and the diseases they cause at the cell and molecular level. Strong prep for medical school, lab research or public health labs.",
       "careers": [
-        "microbiologists",
-        "food-science-technicians",
         "biological-technicians",
+        "food-science-technicians",
+        "microbiologists",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -6751,9 +6954,9 @@
       "duration_max_months": 48,
       "why": "Learn how museums collect, preserve and present objects, with hands-on practice. Pairs well with art history, history or anthropology.",
       "careers": [
-        "museum-technicians-conservators",
+        "archivists",
         "curators",
-        "archivists"
+        "museum-technicians-conservators"
       ],
       "courses": [],
       "stories": [],
@@ -6929,9 +7132,9 @@
       "duration_max_months": 48,
       "why": "For musicians who also like electronics and code. Leads to recording studios, live sound and audio hardware or software design.",
       "careers": [
-        "sound-engineering-technicians",
+        "disc-jockeys-exc-radio",
         "music-directors-composers",
-        "disc-jockeys-exc-radio"
+        "sound-engineering-technicians"
       ],
       "courses": [],
       "stories": [],
@@ -7006,11 +7209,11 @@
       "duration_max_months": 48,
       "why": "Train in singing, acting and dance together through classes and full productions, with a liberal arts base underneath.",
       "careers": [
+        "actors",
+        "choreographers",
+        "dancers",
         "music-directors-composers",
         "musicians-singers",
-        "dancers",
-        "choreographers",
-        "actors",
         "producers-directors"
       ],
       "courses": [],
@@ -7030,8 +7233,8 @@
       "duration_max_months": 48,
       "why": "Study how forests, water and wildlife are managed, for jobs with parks, agencies and conservation groups.",
       "careers": [
-        "forest-conservation-technicians",
         "conservation-scientists",
+        "forest-conservation-technicians",
         "foresters"
       ],
       "courses": [],
@@ -7110,10 +7313,10 @@
       "duration_max_months": 48,
       "why": "Lab-heavy study of the brain across biology, chemistry and psychology. A common pick for pre-med and research-bound students.",
       "careers": [
-        "neuropsychologists",
         "biological-technicians",
         "biologists",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "neuropsychologists"
       ],
       "courses": [],
       "stories": [],
@@ -7132,11 +7335,11 @@
       "duration_max_months": 48,
       "why": "Learn fundraising, grant writing and how to run charities and community organizations, alongside broad liberal arts courses.",
       "careers": [
-        "fundraising-managers",
         "chief-executives",
-        "social-community-service-managers",
+        "fundraising-managers",
         "general-operations-managers",
-        "medical-health-services-managers"
+        "medical-health-services-managers",
+        "social-community-service-managers"
       ],
       "courses": [],
       "stories": [],
@@ -7155,11 +7358,11 @@
       "duration_max_months": 48,
       "why": "Practical training in budgets, fundraising and program management for careers running mission-driven organizations.",
       "careers": [
-        "fundraising-managers",
         "chief-executives",
-        "social-community-service-managers",
+        "fundraising-managers",
         "general-operations-managers",
-        "medical-health-services-managers"
+        "medical-health-services-managers",
+        "social-community-service-managers"
       ],
       "courses": [],
       "stories": [],
@@ -7178,8 +7381,8 @@
       "duration_max_months": 48,
       "why": "Design and operate nuclear power systems, radiation safety and medical imaging tech. Physics- and math-heavy.",
       "careers": [
-        "nuclear-engineers",
-        "architectural-engineering-managers"
+        "architectural-engineering-managers",
+        "nuclear-engineers"
       ],
       "courses": [],
       "stories": [],
@@ -7198,9 +7401,9 @@
       "duration_max_months": 48,
       "why": "Prepares you for the NCLEX exam and work as a registered nurse. Clinical rotations start early, and RNs are in very high demand across Florida.",
       "careers": [
-        "rn",
+        "midwives",
         "npract",
-        "midwives"
+        "rn"
       ],
       "courses": [],
       "stories": [],
@@ -7219,10 +7422,10 @@
       "duration_max_months": 48,
       "why": "The science of food and metabolism. A common path toward becoming a registered dietitian or entering health professional school.",
       "careers": [
-        "dietitians-nutritionists",
-        "dietetic-technicians",
-        "farm-home-management-educators",
         "biologists",
+        "dietetic-technicians",
+        "dietitians-nutritionists",
+        "farm-home-management-educators",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -7261,8 +7464,8 @@
       "duration_max_months": 48,
       "why": "Study ocean physics, chemistry and marine life through fieldwork and lab work. Most research jobs ask for a graduate degree.",
       "careers": [
-        "hydrologists",
         "geoscientists-exc-hydrologists",
+        "hydrologists",
         "natural-sciences-managers"
       ],
       "courses": [],
@@ -7282,9 +7485,9 @@
       "duration_max_months": 48,
       "why": "A business degree aimed at running golf operations, with required internships at golf facilities and a path to PGA membership.",
       "careers": [
-        "exercise-trainers-group-fitness",
         "coaches-scouts",
-        "entertainment-recreation-managers-exc"
+        "entertainment-recreation-managers-exc",
+        "exercise-trainers-group-fitness"
       ],
       "courses": [],
       "stories": [],
@@ -7303,8 +7506,8 @@
       "duration_max_months": 48,
       "why": "Chemistry and biology of how drugs work. A strong base for pharmacy school or lab jobs in the drug industry.",
       "careers": [
-        "quality-control-analysts",
-        "medical-scientists-exc-epidemiologists"
+        "medical-scientists-exc-epidemiologists",
+        "quality-control-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -7374,8 +7577,8 @@
       "duration_max_months": 48,
       "why": "Classic texts plus economics, political theory and legal reasoning in one major. Built with law school and policy careers in mind.",
       "careers": [
-        "political-scientists",
-        "economists"
+        "economists",
+        "political-scientists"
       ],
       "courses": [],
       "stories": [],
@@ -7413,8 +7616,8 @@
       "duration_max_months": 48,
       "why": "Learn to teach sports, fitness and movement, with coursework in kinesiology, coaching and lesson planning.",
       "careers": [
-        "coaches-scouts",
         "adapted-physical-education-specialists",
+        "coaches-scouts",
         "exercise-trainers-group-fitness",
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
@@ -7436,8 +7639,8 @@
       "duration_max_months": 48,
       "why": "Teacher prep for school PE and coaching, with more exercise science behind it. Leads toward Florida teaching certification.",
       "careers": [
-        "coaches-scouts",
         "adapted-physical-education-specialists",
+        "coaches-scouts",
         "exercise-trainers-group-fitness",
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
@@ -7459,8 +7662,8 @@
       "duration_max_months": 48,
       "why": "A broad base in chemistry, physics and earth science for technical jobs or teaching, with fewer advanced math requirements.",
       "careers": [
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -7479,8 +7682,8 @@
       "duration_max_months": 48,
       "why": "Chemistry, physics and math combined for lab, technical or teaching jobs that need a wide science background.",
       "careers": [
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -7499,9 +7702,9 @@
       "duration_max_months": 48,
       "why": "Core physics with room to pair it with another field, like teaching, business or pre-med. Lighter on upper-level physics than the BS.",
       "careers": [
+        "natural-sciences-managers",
         "physicists",
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -7520,9 +7723,9 @@
       "duration_max_months": 48,
       "why": "The full physics sequence, math-heavy and lab-intensive. The standard route to physics grad school or engineering research.",
       "careers": [
+        "natural-sciences-managers",
         "physicists",
-        "secondary-school-teachers-exc-special",
-        "natural-sciences-managers"
+        "secondary-school-teachers-exc-special"
       ],
       "courses": [],
       "stories": [],
@@ -7541,11 +7744,11 @@
       "duration_max_months": 48,
       "why": "Crops, plant health and breeding. Leads to jobs in agriculture, nurseries, research labs and Florida's farming industry.",
       "careers": [
-        "soil-plant-scientists",
-        "agricultural-technicians",
-        "first-line-supervisors-of-farming",
         "agmgr",
-        "farm-home-management-educators"
+        "agricultural-technicians",
+        "farm-home-management-educators",
+        "first-line-supervisors-of-farming",
+        "soil-plant-scientists"
       ],
       "courses": [],
       "stories": [],
@@ -7565,8 +7768,8 @@
       "why": "Study government, elections and policy. One of the most common majors for future lawyers, campaign staff and public servants.",
       "careers": [
         "political-scientists",
-        "social-science-research-assistants",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "social-science-research-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -7586,8 +7789,8 @@
       "why": "Political science with more statistics and research methods, for policy analysis, polling or graduate work.",
       "careers": [
         "political-scientists",
-        "social-science-research-assistants",
-        "secondary-school-teachers-exc-special"
+        "secondary-school-teachers-exc-special",
+        "social-science-research-assistants"
       ],
       "courses": [],
       "stories": [],
@@ -7626,10 +7829,10 @@
       "why": "Writing, presenting and editing for workplaces, from reports to web content. Fits jobs in communications, HR and marketing.",
       "careers": [
         "advertising-promotions-managers",
-        "public-relations-managers",
-        "public-relations-specialists",
         "fundraisers",
-        "fundraising-managers"
+        "fundraising-managers",
+        "public-relations-managers",
+        "public-relations-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -7649,10 +7852,10 @@
       "why": "Workplace writing and communication with a more applied, career-focused course plan than a general communication major.",
       "careers": [
         "advertising-promotions-managers",
-        "public-relations-managers",
-        "public-relations-specialists",
         "fundraisers",
-        "fundraising-managers"
+        "fundraising-managers",
+        "public-relations-managers",
+        "public-relations-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -7688,9 +7891,9 @@
       "duration_max_months": 48,
       "why": "Learn how people think and behave, with room for a minor or second major. Clinical and counseling jobs usually need grad school.",
       "careers": [
-        "industrial-organizational-psychologists",
-        "clinical-counseling-psychologists",
         "art-therapists",
+        "clinical-counseling-psychologists",
+        "industrial-organizational-psychologists",
         "social-science-research-assistants"
       ],
       "courses": [],
@@ -7710,8 +7913,8 @@
       "duration_max_months": 48,
       "why": "Psychology with more statistics, biology and research methods. Better preparation for research labs, grad school or pre-med.",
       "careers": [
-        "industrial-organizational-psychologists",
         "clinical-counseling-psychologists",
+        "industrial-organizational-psychologists",
         "neuropsychologists",
         "social-science-research-assistants"
       ],
@@ -7732,12 +7935,12 @@
       "duration_max_months": 48,
       "why": "How governments and agencies actually run, from budgets to staffing. Leads to city, county and state jobs.",
       "careers": [
-        "postmasters-mail-superintendents",
-        "legislators",
-        "transportation-storage-distribution",
         "chief-executives",
+        "general-operations-managers",
+        "legislators",
+        "postmasters-mail-superintendents",
         "social-community-service-managers",
-        "general-operations-managers"
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -7756,12 +7959,12 @@
       "duration_max_months": 48,
       "why": "Applied training in public budgeting, management and policy, for careers in government and nonprofit offices.",
       "careers": [
-        "postmasters-mail-superintendents",
-        "legislators",
-        "transportation-storage-distribution",
         "chief-executives",
+        "general-operations-managers",
+        "legislators",
+        "postmasters-mail-superintendents",
         "social-community-service-managers",
-        "general-operations-managers"
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -7823,9 +8026,9 @@
       "duration_max_months": 48,
       "why": "See how economics and politics combine to shape real policy decisions, with lots of writing and debate along the way.",
       "careers": [
-        "political-scientists",
         "economists",
         "legislators",
+        "political-scientists",
         "social-science-research-assistants"
       ],
       "courses": [],
@@ -7845,11 +8048,11 @@
       "duration_max_months": 48,
       "why": "Learn to manage a brand's or organization's reputation through media, social and crisis communication. Internships matter a lot.",
       "careers": [
-        "public-relations-managers",
-        "public-relations-specialists",
         "advertising-promotions-managers",
         "fundraisers",
-        "fundraising-managers"
+        "fundraising-managers",
+        "public-relations-managers",
+        "public-relations-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -7870,8 +8073,8 @@
       "why": "Prepares you for leadership in law enforcement, corrections or crime scene work, with coursework in investigation and administration.",
       "careers": [
         "emergency-management-directors",
-        "retail-loss-prevention-specialists",
-        "first-line-supervisors-of-police"
+        "first-line-supervisors-of-police",
+        "retail-loss-prevention-specialists"
       ],
       "courses": [],
       "stories": [],
@@ -7890,10 +8093,10 @@
       "duration_max_months": 48,
       "why": "Economics with forecasting, econometrics and lots of data work. Math-heavy, and a strong base for analyst roles or grad school.",
       "careers": [
+        "datasci",
         "economists",
         "social-science-research-assistants",
-        "statisticians",
-        "datasci"
+        "statisticians"
       ],
       "courses": [],
       "stories": [],
@@ -7912,9 +8115,9 @@
       "duration_max_months": 48,
       "why": "Use statistics and data to answer questions about politics, society and behavior. A social science major with real coding and stats.",
       "careers": [
-        "survey-researchers",
         "sociologists",
-        "statisticians"
+        "statisticians",
+        "survey-researchers"
       ],
       "courses": [],
       "stories": [],
@@ -7933,11 +8136,11 @@
       "duration_max_months": 48,
       "why": "A business core plus real estate finance, investment and development. Points toward brokerage, lending and property management.",
       "careers": [
-        "property-real-estate-community",
-        "real-estate-sales-agents",
         "appraisers-assessors-of-real-estate",
+        "appraisers-of-personal-business-property",
+        "property-real-estate-community",
         "real-estate-brokers",
-        "appraisers-of-personal-business-property"
+        "real-estate-sales-agents"
       ],
       "courses": [],
       "stories": [],
@@ -7956,11 +8159,11 @@
       "duration_max_months": 48,
       "why": "Study how property is financed, built, marketed and sold. Florida's busy housing and commercial markets need the skills.",
       "careers": [
-        "property-real-estate-community",
-        "real-estate-sales-agents",
         "appraisers-assessors-of-real-estate",
+        "appraisers-of-personal-business-property",
+        "property-real-estate-community",
         "real-estate-brokers",
-        "appraisers-of-personal-business-property"
+        "real-estate-sales-agents"
       ],
       "courses": [],
       "stories": [],
@@ -7980,10 +8183,10 @@
       "duration_max_months": 48,
       "why": "Learn to run parks, resorts, camps and recreation programs, with internships in Florida's large tourism industry.",
       "careers": [
-        "travel-guides",
         "entertainment-recreation-managers-exc",
         "facilities-managers",
-        "general-operations-managers"
+        "general-operations-managers",
+        "travel-guides"
       ],
       "courses": [],
       "stories": [],
@@ -8092,12 +8295,18 @@
       "duration_max_months": 48,
       "why": "Learn how insurers price risk and handle claims. Florida's large insurance industry hires graduates into underwriting and claims roles.",
       "careers": [
-        "insurance-sales-agents",
-        "insurance-appraisers-auto-damage",
-        "insurance-underwriters",
-        "financial-risk-specialists",
+        "actuaries",
+        "appraisers-of-personal-business-property",
+        "claims-adjusters-examiners-investigators",
+        "compensation-benefits-managers",
+        "compensation-benefits-job-analysis",
         "compliance-managers",
-        "claims-adjusters-examiners-investigators"
+        "financial-managers",
+        "financial-risk-specialists",
+        "general-operations-managers",
+        "insurance-appraisers-auto-damage",
+        "insurance-sales-agents",
+        "insurance-underwriters"
       ],
       "courses": [],
       "stories": [],
@@ -8255,12 +8464,12 @@
       "duration_max_months": 48,
       "why": "Supervised field placements with real agencies are built in. Leads to work with children and families, and can shorten a master's in social work.",
       "careers": [
-        "swk",
-        "mental-health-substance-abuse-social",
         "healthcare-social-workers",
-        "social-community-service-managers",
+        "marriage-family-therapists",
+        "mental-health-substance-abuse-social",
         "probation-officers-correctional",
-        "marriage-family-therapists"
+        "social-community-service-managers",
+        "swk"
       ],
       "courses": [],
       "stories": [],
@@ -8279,8 +8488,8 @@
       "duration_max_months": 48,
       "why": "Study how groups, institutions and inequality shape people's lives. Fits careers in social services, research and community work.",
       "careers": [
-        "sociologists",
-        "social-science-research-assistants"
+        "social-science-research-assistants",
+        "sociologists"
       ],
       "courses": [],
       "stories": [],
@@ -8299,8 +8508,8 @@
       "duration_max_months": 48,
       "why": "Sociology with more statistics and research methods, for data-driven roles in social research, policy or grad school.",
       "careers": [
-        "sociologists",
-        "social-science-research-assistants"
+        "social-science-research-assistants",
+        "sociologists"
       ],
       "courses": [],
       "stories": [],
@@ -8319,12 +8528,12 @@
       "duration_max_months": 48,
       "why": "Focused on building working apps and software you can show employers, with less theory than a computer science degree.",
       "careers": [
-        "web-developers",
         "computer-network-support-specialists",
-        "software-quality-assurance-analysts",
         "computer-programmers",
         "swe",
-        "uxdes"
+        "software-quality-assurance-analysts",
+        "uxdes",
+        "web-developers"
       ],
       "courses": [],
       "stories": [],
@@ -8343,10 +8552,10 @@
       "duration_max_months": 48,
       "why": "Learn to design, build and test large software systems the way professional teams do. Lots of programming and team projects.",
       "careers": [
-        "software-quality-assurance-analysts",
-        "swe",
         "architectural-engineering-managers",
-        "database-architects"
+        "database-architects",
+        "swe",
+        "software-quality-assurance-analysts"
       ],
       "courses": [],
       "stories": [],
@@ -8365,8 +8574,8 @@
       "duration_max_months": 48,
       "why": "Study soil and water quality and how ecosystems hold together. Leads to environmental consulting, agriculture and agency jobs.",
       "careers": [
-        "soil-plant-scientists",
-        "agricultural-technicians"
+        "agricultural-technicians",
+        "soil-plant-scientists"
       ],
       "courses": [],
       "stories": [],
@@ -8426,10 +8635,10 @@
       "duration_max_months": 48,
       "why": "The business side of sports, from marketing and events to facility management. Internships with teams and leagues are the key.",
       "careers": [
-        "exercise-trainers-group-fitness",
-        "fitness-wellness-coordinators",
         "coaches-scouts",
-        "entertainment-recreation-managers-exc"
+        "entertainment-recreation-managers-exc",
+        "exercise-trainers-group-fitness",
+        "fitness-wellness-coordinators"
       ],
       "courses": [],
       "stories": [],
@@ -8467,8 +8676,8 @@
       "duration_max_months": 48,
       "why": "Intensive training in running rehearsals and calling shows, with real productions as your classroom. Small and selective.",
       "careers": [
-        "producers-directors",
-        "actors"
+        "actors",
+        "producers-directors"
       ],
       "courses": [],
       "stories": [],
@@ -8487,11 +8696,11 @@
       "duration_max_months": 48,
       "why": "Learn to collect, model and interpret data, with room to pair statistics with another major like economics or biology.",
       "careers": [
-        "statisticians",
         "actuaries",
-        "survey-researchers",
         "datasci",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "statisticians",
+        "survey-researchers"
       ],
       "courses": [],
       "stories": [],
@@ -8510,11 +8719,11 @@
       "duration_max_months": 48,
       "why": "Probability, modeling and programming with deeper math. Leads to data analyst, actuarial or biostatistics careers and grad school.",
       "careers": [
-        "statisticians",
         "actuaries",
-        "survey-researchers",
         "datasci",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "statisticians",
+        "survey-researchers"
       ],
       "courses": [],
       "stories": [],
@@ -8533,9 +8742,9 @@
       "duration_max_months": 48,
       "why": "A full business core plus logistics, purchasing and operations. Employers range from retailers to manufacturers and shippers.",
       "careers": [
+        "industrial-production-managers",
         "logisticians",
-        "transportation-storage-distribution",
-        "industrial-production-managers"
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -8554,9 +8763,9 @@
       "duration_max_months": 48,
       "why": "Learn how products move from raw materials to store shelves, with analytics for forecasting and logistics decisions.",
       "careers": [
+        "industrial-production-managers",
         "logisticians",
-        "transportation-storage-distribution",
-        "industrial-production-managers"
+        "transportation-storage-distribution"
       ],
       "courses": [],
       "stories": [],
@@ -8575,12 +8784,12 @@
       "duration_max_months": 48,
       "why": "Study environmental problems from science, policy and social angles. Broad by design, with room to add a specialty.",
       "careers": [
-        "sustainability-specialists",
-        "urban-regional-planners",
+        "conservation-scientists",
         "environmental-science-protection",
         "envsci",
-        "conservation-scientists",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "sustainability-specialists",
+        "urban-regional-planners"
       ],
       "courses": [],
       "stories": [],
@@ -8599,12 +8808,12 @@
       "duration_max_months": 48,
       "why": "Sustainability with more science and data behind it, for environmental consulting, resource management or graduate study.",
       "careers": [
-        "sustainability-specialists",
-        "urban-regional-planners",
+        "conservation-scientists",
         "environmental-science-protection",
         "envsci",
-        "conservation-scientists",
-        "natural-sciences-managers"
+        "natural-sciences-managers",
+        "sustainability-specialists",
+        "urban-regional-planners"
       ],
       "courses": [],
       "stories": [],
@@ -8644,12 +8853,26 @@
       "duration_max_months": 48,
       "why": "Business fundamentals plus environmental and social impact measurement, for companies that track their footprint.",
       "careers": [
-        "appraisers-of-personal-business-property",
-        "sustainability-specialists",
-        "sales-managers",
-        "project-management-specialists",
         "administrative-services-managers",
-        "cost-estimators"
+        "appraisers-of-personal-business-property",
+        "chief-executives",
+        "conservation-scientists",
+        "constmgr",
+        "cost-estimators",
+        "entertainment-recreation-managers-exc",
+        "environmental-science-protection",
+        "envsci",
+        "facilities-managers",
+        "general-operations-managers",
+        "industrial-production-managers",
+        "management-analysts",
+        "natural-sciences-managers",
+        "project-management-specialists",
+        "sales-managers",
+        "social-community-service-managers",
+        "sustainability-specialists",
+        "transportation-storage-distribution",
+        "urban-regional-planners"
       ],
       "courses": [],
       "stories": [],
@@ -8728,9 +8951,9 @@
       "duration_max_months": 48,
       "why": "Combine acting, dance and the study of performance in one major, for students who don't want to choose just one.",
       "careers": [
-        "dancers",
-        "choreographers",
         "actors",
+        "choreographers",
+        "dancers",
         "producers-directors"
       ],
       "courses": [],
@@ -8750,9 +8973,9 @@
       "duration_max_months": 48,
       "why": "Learn the operations, design and tech behind theme parks. Central Florida's parks are the natural place to intern.",
       "careers": [
-        "hotelmgr",
         "entertainment-recreation-managers-exc",
-        "food-service-managers"
+        "food-service-managers",
+        "hotelmgr"
       ],
       "courses": [],
       "stories": [],
@@ -8771,8 +8994,8 @@
       "duration_max_months": 48,
       "why": "Shape how streets, neighborhoods and public spaces look and work. A design-studio degree that can lead to architecture or planning grad school.",
       "careers": [
-        "urban-regional-planners",
-        "architectural-engineering-managers"
+        "architectural-engineering-managers",
+        "urban-regional-planners"
       ],
       "courses": [],
       "stories": [],
@@ -8791,9 +9014,9 @@
       "duration_max_months": 48,
       "why": "Study how cities plan housing, transportation and land use. Leads to city and county planning offices or a master's in planning.",
       "careers": [
-        "urban-regional-planners",
+        "architectural-engineering-managers",
         "transportation-planners",
-        "architectural-engineering-managers"
+        "urban-regional-planners"
       ],
       "courses": [],
       "stories": [],
@@ -8812,8 +9035,8 @@
       "duration_max_months": 48,
       "why": "Hands-on training in animal care, clinical procedures and lab work. The degree for working alongside veterinarians as a vet tech.",
       "careers": [
-        "vetassist",
-        "veterinary-assistants-laboratory-animal"
+        "veterinary-assistants-laboratory-animal",
+        "vetassist"
       ],
       "courses": [],
       "stories": [],
@@ -8926,8 +9149,8 @@
       "duration_max_months": 48,
       "why": "Study animal evolution, physiology and behavior up close. A common pick for future vets, researchers and wildlife biologists.",
       "careers": [
-        "marbio",
         "biological-technicians",
+        "marbio",
         "natural-sciences-managers"
       ],
       "courses": [],

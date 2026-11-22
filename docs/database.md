@@ -332,13 +332,12 @@ Indexes: primary key on `id`; `college_programs_degree_id_college_id_index` on (
 
 ### `career_degree`
 
-Which careers a degree leads to.
+Which careers a degree leads to. The app lists them by title.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
 | `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
 | `career_id` | `string` | `varchar` | 40 | no | none | → `careers.id`, `ON DELETE CASCADE`. |
-| `position` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Display order on the degree page, from 0. |
 
 Indexes: composite primary key on (`degree_id`, `career_id`).
 

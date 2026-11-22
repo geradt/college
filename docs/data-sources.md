@@ -32,7 +32,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_courses`, `degree_stories` | 423 degrees |
 | `college-programs.json` | `college_programs` | 1,906 programs at 14 colleges |
 | `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 77 degrees |
-| `careers.json` | `careers` | 798 |
+| `careers.json` | `careers` | 794 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
 | `college-deadlines.json` | `college_deadlines` | 150 deadlines at 45 colleges |
@@ -57,10 +57,10 @@ Seeders have to load the tables in this order because of foreign keys.
 | 8 | `colleges` | 70 | Ready, with gaps in nullable fields |
 | 9 | `college_campuses` | 21 | Ready |
 | 10 | `degrees` | 423 | Ready |
-| 11 | `careers` | 798 | Ready, 48 without Florida pay |
+| 11 | `careers` | 794 | Ready, 48 without Florida pay |
 | 12 | `high_schools` | 861 | Ready |
 | 13 | `college_programs` | 1,906 so far | Partial: 14 of 70 colleges |
-| 14 | `career_degree` | 1,283 | Partial: 37 degrees have none |
+| 14 | `career_degree` | 1,506 | Partial: 37 degrees have none |
 | 15 | `degree_pathways` | 0 | Missing until state college files |
 | 16 | `degree_courses` | about 200 | Missing |
 | 17 | `degree_stories` | varies | Missing |
@@ -158,7 +158,7 @@ Colleges file, `colleges[].locations`. 21 branch campuses across 6 colleges. Fou
 
 ### `careers`
 
-`careers.json`. 798 careers: the 36 from the prototype, then one per 2018 SOC code from O*NET 31.0. Military codes and "all other" catch-alls are left out. Only careers a degree links to show up in the app, so the extras are the list the team links degrees to.
+`careers.json`. 794 careers: the 36 from the prototype, then one per 2018 SOC code from O*NET 31.0, less four removed as not needed (Naturopathic Physicians and three trade jobs). Military codes and "all other" catch-alls are left out. About two thirds link to no degree. They stay on purpose: many are jobs that don't need a college degree, which matters for students who won't go to college.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
@@ -192,7 +192,7 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 | Table | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `career_degree` | `careers` | Partial | 1,283 links on 386 degrees, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. The 37 degrees with none are mostly humanities and area studies, which the crosswalk ties only to college teaching jobs. |
+| `career_degree` | `careers` | Partial | 1,506 links on 386 degrees, sorted by title, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. The 37 degrees with none are mostly humanities and area studies, which the crosswalk ties only to college teaching jobs. |
 | `degree_pathways` | `next_degrees` | **Missing** | Empty until the state college files add associate degrees that lead into these bachelor's degrees. |
 | `degree_courses` | `courses` | **Missing** | Course names in display order. |
 | `degree_stories` | `stories` | **Missing** | Real graduates, with their permission. The prototype's stories were invented for the design. |

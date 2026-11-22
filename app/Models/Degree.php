@@ -56,9 +56,10 @@ class Degree extends Model
         return $this->hasMany(CollegeProgram::class)->orderBy('name');
     }
 
+    /** Careers this degree leads to, alphabetical. */
     public function careers(): BelongsToMany
     {
-        return $this->belongsToMany(Career::class)->withPivot('position')->orderByPivot('position');
+        return $this->belongsToMany(Career::class)->orderBy('title');
     }
 
     /** Degrees this one leads to, e.g. an AA that transfers into a BS. */
