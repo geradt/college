@@ -5,11 +5,12 @@
     "One entry per college. Dates are for the 2027 entry cycle (Spring, Summer, and Fall 2027) and were collected 2026-11-21 from official admissions pages and academic calendars.",
     "The 28 state colleges are open admission, so their dates are the general or priority application deadline for each term start where published; rolling-admission schools with no fixed date have an empty deadlines list.",
     "Early decision is included as kind early_decision where a school publishes a binding first-year deadline.",
-    "A college can list more than one date for the same kind and term. Early decision and early action rounds are labeled I and II by date. Repeated regular and priority dates are not labeled yet: check each against its source_url and name them, e.g. \"Final deadline\"."
+    "kind final is the last date to apply, whether the college calls it \"Final Deadline\" or \"Rolling Admission\". label holds the college's own name for a date when it differs from the kind, or tells rounds apart, e.g. \"Early Decision II\" or \"Standard deadline\".",
+    "Checked against each admissions page on 2026-11-22. Removed scholarship deadlines that were listed as priority application dates (Florida Poly Dec 15, UNF Jan 15, USF Jan 15, Ringling Feb 15), FSU summer dates other than Early Decision (its page ties only Early Decision to summer), and Florida Southern Mar 1, which its site lists with no name. Ringling's early and regular rounds apply only to Character Animation; other majors are rolling."
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
-    "deadlines": "Items: {\"entry_term\" (fall, spring or summer), \"entry_year\", \"kind\" (early_decision, early_action, regular or priority), \"label\" (round name such as \"Early Decision II\", or null), \"due_on\" (YYYY-MM-DD), \"source_url\" (the admissions page)}."
+    "deadlines": "Items: {\"entry_term\" (fall, spring or summer), \"entry_year\", \"kind\" (early_decision, early_action, priority, regular or final), \"label\" (round name such as \"Early Decision II\", or null), \"due_on\" (YYYY-MM-DD), \"source_url\" (the admissions page)}."
   },
   "count": 70,
   "colleges": [
@@ -35,8 +36,8 @@
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Rolling admission",
           "due_on": "2027-05-01",
           "source_url": "https://admissions.famu.edu/student-types/freshman.php"
         }
@@ -162,8 +163,8 @@
         {
           "entry_term": "summer",
           "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Final deadline",
           "due_on": "2027-03-02",
           "source_url": "https://admissions.fiu.edu/how-to-apply/freshman-applicant/"
         },
@@ -186,8 +187,8 @@
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Final deadline",
           "due_on": "2027-03-02",
           "source_url": "https://admissions.fiu.edu/how-to-apply/freshman-applicant/"
         }
@@ -215,14 +216,6 @@
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "priority",
-          "label": null,
-          "due_on": "2026-12-15",
-          "source_url": "https://floridapoly.edu/admissions/undergraduate-financial-aid/"
-        },
-        {
-          "entry_term": "fall",
-          "entry_year": 2027,
           "kind": "early_action",
           "label": "Early Action II",
           "due_on": "2027-01-15",
@@ -239,8 +232,8 @@
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Rolling admission",
           "due_on": "2027-05-01",
           "source_url": "https://floridapoly.edu/admissions/parents-families/"
         }
@@ -258,30 +251,6 @@
           "source_url": "https://www.admissions.fsu.edu/first-year/apply"
         },
         {
-          "entry_term": "summer",
-          "entry_year": 2027,
-          "kind": "early_action",
-          "label": null,
-          "due_on": "2026-10-15",
-          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
-        },
-        {
-          "entry_term": "summer",
-          "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
-          "due_on": "2026-12-01",
-          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
-        },
-        {
-          "entry_term": "summer",
-          "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
-          "due_on": "2027-03-01",
-          "source_url": "https://www.admissions.fsu.edu/first-year/apply"
-        },
-        {
           "entry_term": "fall",
           "entry_year": 2027,
           "kind": "early_decision",
@@ -293,7 +262,7 @@
           "entry_term": "fall",
           "entry_year": 2027,
           "kind": "early_action",
-          "label": null,
+          "label": "Early Action (Florida residents)",
           "due_on": "2026-10-15",
           "source_url": "https://www.admissions.fsu.edu/first-year/apply"
         },
@@ -308,8 +277,8 @@
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Rolling admission",
           "due_on": "2027-03-01",
           "source_url": "https://www.admissions.fsu.edu/first-year/apply"
         }
@@ -321,8 +290,8 @@
         {
           "entry_term": "spring",
           "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Final deadline",
           "due_on": "2027-01-01",
           "source_url": "https://catalog.ncf.edu/undergraduate/admission-undergraduate/first-year-students/"
         },
@@ -345,8 +314,8 @@
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Final deadline",
           "due_on": "2027-07-01",
           "source_url": "https://catalog.ncf.edu/undergraduate/admission-undergraduate/first-year-students/"
         }
@@ -448,8 +417,8 @@
         {
           "entry_term": "spring",
           "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Final deadline",
           "due_on": "2026-11-01",
           "source_url": "https://www.unf.edu/admissions/deadlines.html"
         },
@@ -457,7 +426,7 @@
           "entry_term": "summer",
           "entry_year": 2027,
           "kind": "early_action",
-          "label": null,
+          "label": "Non-binding early application",
           "due_on": "2026-09-02",
           "source_url": "https://www.unf.edu/admissions/freshman.html"
         },
@@ -473,23 +442,15 @@
           "entry_term": "summer",
           "entry_year": 2027,
           "kind": "regular",
-          "label": null,
+          "label": "Standard deadline",
           "due_on": "2026-12-16",
           "source_url": "https://www.unf.edu/admissions/deadlines.html"
         },
         {
           "entry_term": "summer",
           "entry_year": 2027,
-          "kind": "priority",
-          "label": null,
-          "due_on": "2027-01-15",
-          "source_url": "https://www.unf.edu/admissions/freshman.html"
-        },
-        {
-          "entry_term": "summer",
-          "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Final deadline",
           "due_on": "2027-04-01",
           "source_url": "https://www.unf.edu/admissions/deadlines.html"
         },
@@ -497,7 +458,7 @@
           "entry_term": "fall",
           "entry_year": 2027,
           "kind": "early_action",
-          "label": null,
+          "label": "Non-binding early application",
           "due_on": "2026-09-02",
           "source_url": "https://www.unf.edu/admissions/freshman.html"
         },
@@ -513,23 +474,15 @@
           "entry_term": "fall",
           "entry_year": 2027,
           "kind": "regular",
-          "label": null,
+          "label": "Standard deadline",
           "due_on": "2026-12-16",
           "source_url": "https://www.unf.edu/admissions/deadlines.html"
         },
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "priority",
-          "label": null,
-          "due_on": "2027-01-15",
-          "source_url": "https://www.unf.edu/admissions/freshman.html"
-        },
-        {
-          "entry_term": "fall",
-          "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Final deadline",
           "due_on": "2027-04-01",
           "source_url": "https://www.unf.edu/admissions/deadlines.html"
         }
@@ -557,16 +510,8 @@
         {
           "entry_term": "summer",
           "entry_year": 2027,
-          "kind": "priority",
-          "label": null,
-          "due_on": "2027-01-15",
-          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
-        },
-        {
-          "entry_term": "summer",
-          "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Rolling admission",
           "due_on": "2027-03-01",
           "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
         },
@@ -589,16 +534,8 @@
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "priority",
-          "label": null,
-          "due_on": "2027-01-15",
-          "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
-        },
-        {
-          "entry_term": "fall",
-          "entry_year": 2027,
-          "kind": "regular",
-          "label": null,
+          "kind": "final",
+          "label": "Rolling admission",
           "due_on": "2027-03-01",
           "source_url": "https://www.usf.edu/admissions/freshmen/admission-information/dates-deadlines.aspx"
         }
@@ -1250,16 +1187,8 @@
           "entry_term": "fall",
           "entry_year": 2027,
           "kind": "priority",
-          "label": null,
+          "label": "Priority Decision 2",
           "due_on": "2026-12-01",
-          "source_url": "https://flsouthern.edu/admissions-and-aid/undergraduate/index.html"
-        },
-        {
-          "entry_term": "fall",
-          "entry_year": 2027,
-          "kind": "priority",
-          "label": null,
-          "due_on": "2027-03-01",
           "source_url": "https://flsouthern.edu/admissions-and-aid/undergraduate/index.html"
         }
       ]
@@ -1403,7 +1332,7 @@
           "entry_term": "fall",
           "entry_year": 2027,
           "kind": "early_decision",
-          "label": null,
+          "label": "Early Decision (Character Animation only)",
           "due_on": "2026-11-01",
           "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
         },
@@ -1411,7 +1340,7 @@
           "entry_term": "fall",
           "entry_year": 2027,
           "kind": "early_action",
-          "label": null,
+          "label": "Early Action (Character Animation only)",
           "due_on": "2026-12-01",
           "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
         },
@@ -1419,23 +1348,15 @@
           "entry_term": "fall",
           "entry_year": 2027,
           "kind": "regular",
-          "label": null,
+          "label": "Regular Decision (2D Character Animation)",
           "due_on": "2027-01-15",
           "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
         },
         {
           "entry_term": "fall",
           "entry_year": 2027,
-          "kind": "priority",
-          "label": null,
-          "due_on": "2027-02-15",
-          "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
-        },
-        {
-          "entry_term": "fall",
-          "entry_year": 2027,
           "kind": "regular",
-          "label": null,
+          "label": "Regular Decision (3D Character Animation)",
           "due_on": "2027-05-01",
           "source_url": "https://www.ringling.edu/admissions/apply/important-dates/"
         }

@@ -110,8 +110,8 @@ return new class extends Migration
             $table->string('college_id', 40);
             $table->string('entry_term', 10); // fall | spring | summer
             $table->unsignedSmallInteger('entry_year');
-            $table->string('kind', 30); // early_decision | early_action | regular | priority
-            // A college can run several rounds of one kind, e.g. Early Decision I and II.
+            $table->string('kind', 30); // early_decision | early_action | priority | regular | final
+            // The college's own name for the date, or which round it is, e.g. Early Decision II.
             $table->string('label', 60)->nullable();
             $table->date('due_on');
             $table->string('source_url', 255)->nullable();

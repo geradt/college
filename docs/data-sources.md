@@ -34,7 +34,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `careers.json` | `careers` | 798 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
-| `college-deadlines.json` | `college_deadlines` | 160 deadlines at 45 colleges |
+| `college-deadlines.json` | `college_deadlines` | 150 deadlines at 45 colleges |
 
 The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges`, which cover 14 colleges so far. The lookup files keep the app's own labels from the design prototype in `database/data/florida.json` and `config/florida.php`. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
 
@@ -65,7 +65,7 @@ Seeders have to load the tables in this order because of foreign keys.
 | 17 | `degree_stories` | varies | Missing |
 | 18 | `college_strengths` | 59 | Ready, one score blank |
 | 19 | `college_media` | 4 or more per college | Missing |
-| 20 | `college_deadlines` | 160 | Partial: 25 colleges have none, 15 repeats need a label |
+| 20 | `college_deadlines` | 150 | Partial: 25 colleges have none |
 | 21 | `college_events` | varies | Deferred |
 | 22 | `users` | 1 demo student | Ready |
 | 23 | `saved_colleges` | 4 | Ready |
@@ -161,7 +161,7 @@ Colleges file, `colleges[].locations`. 21 branch campuses across 6 colleges. Fou
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
 | `id`, `title` | same | Ready | The prototype's 36 keep their short ids (`rn`). The rest are slugs of the O*NET title. |
-| `soc_code` | `soc_code` | Ready | Unique. The 5 that were blank got codes: Social Worker 21-1021, Marine Biologist 19-1023, Crime Analyst 33-3021, UX / Product Designer 15-1255, Agribusiness Manager 11-9013. Crime Analyst is the loosest fit. |
+| `soc_code` | `soc_code` | Ready | Unique. The 5 that were blank got codes: Social Worker 21-1021, Marine Biologist 19-1023, Crime Analyst 33-3021, UX / Product Designer 15-1255, Agribusiness Manager 11-9013. Crime Analyst follows O*NET, which lists it under Intelligence Analysts (33-3021.06). Its pay is the Florida figure for all detectives and criminal investigators, so it likely runs high for a civilian analyst. |
 | `pay_low`, `pay_median`, `pay_high`, `pay_year` | same | Partial | BLS May 2025, Florida statewide, 25th, 50th and 75th percentiles. Blank together for 48 careers where BLS publishes no Florida annual wage. The app says pay isn't published for Florida. |
 | `outlook_id` | `outlook_id` | Ready | Set from FloridaCommerce 2024 to 2034 projections and O*NET Bright Outlook. The rule is in the file's notes. |
 | `outlook_note` | `outlook_note` | Partial | Optional. 69 careers use "National outlook (FL data unpublished)". |
@@ -222,11 +222,11 @@ Only 14 of the 70 colleges have files so far. Each new file adds programs here a
 
 ### `college_deadlines`
 
-`college-deadlines.json`. Partial. 160 deadlines for the 2027 entry cycle at 45 colleges, each with its admissions page. Collect them again once a year.
+`college-deadlines.json`. Partial. 150 deadlines for the 2027 entry cycle at 45 colleges, each with its admissions page. Collect them again once a year.
 
 - **No dates.** 25 colleges have an empty list: 14 state colleges and 11 private schools that admit on a rolling basis.
-- **Rounds.** A college can list several dates of one kind for a term. Early decision and early action rounds are labeled I and II by date. 15 repeated regular or priority dates have no label yet, at FAMU, FIU, Florida Poly, FSU, New College, UNF, USF, Florida Southern and Ringling. Check each against its `source_url` and name it, e.g. "Final deadline".
-- **Check FSU.** It lists early decision and early action on the same day, for summer as well as fall.
+- **Kinds and labels.** `final` is the last date to apply, which colleges call "Final Deadline" or "Rolling Admission". `label` holds the college's own name when it differs from the kind, and tells rounds apart.
+- **Checked.** The 9 colleges that listed two dates of one kind were checked against their admissions pages on 2026-11-22. Four scholarship deadlines listed as priority dates were removed, along with FSU's summer dates other than Early Decision and Florida Southern's unnamed Mar 1.
 
 ### `college_events`
 

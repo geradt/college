@@ -431,8 +431,8 @@ Model: `App\Models\CollegeDeadline`. Application deadlines. A student's graduati
 | `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
 | `entry_term` | `string` | `varchar` | 10 | no | none | `fall`, `spring` or `summer`. |
 | `entry_year` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Year the student would start. |
-| `kind` | `string` | `varchar` | 30 | no | none | `early_decision`, `early_action`, `regular` or `priority`. |
-| `label` | `string` | `varchar` | 60 | **yes** | `NULL` | Round name when a college runs several of one kind, e.g. Early Decision II. |
+| `kind` | `string` | `varchar` | 30 | no | none | `early_decision`, `early_action`, `priority`, `regular` or `final`, the last date to apply. |
+| `label` | `string` | `varchar` | 60 | **yes** | `NULL` | The college's own name for the date, or which round it is, e.g. Early Decision II. |
 | `due_on` | `date` | `date` | n/a | no | none |  |
 | `source_url` | `string` | `varchar` | 255 | **yes** | `NULL` | Admissions page the date came from. |
 
