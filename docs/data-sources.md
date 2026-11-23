@@ -29,15 +29,15 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `credentials.json` | `credentials` | 14 |
 | `outlooks.json` | `outlooks` | 6 |
 | `strength-metrics.json` | `strength_metrics` | 5 |
-| `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_stories` | 423 degrees |
-| `college-programs.json` | `college_programs` | 1,906 programs at 14 colleges |
+| `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_stories` | 1,009 degrees |
+| `college-programs.json` | `college_programs` | 5,456 programs at 42 colleges |
 | `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 77 degrees |
 | `careers.json` | `careers` | 794 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
 | `college-deadlines.json` | `college_deadlines` | 150 deadlines at 45 colleges |
 
-The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges`, which cover 14 colleges so far. The lookup files keep the app's own labels from the design prototype in `database/data/florida.json` and `config/florida.php`. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
+The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges` (12 universities plus Miami and Rollins) and the 28 state college files in `docs/source-data/state-colleges`. State college AS and certificate degrees follow the Florida DOE 2026-27 Program and Course Inventory. The lookup files keep the app's own labels from the design prototype in `database/data/florida.json` and `config/florida.php`. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
 
 The detail files (`college-strengths.json`, `college-media.json`, `college-deadlines.json`) and `college-programs.json` name a college by its `name` in the colleges file. The seeder maps names to ids.
 
@@ -56,12 +56,12 @@ Seeders have to load the tables in this order because of foreign keys.
 | 7 | `strength_metrics` | 5 | Ready |
 | 8 | `colleges` | 70 | Ready, with gaps in nullable fields |
 | 9 | `college_campuses` | 21 | Ready |
-| 10 | `degrees` | 423 | Ready |
+| 10 | `degrees` | 1,009 | Ready |
 | 11 | `careers` | 794 | Ready, 48 without Florida pay |
 | 12 | `high_schools` | 861 | Ready |
-| 13 | `college_programs` | 1,906 so far | Partial: 14 of 70 colleges |
-| 14 | `career_degree` | 1,506 | Partial: 37 degrees have none |
-| 15 | `degree_pathways` | 0 | Missing until state college files |
+| 13 | `college_programs` | 5,456 so far | Partial: 42 of 70 colleges, no private colleges besides Miami and Rollins |
+| 14 | `career_degree` | 3,324 | Partial: 59 degrees have none |
+| 15 | `degree_pathways` | 260 | Partial: certificates into their AS only |
 | 16 | `degree_stories` | varies | Missing |
 | 17 | `college_strengths` | 59 | Ready, one score blank |
 | 18 | `college_media` | 4 or more per college | Missing |
@@ -99,7 +99,7 @@ Seeders have to load the tables in this order because of foreign keys.
 
 ### `credentials`
 
-`credentials.json`. Ready. BBA, BM, BArch, BAS, BGS and BDes came in with the university majors files. Other school-specific awards fold into BA or BS, and each program keeps its exact letters. One `Certificate` code covers both of Florida's kinds, the career certificate and the college credit certificate, because the same program can be either kind at different schools. `degree_pathways` shows which certificates lead into a degree. Associate and bachelor rows have `typical_months` filled. Certificate is blank, which the column allows.
+`credentials.json`. Ready. BBA, BM, BArch, BAS, BGS and BDes came in with the university majors files. Other school-specific awards fold into BA or BS, and each program keeps its exact letters. One `Certificate` code covers every Florida certificate: college credit certificates, ATCs, ATDs, career certificates, apprenticeships and Certificates of Professional Preparation. The same program can be more than one kind at different schools, and each program keeps its exact award in `credential`. `degree_pathways` shows which certificates lead into a degree. Associate and bachelor rows have `typical_months` filled. Certificate is blank, which the column allows.
 
 ## Catalog tables
 
@@ -119,7 +119,7 @@ Colleges file. Every column a row needs is filled for all 70 colleges. The gaps 
 | `phone` | `phone` | Ready | |
 | `website_url` | `website` | Ready | |
 | `lat`, `lon` | `lat`, `lon` | Ready | IPEDS main campus coordinates. |
-| `enrollment`, `undergrad_enrollment` | `student_count`, `undergrad_count` | Partial | 41 of 70. Blank for 29 colleges where no confident figure was found, most of them state colleges. The app hides enrollment for them. |
+| `enrollment`, `undergrad_enrollment` | `student_count`, `undergrad_count` | Partial | 59 of 70. The 28 state colleges use IPEDS Fall 2024 headcount. Blank for 11 private colleges where no confident figure was found. The app hides enrollment for them. |
 | `setting` | `setting` | Ready | From the IPEDS locale code: Large city, Midsize city, Small city, Suburban, Small town or Rural. |
 | `tuition_in_state`, `tuition_out_of_state`, `tuition_year` | same | Ready | IPEDS 2024-25. Private schools show the same figure twice. |
 | `net_price_calculator_url` | same | Ready | The link IPEDS lists for each school. Several schools host theirs with a vendor, such as College Board. |
@@ -144,7 +144,7 @@ Colleges file, `colleges[].locations`. 21 branch campuses across 6 colleges. Fou
 
 ### `degrees`
 
-`degrees.json`. 423 rows, one per major and credential, so Psychology BA and Psychology BS are two rows. Every row comes from the majors files, with tracks and concentrations rolled into their major and names normalized across schools. Every degree has at least one program in `college-programs.json`. New degrees get added as more college files come in.
+`degrees.json`. 1,009 rows, one per major and credential, so Psychology BA and Psychology BS are two rows. University rows come from the majors files, with tracks and concentrations rolled into their major and names normalized across schools. State college AS and certificate rows are the state inventory's programs, named by its titles, and the AA is one degree whose pathways are programs. The file's notes explain how durations were set. Every degree has at least one program in `college-programs.json`. New degrees get added as more college files come in.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
@@ -191,23 +191,23 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 | Table | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `career_degree` | `careers` | Partial | 1,506 links on 386 degrees, sorted by title, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. The 37 degrees with none are mostly humanities and area studies, which the crosswalk ties only to college teaching jobs. |
-| `degree_pathways` | `next_degrees` | **Missing** | Empty until the state college files add associate degrees that lead into these bachelor's degrees. |
+| `career_degree` | `careers` | Partial | 3,324 links on 950 degrees, reaching 430 of 794 careers, sorted by title, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. The 59 degrees with none are mostly humanities, area studies, the AA and general studies, which the crosswalk ties only to college teaching jobs or nothing. Some crosswalk links are loose, such as Chief Executives on the management BAS. |
+| `degree_pathways` | `next_degrees` | Partial | 260 links, each a certificate into the AS the state inventory lists as its parent. AS to bachelor's and AA to bachelor's links aren't set. |
 | `degree_stories` | `stories` | **Missing** | Real graduates, with their permission. The prototype's stories were invented for the design. |
 
 ### `college_programs`
 
-`college-programs.json`. 1,906 rows from the per-college majors files, each linked to a degree in `degrees.json`. This one file decides which colleges offer which degree. `degrees.json` has no college list.
+`college-programs.json`. 5,456 rows from the per-college majors files and the state college files, each linked to a degree in `degrees.json`. This one file decides which colleges offer which degree. `degrees.json` has no college list.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
 | `college_id` | `college` | Derive | The college name, mapped to its id. |
 | `degree_id` | `degree_id` | Ready | |
-| `name`, `credential`, `department`, `url`, `description` | same | Ready | As the school publishes them. One row has no department. |
-| `credits` | `credits` | Ready | Blank for UF Music Education, which lists 123 for choral and 125 for instrumental. |
+| `name`, `credential`, `department`, `url`, `description` | same | Ready | As the school publishes them, with credential words and catalog boilerplate trimmed from state college rows. State colleges have no department. Many state college urls point at the whole catalog. |
+| `credits` | `credits` | Ready | Blank for UF Music Education, which lists 123 for choral and 125 for instrumental, and for career certificates and apprenticeships, which count clock hours. |
 | `online` | `online` | Partial | UF only. Other schools' files don't say. |
 
-Only 14 of the 70 colleges have files so far. Each new file adds programs here and any new degrees to `degrees.json`.
+42 of the 70 colleges have files so far. The 28 private colleges other than Miami and Rollins are still missing. Each new file adds programs here and any new degrees to `degrees.json`.
 
 ### `college_strengths`
 
