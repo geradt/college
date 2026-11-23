@@ -74,11 +74,6 @@ class Degree extends Model
         return $this->belongsToMany(Degree::class, 'degree_pathways', 'to_degree_id', 'from_degree_id')->withPivot('note');
     }
 
-    public function courses(): HasMany
-    {
-        return $this->hasMany(DegreeCourse::class)->orderBy('position');
-    }
-
     public function stories(): HasMany
     {
         return $this->hasMany(DegreeStory::class)->orderBy('position');

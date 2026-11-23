@@ -49,7 +49,6 @@ class BrowseController extends Controller
     {
         return Inertia::render('Degree', [
             'degreeId' => $degree->id,
-            'courses' => $degree->courses,
             'story' => $degree->story,
         ]);
     }

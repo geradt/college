@@ -65,7 +65,6 @@ class CatalogSeeder extends Seeder
                     'field' => $d['field'],
                     'years' => $d['years'],
                     'why' => $d['why'],
-                    'courses' => $d['courses'],
                     'story' => $d['story'] ?? null,
                 ]);
 

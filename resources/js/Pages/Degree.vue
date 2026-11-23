@@ -6,7 +6,6 @@ import { useFlorida } from '@/composables/useFlorida';
 
 const props = defineProps({
     degreeId: { type: String, required: true },
-    courses: { type: Array, default: () => [] },
     story: { type: Object, default: null },
 });
 
@@ -96,10 +95,6 @@ const keyFacts = computed(() => [
 
         <hr class="hr mt-[30px] mb-[18px]" />
         <div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-8">
-            <div>
-                <h2 class="mb-3 text-[25px]">Classes you would take</h2>
-                <div v-for="c in courses" :key="c" class="border-b border-divider py-[9px] text-sm">{{ c }}</div>
-            </div>
             <div>
                 <h2 class="mb-3 text-[25px]">Time and cost</h2>
                 <p class="mb-3 text-sm leading-[1.6]">{{ costLine(d) }}</p>

@@ -31,7 +31,7 @@ class BrowseTest extends TestCase
     {
         $this->get('/colleges/uf')->assertInertia(fn (Assert $page) => $page->component('College')->where('collegeId', 'uf'));
         $this->get('/degrees/nursing-bsn')->assertInertia(fn (Assert $page) => $page
-            ->component('Degree')->has('courses')->where('story.name', 'Jasmine R.'));
+            ->component('Degree')->where('story.name', 'Jasmine R.'));
         $this->get('/careers/rn')->assertInertia(fn (Assert $page) => $page->component('Career')->has('day'));
 
         $this->get('/colleges/nope')->assertNotFound();

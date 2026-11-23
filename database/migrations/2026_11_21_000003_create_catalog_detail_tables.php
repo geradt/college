@@ -52,15 +52,6 @@ return new class extends Migration
             $table->foreign('to_degree_id')->references('id')->on('degrees')->cascadeOnDelete();
         });
 
-        Schema::create('degree_courses', function (Blueprint $table) {
-            $table->id();
-            $table->string('degree_id', 40);
-            $table->string('name', 120);
-            $table->unsignedTinyInteger('position');
-            $table->unique(['degree_id', 'position']);
-            $table->foreign('degree_id')->references('id')->on('degrees')->cascadeOnDelete();
-        });
-
         Schema::create('degree_stories', function (Blueprint $table) {
             $table->id();
             $table->string('degree_id', 40);
@@ -139,7 +130,6 @@ return new class extends Migration
         Schema::dropIfExists('college_media');
         Schema::dropIfExists('college_strengths');
         Schema::dropIfExists('degree_stories');
-        Schema::dropIfExists('degree_courses');
         Schema::dropIfExists('degree_pathways');
         Schema::dropIfExists('career_degree');
         Schema::dropIfExists('college_programs');

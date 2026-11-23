@@ -29,7 +29,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `credentials.json` | `credentials` | 14 |
 | `outlooks.json` | `outlooks` | 6 |
 | `strength-metrics.json` | `strength_metrics` | 5 |
-| `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_courses`, `degree_stories` | 423 degrees |
+| `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_stories` | 423 degrees |
 | `college-programs.json` | `college_programs` | 1,906 programs at 14 colleges |
 | `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 77 degrees |
 | `careers.json` | `careers` | 794 |
@@ -62,12 +62,11 @@ Seeders have to load the tables in this order because of foreign keys.
 | 13 | `college_programs` | 1,906 so far | Partial: 14 of 70 colleges |
 | 14 | `career_degree` | 1,506 | Partial: 37 degrees have none |
 | 15 | `degree_pathways` | 0 | Missing until state college files |
-| 16 | `degree_courses` | about 200 | Missing |
-| 17 | `degree_stories` | varies | Missing |
-| 18 | `college_strengths` | 59 | Ready, one score blank |
-| 19 | `college_media` | 4 or more per college | Missing |
-| 20 | `college_deadlines` | 150 | Partial: 25 colleges have none |
-| 21 | `college_events` | varies | Deferred |
+| 16 | `degree_stories` | varies | Missing |
+| 17 | `college_strengths` | 59 | Ready, one score blank |
+| 18 | `college_media` | 4 or more per college | Missing |
+| 19 | `college_deadlines` | 150 | Partial: 25 colleges have none |
+| 20 | `college_events` | varies | Deferred |
 | 22 | `users` | 1 demo student | Ready |
 | 23 | `saved_colleges` | 4 | Ready |
 | 24 | `saved_degrees` | 7 | Partial: one saved degree gets split |
@@ -194,7 +193,6 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 | --- | --- | --- | --- |
 | `career_degree` | `careers` | Partial | 1,506 links on 386 degrees, sorted by title, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. The 37 degrees with none are mostly humanities and area studies, which the crosswalk ties only to college teaching jobs. |
 | `degree_pathways` | `next_degrees` | **Missing** | Empty until the state college files add associate degrees that lead into these bachelor's degrees. |
-| `degree_courses` | `courses` | **Missing** | Course names in display order. |
 | `degree_stories` | `stories` | **Missing** | Real graduates, with their permission. The prototype's stories were invented for the design. |
 
 ### `college_programs`

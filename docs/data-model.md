@@ -67,7 +67,6 @@ The UI shows 67 distinct values. 55 are stored and 12 are computed from stored v
 | Field | Health | Degree list kicker and filter, saved degrees grouping, college page | `fields.name` via `degrees.field_id` |
 | Time to finish | 4 years, 8-18 months | Degree list and page, plan, saved, search, "Quickest to finish" sort | `degrees.duration_label`, plus min and max months |
 | Why | The most direct high-paying degree in Florida... | Degree page lead, career page, plan | `degrees.why` |
-| Courses | Anatomy & Physiology | Degree page "Classes you would take" | `degree_courses` |
 | Graduate story | Jasmine R., from Ocala, UCF '23, quote, now an ICU nurse | Degree page "Someone who did it" (21 of 32 degrees) | `degree_stories` |
 | Careers it leads to | Nurse Practitioner, Registered Nurse | Degree list "Leads to", degree page, plan | `career_degree`, by title |
 | Campuses offering it | 38 campuses | Degree list and page, map highlight, plan, saved, search | `college_programs` |
@@ -135,7 +134,6 @@ erDiagram
     fields ||--o{ degrees : groups
     credentials ||--o{ degrees : "awarded by"
     degrees ||--o{ degree_pathways : "leads on to"
-    degrees ||--o{ degree_courses : lists
     degrees ||--o{ degree_stories : "told by"
     colleges ||--o{ college_strengths : "scored on"
     strength_metrics ||--o{ college_strengths : measures
@@ -288,7 +286,7 @@ Branch campuses, from the `locations` list in the real college file: 25 branches
 
 #### degrees (changed)
 
-One row per program of study. The credential string, the course list and the graduate story move to their own tables. Length gets numbers next to the label, so sorting by quickest to finish stops parsing text.
+One row per program of study. The credential string and the graduate story move to their own tables, and the course list is dropped. Length gets numbers next to the label, so sorting by quickest to finish stops parsing text.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -377,17 +375,6 @@ Routes from one degree to the next, like the 2+2 transfer from a state college A
 | note | string → VARCHAR | 255 | yes |  | One line on how the step works | An AA from any Florida College System school guarantees a place at a state university. |
 
 A degree can't lead to itself. Validation checks that `from_degree_id` and `to_degree_id` differ.
-
-#### degree_courses (new)
-
-"Classes you would take" on the degree page. Replaces the `courses` JSON column.
-
-| Column | Type | Length | Null | Key | Description | Sample |
-| --- | --- | --- | --- | --- | --- | --- |
-| id | id → BIGINT |  | no | PK |  | 1 |
-| degree_id | string → VARCHAR | 40 | no | FK degrees, unique with position |  | nursing-bsn |
-| name | string → VARCHAR | 120 | no |  | Course name | Pharmacology |
-| position | unsignedTinyInteger → TINYINT |  | no | unique with degree_id | Display order | 1 |
 
 #### degree_stories (new)
 
@@ -537,7 +524,8 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | `config/florida.php` sectors and strengths | `sectors`, `strength_metrics`, `college_strengths` | Data that changes on reseed shouldn't live in config |
 | `degrees.credential` "AS / BS" | `credential_code` + `degree_pathways` | Each campus links to the award it actually gives |
 | `degrees.years` "8-18 months" | `duration_label` + min and max months | `yearsNum()` parses text today to sort and price |
-| `degrees.courses`, `degrees.story` JSON | `degree_courses`, `degree_stories` | Editable rows, and the story links to a real campus |
+| `degrees.courses` JSON | Dropped | Nothing filled it, and only one page section showed it |
+| `degrees.story` JSON | `degree_stories` | Editable rows, and the story links to a real campus |
 | `careers.growth` free text | `outlook_id` + `outlook_note` | The outlook sort uses a regex on the label today |
 | `high_schools` without a county | `county_id` | Gives each school a region |
 | `users.home_override` town name | dropped | Home is always the student's high school |
@@ -564,6 +552,7 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-22 | **A college can have several deadlines of one kind.** `college_deadlines` gains `label` and the kinds `early_decision` and `final`, and the unique key adds `due_on`. | Rollins, Stetson and Miami run two early decision rounds. Many universities add a last date after regular decision, which they call "Final Deadline" or "Rolling Admission". |
 | 2026-11-22 | **Programs replace the college_degree pivot.** `degrees` is the generic list students browse, such as Nursing BSN. `college_programs` holds each school's own version and is the link between colleges and degrees, so there is no separate pivot. | A pivot next to it would store "UCF offers nursing" twice, and the two would drift. The degree page loses its hand-set college order; sort by distance or name instead. Count colleges per degree with `withCollegesCount()`, since a plain `withCount` counts programs. |
 | 2026-11-22 | **A degree is a major plus a credential.** Tracks and concentrations roll up into their major, and names are normalized across schools. | 423 degrees from 1,906 programs at 14 colleges. The credential is the family a student knows (BS), and the program keeps the school's exact letters (B.S.E.E.). Six codes were added: BBA, BM, BArch, BAS, BGS and BDes. |
+| 2026-11-22 | **Courses are dropped for now.** The `degree_courses` table, its model and the "Classes you would take" section on the degree page are gone. | No degree had a course list, and filling one for 423 degrees is a lot of data for one page section. Credits stay on each program in `college_programs.credits`. Add a table back if the section returns. |
 | 2026-11-21 | **One Certificate credential.** It covers both the career certificate and the college credit certificate. | The same program can be either kind at different schools, so splitting would duplicate degree rows. `degree_pathways` shows which certificates lead into a degree. Split it if technical colleges are added. |
 | 2026-11-21 | **Required columns stay required. The data files get filled before loading.** Seeders only read and reshape data. | docs/data-sources.md in the repo lists every gap by table and source file. The 26 schools missing from the prototype need ids, coordinates and the descriptive fields. |
 

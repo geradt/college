@@ -36,7 +36,6 @@ Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constra
 | [`college_programs`](#college_programs) | Each college's version of a degree, and the link between colleges and degrees. |
 | [`career_degree`](#career_degree) | Which careers a degree leads to. |
 | [`degree_pathways`](#degree_pathways) | Routes from one degree to the next, such as a state college AA into a university BS. |
-| [`degree_courses`](#degree_courses) | "Classes you would take" on the degree page. |
 | [`degree_stories`](#degree_stories) | "Someone who did it" on the degree page. |
 | [`college_strengths`](#college_strengths) | Home page strengths table: one score per college per metric. |
 | [`college_media`](#college_media) | Campus photos and video tours. |
@@ -68,7 +67,6 @@ erDiagram
     fields ||--o{ degrees : "groups"
     credentials ||--o{ degrees : "awarded by"
     degrees ||--o{ degree_pathways : "leads on to"
-    degrees ||--o{ degree_courses : "lists"
     degrees ||--o{ degree_stories : "told by"
     colleges |o--o{ degree_stories : "studied at"
     colleges ||--o{ college_strengths : "scored on"
@@ -352,19 +350,6 @@ Routes from one degree to the next, such as a state college AA into a university
 | `note` | `string` | `varchar` | 255 | **yes** | `NULL` | One line on how the step works. |
 
 Indexes: composite primary key on (`from_degree_id`, `to_degree_id`).
-
-### `degree_courses`
-
-Model: `App\Models\DegreeCourse`. "Classes you would take" on the degree page.
-
-| Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
-|---|---|---|---|---|---|---|
-| `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
-| `degree_id` | `string` | `varchar` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. |
-| `name` | `string` | `varchar` | 120 | no | none | e.g. "Pharmacology". |
-| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Display order. |
-
-Indexes: primary key on `id`; unique `degree_courses_degree_id_position_unique` on (`degree_id`, `position`).
 
 ### `degree_stories`
 

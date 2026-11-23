@@ -7,7 +7,7 @@
     "credential_code is the family a student would recognize. Engineering awards such as B.S.E.E. count as BS, and B.Acc. counts as BBA. Nursing is always BSN and Social Work always BSW, whatever letters a school prints.",
     "Ids from the design prototype are kept where the major matched so careers.json links still work. Three of those rows took the real major name: eleceng is Electrical Engineering, digmedia-ba is Digital Media, agbus-bs is Agribusiness.",
     "field_id was assigned by keyword and is worth a skim. duration is 4 years for a bachelor, 5 for BArch.",
-    "Blank for the team: courses and stories. next_degrees is empty until the state college files add associate degrees.",
+    "Blank for the team: stories. next_degrees is empty until the state college files add associate degrees.",
     "why is a one- or two-sentence pitch shown under the degree name on the degree, career and plan pages, 85 to 190 characters. Drafted on 2026-11-22 from each degree's program descriptions and linked careers, then reviewed. It names no school, so it has to hold for every college offering the degree. Edit freely, keeping that rule.",
     "careers is built by scripts/link-careers.py from the NCES CIP 2020 to SOC 2018 crosswalk and the hand picks in career-picks.json, sorted by title with no cap. Edit career-picks.json and re-run the script rather than editing careers here. The crosswalk leaves out college teaching jobs (they need a doctorate) and \"All Other\" job groups. 37 degrees have no careers, mostly humanities and area studies, which the crosswalk ties only to college teaching."
   ],
@@ -21,7 +21,6 @@
     "duration_max_months": "Longest full-time length.",
     "why": "One or two sentences on why to pick this degree.",
     "careers": "Career ids from careers.json, sorted by title.",
-    "courses": "Course names in display order, up to 120 characters each.",
     "stories": "Graduate stories: {\"person_name\", \"hometown\", \"college\" (name, or null), \"grad_year\" (or null), \"quote\", \"current_role\"}. Real people, with their permission.",
     "next_degrees": "Degree ids this one leads to.",
     "cip_codes": "Federal CIP 2020 codes the colleges would report this major under, primary first. The seeder ignores it; it drives the career links."
@@ -51,7 +50,6 @@
         "tax-examiners-collectors-revenue-agents",
         "tax-preparers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -78,7 +76,6 @@
         "tax-examiners-collectors-revenue-agents",
         "tax-preparers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -106,7 +103,6 @@
         "tax-examiners-collectors-revenue-agents",
         "tax-preparers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -127,7 +123,6 @@
         "financial-risk-specialists",
         "insurance-underwriters"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -148,7 +143,6 @@
         "financial-risk-specialists",
         "insurance-underwriters"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -170,7 +164,6 @@
         "industrial-engineers",
         "robotics-engineers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -189,7 +182,6 @@
       "careers": [
         "advertising-promotions-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -213,7 +205,6 @@
         "public-relations-managers",
         "public-relations-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -237,7 +228,6 @@
         "public-relations-managers",
         "public-relations-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -258,7 +248,6 @@
         "architectural-engineering-managers",
         "mecheng"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -275,7 +264,6 @@
       "duration_max_months": 48,
       "why": "Study the history, culture and politics of Black Americans and the African diaspora. A strong writing and research base for law, policy or grad school.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -292,7 +280,6 @@
       "duration_max_months": 48,
       "why": "An interdisciplinary look at race, identity and Black history with more social science methods. Pairs well with careers in policy, education or law.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -311,7 +298,6 @@
       "careers": [
         "interpreters-translators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -330,7 +316,6 @@
       "careers": [
         "agmgr"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -352,7 +337,6 @@
         "farm-home-management-educators",
         "news-analysts-reporters-journalists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -371,7 +355,6 @@
       "careers": [
         "farm-equipment-mechanics-service"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -394,7 +377,6 @@
         "first-line-supervisors-of-farming",
         "soil-plant-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -411,7 +393,6 @@
       "duration_max_months": 48,
       "why": "One major that blends U.S. politics, history, literature and law. Heavy reading and writing, and a natural fit if law school is the plan.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -428,7 +409,6 @@
       "duration_max_months": 48,
       "why": "Study the U.S. through its politics, pop culture, race and economy all at once. Flexible enough to pair with a second major.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -451,7 +431,6 @@
         "farm-home-management-educators",
         "first-line-supervisors-of-farming"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -474,7 +453,6 @@
         "conservation-scientists",
         "marbio"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -493,7 +471,6 @@
       "careers": [
         "anthropologists-archeologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -512,7 +489,6 @@
       "careers": [
         "anthropologists-archeologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -533,7 +509,6 @@
         "datasci",
         "swe"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -556,7 +531,6 @@
         "natural-sciences-managers",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -579,7 +553,6 @@
         "natural-sciences-managers",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -596,7 +569,6 @@
       "duration_max_months": 48,
       "why": "Usually built for students who already hold an associate degree. It turns technical credits into a bachelor's for supervisory and management roles.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -616,7 +588,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -635,7 +606,6 @@
       "careers": [
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -655,7 +625,6 @@
         "architects-exc-landscape-naval",
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -675,7 +644,6 @@
         "architects-exc-landscape-naval",
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -695,7 +663,6 @@
         "architects-exc-landscape-naval",
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -718,7 +685,6 @@
         "photographers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -740,7 +706,6 @@
         "photographers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -762,7 +727,6 @@
         "photographers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -782,7 +746,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -802,7 +765,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -822,7 +784,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -844,7 +805,6 @@
         "curators",
         "museum-technicians-conservators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -865,7 +825,6 @@
         "datasci",
         "swe"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -890,7 +849,6 @@
         "database-architects",
         "swe"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -915,7 +873,6 @@
         "database-architects",
         "swe"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -932,7 +889,6 @@
       "duration_max_months": 48,
       "why": "Study the history, politics and cultures of East, South or Southeast Asia, often with language study. Useful for international business, government or teaching abroad.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -951,7 +907,6 @@
       "careers": [
         "interpreters-translators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -970,7 +925,6 @@
       "careers": [
         "interpreters-translators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -990,7 +944,6 @@
         "astronomers",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1012,7 +965,6 @@
         "natural-sciences-managers",
         "physicists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1034,7 +986,6 @@
         "natural-sciences-managers",
         "physicists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1053,7 +1004,6 @@
       "careers": [
         "athletic-trainers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1074,7 +1024,6 @@
         "disc-jockeys-exc-radio",
         "sound-engineering-technicians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1091,7 +1040,6 @@
       "duration_max_months": 48,
       "why": "Prepares you for entry-level work in mental health and addiction treatment agencies. A direct way into counseling-related jobs before any grad school.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1114,7 +1062,6 @@
         "medical-scientists-exc-epidemiologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1137,7 +1084,6 @@
         "medical-scientists-exc-epidemiologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1157,7 +1103,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1177,7 +1122,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1199,7 +1143,6 @@
         "architectural-engineering-managers",
         "bioengineers-biomedical-engineers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1224,7 +1167,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1249,7 +1191,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1268,7 +1209,6 @@
       "careers": [
         "anthropologists-archeologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1288,7 +1228,6 @@
         "architectural-engineering-managers",
         "bioengineers-biomedical-engineers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1309,7 +1248,6 @@
         "hospitalists",
         "medical-scientists-exc-epidemiologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1330,7 +1268,6 @@
         "natural-sciences-managers",
         "neuropsychologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1352,7 +1289,6 @@
         "natural-sciences-managers",
         "quality-control-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1375,7 +1311,6 @@
         "special-education-teachers-preschool",
         "special-education-teachers-secondary"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1396,7 +1331,6 @@
         "natural-sciences-managers",
         "soil-plant-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1433,7 +1367,6 @@
         "training-development-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1472,7 +1405,6 @@
         "training-development-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1498,7 +1430,6 @@
         "market-research-analysts-marketing",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1524,7 +1455,6 @@
         "market-research-analysts-marketing",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1546,7 +1476,6 @@
         "management-analysts",
         "training-development-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1568,7 +1497,6 @@
         "management-analysts",
         "survey-researchers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1590,7 +1518,6 @@
         "database-architects",
         "information-technology-project-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1612,7 +1539,6 @@
         "database-architects",
         "information-technology-project-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1632,7 +1558,6 @@
         "career-technical-education-teachers-2",
         "career-technical-education-teachers-3"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1654,7 +1579,6 @@
         "medical-scientists-exc-epidemiologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1674,7 +1598,6 @@
         "architectural-engineering-managers",
         "chemical-engineers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1698,7 +1621,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1722,7 +1644,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1746,7 +1667,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1771,7 +1691,6 @@
         "quality-control-analysts",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1794,7 +1713,6 @@
         "teaching-assistants-preschool",
         "teaching-assistants-special-education"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1814,7 +1732,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1835,7 +1752,6 @@
         "secondary-school-teachers-exc-special",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1857,7 +1773,6 @@
         "constmgr",
         "transportation-planners"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1879,7 +1794,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1898,7 +1812,6 @@
       "careers": [
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1920,7 +1833,6 @@
         "public-relations-specialists",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1942,7 +1854,6 @@
         "public-relations-specialists",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1966,7 +1877,6 @@
         "public-relations-specialists",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -1990,7 +1900,6 @@
         "uxdes",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2014,7 +1923,6 @@
         "uxdes",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2036,7 +1944,6 @@
         "public-relations-specialists",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2057,7 +1964,6 @@
         "speech-language-pathologists",
         "speech-language-pathology-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2078,7 +1984,6 @@
         "speech-language-pathologists",
         "speech-language-pathology-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2095,7 +2000,6 @@
       "duration_max_months": 48,
       "why": "Psychology applied to communities, schools and families, with hands-on practice. Leads toward human services work or grad school in counseling.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2118,7 +2022,6 @@
         "datasci",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2139,7 +2042,6 @@
         "datasci",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2164,7 +2066,6 @@
         "swe",
         "software-quality-assurance-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2188,7 +2089,6 @@
         "swe",
         "software-quality-assurance-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2217,7 +2117,6 @@
         "uxdes",
         "web-developers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2246,7 +2145,6 @@
         "uxdes",
         "web-developers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2295,7 +2193,6 @@
         "uxdes",
         "web-developers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2326,7 +2223,6 @@
         "uxdes",
         "web-developers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2350,7 +2246,6 @@
         "swe",
         "software-quality-assurance-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2382,7 +2277,6 @@
         "uxdes",
         "web-developers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2402,7 +2296,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2423,7 +2316,6 @@
         "civeng",
         "cost-estimators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2444,7 +2336,6 @@
         "constmgr",
         "cost-estimators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2464,7 +2355,6 @@
         "civeng",
         "constmgr"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2484,7 +2374,6 @@
         "editors",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2507,7 +2396,6 @@
         "first-line-supervisors-of-police",
         "fraud-examiners-investigators-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2528,7 +2416,6 @@
         "first-line-supervisors-of-police",
         "retail-loss-prevention-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2551,7 +2438,6 @@
         "policeofc",
         "retail-loss-prevention-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2570,7 +2456,6 @@
       "careers": [
         "sociologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2589,7 +2474,6 @@
       "careers": [
         "sociologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2611,7 +2495,6 @@
         "public-relations-managers",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2641,7 +2524,6 @@
         "private-detectives-investigators",
         "sociologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2671,7 +2553,6 @@
         "private-detectives-investigators",
         "sociologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2696,7 +2577,6 @@
         "database-architects",
         "netadmin"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2721,7 +2601,6 @@
         "database-architects",
         "netadmin"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2741,7 +2620,6 @@
         "choreographers",
         "dancers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2761,7 +2639,6 @@
         "choreographers",
         "dancers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2783,7 +2660,6 @@
         "management-analysts",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2808,7 +2684,6 @@
         "swe",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2833,7 +2708,6 @@
         "swe",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2857,7 +2731,6 @@
         "special-education-teachers-preschool",
         "special-education-teachers-secondary"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2879,7 +2752,6 @@
         "set-exhibit-designers",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2899,7 +2771,6 @@
         "dietetic-technicians",
         "dietitians-nutritionists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2921,7 +2792,6 @@
         "graphdes",
         "photographers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2943,7 +2813,6 @@
         "graphdes",
         "photographers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2965,7 +2834,6 @@
         "graphdes",
         "photographers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -2984,7 +2852,6 @@
       "careers": [
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3005,7 +2872,6 @@
         "graphdes",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3027,7 +2893,6 @@
         "graphdes",
         "photographers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3046,7 +2911,6 @@
       "careers": [
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3067,7 +2931,6 @@
         "film-video-editors",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3087,7 +2950,6 @@
         "emergency-management-directors",
         "first-line-supervisors-of-police"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3110,7 +2972,6 @@
         "teaching-assistants-preschool",
         "teaching-assistants-special-education"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3133,7 +2994,6 @@
         "teaching-assistants-preschool",
         "teaching-assistants-special-education"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3158,7 +3018,6 @@
         "social-science-research-assistants",
         "survey-researchers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3183,7 +3042,6 @@
         "social-science-research-assistants",
         "survey-researchers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3208,7 +3066,6 @@
         "social-science-research-assistants",
         "survey-researchers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3233,7 +3090,6 @@
         "forest-conservation-technicians",
         "foresters"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3258,7 +3114,6 @@
         "forest-conservation-technicians",
         "foresters"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3278,7 +3133,6 @@
         "teaching-assistants-preschool",
         "teaching-assistants-special-education"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3298,7 +3152,6 @@
         "teaching-assistants-preschool",
         "teaching-assistants-special-education"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3323,7 +3176,6 @@
         "robotics-engineers",
         "swe"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3347,7 +3199,6 @@
         "electrical-electronics-repairers-2",
         "electro-mechanical-mechatronics"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3366,7 +3217,6 @@
       "careers": [
         "teacher"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3385,7 +3235,6 @@
       "careers": [
         "teacher"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3405,7 +3254,6 @@
         "emergency-management-directors",
         "first-line-supervisors-of-police"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3425,7 +3273,6 @@
         "emergency-management-directors",
         "first-line-supervisors-of-police"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3446,7 +3293,6 @@
         "emergency-management-directors",
         "first-line-supervisors-of-police"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3469,7 +3315,6 @@
         "graphdes",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3490,7 +3335,6 @@
         "natural-sciences-managers",
         "physicists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3509,7 +3353,6 @@
       "careers": [
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3528,7 +3371,6 @@
       "careers": [
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3551,7 +3393,6 @@
         "electro-mechanical-mechatronics",
         "non-destructive-testing-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3571,7 +3412,6 @@
         "proofreaders-copy-markers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3591,7 +3431,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3611,7 +3450,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3630,7 +3468,6 @@
       "careers": [
         "agents-business-managers-of-artists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3651,7 +3488,6 @@
         "marbio",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3671,7 +3507,6 @@
         "chief-executives",
         "general-operations-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3691,7 +3526,6 @@
         "chief-executives",
         "general-operations-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3712,7 +3546,6 @@
         "envsci",
         "sustainability-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3733,7 +3566,6 @@
         "envsci",
         "sustainability-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3754,7 +3586,6 @@
         "environmental-engineers",
         "health-safety-engineers-exc-mining"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3780,7 +3611,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3802,7 +3632,6 @@
         "envsci",
         "forest-conservation-technicians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3825,7 +3654,6 @@
         "forest-conservation-technicians",
         "marbio"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3850,7 +3678,6 @@
         "forest-conservation-technicians",
         "foresters"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3871,7 +3698,6 @@
         "envsci",
         "sustainability-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3892,7 +3718,6 @@
         "envsci",
         "sustainability-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3911,7 +3736,6 @@
       "careers": [
         "eventmgr"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3935,7 +3759,6 @@
         "special-education-teachers-secondary",
         "teaching-assistants-special-education"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3960,7 +3783,6 @@
         "special-education-teachers-secondary",
         "teaching-assistants-special-education"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3980,7 +3802,6 @@
         "exercise-physiologists",
         "fitness-wellness-coordinators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -3999,7 +3820,6 @@
       "careers": [
         "farm-home-management-educators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4022,7 +3842,6 @@
         "sales-representatives-wholesale-2",
         "wholesale-retail-buyers-exc-farm"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4044,7 +3863,6 @@
         "film-video-editors",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4066,7 +3884,6 @@
         "film-video-editors",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4088,7 +3905,6 @@
         "film-video-editors",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4117,7 +3933,6 @@
         "loan-officers",
         "personal-financial-advisors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4146,7 +3961,6 @@
         "loan-officers",
         "personal-financial-advisors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4176,7 +3990,6 @@
         "loan-officers",
         "personal-financial-advisors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4197,7 +4010,6 @@
         "personal-financial-advisors",
         "securities-commodities-financial"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4218,7 +4030,6 @@
         "personal-financial-advisors",
         "securities-commodities-financial"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4247,7 +4058,6 @@
         "loan-officers",
         "personal-financial-advisors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4269,7 +4079,6 @@
         "first-line-supervisors-of-firefighting",
         "first-line-supervisors-of-police"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4288,7 +4097,6 @@
       "careers": [
         "economists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4309,7 +4117,6 @@
         "food-scientists-technologists",
         "quality-control-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4331,7 +4138,6 @@
         "forensic-science-technicians",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4354,7 +4160,6 @@
         "forest-conservation-workers",
         "foresters"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4374,7 +4179,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4406,7 +4210,6 @@
         "social-community-service-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4438,7 +4241,6 @@
         "social-community-service-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4455,7 +4257,6 @@
       "duration_max_months": 48,
       "why": "A flexible, self-designed bachelor's. Popular with students who have credits from several places and want to finish a degree.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4472,7 +4273,6 @@
       "duration_max_months": 48,
       "why": "An interdisciplinary degree that counts credits from many fields toward graduation. A common choice for students coming back to finish a degree.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4492,7 +4292,6 @@
         "geographers",
         "surveying-mapping-technicians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4513,7 +4312,6 @@
         "remote-sensing-scientists-technologists",
         "surveying-mapping-technicians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4536,7 +4334,6 @@
         "remote-sensing-scientists-technologists",
         "surveying-mapping-technicians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4558,7 +4355,6 @@
         "hydrologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4580,7 +4376,6 @@
         "hydrologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4602,7 +4397,6 @@
         "remote-sensing-scientists-technologists",
         "surveyors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4624,7 +4418,6 @@
         "hydrologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4647,7 +4440,6 @@
         "natural-sciences-managers",
         "remote-sensing-scientists-technologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4667,7 +4459,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4687,7 +4478,6 @@
         "chief-executives",
         "general-operations-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4707,7 +4497,6 @@
         "chief-executives",
         "general-operations-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4727,7 +4516,6 @@
         "health-education-specialists",
         "medical-health-services-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4747,7 +4535,6 @@
         "health-education-specialists",
         "medical-health-services-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4769,7 +4556,6 @@
         "graphdes",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4791,7 +4577,6 @@
         "graphdes",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4808,7 +4593,6 @@
       "duration_max_months": 48,
       "why": "Read and argue about the foundational texts of philosophy, politics and literature in small discussion classes. Strong prep for law school or grad school.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4828,7 +4612,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4847,7 +4630,6 @@
       "careers": [
         "medical-health-services-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4868,7 +4650,6 @@
         "medical-health-services-managers",
         "patient-representatives"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4887,7 +4668,6 @@
       "careers": [
         "rehabilitation-counselors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4908,7 +4688,6 @@
         "fitness-wellness-coordinators",
         "health-education-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4928,7 +4707,6 @@
         "computer-information-research-scientists",
         "health-information-technologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4949,7 +4727,6 @@
         "medical-health-services-managers",
         "medical-records-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4968,7 +4745,6 @@
       "careers": [
         "patient-representatives"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -4987,7 +4763,6 @@
       "careers": [
         "patient-representatives"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5004,7 +4779,6 @@
       "duration_max_months": 48,
       "why": "Study health and disease through history, culture and biology together. A good fit for future doctors who want a humanities angle, or for public health.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5024,7 +4798,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5043,7 +4816,6 @@
       "careers": [
         "interpreters-translators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5064,7 +4836,6 @@
         "secondary-school-teachers-exc-special",
         "tour-guides-escorts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5085,7 +4856,6 @@
         "secondary-school-teachers-exc-special",
         "tour-guides-escorts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5106,7 +4876,6 @@
         "food-service-managers",
         "hotelmgr"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5129,7 +4898,6 @@
         "hotelmgr",
         "mktg"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5146,7 +4914,6 @@
       "duration_max_months": 48,
       "why": "Study how people grow from childhood through old age, then apply it in child care, family services and youth programs. Some go on to counseling grad school.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5173,7 +4940,6 @@
         "training-development-managers",
         "training-development-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5200,7 +4966,6 @@
         "training-development-managers",
         "training-development-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5221,7 +4986,6 @@
         "computer-information-systems-managers",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5238,7 +5002,6 @@
       "duration_max_months": 48,
       "why": "Sample art, literature, philosophy and religion, with enough depth in one area to prepare for grad school. Built for wide-ranging readers.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5255,7 +5018,6 @@
       "duration_max_months": 48,
       "why": "An integrated humanities degree that lets you mix humanities coursework with a technical or professional specialization.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5272,7 +5034,6 @@
       "duration_max_months": 48,
       "why": "Design your own major with faculty advisors when no existing program fits. Best for self-starters with a clear idea they can defend.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5289,7 +5050,6 @@
       "duration_max_months": 48,
       "why": "Build a custom science-leaning major from courses across departments. Requires a faculty-approved plan and a lot of self-direction.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5310,7 +5070,6 @@
         "industrial-engineers",
         "industrial-production-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5331,7 +5090,6 @@
         "civeng",
         "cost-estimators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5354,7 +5112,6 @@
         "swe",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5381,7 +5138,6 @@
         "information-technology-project-managers",
         "software-quality-assurance-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5408,7 +5164,6 @@
         "information-technology-project-managers",
         "software-quality-assurance-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5436,7 +5191,6 @@
         "swe",
         "software-quality-assurance-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5464,7 +5218,6 @@
         "swe",
         "software-quality-assurance-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5481,7 +5234,6 @@
       "duration_max_months": 48,
       "why": "A cross-campus degree mixing design, technology and entrepreneurship, aimed at students who want to build products or start companies.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5502,7 +5254,6 @@
         "librarians-media-collections-specialists",
         "training-development-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5522,7 +5273,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5544,7 +5294,6 @@
         "set-exhibit-designers",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5563,7 +5312,6 @@
       "careers": [
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5580,7 +5328,6 @@
       "duration_max_months": 48,
       "why": "A broad health degree drawing on several health professions. Often chosen as a base for health grad programs or a move into health management.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5600,7 +5347,6 @@
         "secondary-school-teachers-exc-special",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5620,7 +5366,6 @@
         "secondary-school-teachers-exc-special",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5637,7 +5382,6 @@
       "duration_max_months": 48,
       "why": "Build a liberal arts major across the humanities and social sciences without committing to one department. Works well if your interests won't sit in one box.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5654,7 +5398,6 @@
       "duration_max_months": 48,
       "why": "A custom degree with a science or technical concentration, such as environmental management, put together with an advisor.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5673,7 +5416,6 @@
       "careers": [
         "interior-designers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5692,7 +5434,6 @@
       "careers": [
         "interior-designers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5712,7 +5453,6 @@
         "chief-executives",
         "general-operations-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5732,7 +5472,6 @@
         "chief-executives",
         "general-operations-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5752,7 +5491,6 @@
         "chief-executives",
         "general-operations-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5771,7 +5509,6 @@
       "careers": [
         "political-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5790,7 +5527,6 @@
       "careers": [
         "political-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5809,7 +5545,6 @@
       "careers": [
         "political-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5829,7 +5564,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5849,7 +5583,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5868,7 +5601,6 @@
       "careers": [
         "musicians-singers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5885,7 +5617,6 @@
       "duration_max_months": 48,
       "why": "Explore Jewish history, religion, languages and culture across centuries. Interdisciplinary and easy to pair with history, religion or a second major.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5907,7 +5638,6 @@
         "proofreaders-copy-markers",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5929,7 +5659,6 @@
         "proofreaders-copy-markers",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5949,7 +5678,6 @@
         "exercise-physiologists",
         "fitness-wellness-coordinators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5969,7 +5697,6 @@
         "architectural-engineering-managers",
         "landscape-architects"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -5989,7 +5716,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6006,7 +5732,6 @@
       "duration_max_months": 48,
       "why": "Study the history, politics, literature and cultures of Latin America and the Caribbean, with language study built in. Especially relevant in Florida.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6028,7 +5753,6 @@
         "management-analysts",
         "training-development-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6050,7 +5774,6 @@
         "management-analysts",
         "training-development-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6072,7 +5795,6 @@
         "management-analysts",
         "training-development-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6092,7 +5814,6 @@
         "compliance-managers",
         "paralegals-legal-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6112,7 +5833,6 @@
         "compliance-managers",
         "paralegals-legal-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6132,7 +5852,6 @@
         "compliance-managers",
         "paralegals-legal-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6149,7 +5868,6 @@
       "duration_max_months": 48,
       "why": "Design your own concentration across the arts, humanities and social sciences. Builds writing and analysis skills that carry into grad or law school.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6166,7 +5884,6 @@
       "duration_max_months": 48,
       "why": "Broad coursework across many subjects with a strong emphasis on writing and critical analysis, for students who want flexibility.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6183,7 +5900,6 @@
       "duration_max_months": 48,
       "why": "An interdisciplinary major that combines fields like environment, policy and community into one plan. Good for focused but unusual interests.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6204,7 +5920,6 @@
         "food-service-managers",
         "hotelmgr"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6223,7 +5938,6 @@
       "careers": [
         "interpreters-translators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6242,7 +5956,6 @@
       "careers": [
         "interpreters-translators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6262,7 +5975,6 @@
         "editors",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6282,7 +5994,6 @@
         "food-service-managers",
         "hotelmgr"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6319,7 +6030,6 @@
         "training-development-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6356,7 +6066,6 @@
         "training-development-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6393,7 +6102,6 @@
         "training-development-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6412,7 +6120,6 @@
       "careers": [
         "conservation-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6434,7 +6141,6 @@
         "marbio",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6457,7 +6163,6 @@
         "marbio",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6480,7 +6185,6 @@
         "marbio",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6499,7 +6203,6 @@
       "careers": [
         "historians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6523,7 +6226,6 @@
         "mktg",
         "sales-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6549,7 +6251,6 @@
         "sales-managers",
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6571,7 +6272,6 @@
         "materials-engineers",
         "non-destructive-testing-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6594,7 +6294,6 @@
         "secondary-school-teachers-exc-special",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6617,7 +6316,6 @@
         "secondary-school-teachers-exc-special",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6640,7 +6338,6 @@
         "secondary-school-teachers-exc-special",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6660,7 +6357,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6680,7 +6376,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6703,7 +6398,6 @@
         "mecheng",
         "robotics-engineers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6722,7 +6416,6 @@
       "careers": [
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6741,7 +6434,6 @@
       "careers": [
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6760,7 +6452,6 @@
       "careers": [
         "music-directors-composers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6781,7 +6472,6 @@
         "hospitalists",
         "medical-scientists-exc-epidemiologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6800,7 +6490,6 @@
       "careers": [
         "medical-clinical-laboratory"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6819,7 +6508,6 @@
       "careers": [
         "historians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6839,7 +6527,6 @@
         "atmospheric-space-scientists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6859,7 +6546,6 @@
         "atmospheric-space-scientists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6881,7 +6567,6 @@
         "microbiologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6898,7 +6583,6 @@
       "duration_max_months": 48,
       "why": "Combine history, politics, religion and language study focused on the Middle East. Fits government, international affairs or grad school plans.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6918,7 +6602,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6937,7 +6620,6 @@
       "careers": [
         "uxdes"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6958,7 +6640,6 @@
         "curators",
         "museum-technicians-conservators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6978,7 +6659,6 @@
         "musicians-singers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -6998,7 +6678,6 @@
         "musicians-singers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7018,7 +6697,6 @@
         "musicians-singers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7037,7 +6715,6 @@
       "careers": [
         "music-directors-composers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7056,7 +6733,6 @@
       "careers": [
         "music-directors-composers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7075,7 +6751,6 @@
       "careers": [
         "music-directors-composers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7095,7 +6770,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7115,7 +6789,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7136,7 +6809,6 @@
         "music-directors-composers",
         "sound-engineering-technicians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7156,7 +6828,6 @@
         "music-directors-composers",
         "musicians-singers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7175,7 +6846,6 @@
       "careers": [
         "music-directors-composers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7192,7 +6862,6 @@
       "duration_max_months": 48,
       "why": "Use music in clinical settings to help patients with physical, emotional or developmental needs. Leads to board certification.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7216,7 +6885,6 @@
         "musicians-singers",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7237,7 +6905,6 @@
         "forest-conservation-technicians",
         "foresters"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7256,7 +6923,6 @@
       "careers": [
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7275,7 +6941,6 @@
       "careers": [
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7296,7 +6961,6 @@
         "biologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7318,7 +6982,6 @@
         "natural-sciences-managers",
         "neuropsychologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7341,7 +7004,6 @@
         "medical-health-services-managers",
         "social-community-service-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7364,7 +7026,6 @@
         "medical-health-services-managers",
         "social-community-service-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7384,7 +7045,6 @@
         "architectural-engineering-managers",
         "nuclear-engineers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7405,7 +7065,6 @@
         "npract",
         "rn"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7428,7 +7087,6 @@
         "farm-home-management-educators",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7447,7 +7105,6 @@
       "careers": [
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7468,7 +7125,6 @@
         "hydrologists",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7489,7 +7145,6 @@
         "entertainment-recreation-managers-exc",
         "exercise-trainers-group-fitness"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7509,7 +7164,6 @@
         "medical-scientists-exc-epidemiologists",
         "quality-control-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7526,7 +7180,6 @@
       "duration_max_months": 48,
       "why": "Train in argument, logic and ethics. A well-worn path to law school and any job that rewards careful thinking and writing.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7543,7 +7196,6 @@
       "duration_max_months": 48,
       "why": "Questions of ethics, meaning and belief studied together, building the reading and writing skills law and grad schools look for.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7560,7 +7212,6 @@
       "duration_max_months": 48,
       "why": "Philosophy and religion with a more structured, applied course plan. Good preparation for law, ministry or graduate study.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7580,7 +7231,6 @@
         "economists",
         "political-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7599,7 +7249,6 @@
       "careers": [
         "architectural-engineering-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7622,7 +7271,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7645,7 +7293,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7665,7 +7312,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7685,7 +7331,6 @@
         "natural-sciences-managers",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7706,7 +7351,6 @@
         "physicists",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7727,7 +7371,6 @@
         "physicists",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7750,7 +7393,6 @@
         "first-line-supervisors-of-farming",
         "soil-plant-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7771,7 +7413,6 @@
         "secondary-school-teachers-exc-special",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7792,7 +7433,6 @@
         "secondary-school-teachers-exc-special",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7811,7 +7451,6 @@
       "careers": [
         "interpreters-translators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7834,7 +7473,6 @@
         "public-relations-managers",
         "public-relations-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7857,7 +7495,6 @@
         "public-relations-managers",
         "public-relations-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7874,7 +7511,6 @@
       "duration_max_months": 48,
       "why": "A flexible degree you build from courses across departments. Often used by students with credits from several fields.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7896,7 +7532,6 @@
         "industrial-organizational-psychologists",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7918,7 +7553,6 @@
         "neuropsychologists",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7942,7 +7576,6 @@
         "social-community-service-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7966,7 +7599,6 @@
         "social-community-service-managers",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -7987,7 +7619,6 @@
         "health-education-specialists",
         "medical-health-services-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8008,7 +7639,6 @@
         "political-scientists",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8031,7 +7661,6 @@
         "political-scientists",
         "social-science-research-assistants"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8054,7 +7683,6 @@
         "public-relations-managers",
         "public-relations-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8076,7 +7704,6 @@
         "first-line-supervisors-of-police",
         "retail-loss-prevention-specialists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8098,7 +7725,6 @@
         "social-science-research-assistants",
         "statisticians"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8119,7 +7745,6 @@
         "statisticians",
         "survey-researchers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8142,7 +7767,6 @@
         "real-estate-brokers",
         "real-estate-sales-agents"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8165,7 +7789,6 @@
         "real-estate-brokers",
         "real-estate-sales-agents"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8188,7 +7811,6 @@
         "general-operations-managers",
         "travel-guides"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8207,7 +7829,6 @@
       "careers": [
         "recreational-therapists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8224,7 +7845,6 @@
       "duration_max_months": 48,
       "why": "Study how faith and culture shape illness, healing and care. Useful for future chaplains, health workers and medical students.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8241,7 +7861,6 @@
       "duration_max_months": 48,
       "why": "Religion and ethics alongside health science, for students headed toward healthcare, chaplaincy or medical ethics.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8258,7 +7877,6 @@
       "duration_max_months": 48,
       "why": "Study the world's religions through history, texts and culture. Builds writing and analysis skills for law, ministry or grad school.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8277,7 +7895,6 @@
       "careers": [
         "respiratory-therapists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8308,7 +7925,6 @@
         "insurance-sales-agents",
         "insurance-underwriters"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8328,7 +7944,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8348,7 +7963,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8368,7 +7982,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8387,7 +8000,6 @@
       "careers": [
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8407,7 +8019,6 @@
         "chief-executives",
         "general-operations-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8427,7 +8038,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8447,7 +8057,6 @@
         "middle-school-teachers-exc-special",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8471,7 +8080,6 @@
         "social-community-service-managers",
         "swk"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8491,7 +8099,6 @@
         "social-science-research-assistants",
         "sociologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8511,7 +8118,6 @@
         "social-science-research-assistants",
         "sociologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8535,7 +8141,6 @@
         "uxdes",
         "web-developers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8557,7 +8162,6 @@
         "swe",
         "software-quality-assurance-analysts"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8577,7 +8181,6 @@
         "agricultural-technicians",
         "soil-plant-scientists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8597,7 +8200,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8618,7 +8220,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8640,7 +8241,6 @@
         "exercise-trainers-group-fitness",
         "fitness-wellness-coordinators"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8659,7 +8259,6 @@
       "careers": [
         "exercise-physiologists"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8679,7 +8278,6 @@
         "actors",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8702,7 +8300,6 @@
         "statisticians",
         "survey-researchers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8725,7 +8322,6 @@
         "statisticians",
         "survey-researchers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8746,7 +8342,6 @@
         "logisticians",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8767,7 +8362,6 @@
         "logisticians",
         "transportation-storage-distribution"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8791,7 +8385,6 @@
         "sustainability-specialists",
         "urban-regional-planners"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8815,7 +8408,6 @@
         "sustainability-specialists",
         "urban-regional-planners"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8835,7 +8427,6 @@
         "sustainability-specialists",
         "urban-regional-planners"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8874,7 +8465,6 @@
         "transportation-storage-distribution",
         "urban-regional-planners"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8894,7 +8484,6 @@
         "actors",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8914,7 +8503,6 @@
         "actors",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8934,7 +8522,6 @@
         "actors",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8956,7 +8543,6 @@
         "dancers",
         "producers-directors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8977,7 +8563,6 @@
         "food-service-managers",
         "hotelmgr"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -8997,7 +8582,6 @@
         "architectural-engineering-managers",
         "urban-regional-planners"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -9018,7 +8602,6 @@
         "transportation-planners",
         "urban-regional-planners"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -9038,7 +8621,6 @@
         "veterinary-assistants-laboratory-animal",
         "vetassist"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -9055,7 +8637,6 @@
       "duration_max_months": 48,
       "why": "Study war, diplomacy and national security through history and strategy. Points toward government, military and intelligence careers.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -9075,7 +8656,6 @@
         "conservation-scientists",
         "marbio"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -9092,7 +8672,6 @@
       "duration_max_months": 48,
       "why": "Study how gender intersects with race, class and power. Builds research and writing skills for advocacy, policy or grad school.",
       "careers": [],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -9112,7 +8691,6 @@
         "interpreters-translators",
         "secondary-school-teachers-exc-special"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -9132,7 +8710,6 @@
         "editors",
         "writers-authors"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     },
@@ -9153,7 +8730,6 @@
         "marbio",
         "natural-sciences-managers"
       ],
-      "courses": [],
       "stories": [],
       "next_degrees": []
     }
