@@ -124,7 +124,7 @@ Colleges file. Every column a row needs is filled for all 70 colleges. The gaps 
 | `tuition_in_state`, `tuition_out_of_state`, `tuition_year` | same | Ready | IPEDS 2024-25. Private schools show the same figure twice. |
 | `net_price_calculator_url` | same | Ready | The link IPEDS lists for each school. Several schools host theirs with a vendor, such as College Board. |
 | `admit_rate` | `admit_rate` | Ready | Fall 2024. Blank exactly where `open_admission` is true. |
-| `avg_gpa` | `avg_gpa` | Partial | 25 of 70, mostly from each school's Common Data Set. Blank for the 29 open-admission colleges and the 16 private schools that publish no average. |
+| `avg_gpa` | `avg_gpa` | Partial | 24 of 70, mostly from each school's Common Data Set. Blank for the 29 open-admission colleges and the 17 private schools that publish no current average. The UI shows Unknown. |
 | `open_admission` | `open_admission` | Ready | |
 | `rolling_admission` | `rolling_admission` | Ready | True for the 9 private schools that review applications as they arrive and publish no regular deadline. |
 | `vibe`, `housing` | same | Ready | Short factual summaries. Housing capacity is from IPEDS. |
