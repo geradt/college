@@ -29,7 +29,7 @@ Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constra
 | [`outlooks`](#outlooks) | Hiring outlook labels for careers. |
 | [`strength_metrics`](#strength_metrics) | Columns of the home page strengths table. |
 | [`colleges`](#colleges) | Every college and university in the catalog. |
-| [`college_campuses`](#college_campuses) | Branch campuses, such as USF St. Petersburg. |
+| [`college_campuses`](#college_campuses) | Branch campuses, such as USF St. Petersburg. Listed on the college page, not the map. |
 | [`degrees`](#degrees) | Programs of study. |
 | [`careers`](#careers) | Jobs the degrees lead to. |
 | [`high_schools`](#high_schools) | Florida public high schools. |
@@ -197,24 +197,25 @@ Model: `App\Models\College`. Every college and university in the catalog. The ma
 | `sector_id` | `string` | `varchar` | 40 | no | none | → `sectors.id`. |
 | `city` | `string` | `varchar` | 80 | no | none | Town name, display only. |
 | `county_id` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | → `counties.id`. Region comes from the county. |
-| `street` | `string` | `varchar` | 120 | no | none | Main campus street address. |
-| `zip` | `string` | `varchar` | 10 | no | none |  |
+| `street` | `string` | `varchar` | 120 | yes | none | Main campus street address. |
+| `zip` | `string` | `varchar` | 10 | yes | none |  |
 | `phone` | `string` | `varchar` | 20 | **yes** | `NULL` | Main admissions or switchboard number. |
-| `website_url` | `string` | `varchar` | 255 | no | none | Linked from the college page. |
+| `website_url` | `string` | `varchar` | 255 | yes | none | Linked from the college page. |
 | `lat` | `decimal` | `numeric` | 9, 6 | no | none | Main campus. Places the map dot. Cast to `float`. |
 | `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
 | `enrollment` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | Total headcount. Null when unknown. Sizes the map dot and drives the Size filter. |
 | `undergrad_enrollment` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | Undergraduate headcount. |
-| `setting` | `string` | `varchar` | 40 | no | none | e.g. "Big college town". |
-| `tuition_in_state` | `unsignedInteger` | `integer` | 32-bit | no | none | Tuition plus required fees for a full-time undergrad, whole dollars a year, at the Florida-resident rate. Private schools charge everyone the sticker price. |
-| `tuition_out_of_state` | `unsignedInteger` | `integer` | 32-bit | no | none | Same, at the non-resident rate. Equal to `tuition_in_state` for private schools. |
-| `tuition_year` | `string` | `varchar` | 7 | no | none | Academic year both figures are for, e.g. `2025-26`. Shown next to the price. |
-| `net_price_calculator_url` | `string` | `varchar` | 255 | no | none | The school's net price calculator, which every school taking federal aid must publish. The degree page links to it. |
+| `setting` | `string` | `varchar` | 40 | yes | none | e.g. "Big college town". |
+| `tuition_in_state` | `unsignedInteger` | `integer` | 32-bit | yes | none | Tuition plus required fees for a full-time undergrad, whole dollars a year, at the Florida-resident rate. Private schools charge everyone the sticker price. |
+| `tuition_out_of_state` | `unsignedInteger` | `integer` | 32-bit | yes | none | Same, at the non-resident rate. Equal to `tuition_in_state` for private schools. |
+| `tuition_year` | `string` | `varchar` | 7 | yes | none | Academic year both figures are for, e.g. `2025-26`. Shown next to the price. |
+| `net_price_calculator_url` | `string` | `varchar` | 255 | yes | none | The school's net price calculator, which every school taking federal aid must publish. The degree page links to it. |
 | `admit_rate` | `decimal` | `numeric` | 4, 1 | **yes** | `NULL` | Percent admitted. `NULL` for open admission. |
 | `avg_gpa` | `decimal` | `numeric` | 3, 2 | **yes** | `NULL` | Average weighted GPA of admitted students. |
 | `open_admission` | `boolean` | `tinyint(1)` | n/a | no | `false` | The UI shows "Open admission" in place of rate and GPA. |
+| `rolling_admission` | `boolean` | `tinyint(1)` | n/a | no | `false` | Reviews applications as they arrive. The UI shows "Rolling admission" where it would list deadlines. |
 | `vibe` | `text` | `text` | 64 KB | no | none | One or two sentences on the place. |
-| `housing` | `text` | `text` | 64 KB | no | none | Housing summary. |
+| `housing` | `text` | `text` | 64 KB | yes | none | Housing summary. |
 | `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 | `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 
@@ -234,8 +235,8 @@ Model: `App\Models\CollegeCampus`. Branch campuses, such as USF St. Petersburg.
 | `county_id` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | → `counties.id`. Region comes from the county. |
 | `zip` | `string` | `varchar` | 10 | no | none |  |
 | `phone` | `string` | `varchar` | 20 | **yes** | `NULL` |  |
-| `lat` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
-| `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
+| `lat` | `decimal` | `numeric` | 9, 6 | yes | none | Null when no geocoder knows the address. Branches aren't on the map. Cast to `float`. |
+| `lon` | `decimal` | `numeric` | 9, 6 | yes | none | Cast to `float`. |
 | `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Display order. |
 | `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 | `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
@@ -252,9 +253,9 @@ Model: `App\Models\Degree`. Programs of study. Each gives exactly one credential
 | `name` | `string` | `varchar` | 120 | no | none | e.g. "Nursing". |
 | `credential_code` | `string` | `varchar` | 12 | no | none | → `credentials.code`. |
 | `field_id` | `string` | `varchar` | 40 | no | none | → `fields.id`. |
-| `duration_label` | `string` | `varchar` | 40 | no | none | Time to finish as shown, e.g. "8-18 months". |
-| `duration_min_months` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Shortest full-time route. Used for sorting and cost estimates. |
-| `duration_max_months` | `unsignedSmallInteger` | `integer` | 16-bit | no | none | Longest full-time route. |
+| `duration_label` | `string` | `varchar` | 40 | yes | none | Time to finish as shown, e.g. "8-18 months". |
+| `duration_min_months` | `unsignedSmallInteger` | `integer` | 16-bit | yes | none | Shortest full-time route. Used for sorting and cost estimates. |
+| `duration_max_months` | `unsignedSmallInteger` | `integer` | 16-bit | yes | none | Longest full-time route. |
 | `why` | `text` | `text` | 64 KB | no | none | Why someone would pick it. |
 | `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 | `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
@@ -274,7 +275,7 @@ Model: `App\Models\Career`. Jobs the degrees lead to. Pay is whole dollars a yea
 | `pay_median` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | 50th percentile. Sorts the home page's featured jobs. |
 | `pay_high` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | 75th percentile. High end of "typical pay". |
 | `pay_year` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` | Survey year the three pay figures come from, e.g. 2025. |
-| `outlook_id` | `string` | `varchar` | 40 | no | none | → `outlooks.id`. |
+| `outlook_id` | `string` | `varchar` | 40 | yes | none | → `outlooks.id`. |
 | `outlook_note` | `string` | `varchar` | 60 | **yes** | `NULL` | Qualifier after the label, e.g. "on Space Coast". |
 | `description` | `text` | `text` | 64 KB | no | none | What the job is. |
 | `day_description` | `text` | `text` | 64 KB | no | none | What a working day is like. |
@@ -321,7 +322,7 @@ Each college's own version of a degree, and the link between colleges and degree
 | `credential` | `string` | `varchar` | 80 | no | none | As the school prints it, e.g. B.S.E.E. |
 | `department` | `string` | `varchar` | 120 | yes | `NULL` | School or college within the university. |
 | `credits` | `unsignedSmallInteger` | `integer` | 16-bit | yes | `NULL` | Credit hours to graduate. |
-| `url` | `string` | `varchar` | 255 | no | none | The program page. |
+| `url` | `string` | `varchar` | 255 | yes | none | The program page. |
 | `description` | `text` | `text` | none | yes | `NULL` | The school's own description. |
 | `online` | `boolean` | `tinyint(1)` | none | yes | `NULL` | Fully online. Null when unknown. |
 | `created_at`, `updated_at` | `timestamps` | `datetime` | none | yes | `NULL` | |

@@ -30,6 +30,7 @@ class College extends Model
             'admit_rate' => 'float',
             'avg_gpa' => 'float',
             'open_admission' => 'boolean',
+            'rolling_admission' => 'boolean',
         ];
     }
 

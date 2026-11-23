@@ -69,8 +69,13 @@
     "avg_gpa comes from each school's Common Data Set (section C12) or admissions profile; mostly CDS 2024-25 (Fall 2024 entrants). Schools that publish neither have avg_gpa null.",
     "vibe and housing are short factual summaries written from Wikipedia, IPEDS, and the schools' own sites; housing capacity figures are from IPEDS COST1_2024.",
     "Removed 4 closed or relocated branch campuses on 2026-11-21: UCF Palm Bay, UCF Ocala, UCF South Orlando, and USF Sarasota (moved to New College of Florida July 1, 2026).",
-    "The 28 state colleges take student_count, undergrad_count and graduate_count from IPEDS Fall 2024 headcount (EF2024A, provisional release), the \"All students\" total, undergraduate and graduate rows under each college's one UNITID. All 28 report 0 graduate students. Miami Dade jumped from 39,139 in Fall 2023 to 58,941 in Fall 2024, mostly from dual enrollment; the figure is as reported. Counts stay blank, not 0, where no confident figure was found (11 colleges, all private). The app hides enrollment for them.",
-    "short_name is at most 20 characters, so North Florida College is \"North Florida\" and Northwest Florida State College is \"NWF State\"."
+    "The 28 state colleges and the 11 private colleges that had none take student_count, undergrad_count and graduate_count from IPEDS Fall 2024 headcount (EF2024A, provisional release), the \"All students\" total, undergraduate and graduate rows under each college's one UNITID. All 28 report 0 graduate students. Miami Dade jumped from 39,139 in Fall 2023 to 58,941 in Fall 2024, mostly from dual enrollment; the figure is as reported. Herzing is its Orlando and Tampa campuses added together, which IPEDS reports separately; its online students report under Wisconsin. Embry-Riddle is the Daytona Beach campus only. Counts stay blank, not 0, where no confident figure was found (0 colleges). The app hides enrollment for them.",
+    "short_name is at most 20 characters, so North Florida College is \"North Florida\" and Northwest Florida State College is \"NWF State\".",
+    "avg_gpa added 2026-11-22 for two schools with no Common Data Set. Nova Southeastern 4.15 is the weighted average from its own Sep 2, 2026 news release on the Fall 2026 class. It is newer than the others, and weighted like the public universities' CDS figures. Its fact books have no GPA. Southeastern 3.52 is from its 2023-24 Fact Book, the latest one we could read, since seu.edu refuses automated requests for the 2024-25 and 2025-26 editions. The other 16 private schools publish no average high school GPA, so theirs stays blank.",
+    "Branch campuses for the 28 state colleges and the private colleges were added on 2026-11-22 from each college's own locations page, geocoded with the US Census Geocoder or OpenStreetMap Nominatim. Left out: online campuses, dual-enrollment high schools, offices, single-purpose sites, sites on military bases, Embry-Riddle Worldwide sites (the row is Daytona Beach only).",
+    "Main campus rows fixed on 2026-11-22. Broward, Hillsborough, Miami Dade and Valencia held a district office address, so each now shows a campus (Central, Dale Mabry, Wolfson, West). Eastern Florida and St. Petersburg kept their main campus street (Cocoa, Gibbs) and got its coordinates, which had pointed at Melbourne and the downtown center. Florida Gateway, North Florida and AdventHealth have their current addresses, and Herzing's city is Winter Park.",
+    "The main campus is the college row itself and is the only point on the map. locations holds the branch campuses, which the college page lists. Branch lat and lon are null where neither the Census geocoder nor OpenStreetMap knows the address: SFSC Hardee, and TSC's Florida Public Safety Institute (mailing address, the site is on Academy Dr) and Wakulla Environmental Institute, all from the colleges' own pages on 2026-11-23.",
+    "rolling_admission is true for the 9 colleges whose admissions pages say they review applications as they arrive and publish no regular first-year deadline (checked 2026-11-22). The app can say \"Rolling admission\" where it would show deadlines."
   ],
   "counts": {
     "total": 70,
@@ -117,6 +122,7 @@
       "admit_rate": 20.6,
       "avg_gpa": 3.75,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Florida's only public historically Black university, a land-grant school in Tallahassee founded in 1887. The Rattlers compete in NCAA Division I in the SWAC.",
       "housing": "On-campus housing has room for about 2,691 students (IPEDS 2024-25). First-year students whose families live more than 35 miles away must live on campus.",
       "locations": null
@@ -154,6 +160,7 @@
       "admit_rate": 66.1,
       "avg_gpa": 3.83,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "R1 public research university with its main campus in Boca Raton and satellite campuses across South Florida. The Owls compete in NCAA Division I FBS in the American Athletic Conference.",
       "housing": "On-campus housing has room for about 5,216 students (IPEDS 2024-25).",
       "locations": [
@@ -264,6 +271,7 @@
       "admit_rate": 63.4,
       "avg_gpa": 4.12,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "One of the newest state universities (established 1991), on an 800-acre campus near Fort Myers. The Eagles compete in NCAA Division I in the ASUN.",
       "housing": "On-campus housing has room for about 4,744 students (IPEDS 2024-25).",
       "locations": null
@@ -301,6 +309,7 @@
       "admit_rate": 54.7,
       "avg_gpa": 4.1,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "R1 public research university and state-designated Preeminent university based in Miami's Westchester area, with a second campus at Biscayne Bay. The Panthers compete in NCAA Division I FBS.",
       "housing": "On-campus housing has room for about 4,403 students (IPEDS 2024-25).",
       "locations": [
@@ -363,6 +372,7 @@
       "admit_rate": 57.5,
       "avg_gpa": 3.47,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Florida's only public polytechnic university, focused entirely on STEM, and the newest school in the State University System (independent since 2012). Its 531-acre campus is in Lakeland.",
       "housing": "On-campus housing has room for about 968 students (IPEDS 2024-25).",
       "locations": null
@@ -400,6 +410,7 @@
       "admit_rate": 24.2,
       "avg_gpa": 3.71,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Large R1 research university in Tallahassee, chartered in 1851 and home to the National High Magnetic Field Laboratory. The Seminoles compete in NCAA Division I FBS in the ACC.",
       "housing": "On-campus housing has room for about 6,707 students (IPEDS 2024-25).",
       "locations": [
@@ -450,6 +461,7 @@
       "admit_rate": 73.2,
       "avg_gpa": 3.8,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Small public liberal arts college on Sarasota Bay, designated by state law as Florida's residential liberal arts honors college. Its athletics teams, the Mighty Banyans (since 2023), compete in the NAIA.",
       "housing": "On-campus housing has room for about 761 students (IPEDS 2024-25).",
       "locations": null
@@ -487,6 +499,7 @@
       "admit_rate": 40.1,
       "avg_gpa": 4.16,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "One of the largest universities in the U.S. by on-campus enrollment, an R1 research university just outside Orlando. The Knights compete in NCAA Division I FBS in the Big 12.",
       "housing": "On-campus housing has room for about 7,582 students (IPEDS 2024-25).",
       "locations": [
@@ -633,6 +646,7 @@
       "admit_rate": 24.2,
       "avg_gpa": 3.92,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "The state's flagship land-grant R1 research university, on its Gainesville campus since 1906. The Gators compete in NCAA Division I FBS in the SEC.",
       "housing": "On-campus housing has room for about 12,427 students (IPEDS 2024-25).",
       "locations": null
@@ -670,6 +684,7 @@
       "admit_rate": 53.2,
       "avg_gpa": 4.1,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Public research university on a 1,300-acre campus set within a nature preserve on Jacksonville's Southside. The Ospreys compete in NCAA Division I in the ASUN.",
       "housing": "On-campus housing has room for about 3,485 students (IPEDS 2024-25). Most UNF students live off campus.",
       "locations": null
@@ -707,6 +722,7 @@
       "admit_rate": 43.2,
       "avg_gpa": 4.06,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "R1 public research university with its main campus in Tampa and another campus in St. Petersburg. The Bulls compete in NCAA Division I FBS in the American Athletic Conference.",
       "housing": "On-campus housing has room for about 7,633 students (IPEDS 2024-25).",
       "locations": [
@@ -769,6 +785,7 @@
       "admit_rate": 58.2,
       "avg_gpa": 3.64,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Public research university in Pensacola on a 1,600-acre campus, the third-largest in the State University System. Its teams are the Argonauts (Argos).",
       "housing": "On-campus housing has room for about 1,585 students (IPEDS 2024-25).",
       "locations": [
@@ -798,12 +815,12 @@
       "city": "Davie",
       "county_id": 6,
       "state": "FL",
-      "street": "225 East Las Olas Blvd",
-      "zip": "33301",
-      "lat": 26.119422,
-      "lon": -80.14183,
+      "street": "3501 Davie Rd.",
+      "zip": "33314",
+      "lat": 26.077031,
+      "lon": -80.231795,
       "phone": "(954) 201-2240",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Ft.%20Lauderdale&state=FL&address=225%20East%20Las%20Olas%20Blvd&zip=33301&country=US&zoom=5",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Davie&state=FL&address=3501%20Davie%20Rd.&zip=33314&country=US&zoom=5",
       "website": "https://www.broward.edu",
       "icuf_member": false,
       "religiously_affiliated": false,
@@ -819,9 +836,83 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Large public college with campuses in Fort Lauderdale, Davie, Pembroke Pines, and Miramar, offering associate and bachelor's degrees. Its teams are the Seahawks.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Broward College: Judson A. Samuels South Campus",
+          "street": "7200 Pines Blvd.",
+          "city": "Pembroke Pines",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33024",
+          "lat": 26.009337,
+          "lon": -80.234287,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Pembroke%20Pines&state=FL&address=7200%20Pines%20Blvd.&zip=33024&country=US&zoom=5"
+        },
+        {
+          "name": "Broward College: Miramar West Center",
+          "street": "1930 S.W. 145th Ave.",
+          "city": "Miramar",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33027",
+          "lat": 25.992653,
+          "lon": -80.336454,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miramar&state=FL&address=1930%20S.W.%20145th%20Ave.&zip=33027&country=US&zoom=5"
+        },
+        {
+          "name": "Broward College: North Campus",
+          "street": "1000 Coconut Creek Blvd.",
+          "city": "Coconut Creek",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33066",
+          "lat": 26.24306,
+          "lon": -80.172576,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Coconut%20Creek&state=FL&address=1000%20Coconut%20Creek%20Blvd.&zip=33066&country=US&zoom=5"
+        },
+        {
+          "name": "Broward College: Pines Center",
+          "street": "16957 Sheridan St.",
+          "city": "Pembroke Pines",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33331",
+          "lat": 26.029539,
+          "lon": -80.373826,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Pembroke%20Pines&state=FL&address=16957%20Sheridan%20St.&zip=33331&country=US&zoom=5"
+        },
+        {
+          "name": "Broward College: Weston Center",
+          "street": "4205 Bonaventure Blvd.",
+          "city": "Weston",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33332",
+          "lat": 26.06846,
+          "lon": -80.393789,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Weston&state=FL&address=4205%20Bonaventure%20Blvd.&zip=33332&country=US&zoom=5"
+        },
+        {
+          "name": "Broward College: Willis Holcombe Center",
+          "street": "111 East Las Olas Blvd., Bldg. 33",
+          "city": "Fort Lauderdale",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33301",
+          "lat": 26.119154,
+          "lon": -80.14224,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Fort%20Lauderdale&state=FL&address=111%20East%20Las%20Olas%20Blvd.%2C%20Bldg.%2033&zip=33301&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "chipola",
@@ -856,9 +947,10 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Small public college in Marianna in the Florida Panhandle. Its athletics teams compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "Limited on-campus housing, with room for about 99 students (IPEDS 2024-25); most students commute.",
-      "locations": null
+      "locations": []
     },
     {
       "id": "ccf",
@@ -893,9 +985,59 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college serving Marion, Citrus, and Levy counties from its main campus in Ocala, and home to the Appleton Museum of Art. The Patriots compete in NJCAA Region 8.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "College of Central Florida: Hampton Center",
+          "street": "1501 W. Silver Springs Blvd.",
+          "city": "Ocala",
+          "county_id": 42,
+          "state": "FL",
+          "zip": "34475",
+          "lat": 29.186412,
+          "lon": -82.151089,
+          "phone": "(352) 873-5881",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Ocala&state=FL&address=1501%20W.%20Silver%20Springs%20Blvd.&zip=34475&country=US&zoom=5"
+        },
+        {
+          "name": "College of Central Florida: Jack Wilkinson Levy Campus",
+          "street": "15390 N.W. Highway 19",
+          "city": "Chiefland",
+          "county_id": 38,
+          "state": "FL",
+          "zip": "32626",
+          "lat": 29.553046,
+          "lon": -82.901851,
+          "phone": "(352) 658-4077",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Chiefland&state=FL&address=15390%20N.W.%20Highway%2019&zip=32626&country=US&zoom=5"
+        },
+        {
+          "name": "College of Central Florida: Vintage Farm Campus",
+          "street": "4020 S.E. Third Ave.",
+          "city": "Ocala",
+          "county_id": 42,
+          "state": "FL",
+          "zip": "34470",
+          "lat": 29.147786,
+          "lon": -82.134459,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Ocala&state=FL&address=4020%20S.E.%20Third%20Ave.&zip=34470&country=US&zoom=5"
+        },
+        {
+          "name": "College of Central Florida: Wilton Simpson Citrus Campus",
+          "street": "3800 S. Lecanto Highway",
+          "city": "Lecanto",
+          "county_id": 9,
+          "state": "FL",
+          "zip": "34461",
+          "lat": 28.811677,
+          "lon": -82.487749,
+          "phone": "(352) 746-6721",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Lecanto&state=FL&address=3800%20S.%20Lecanto%20Highway&zip=34461&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "daytona",
@@ -930,9 +1072,83 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college in Daytona Beach offering associate and bachelor's degrees. The Falcons compete in NJCAA Region 8 (Mid-Florida Conference).",
       "housing": "Limited on-campus housing, with room for about 256 students (IPEDS 2024-25); most students commute.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Daytona State College: Advanced Technology College",
+          "street": "1770 Technology Blvd.",
+          "city": "Daytona Beach",
+          "county_id": 64,
+          "state": "FL",
+          "zip": "32117",
+          "lat": 29.230952,
+          "lon": -81.098229,
+          "phone": "(386) 506-4100",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Daytona%20Beach&state=FL&address=1770%20Technology%20Blvd.&zip=32117&country=US&zoom=5"
+        },
+        {
+          "name": "Daytona State College: DeLand Campus",
+          "street": "1155 County Road 4139",
+          "city": "DeLand",
+          "county_id": 64,
+          "state": "FL",
+          "zip": "32724",
+          "lat": 29.014749,
+          "lon": -81.246324,
+          "phone": "(386) 785-2000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=DeLand&state=FL&address=1155%20County%20Road%204139&zip=32724&country=US&zoom=5"
+        },
+        {
+          "name": "Daytona State College: Deltona Campus",
+          "street": "2351 Providence Blvd",
+          "city": "Deltona",
+          "county_id": 64,
+          "state": "FL",
+          "zip": "32725",
+          "lat": 28.926462,
+          "lon": -81.222453,
+          "phone": "(386) 789-7300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Deltona&state=FL&address=2351%20Providence%20Blvd&zip=32725&country=US&zoom=5"
+        },
+        {
+          "name": "Daytona State College: Flagler/Palm Coast Campus",
+          "street": "300 Palm Coast Pkwy SE",
+          "city": "Palm Coast",
+          "county_id": 18,
+          "state": "FL",
+          "zip": "32137",
+          "lat": 29.552207,
+          "lon": -81.25013,
+          "phone": "(386) 246-4800",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Palm%20Coast&state=FL&address=300%20Palm%20Coast%20Pkwy%20SE&zip=32137&country=US&zoom=5"
+        },
+        {
+          "name": "Daytona State College: New Smyrna Beach/Edgewater Campus",
+          "street": "940 Tenth St",
+          "city": "New Smyrna Beach",
+          "county_id": 64,
+          "state": "FL",
+          "zip": "32168",
+          "lat": 29.001052,
+          "lon": -80.927359,
+          "phone": "(386) 423-6300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=New%20Smyrna%20Beach&state=FL&address=940%20Tenth%20St&zip=32168&country=US&zoom=5"
+        },
+        {
+          "name": "Daytona State College: News-Journal Center",
+          "street": "221 N. Beach St.",
+          "city": "Daytona Beach",
+          "county_id": 64,
+          "state": "FL",
+          "zip": "32114",
+          "lat": 29.214679,
+          "lon": -81.020494,
+          "phone": "(386) 226-1888",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Daytona%20Beach&state=FL&address=221%20N.%20Beach%20St.&zip=32114&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "efsc",
@@ -948,10 +1164,10 @@
       "state": "FL",
       "street": "1519 Clearlake Rd",
       "zip": "32922",
-      "lat": 28.170002,
-      "lon": -80.670781,
+      "lat": 28.3756,
+      "lon": -80.753713,
       "phone": "(321) 632-1111",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Cocoa%2C%20Fl&state=FL&address=1519%20Clearlake%20Rd&zip=32922&country=US&zoom=5",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Cocoa&state=FL&address=1519%20Clearlake%20Rd&zip=32922&country=US&zoom=5",
       "website": "https://www.easternflorida.edu",
       "icuf_member": false,
       "religiously_affiliated": false,
@@ -967,9 +1183,47 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Brevard County's public college, with campuses in Cocoa, Melbourne, Palm Bay, and Titusville plus online programs. The Titans compete in NJCAA Region 8.",
       "housing": "Limited on-campus housing, with room for about 192 students (IPEDS 2024-25); most students commute.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Eastern Florida State College: Melbourne Campus",
+          "street": "3865 North Wickham Road",
+          "city": "Melbourne",
+          "county_id": 5,
+          "state": "FL",
+          "zip": "32935",
+          "lat": 28.1704,
+          "lon": -80.671887,
+          "phone": "(321) 632-1111",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Melbourne&state=FL&address=3865%20North%20Wickham%20Road&zip=32935&country=US&zoom=5"
+        },
+        {
+          "name": "Eastern Florida State College: Palm Bay Campus",
+          "street": "250 Community College Parkway",
+          "city": "Palm Bay",
+          "county_id": 5,
+          "state": "FL",
+          "zip": "32909",
+          "lat": 27.983498,
+          "lon": -80.625495,
+          "phone": "(321) 632-1111",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Palm%20Bay&state=FL&address=250%20Community%20College%20Parkway&zip=32909&country=US&zoom=5"
+        },
+        {
+          "name": "Eastern Florida State College: Titusville Campus",
+          "street": "1311 North U.S. 1",
+          "city": "Titusville",
+          "county_id": 5,
+          "state": "FL",
+          "zip": "32796",
+          "lat": 28.633741,
+          "lon": -80.827656,
+          "phone": "(321) 632-1111",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Titusville&state=FL&address=1311%20North%20U.S.%201&zip=32796&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "fgc",
@@ -983,12 +1237,12 @@
       "city": "Lake City",
       "county_id": 12,
       "state": "FL",
-      "street": "Route 19 Box 1030",
+      "street": "149 SE College Place",
       "zip": "32025",
-      "lat": 30.175298,
-      "lon": -82.5679,
+      "lat": 30.174021,
+      "lon": -82.570082,
       "phone": "(386) 752-1822",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Lake%20City&state=FL&address=Route%2019%20Box%201030&zip=32025&country=US&zoom=5",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Lake%20City&state=FL&address=149%20SE%20College%20Place&zip=32025&country=US&zoom=5",
       "website": "https://www.fgc.edu",
       "icuf_member": false,
       "religiously_affiliated": false,
@@ -1004,9 +1258,23 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public state college in Lake City offering associate and bachelor's degrees, founded in 1947 as the Columbia Forestry School. Its teams are the Timberwolves.",
       "housing": "Limited on-campus housing, with room for about 75 students (IPEDS 2024-25); most students commute.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Florida Gateway College: Public Safety Training Center",
+          "street": "25030 US Highway 90 E",
+          "city": "Sanderson",
+          "county_id": 2,
+          "state": "FL",
+          "zip": "32087",
+          "lat": 30.202979,
+          "lon": -82.443414,
+          "phone": "(386) 754-4245",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Sanderson&state=FL&address=25030%20US%20Highway%2090%20E&zip=32087&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "fsw",
@@ -1041,9 +1309,47 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college based in Fort Myers serving Southwest Florida. The Buccaneers compete in NJCAA Region 8 (Suncoast Conference).",
       "housing": "Limited on-campus housing, with room for about 396 students (IPEDS 2024-25); most students commute.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Florida SouthWestern State College: Charlotte Campus",
+          "street": "26300 Airport Rd",
+          "city": "Punta Gorda",
+          "county_id": 8,
+          "state": "FL",
+          "zip": "33950",
+          "lat": 26.915705,
+          "lon": -82.001247,
+          "phone": "(941) 637-5629",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Punta%20Gorda&state=FL&address=26300%20Airport%20Rd&zip=33950&country=US&zoom=5"
+        },
+        {
+          "name": "Florida SouthWestern State College: Collier Campus",
+          "street": "7505 Grand Lely Drive",
+          "city": "Naples",
+          "county_id": 11,
+          "state": "FL",
+          "zip": "34113",
+          "lat": 26.103091,
+          "lon": -81.702423,
+          "phone": "(239) 732-3700",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Naples&state=FL&address=7505%20Grand%20Lely%20Drive&zip=34113&country=US&zoom=5"
+        },
+        {
+          "name": "Florida SouthWestern State College: Hendry/Glades Curtis Center",
+          "street": "1092 E. Cowboy Way",
+          "city": "LaBelle",
+          "county_id": 26,
+          "state": "FL",
+          "zip": "33935",
+          "lat": 26.746394,
+          "lon": -81.414543,
+          "phone": "(863) 674-0408",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=LaBelle&state=FL&address=1092%20E.%20Cowboy%20Way&zip=33935&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "fscj",
@@ -1078,9 +1384,119 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Large public college in Jacksonville known for its dual enrollment and early college programs. The Manta Rays compete in NJCAA Region 8 (Mid-Florida Conference).",
       "housing": "Limited on-campus housing, with room for about 55 students (IPEDS 2024-25); most students commute.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Florida State College at Jacksonville: Advanced Technology Center",
+          "street": "401 W. State Street",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32202",
+          "lat": 30.334259,
+          "lon": -81.661611,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=401%20W.%20State%20Street&zip=32202&country=US&zoom=5"
+        },
+        {
+          "name": "Florida State College at Jacksonville: Cecil Center",
+          "street": "5640 POW-MIA Memorial Pkwy.",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32221",
+          "lat": 30.276791,
+          "lon": -81.876633,
+          "phone": "(904) 646-2300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=5640%20POW-MIA%20Memorial%20Pkwy.&zip=32221&country=US&zoom=5"
+        },
+        {
+          "name": "Florida State College at Jacksonville: Deerwood Center",
+          "street": "9911 Old Baymeadows Road",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32256",
+          "lat": 30.221675,
+          "lon": -81.553235,
+          "phone": "(904) 646-2300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=9911%20Old%20Baymeadows%20Road&zip=32256&country=US&zoom=5"
+        },
+        {
+          "name": "Florida State College at Jacksonville: Fire Academy of the South",
+          "street": "2700 Firefighter Memorial Drive",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32246",
+          "lat": 30.301886,
+          "lon": -81.508664,
+          "phone": "(904) 997-4953",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=2700%20Firefighter%20Memorial%20Drive&zip=32246&country=US&zoom=5"
+        },
+        {
+          "name": "Florida State College at Jacksonville: Kent Campus",
+          "street": "3939 Roosevelt Boulevard",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32205",
+          "lat": 30.301137,
+          "lon": -81.720091,
+          "phone": "(904) 646-2300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=3939%20Roosevelt%20Boulevard&zip=32205&country=US&zoom=5"
+        },
+        {
+          "name": "Florida State College at Jacksonville: Nassau Center",
+          "street": "76346 William Burgess Boulevard",
+          "city": "Yulee",
+          "county_id": 45,
+          "state": "FL",
+          "zip": "32097",
+          "lat": 30.61232,
+          "lon": -81.626636,
+          "phone": "(904) 646-2300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Yulee&state=FL&address=76346%20William%20Burgess%20Boulevard&zip=32097&country=US&zoom=5"
+        },
+        {
+          "name": "Florida State College at Jacksonville: North Campus",
+          "street": "4501 Capper Road",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32218",
+          "lat": 30.427555,
+          "lon": -81.712894,
+          "phone": "(904) 646-2300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=4501%20Capper%20Road&zip=32218&country=US&zoom=5"
+        },
+        {
+          "name": "Florida State College at Jacksonville: Northeast Florida Criminal Justice Center",
+          "street": "4715 Capper Road",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32218",
+          "lat": 30.427466,
+          "lon": -81.7189,
+          "phone": "(904) 713-4900",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=4715%20Capper%20Road&zip=32218&country=US&zoom=5"
+        },
+        {
+          "name": "Florida State College at Jacksonville: South Campus",
+          "street": "11901 Beach Boulevard",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32246",
+          "lat": 30.287175,
+          "lon": -81.51075,
+          "phone": "(904) 646-2300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=11901%20Beach%20Boulevard&zip=32246&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "gcsc",
@@ -1115,9 +1531,35 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college in Panama City offering associate and bachelor's degrees. Its athletics teams compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Gulf Coast State College: Gulf/Franklin Campus",
+          "street": "3800 Garrison St.",
+          "city": "Port St. Joe",
+          "county_id": 23,
+          "state": "FL",
+          "zip": "32456",
+          "lat": 29.779406,
+          "lon": -85.282872,
+          "phone": "(850) 227-9670",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Port%20St.%20Joe&state=FL&address=3800%20Garrison%20St.&zip=32456&country=US&zoom=5"
+        },
+        {
+          "name": "Gulf Coast State College: North Bay Campus",
+          "street": "637 Highway 2300",
+          "city": "Southport",
+          "county_id": 3,
+          "state": "FL",
+          "zip": "32409",
+          "lat": 30.297718,
+          "lon": -85.664239,
+          "phone": "(850) 769-1551",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Southport&state=FL&address=637%20Highway%202300&zip=32409&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "hcc",
@@ -1131,13 +1573,13 @@
       "city": "Tampa",
       "county_id": 29,
       "state": "FL",
-      "street": "10414 E. Columbus Dr.",
-      "zip": "33619",
-      "lat": 27.934888,
-      "lon": -82.456253,
+      "street": "4001 W. Tampa Bay Blvd.",
+      "zip": "33614",
+      "lat": 27.974087,
+      "lon": -82.510973,
       "phone": "(813) 253-7858",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=10414%20E.%20Columbus%20Dr.&zip=33619&country=US&zoom=5",
-      "website": "https://www.hccfl.edu",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=4001%20W.%20Tampa%20Bay%20Blvd.&zip=33614&country=US&zoom=5",
+      "website": "https://www.hcfl.edu",
       "icuf_member": false,
       "religiously_affiliated": false,
       "notes": "Formerly / also known as Hillsborough Community College",
@@ -1148,13 +1590,87 @@
       "tuition_in_state": 2506,
       "tuition_out_of_state": 9111,
       "tuition_year": "2024-25",
-      "net_price_calculator_url": "https://www.hccfl.edu/net-price-calculator",
+      "net_price_calculator_url": "https://www.hcfl.edu/net-price-calculator/",
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college serving Hillsborough County, known as Hillsborough Community College until its recent renaming. The Hawks compete in the NJCAA.",
       "housing": "Limited on-campus housing, with room for about 420 students (IPEDS 2024-25); most students commute.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Hillsborough College: Brandon Campus",
+          "street": "10451 Nancy Watkins Dr.",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33619",
+          "lat": 27.970769,
+          "lon": -82.328827,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=10451%20Nancy%20Watkins%20Dr.&zip=33619&country=US&zoom=5"
+        },
+        {
+          "name": "Hillsborough College: HC at the Regent",
+          "street": "6437 Watson Rd.",
+          "city": "Riverview",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33578",
+          "lat": 27.886439,
+          "lon": -82.311006,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Riverview&state=FL&address=6437%20Watson%20Rd.&zip=33578&country=US&zoom=5"
+        },
+        {
+          "name": "Hillsborough College: Plant City Campus",
+          "street": "1206 N. Park Rd.",
+          "city": "Plant City",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33563",
+          "lat": 28.029501,
+          "lon": -82.104968,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Plant%20City&state=FL&address=1206%20N.%20Park%20Rd.&zip=33563&country=US&zoom=5"
+        },
+        {
+          "name": "Hillsborough College: SouthShore Campus",
+          "street": "551 24th St. NE",
+          "city": "Ruskin",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33570",
+          "lat": 27.721732,
+          "lon": -82.4023,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Ruskin&state=FL&address=551%2024th%20St.%20NE&zip=33570&country=US&zoom=5"
+        },
+        {
+          "name": "Hillsborough College: Ybor City Campus",
+          "street": "2112 N. 15th St.",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33605",
+          "lat": 27.962559,
+          "lon": -82.443028,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=2112%20N.%2015th%20St.&zip=33605&country=US&zoom=5"
+        },
+        {
+          "name": "Hillsborough College: Ybor City Campus Training Center",
+          "street": "5610 E. Columbus Dr.",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33619",
+          "lat": 27.966841,
+          "lon": -82.393281,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=5610%20E.%20Columbus%20Dr.&zip=33619&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "ircsc",
@@ -1189,9 +1705,95 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college based in Fort Pierce serving the Treasure Coast, known as \"The River.\" Its athletics teams compete in NJCAA Region 8 (Southern Conference).",
       "housing": "IPEDS lists no college-controlled housing, though the River Hammock complex provides student housing at the main campus.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Indian River State College: Blackburn Education Building",
+          "street": "3002 Avenue D",
+          "city": "Fort Pierce",
+          "county_id": 56,
+          "state": "FL",
+          "zip": "34947",
+          "lat": 27.453042,
+          "lon": -80.355809,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Fort%20Pierce&state=FL&address=3002%20Avenue%20D&zip=34947&country=US&zoom=5"
+        },
+        {
+          "name": "Indian River State College: Chastain Campus",
+          "street": "2400 SE Salerno Rd",
+          "city": "Stuart",
+          "county_id": 43,
+          "state": "FL",
+          "zip": "34997",
+          "lat": 27.135812,
+          "lon": -80.222237,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Stuart&state=FL&address=2400%20SE%20Salerno%20Rd&zip=34997&country=US&zoom=5"
+        },
+        {
+          "name": "Indian River State College: Dixon Hendry Campus",
+          "street": "2229 NW 9th Ave",
+          "city": "Okeechobee",
+          "county_id": 47,
+          "state": "FL",
+          "zip": "34972",
+          "lat": 27.261775,
+          "lon": -80.839025,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Okeechobee&state=FL&address=2229%20NW%209th%20Ave&zip=34972&country=US&zoom=5"
+        },
+        {
+          "name": "Indian River State College: Mueller Campus",
+          "street": "6155 College Ln",
+          "city": "Vero Beach",
+          "county_id": 31,
+          "state": "FL",
+          "zip": "32966",
+          "lat": 27.634157,
+          "lon": -80.451104,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Vero%20Beach&state=FL&address=6155%20College%20Ln&zip=32966&country=US&zoom=5"
+        },
+        {
+          "name": "Indian River State College: Prima Vista Center",
+          "street": "419 SW Irving St",
+          "city": "Port St. Lucie",
+          "county_id": 56,
+          "state": "FL",
+          "zip": "34983",
+          "lat": 27.316795,
+          "lon": -80.353385,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Port%20St.%20Lucie&state=FL&address=419%20SW%20Irving%20St&zip=34983&country=US&zoom=5"
+        },
+        {
+          "name": "Indian River State College: Pruitt Campus",
+          "street": "500 NW California Blvd",
+          "city": "Port St. Lucie",
+          "county_id": 56,
+          "state": "FL",
+          "zip": "34986",
+          "lat": 27.324509,
+          "lon": -80.397172,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Port%20St.%20Lucie&state=FL&address=500%20NW%20California%20Blvd&zip=34986&country=US&zoom=5"
+        },
+        {
+          "name": "Indian River State College: Treasure Coast Public Safety Training Complex",
+          "street": "4600 Kirby Loop Road",
+          "city": "Fort Pierce",
+          "county_id": 56,
+          "state": "FL",
+          "zip": "34981",
+          "lat": 27.414903,
+          "lon": -80.373169,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Fort%20Pierce&state=FL&address=4600%20Kirby%20Loop%20Road&zip=34981&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "lssc",
@@ -1226,9 +1828,47 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college with campuses in Leesburg, Clermont, and Sumterville. Its athletics teams compete in NJCAA Region 8 (Mid-Florida Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Lake-Sumter State College: Four Corners Campus",
+          "street": "16744 Cagan Crossings Blvd.",
+          "city": "Clermont",
+          "county_id": 35,
+          "state": "FL",
+          "zip": "34714",
+          "lat": 28.354119,
+          "lon": -81.68115,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Clermont&state=FL&address=16744%20Cagan%20Crossings%20Blvd.&zip=34714&country=US&zoom=5"
+        },
+        {
+          "name": "Lake-Sumter State College: South Lake Campus",
+          "street": "1250 N. Hancock Rd.",
+          "city": "Clermont",
+          "county_id": 35,
+          "state": "FL",
+          "zip": "34711",
+          "lat": 28.551782,
+          "lon": -81.707065,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Clermont&state=FL&address=1250%20N.%20Hancock%20Rd.&zip=34711&country=US&zoom=5"
+        },
+        {
+          "name": "Lake-Sumter State College: Sumter Center",
+          "street": "1423 County Road 526A",
+          "city": "Sumterville",
+          "county_id": 60,
+          "state": "FL",
+          "zip": "33585",
+          "lat": 28.738466,
+          "lon": -82.062722,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Sumterville&state=FL&address=1423%20County%20Road%20526A&zip=33585&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "mdc",
@@ -1242,12 +1882,12 @@
       "city": "Miami",
       "county_id": 13,
       "state": "FL",
-      "street": "627 S.W. 27th Avenue",
-      "zip": "33135",
-      "lat": 25.777717,
-      "lon": -80.190856,
+      "street": "300 NE Second Ave.",
+      "zip": "33132",
+      "lat": 25.777203,
+      "lon": -80.190418,
       "phone": "(305) 237-8888",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=627%20S.W.%2027th%20Avenue&zip=33135&country=US&zoom=5",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=300%20NE%20Second%20Ave.&zip=33132&country=US&zoom=5",
       "website": "https://www.mdc.edu",
       "icuf_member": false,
       "religiously_affiliated": false,
@@ -1263,9 +1903,107 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "The largest school in the Florida College System, with eight campuses across Miami-Dade County. The Sharks compete in NJCAA Region 8 (Southern Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Miami Dade College: Carrie P. Meek Entrepreneurial Education Center",
+          "street": "6300 NW Seventh Ave.",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33150",
+          "lat": 25.833244,
+          "lon": -80.208621,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=6300%20NW%20Seventh%20Ave.&zip=33150&country=US&zoom=5"
+        },
+        {
+          "name": "Miami Dade College: Gibson Education Center",
+          "street": "3629 Grand Ave.",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33133",
+          "lat": 25.727762,
+          "lon": -80.251998,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=3629%20Grand%20Ave.&zip=33133&country=US&zoom=5"
+        },
+        {
+          "name": "Miami Dade College: Hialeah Campus",
+          "street": "1780 W 49th Street",
+          "city": "Hialeah",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33012",
+          "lat": 25.866523,
+          "lon": -80.318563,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Hialeah&state=FL&address=1780%20W%2049th%20Street&zip=33012&country=US&zoom=5"
+        },
+        {
+          "name": "Miami Dade College: Homestead Campus",
+          "street": "500 College Terrace",
+          "city": "Homestead",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33030",
+          "lat": 25.474204,
+          "lon": -80.475057,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Homestead&state=FL&address=500%20College%20Terrace&zip=33030&country=US&zoom=5"
+        },
+        {
+          "name": "Miami Dade College: Kendall Campus",
+          "street": "11011 SW 104 Street",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33176",
+          "lat": 25.672201,
+          "lon": -80.375881,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=11011%20SW%20104%20Street&zip=33176&country=US&zoom=5"
+        },
+        {
+          "name": "Miami Dade College: Medical Campus",
+          "street": "950 NW 20th St.",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33127",
+          "lat": 25.795079,
+          "lon": -80.210556,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=950%20NW%2020th%20St.&zip=33127&country=US&zoom=5"
+        },
+        {
+          "name": "Miami Dade College: North Campus",
+          "street": "11380 NW 27th Ave.",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33167",
+          "lat": 25.877761,
+          "lon": -80.242934,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=11380%20NW%2027th%20Ave.&zip=33167&country=US&zoom=5"
+        },
+        {
+          "name": "Miami Dade College: West Campus",
+          "street": "3800 NW 115th Ave.",
+          "city": "Doral",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33178",
+          "lat": 25.808885,
+          "lon": -80.383921,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Doral&state=FL&address=3800%20NW%20115th%20Ave.&zip=33178&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "nfc",
@@ -1279,12 +2017,12 @@
       "city": "Madison",
       "county_id": 40,
       "state": "FL",
-      "street": "1000 Turner Davis Dr",
+      "street": "325 NW Turner Davis Dr",
       "zip": "32340",
-      "lat": 30.473841,
-      "lon": -83.420732,
+      "lat": 30.472867,
+      "lon": -83.42222,
       "phone": "(850) 973-1600",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Madison&state=FL&address=1000%20Turner%20Davis%20Dr&zip=32340&country=US&zoom=5",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Madison&state=FL&address=325%20NW%20Turner%20Davis%20Dr&zip=32340&country=US&zoom=5",
       "website": "https://www.nfc.edu",
       "icuf_member": false,
       "religiously_affiliated": false,
@@ -1300,9 +2038,35 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Small public college in Madison enrolling around 1,200 students from six rural North Florida counties.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "North Florida College: Live Oak Location",
+          "street": "210 Ohio Ave N",
+          "city": "Live Oak",
+          "county_id": 61,
+          "state": "FL",
+          "zip": "32064",
+          "lat": 30.297433,
+          "lon": -82.98357,
+          "phone": "(386) 364-5093",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Live%20Oak&state=FL&address=210%20Ohio%20Ave%20N&zip=32064&country=US&zoom=5"
+        },
+        {
+          "name": "North Florida College: Perry Location",
+          "street": "319 N Byron Butler Pkwy",
+          "city": "Perry",
+          "county_id": 62,
+          "state": "FL",
+          "zip": "32347",
+          "lat": 30.118775,
+          "lon": -83.590226,
+          "phone": "(850) 973-9499",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Perry&state=FL&address=319%20N%20Byron%20Butler%20Pkwy&zip=32347&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "nwfsc",
@@ -1337,9 +2101,71 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college based in Niceville with campuses across Okaloosa and Walton counties. The Raiders compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Northwest Florida State College: Aviation Center of Excellence",
+          "street": "3152 Airport Road",
+          "city": "Crestview",
+          "county_id": 46,
+          "state": "FL",
+          "zip": "32539",
+          "lat": 30.794485,
+          "lon": -86.528883,
+          "phone": "(850) 502-2895",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Crestview&state=FL&address=3152%20Airport%20Road&zip=32539&country=US&zoom=5"
+        },
+        {
+          "name": "Northwest Florida State College: Chautauqua Center",
+          "street": "908 U.S. Highway 90 West",
+          "city": "DeFuniak Springs",
+          "county_id": 66,
+          "state": "FL",
+          "zip": "32433",
+          "lat": 30.727967,
+          "lon": -86.133255,
+          "phone": "(850) 502-2895",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=DeFuniak%20Springs&state=FL&address=908%20U.S.%20Highway%2090%20West&zip=32433&country=US&zoom=5"
+        },
+        {
+          "name": "Northwest Florida State College: Fort Walton Beach Campus",
+          "street": "1170 Martin Luther King Jr Blvd",
+          "city": "Fort Walton Beach",
+          "county_id": 46,
+          "state": "FL",
+          "zip": "32547",
+          "lat": 30.451915,
+          "lon": -86.651549,
+          "phone": "(850) 502-2895",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Fort%20Walton%20Beach&state=FL&address=1170%20Martin%20Luther%20King%20Jr%20Blvd&zip=32547&country=US&zoom=5"
+        },
+        {
+          "name": "Northwest Florida State College: Robert L. F. Sikes Education Center",
+          "street": "805 East James Lee Blvd",
+          "city": "Crestview",
+          "county_id": 46,
+          "state": "FL",
+          "zip": "32539",
+          "lat": 30.762055,
+          "lon": -86.561676,
+          "phone": "(850) 502-2895",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Crestview&state=FL&address=805%20East%20James%20Lee%20Blvd&zip=32539&country=US&zoom=5"
+        },
+        {
+          "name": "Northwest Florida State College: South Walton Center",
+          "street": "109 Greenway Trail",
+          "city": "Santa Rosa Beach",
+          "county_id": 66,
+          "state": "FL",
+          "zip": "32459",
+          "lat": 30.370952,
+          "lon": -86.18172,
+          "phone": "(850) 502-2895",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Santa%20Rosa%20Beach&state=FL&address=109%20Greenway%20Trail&zip=32459&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "pbsc",
@@ -1374,9 +2200,59 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Large public college based in Lake Worth offering bachelor's and associate degrees and certificates across Palm Beach County. Its teams are the Panthers.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Palm Beach State College: Belle Glade Campus",
+          "street": "1977 College Drive",
+          "city": "Belle Glade",
+          "county_id": 50,
+          "state": "FL",
+          "zip": "33430",
+          "lat": 26.676187,
+          "lon": -80.688198,
+          "phone": "(561) 868-3000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Belle%20Glade&state=FL&address=1977%20College%20Drive&zip=33430&country=US&zoom=5"
+        },
+        {
+          "name": "Palm Beach State College: Boca Raton Campus",
+          "street": "801 Palm Beach State College Drive",
+          "city": "Boca Raton",
+          "county_id": 50,
+          "state": "FL",
+          "zip": "33431",
+          "lat": 26.378545,
+          "lon": -80.099046,
+          "phone": "(561) 868-3000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Boca%20Raton&state=FL&address=801%20Palm%20Beach%20State%20College%20Drive&zip=33431&country=US&zoom=5"
+        },
+        {
+          "name": "Palm Beach State College: Loxahatchee Groves Campus",
+          "street": "15845 Southern Boulevard",
+          "city": "Loxahatchee",
+          "county_id": 50,
+          "state": "FL",
+          "zip": "33470",
+          "lat": 26.683401,
+          "lon": -80.297215,
+          "phone": "(561) 868-3000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Loxahatchee&state=FL&address=15845%20Southern%20Boulevard&zip=33470&country=US&zoom=5"
+        },
+        {
+          "name": "Palm Beach State College: Palm Beach Gardens Campus",
+          "street": "3160 PGA Boulevard",
+          "city": "Palm Beach Gardens",
+          "county_id": 50,
+          "state": "FL",
+          "zip": "33410",
+          "lat": 26.844913,
+          "lon": -80.084608,
+          "phone": "(561) 868-3000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Palm%20Beach%20Gardens&state=FL&address=3160%20PGA%20Boulevard&zip=33410&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "phsc",
@@ -1411,9 +2287,83 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college with campuses in New Port Richey, Brooksville, Dade City, Spring Hill, and Wesley Chapel. The Bobcats compete in NJCAA Region 8 (Suncoast Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Pasco-Hernando State College: East Campus",
+          "street": "36727 Blanton Road",
+          "city": "Dade City",
+          "county_id": 51,
+          "state": "FL",
+          "zip": "33523",
+          "lat": 28.378648,
+          "lon": -82.219936,
+          "phone": "(727) 847-2727",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Dade%20City&state=FL&address=36727%20Blanton%20Road&zip=33523&country=US&zoom=5"
+        },
+        {
+          "name": "Pasco-Hernando State College: Instructional Performing Arts Center (IPAC)",
+          "street": "8657 Old Pasco Rd",
+          "city": "Wesley Chapel",
+          "county_id": 51,
+          "state": "FL",
+          "zip": "33544",
+          "lat": 28.282313,
+          "lon": -82.334047,
+          "phone": "(727) 847-2727",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Wesley%20Chapel&state=FL&address=8657%20Old%20Pasco%20Rd&zip=33544&country=US&zoom=5"
+        },
+        {
+          "name": "Pasco-Hernando State College: North Campus",
+          "street": "11415 Ponce de Leon Boulevard",
+          "city": "Brooksville",
+          "county_id": 27,
+          "state": "FL",
+          "zip": "34601",
+          "lat": 28.59711,
+          "lon": -82.400794,
+          "phone": "(727) 847-2727",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Brooksville&state=FL&address=11415%20Ponce%20de%20Leon%20Boulevard&zip=34601&country=US&zoom=5"
+        },
+        {
+          "name": "Pasco-Hernando State College: Porter Campus at Wiregrass Ranch",
+          "street": "2727 Mansfield Blvd",
+          "city": "Wesley Chapel",
+          "county_id": 51,
+          "state": "FL",
+          "zip": "33543",
+          "lat": 28.192455,
+          "lon": -82.324963,
+          "phone": "(727) 847-2727",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Wesley%20Chapel&state=FL&address=2727%20Mansfield%20Blvd&zip=33543&country=US&zoom=5"
+        },
+        {
+          "name": "Pasco-Hernando State College: Spring Hill Campus",
+          "street": "450 Beverly Court",
+          "city": "Spring Hill",
+          "county_id": 27,
+          "state": "FL",
+          "zip": "34606",
+          "lat": 28.443427,
+          "lon": -82.633741,
+          "phone": "(727) 847-2727",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Spring%20Hill&state=FL&address=450%20Beverly%20Court&zip=34606&country=US&zoom=5"
+        },
+        {
+          "name": "Pasco-Hernando State College: Workforce Development Center at Gowers Corner",
+          "street": "18950 Michigan Lane",
+          "city": "Spring Hill",
+          "county_id": 51,
+          "state": "FL",
+          "zip": "34610",
+          "lat": 28.325166,
+          "lon": -82.503217,
+          "phone": "(727) 847-2727",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Spring%20Hill&state=FL&address=18950%20Michigan%20Lane&zip=34610&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "psc",
@@ -1448,9 +2398,83 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college in Pensacola, founded in 1948 as Pensacola Junior College. The Pirates compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Pensacola State College: Airframe & Powerplant Maintenance Training Facility",
+          "street": "1 Merlion Way",
+          "city": "Pensacola",
+          "county_id": 17,
+          "state": "FL",
+          "zip": "32504",
+          "lat": 30.481998,
+          "lon": -87.186162,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Pensacola&state=FL&address=1%20Merlion%20Way&zip=32504&country=US&zoom=5"
+        },
+        {
+          "name": "Pensacola State College: Century Center",
+          "street": "440 E. Hecker Rd.",
+          "city": "Century",
+          "county_id": 17,
+          "state": "FL",
+          "zip": "32535",
+          "lat": 30.973421,
+          "lon": -87.257495,
+          "phone": "(850) 471-4622",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Century&state=FL&address=440%20E.%20Hecker%20Rd.&zip=32535&country=US&zoom=5"
+        },
+        {
+          "name": "Pensacola State College: Milton Campus",
+          "street": "5988 Highway 90",
+          "city": "Milton",
+          "county_id": 57,
+          "state": "FL",
+          "zip": "32583",
+          "lat": 30.602546,
+          "lon": -87.072631,
+          "phone": "(850) 484-4400",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Milton&state=FL&address=5988%20Highway%2090&zip=32583&country=US&zoom=5"
+        },
+        {
+          "name": "Pensacola State College: Sandy Sansing Diesel Mechanics and Commercial Driving Center",
+          "street": "5957 Jeff Ates Rd.",
+          "city": "Milton",
+          "county_id": 57,
+          "state": "FL",
+          "zip": "32583",
+          "lat": 30.646035,
+          "lon": -86.955013,
+          "phone": "(850) 484-1795",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Milton&state=FL&address=5957%20Jeff%20Ates%20Rd.&zip=32583&country=US&zoom=5"
+        },
+        {
+          "name": "Pensacola State College: South Santa Rosa Center",
+          "street": "5075 Gulf Breeze Pkwy.",
+          "city": "Gulf Breeze",
+          "county_id": 57,
+          "state": "FL",
+          "zip": "32563",
+          "lat": 30.397765,
+          "lon": -87.012454,
+          "phone": "(850) 471-4630",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Gulf%20Breeze&state=FL&address=5075%20Gulf%20Breeze%20Pkwy.&zip=32563&country=US&zoom=5"
+        },
+        {
+          "name": "Pensacola State College: Warrington Campus",
+          "street": "5555 W. Highway 98",
+          "city": "Pensacola",
+          "county_id": 17,
+          "state": "FL",
+          "zip": "32507",
+          "lat": 30.39723,
+          "lon": -87.28659,
+          "phone": "(850) 484-2200",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Pensacola&state=FL&address=5555%20W.%20Highway%2098&zip=32507&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "polk",
@@ -1485,9 +2509,83 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college with main campuses in Winter Haven and Lakeland and centers in Bartow and Lake Wales. The Eagles compete in NJCAA Region 8 (Suncoast Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Polk State College: Airside Center East",
+          "street": "2949 Airside Center Drive",
+          "city": "Lakeland",
+          "county_id": 53,
+          "state": "FL",
+          "zip": "33811",
+          "lat": 27.982062,
+          "lon": -82.010551,
+          "phone": "(863) 297-1000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Lakeland&state=FL&address=2949%20Airside%20Center%20Drive&zip=33811&country=US&zoom=5"
+        },
+        {
+          "name": "Polk State College: Airside Center West",
+          "street": "3515 Aviation Drive",
+          "city": "Lakeland",
+          "county_id": 53,
+          "state": "FL",
+          "zip": "33811",
+          "lat": 27.977155,
+          "lon": -82.012056,
+          "phone": "(863) 297-1000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Lakeland&state=FL&address=3515%20Aviation%20Drive&zip=33811&country=US&zoom=5"
+        },
+        {
+          "name": "Polk State College: Center for Public Safety",
+          "street": "1251 Jim Keene Boulevard",
+          "city": "Winter Haven",
+          "county_id": 53,
+          "state": "FL",
+          "zip": "33880",
+          "lat": 28.01301,
+          "lon": -81.808783,
+          "phone": "(863) 297-1000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Winter%20Haven&state=FL&address=1251%20Jim%20Keene%20Boulevard&zip=33880&country=US&zoom=5"
+        },
+        {
+          "name": "Polk State College: Clear Springs Advanced Technology Center",
+          "street": "310 Technology Drive",
+          "city": "Bartow",
+          "county_id": 53,
+          "state": "FL",
+          "zip": "33830",
+          "lat": 27.914292,
+          "lon": -81.766688,
+          "phone": "(863) 669-2326",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Bartow&state=FL&address=310%20Technology%20Drive&zip=33830&country=US&zoom=5"
+        },
+        {
+          "name": "Polk State College: JD Alexander Center",
+          "street": "152 E. Central Avenue",
+          "city": "Lake Wales",
+          "county_id": 53,
+          "state": "FL",
+          "zip": "33853",
+          "lat": 27.901178,
+          "lon": -81.58811,
+          "phone": "(863) 298-6830",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Lake%20Wales&state=FL&address=152%20E.%20Central%20Avenue&zip=33853&country=US&zoom=5"
+        },
+        {
+          "name": "Polk State College: Lakeland Campus",
+          "street": "3425 Winter Lake Road",
+          "city": "Lakeland",
+          "county_id": 53,
+          "state": "FL",
+          "zip": "33803",
+          "lat": 27.996765,
+          "lon": -81.889709,
+          "phone": "(863) 297-1000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Lakeland&state=FL&address=3425%20Winter%20Lake%20Road&zip=33803&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "santafe",
@@ -1522,9 +2620,83 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college in Gainesville offering associate and bachelor's degrees. The Saints compete in NJCAA Region 8 (Mid-Florida Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Santa Fe College: Andrews Center",
+          "street": "209 W. Call Street",
+          "city": "Starke",
+          "county_id": 4,
+          "state": "FL",
+          "zip": "32091",
+          "lat": 29.944522,
+          "lon": -82.111021,
+          "phone": "(352) 395-5850",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Starke&state=FL&address=209%20W.%20Call%20Street&zip=32091&country=US&zoom=5"
+        },
+        {
+          "name": "Santa Fe College: Blount Center",
+          "street": "530 W. University Avenue",
+          "city": "Gainesville",
+          "county_id": 1,
+          "state": "FL",
+          "zip": "32601",
+          "lat": 29.652088,
+          "lon": -82.330656,
+          "phone": "(352) 381-7216",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Gainesville&state=FL&address=530%20W.%20University%20Avenue&zip=32601&country=US&zoom=5"
+        },
+        {
+          "name": "Santa Fe College: Davis Center",
+          "street": "17500 SW Archer Road",
+          "city": "Archer",
+          "county_id": 1,
+          "state": "FL",
+          "zip": "32618",
+          "lat": 29.531854,
+          "lon": -82.526856,
+          "phone": "(352) 395-5254",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Archer&state=FL&address=17500%20SW%20Archer%20Road&zip=32618&country=US&zoom=5"
+        },
+        {
+          "name": "Santa Fe College: Kirkpatrick Center",
+          "street": "3737 NE 39th Avenue",
+          "city": "Gainesville",
+          "county_id": 1,
+          "state": "FL",
+          "zip": "32609",
+          "lat": 29.676369,
+          "lon": -82.27273,
+          "phone": "(352) 271-2900",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Gainesville&state=FL&address=3737%20NE%2039th%20Avenue&zip=32609&country=US&zoom=5"
+        },
+        {
+          "name": "Santa Fe College: Perry Center",
+          "street": "14180 NW 119th Terrace",
+          "city": "Alachua",
+          "county_id": 1,
+          "state": "FL",
+          "zip": "32615",
+          "lat": 29.786254,
+          "lon": -82.472849,
+          "phone": "(352) 381-3750",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Alachua&state=FL&address=14180%20NW%20119th%20Terrace&zip=32615&country=US&zoom=5"
+        },
+        {
+          "name": "Santa Fe College: Watson Center",
+          "street": "4150 State Road 21",
+          "city": "Keystone Heights",
+          "county_id": 4,
+          "state": "FL",
+          "zip": "32656",
+          "lat": 29.77219,
+          "lon": -82.051831,
+          "phone": "(352) 381-3890",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Keystone%20Heights&state=FL&address=4150%20State%20Road%2021&zip=32656&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "seminole",
@@ -1559,9 +2731,47 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college based in Sanford with campuses across Seminole County and a DirectConnect to UCF guaranteed-admission partnership. The Raiders compete in NJCAA Region 8.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Seminole State College of Florida: Altamonte Springs Campus",
+          "street": "850 South SR 434",
+          "city": "Altamonte Springs",
+          "county_id": 59,
+          "state": "FL",
+          "zip": "32714",
+          "lat": 28.647702,
+          "lon": -81.416191,
+          "phone": "(407) 404-6000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Altamonte%20Springs&state=FL&address=850%20South%20SR%20434&zip=32714&country=US&zoom=5"
+        },
+        {
+          "name": "Seminole State College of Florida: Center for Economic Development at Heathrow",
+          "street": "1055 AAA Drive",
+          "city": "Heathrow",
+          "county_id": 59,
+          "state": "FL",
+          "zip": "32746",
+          "lat": 28.773596,
+          "lon": -81.362989,
+          "phone": "(407) 708-4722",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Heathrow&state=FL&address=1055%20AAA%20Drive&zip=32746&country=US&zoom=5"
+        },
+        {
+          "name": "Seminole State College of Florida: Robert and Jane Lee Campus at Oviedo",
+          "street": "2505 Lockwood Blvd.",
+          "city": "Oviedo",
+          "county_id": 59,
+          "state": "FL",
+          "zip": "32765",
+          "lat": 28.633878,
+          "lon": -81.174748,
+          "phone": "(407) 971-5000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Oviedo&state=FL&address=2505%20Lockwood%20Blvd.&zip=32765&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "sfsc",
@@ -1596,9 +2806,47 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college whose 228-acre Highlands Campus sits between two lakes near Avon Park, serving Highlands, DeSoto, and Hardee counties.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "South Florida State College: DeSoto Campus",
+          "street": "2251 NE Turner Ave.",
+          "city": "Arcadia",
+          "county_id": 14,
+          "state": "FL",
+          "zip": "34266",
+          "lat": 27.211541,
+          "lon": -81.840754,
+          "phone": "(863) 993-1757",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Arcadia&state=FL&address=2251%20NE%20Turner%20Ave.&zip=34266&country=US&zoom=5"
+        },
+        {
+          "name": "South Florida State College: Hardee Campus",
+          "street": "2968 US Highway 17 N",
+          "city": "Bowling Green",
+          "county_id": 25,
+          "state": "FL",
+          "zip": "33834",
+          "lat": null,
+          "lon": null,
+          "phone": "(863) 773-3081",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Bowling%20Green&state=FL&address=2968%20US%20Highway%2017%20N&zip=33834&country=US&zoom=5"
+        },
+        {
+          "name": "South Florida State College: Lake Placid Campus",
+          "street": "500 E. Interlake Blvd.",
+          "city": "Lake Placid",
+          "county_id": 28,
+          "state": "FL",
+          "zip": "33852",
+          "lat": 27.297113,
+          "lon": -81.361813,
+          "phone": "(863) 465-3003",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Lake%20Placid&state=FL&address=500%20E.%20Interlake%20Blvd.&zip=33852&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "sjrsc",
@@ -1633,9 +2881,47 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college with campuses in Palatka, St. Augustine, and Orange Park; the Palatka campus is home to the Florida School of the Arts.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "St. Johns River State College: Orange Park Campus",
+          "street": "283 College Drive",
+          "city": "Orange Park",
+          "county_id": 10,
+          "state": "FL",
+          "zip": "32065",
+          "lat": 30.119667,
+          "lon": -81.776464,
+          "phone": "(904) 276-6800",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orange%20Park&state=FL&address=283%20College%20Drive&zip=32065&country=US&zoom=5"
+        },
+        {
+          "name": "St. Johns River State College: St. Augustine Campus",
+          "street": "2990 College Drive",
+          "city": "St. Augustine",
+          "county_id": 55,
+          "state": "FL",
+          "zip": "32084",
+          "lat": 29.913631,
+          "lon": -81.360093,
+          "phone": "(904) 808-7400",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=St.%20Augustine&state=FL&address=2990%20College%20Drive&zip=32084&country=US&zoom=5"
+        },
+        {
+          "name": "St. Johns River State College: Workforce Training Center",
+          "street": "1001 Husson Avenue",
+          "city": "Palatka",
+          "county_id": 54,
+          "state": "FL",
+          "zip": "32177",
+          "lat": 29.639894,
+          "lon": -81.653633,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Palatka&state=FL&address=1001%20Husson%20Avenue&zip=32177&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "spc",
@@ -1651,8 +2937,8 @@
       "state": "FL",
       "street": "6605 Fifth Avenue North",
       "zip": "33710",
-      "lat": 27.773264,
-      "lon": -82.636587,
+      "lat": 27.777212,
+      "lon": -82.730715,
       "phone": "(727) 341-3600",
       "map_url": "http://www.mapquest.com/maps/map.adp?city=St.%20Petersburg&state=FL&address=6605%20Fifth%20Avenue%20North&zip=33710&country=US&zoom=5",
       "website": "https://www.spcollege.edu",
@@ -1670,9 +2956,119 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Large public college spread across Pinellas County, offering associate and bachelor's degrees. The Titans compete in NJCAA Region 8 (Suncoast Conference).",
       "housing": "No on-campus housing; St. Petersburg College's campuses are spread across Pinellas County and students live off campus.",
-      "locations": null
+      "locations": [
+        {
+          "name": "St. Petersburg College: Bay Pines STEM Center",
+          "street": "4723 Bay Pines Terrace",
+          "city": "St. Petersburg",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33708",
+          "lat": 27.812807,
+          "lon": -82.787873,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=St.%20Petersburg&state=FL&address=4723%20Bay%20Pines%20Terrace&zip=33708&country=US&zoom=5"
+        },
+        {
+          "name": "St. Petersburg College: Clearwater Campus",
+          "street": "2465 Drew St.",
+          "city": "Clearwater",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33765",
+          "lat": 27.967869,
+          "lon": -82.735531,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Clearwater&state=FL&address=2465%20Drew%20St.&zip=33765&country=US&zoom=5"
+        },
+        {
+          "name": "St. Petersburg College: Downtown Center",
+          "street": "244 Second Ave. N",
+          "city": "St. Petersburg",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33701",
+          "lat": 27.773479,
+          "lon": -82.636265,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=St.%20Petersburg&state=FL&address=244%20Second%20Ave.%20N&zip=33701&country=US&zoom=5"
+        },
+        {
+          "name": "St. Petersburg College: EpiCenter",
+          "street": "13805 58th St. N",
+          "city": "Clearwater",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33760",
+          "lat": 27.896708,
+          "lon": -82.712163,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Clearwater&state=FL&address=13805%2058th%20St.%20N&zip=33760&country=US&zoom=5"
+        },
+        {
+          "name": "St. Petersburg College: Health Education Center",
+          "street": "7200 66th St. N",
+          "city": "Pinellas Park",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33781",
+          "lat": 27.837998,
+          "lon": -82.728544,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Pinellas%20Park&state=FL&address=7200%2066th%20St.%20N&zip=33781&country=US&zoom=5"
+        },
+        {
+          "name": "St. Petersburg College: Midtown Center",
+          "street": "1300 22nd St. S",
+          "city": "St. Petersburg",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33712",
+          "lat": 27.757894,
+          "lon": -82.662901,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=St.%20Petersburg&state=FL&address=1300%2022nd%20St.%20S&zip=33712&country=US&zoom=5"
+        },
+        {
+          "name": "St. Petersburg College: Public Safety Training Center",
+          "street": "3200 34th St. S",
+          "city": "St. Petersburg",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33711",
+          "lat": 27.738826,
+          "lon": -82.679216,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=St.%20Petersburg&state=FL&address=3200%2034th%20St.%20S&zip=33711&country=US&zoom=5"
+        },
+        {
+          "name": "St. Petersburg College: Seminole Campus",
+          "street": "9200 113th St. N",
+          "city": "Seminole",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33772",
+          "lat": 27.860031,
+          "lon": -82.795379,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Seminole&state=FL&address=9200%20113th%20St.%20N&zip=33772&country=US&zoom=5"
+        },
+        {
+          "name": "St. Petersburg College: Tarpon Springs Campus",
+          "street": "600 E. Klosterman Rd.",
+          "city": "Tarpon Springs",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "34689",
+          "lat": 28.122869,
+          "lon": -82.760169,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tarpon%20Springs&state=FL&address=600%20E.%20Klosterman%20Rd.&zip=34689&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "scf",
@@ -1707,9 +3103,35 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college with campuses in Manatee and Sarasota counties, founded in 1957 as Manatee Junior College. Its teams are the Manatees.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "State College of Florida, Manatee-Sarasota: SCF Lakewood Ranch",
+          "street": "7131 Professional Pkwy E",
+          "city": "Sarasota",
+          "county_id": 58,
+          "state": "FL",
+          "zip": "34240",
+          "lat": 27.378158,
+          "lon": -82.423398,
+          "phone": "(941) 363-7000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Sarasota&state=FL&address=7131%20Professional%20Pkwy%20E&zip=34240&country=US&zoom=5"
+        },
+        {
+          "name": "State College of Florida, Manatee-Sarasota: SCF Venice",
+          "street": "8000 S. Tamiami Trail",
+          "city": "Venice",
+          "county_id": 58,
+          "state": "FL",
+          "zip": "34293",
+          "lat": 27.048557,
+          "lon": -82.316979,
+          "phone": "(941) 408-1300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Venice&state=FL&address=8000%20S.%20Tamiami%20Trail&zip=34293&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "tsc",
@@ -1744,9 +3166,95 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Public college in Tallahassee, known as Tallahassee Community College from 1970 to 2024. The Eagles compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "No on-campus dormitories; students find their own housing near campus.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Tallahassee State College: Advanced Manufacturing Training Center",
+          "street": "3958 West Pensacola Street",
+          "city": "Tallahassee",
+          "county_id": 37,
+          "state": "FL",
+          "zip": "32304",
+          "lat": 30.43915,
+          "lon": -84.343678,
+          "phone": "(850) 201-9720",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tallahassee&state=FL&address=3958%20West%20Pensacola%20Street&zip=32304&country=US&zoom=5"
+        },
+        {
+          "name": "Tallahassee State College: Florida Public Safety Institute",
+          "street": "75 College Dr",
+          "city": "Havana",
+          "county_id": 20,
+          "state": "FL",
+          "zip": "32333",
+          "lat": null,
+          "lon": null,
+          "phone": "(850) 201-7000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Havana&state=FL&address=75%20College%20Dr&zip=32333&country=US&zoom=5"
+        },
+        {
+          "name": "Tallahassee State College: Gadsden Center",
+          "street": "223 Pat Thomas Parkway",
+          "city": "Quincy",
+          "county_id": 20,
+          "state": "FL",
+          "zip": "32351",
+          "lat": 30.586263,
+          "lon": -84.591329,
+          "phone": "(850) 558-3620",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Quincy&state=FL&address=223%20Pat%20Thomas%20Parkway&zip=32351&country=US&zoom=5"
+        },
+        {
+          "name": "Tallahassee State College: Ghazvini Center for Healthcare Education",
+          "street": "1528 Surgeons Drive",
+          "city": "Tallahassee",
+          "county_id": 37,
+          "state": "FL",
+          "zip": "32308",
+          "lat": 30.459197,
+          "lon": -84.260308,
+          "phone": "(850) 558-4500",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tallahassee&state=FL&address=1528%20Surgeons%20Drive&zip=32308&country=US&zoom=5"
+        },
+        {
+          "name": "Tallahassee State College: Transportation and Logistics Center of Excellence",
+          "street": "320 Appleyard Dr",
+          "city": "Tallahassee",
+          "county_id": 37,
+          "state": "FL",
+          "zip": "32304",
+          "lat": 30.441006,
+          "lon": -84.337958,
+          "phone": "(850) 558-3550",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tallahassee&state=FL&address=320%20Appleyard%20Dr&zip=32304&country=US&zoom=5"
+        },
+        {
+          "name": "Tallahassee State College: Wakulla Center",
+          "street": "2932 Crawfordville Highway",
+          "city": "Crawfordville",
+          "county_id": 65,
+          "state": "FL",
+          "zip": "32327",
+          "lat": 30.18108,
+          "lon": -84.375207,
+          "phone": "(850) 558-3525",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Crawfordville&state=FL&address=2932%20Crawfordville%20Highway&zip=32327&country=US&zoom=5"
+        },
+        {
+          "name": "Tallahassee State College: Wakulla Environmental Institute",
+          "street": "170 Preservation Way",
+          "city": "Crawfordville",
+          "county_id": 65,
+          "state": "FL",
+          "zip": "32327",
+          "lat": null,
+          "lon": null,
+          "phone": "(850) 558-3500",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Crawfordville&state=FL&address=170%20Preservation%20Way&zip=32327&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "cfk",
@@ -1781,9 +3289,35 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Small public college with its main campus on Stock Island next to Key West, plus locations in Marathon and Key Largo. The Tugas compete in NJCAA Region 8.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
-      "locations": null
+      "locations": [
+        {
+          "name": "The College of the Florida Keys: Middle Keys Center",
+          "street": "350 Sombrero Beach Road",
+          "city": "Marathon",
+          "county_id": 44,
+          "state": "FL",
+          "zip": "33050",
+          "lat": 24.704506,
+          "lon": -81.078426,
+          "phone": "(305) 809-3146",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Marathon&state=FL&address=350%20Sombrero%20Beach%20Road&zip=33050&country=US&zoom=5"
+        },
+        {
+          "name": "The College of the Florida Keys: Upper Keys Center",
+          "street": "106040 Overseas Highway",
+          "city": "Key Largo",
+          "county_id": 44,
+          "state": "FL",
+          "zip": "33037",
+          "lat": 25.168547,
+          "lon": -80.376592,
+          "phone": "(305) 809-3147",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Key%20Largo&state=FL&address=106040%20Overseas%20Highway&zip=33037&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "valencia",
@@ -1797,12 +3331,12 @@
       "city": "Orlando",
       "county_id": 48,
       "state": "FL",
-      "street": "190 S Orange Ave.",
-      "zip": "32801",
-      "lat": 28.520783,
-      "lon": -81.464275,
+      "street": "1800 S Kirkman Rd",
+      "zip": "32811",
+      "lat": 28.521533,
+      "lon": -81.459361,
       "phone": "(407) 299-5000",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=190%20S%20Orange%20Ave.&zip=32801&country=US&zoom=5",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=1800%20S%20Kirkman%20Rd&zip=32811&country=US&zoom=5",
       "website": "https://valenciacollege.edu",
       "icuf_member": false,
       "religiously_affiliated": false,
@@ -1818,9 +3352,119 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Large public college with campuses across Orange and Osceola counties, offering associate and bachelor's degrees. Its teams are the Pumas.",
       "housing": "Valencia reports no college-controlled housing to IPEDS; its Downtown campus, shared with UCF, has student housing nearby.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Valencia College: Advanced Manufacturing Training Center",
+          "street": "1099 Cross Prairie Pkwy",
+          "city": "Kissimmee",
+          "county_id": 49,
+          "state": "FL",
+          "zip": "34744",
+          "lat": 28.280594,
+          "lon": -81.356041,
+          "phone": "(407) 582-8277",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Kissimmee&state=FL&address=1099%20Cross%20Prairie%20Pkwy&zip=34744&country=US&zoom=5"
+        },
+        {
+          "name": "Valencia College: Downtown Campus",
+          "street": "601 W Livingston St",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32801",
+          "lat": 28.546819,
+          "lon": -81.387554,
+          "phone": "(407) 299-5000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=601%20W%20Livingston%20St&zip=32801&country=US&zoom=5"
+        },
+        {
+          "name": "Valencia College: East Campus",
+          "street": "701 N Econlockhatchee Trl",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32825",
+          "lat": 28.554175,
+          "lon": -81.252716,
+          "phone": "(407) 299-5000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=701%20N%20Econlockhatchee%20Trl&zip=32825&country=US&zoom=5"
+        },
+        {
+          "name": "Valencia College: Heart of Florida United Way Center for Accelerated Training",
+          "street": "3437 W.D. Judge Dr",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32808",
+          "lat": 28.559992,
+          "lon": -81.420246,
+          "phone": "(407) 582-6688",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=3437%20W.D.%20Judge%20Dr&zip=32808&country=US&zoom=5"
+        },
+        {
+          "name": "Valencia College: Lake Nona Campus",
+          "street": "12350 Narcoossee Rd",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32832",
+          "lat": 28.384898,
+          "lon": -81.244584,
+          "phone": "(407) 299-5000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=12350%20Narcoossee%20Rd&zip=32832&country=US&zoom=5"
+        },
+        {
+          "name": "Valencia College: Osceola Campus",
+          "street": "1800 Denn John Ln",
+          "city": "Kissimmee",
+          "county_id": 49,
+          "state": "FL",
+          "zip": "34744",
+          "lat": 28.307367,
+          "lon": -81.3792,
+          "phone": "(407) 299-5000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Kissimmee&state=FL&address=1800%20Denn%20John%20Ln&zip=34744&country=US&zoom=5"
+        },
+        {
+          "name": "Valencia College: Poinciana Campus",
+          "street": "3255 Pleasant Hill Rd",
+          "city": "Kissimmee",
+          "county_id": 49,
+          "state": "FL",
+          "zip": "34746",
+          "lat": 28.199828,
+          "lon": -81.43977,
+          "phone": "(407) 299-5000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Kissimmee&state=FL&address=3255%20Pleasant%20Hill%20Rd&zip=34746&country=US&zoom=5"
+        },
+        {
+          "name": "Valencia College: School of Public Safety",
+          "street": "8600 Valencia College Ln",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32825",
+          "lat": 28.553733,
+          "lon": -81.269706,
+          "phone": "(407) 582-8200",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=8600%20Valencia%20College%20Ln&zip=32825&country=US&zoom=5"
+        },
+        {
+          "name": "Valencia College: Winter Park Campus",
+          "street": "850 W Morse Blvd",
+          "city": "Winter Park",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32789",
+          "lat": 28.59763,
+          "lon": -81.359991,
+          "phone": "(407) 299-5000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Winter%20Park&state=FL&address=850%20W%20Morse%20Blvd&zip=32789&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "ahu",
@@ -1834,12 +3478,12 @@
       "city": "Orlando",
       "county_id": 48,
       "state": "FL",
-      "street": "800 Lake Estelle Drive",
+      "street": "671 Winyah Dr",
       "zip": "32803",
-      "lat": 28.576142,
-      "lon": -81.367687,
+      "lat": 28.576504,
+      "lon": -81.367501,
       "phone": "(407) 303-9798",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=800%20Lake%20Estelle%20Drive&zip=32803&country=US&zoom=5",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=671%20Winyah%20Dr&zip=32803&country=US&zoom=5",
       "website": "https://www.ahu.edu",
       "icuf_member": true,
       "religiously_affiliated": true,
@@ -1855,9 +3499,23 @@
       "admit_rate": null,
       "avg_gpa": null,
       "open_admission": true,
+      "rolling_admission": false,
       "vibe": "Private Seventh-day Adventist health sciences university in Orlando, affiliated with the AdventHealth hospital system, with additional campuses in Tampa and Denver.",
       "housing": "On-campus housing has room for about 154 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "AdventHealth University: Tampa",
+          "street": "14055 Riveredge Drive, Suite 500",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33637",
+          "lat": 28.077415,
+          "lon": -82.355734,
+          "phone": "(407) 303-7742",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=14055%20Riveredge%20Drive%2C%20Suite%20500&zip=33637&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "avemaria",
@@ -1881,9 +3539,9 @@
       "icuf_member": true,
       "religiously_affiliated": true,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 1423,
+      "undergrad_count": 1301,
+      "graduate_count": 122,
       "setting": "Rural",
       "tuition_in_state": 30198,
       "tuition_out_of_state": 30198,
@@ -1892,9 +3550,10 @@
       "admit_rate": 41.4,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private Catholic university in the town of Ave Maria in Collier County, founded by Tom Monaghan. The Gyrenes compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 1,203 students (IPEDS 2024-25). Residence halls are organized into single-sex communities.",
-      "locations": null
+      "locations": []
     },
     {
       "id": "barry",
@@ -1929,9 +3588,155 @@
       "admit_rate": 77.2,
       "avg_gpa": 3.5,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Private Catholic university in Miami Shores, founded in 1940 by the Adrian Dominican Sisters. The Buccaneers compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,211 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "Barry University: Biomedical Sciences Program (University Station)",
+          "street": "309 N. 21st Avenue",
+          "city": "Hollywood",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33020",
+          "lat": 26.013388,
+          "lon": -80.148841,
+          "phone": "(305) 899-3540",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Hollywood&state=FL&address=309%20N.%2021st%20Avenue&zip=33020&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: Hollywood",
+          "street": "421 North 21 Avenue",
+          "city": "Hollywood",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33020",
+          "lat": 26.014389,
+          "lon": -80.148868,
+          "phone": "(305) 899-4722",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Hollywood&state=FL&address=421%20North%2021%20Avenue&zip=33020&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: Jacksonville (Duval)",
+          "street": "4401 Salisbury Road, Suite 300",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32216",
+          "lat": 30.251728,
+          "lon": -81.593706,
+          "phone": "(904) 619-5105",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=4401%20Salisbury%20Road%2C%20Suite%20300&zip=32216&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: Ocala",
+          "street": "1101 SW 1st Avenue, Suite 202",
+          "city": "Ocala",
+          "county_id": 42,
+          "state": "FL",
+          "zip": "34471",
+          "lat": 29.177652,
+          "lon": -82.13782,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Ocala&state=FL&address=1101%20SW%201st%20Avenue%2C%20Suite%20202&zip=34471&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: Orlando (Dwayne O. Andreas School of Law)",
+          "street": "6441 E Colonial Dr",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32807",
+          "lat": 28.564119,
+          "lon": -81.301141,
+          "phone": "(321) 206-5600",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=6441%20E%20Colonial%20Dr&zip=32807&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: Orlando (Sligh Blvd)",
+          "street": "1415 Sligh Blvd",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32806",
+          "lat": 28.525758,
+          "lon": -81.381306,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=1415%20Sligh%20Blvd&zip=32806&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: Palm Beach (School of Social Work)",
+          "street": "9123 N. Military Trail, Suite 206",
+          "city": "West Palm Beach",
+          "county_id": 50,
+          "state": "FL",
+          "zip": "33410",
+          "lat": 26.810925,
+          "lon": -80.106479,
+          "phone": "(561) 622-2732",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=West%20Palm%20Beach&state=FL&address=9123%20N.%20Military%20Trail%2C%20Suite%20206&zip=33410&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: Pembroke Pines",
+          "street": "15900 Pines Boulevard, Suite 200",
+          "city": "Pembroke Pines",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33027",
+          "lat": 26.00751,
+          "lon": -80.355877,
+          "phone": "(954) 443-0561",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Pembroke%20Pines&state=FL&address=15900%20Pines%20Boulevard%2C%20Suite%20200&zip=33027&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: School of Podiatric Medicine",
+          "street": "320 NW 115th Street",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33168",
+          "lat": 25.880348,
+          "lon": -80.20353,
+          "phone": "(305) 899-3249",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=320%20NW%20115th%20Street&zip=33168&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: St. Petersburg (Physician Assistant Program)",
+          "street": "7200 66th Street North",
+          "city": "Pinellas Park",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33781",
+          "lat": 27.837998,
+          "lon": -82.728544,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Pinellas%20Park&state=FL&address=7200%2066th%20Street%20North&zip=33781&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: St. Petersburg (Pinellas)",
+          "street": "9200 113th Street N",
+          "city": "Seminole",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33772",
+          "lat": 27.860031,
+          "lon": -82.795379,
+          "phone": "(305) 899-4035",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Seminole&state=FL&address=9200%20113th%20Street%20N&zip=33772&country=US&zoom=5"
+        },
+        {
+          "name": "Barry University: Tampa",
+          "street": "5650 Breckenridge Park Dr, Suite 108",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33610",
+          "lat": 27.9971,
+          "lon": -82.360488,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=5650%20Breckenridge%20Park%20Dr%2C%20Suite%20108&zip=33610&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "beacon",
@@ -1955,9 +3760,9 @@
       "icuf_member": true,
       "religiously_affiliated": false,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 531,
+      "undergrad_count": 531,
+      "graduate_count": 0,
       "setting": "Suburban",
       "tuition_in_state": 51680,
       "tuition_out_of_state": 51680,
@@ -1966,9 +3771,10 @@
       "admit_rate": 43.5,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Small private college in Leesburg built to serve students with dyslexia, ADHD, and other learning disabilities, offering associate and bachelor's degrees.",
       "housing": "On-campus housing has room for about 422 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "bcu",
@@ -2003,9 +3809,23 @@
       "admit_rate": 88.2,
       "avg_gpa": 3.25,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private historically Black university in Daytona Beach affiliated with the United Methodist Church. The Wildcats compete in NCAA Division I FCS in the SWAC.",
       "housing": "On-campus housing has room for about 2,300 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "Bethune-Cookman University: John W. Miller Center (Hastings)",
+          "street": "7645 State Road 207",
+          "city": "Hastings",
+          "county_id": 55,
+          "state": "FL",
+          "zip": "32145",
+          "lat": 29.730675,
+          "lon": -81.478612,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Hastings&state=FL&address=7645%20State%20Road%20207&zip=32145&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "eckerd",
@@ -2029,9 +3849,9 @@
       "icuf_member": true,
       "religiously_affiliated": true,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 1893,
+      "undergrad_count": 1893,
+      "graduate_count": 0,
       "setting": "Large city",
       "tuition_in_state": 51884,
       "tuition_out_of_state": 51884,
@@ -2040,9 +3860,10 @@
       "admit_rate": 75.8,
       "avg_gpa": 3.64,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private liberal arts college in St. Petersburg with waterfront on Boca Ciega Bay and a student volunteer maritime search and rescue team. The Tritons compete in NCAA Division II.",
       "housing": "On-campus housing has room for about 1,817 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "ewu",
@@ -2077,9 +3898,10 @@
       "admit_rate": 84.9,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private historically Black university in Jacksonville, founded in 1866 by members of the AME Church and the first HBCU in Florida. The Tigers compete in NCAA Division II (SIAC).",
       "housing": "On-campus housing has room for about 596 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "eraul",
@@ -2103,9 +3925,9 @@
       "icuf_member": true,
       "religiously_affiliated": false,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 11426,
+      "undergrad_count": 10629,
+      "graduate_count": 797,
       "setting": "Small city",
       "tuition_in_state": 44249,
       "tuition_out_of_state": 44249,
@@ -2114,9 +3936,10 @@
       "admit_rate": 64.8,
       "avg_gpa": 3.99,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Embry-Riddle's residential Daytona Beach campus, focused on aviation and aerospace programs. The Eagles compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 3,673 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "everglades",
@@ -2151,9 +3974,59 @@
       "admit_rate": 81.5,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Private university with its main campus in Boca Raton and other Florida campuses, offering bachelor's and master's programs on campus and online.",
       "housing": "No on-campus housing (IPEDS 2024-25); students live off campus.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Everglades University: Miami Campus",
+          "street": "11731 Mills Drive",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33183",
+          "lat": 25.691038,
+          "lon": -80.383399,
+          "phone": "(305) 913-0955",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=11731%20Mills%20Drive&zip=33183&country=US&zoom=5"
+        },
+        {
+          "name": "Everglades University: Orlando Campus",
+          "street": "850 Trafalgar Court, Suite 100",
+          "city": "Maitland",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32751",
+          "lat": 28.634674,
+          "lon": -81.390995,
+          "phone": "(407) 277-0311",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Maitland&state=FL&address=850%20Trafalgar%20Court%2C%20Suite%20100&zip=32751&country=US&zoom=5"
+        },
+        {
+          "name": "Everglades University: Sarasota Campus",
+          "street": "6001 Lake Osprey Drive, #110",
+          "city": "Sarasota",
+          "county_id": 41,
+          "state": "FL",
+          "zip": "34240",
+          "lat": 27.386207,
+          "lon": -82.445826,
+          "phone": "(941) 907-2262",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Sarasota&state=FL&address=6001%20Lake%20Osprey%20Drive%2C%20%23110&zip=34240&country=US&zoom=5"
+        },
+        {
+          "name": "Everglades University: Tampa Campus",
+          "street": "5010 West Kennedy Boulevard",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33609",
+          "lat": 27.944803,
+          "lon": -82.528574,
+          "phone": "(813) 868-8160",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=5010%20West%20Kennedy%20Boulevard&zip=33609&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "flagler",
@@ -2188,9 +4061,10 @@
       "admit_rate": 80.8,
       "avg_gpa": 3.7,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private liberal arts college in historic St. Augustine, founded in 1968. The Saints compete in NCAA Division II (Peach Belt Conference).",
       "housing": "On-campus housing has room for about 1,163 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "floridacollege",
@@ -2225,9 +4099,10 @@
       "admit_rate": 69.7,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Small private Christian college in Temple Terrace, founded in 1946, drawing most students from non-institutional churches of Christ. The Falcons compete in the NAIA.",
       "housing": "On-campus housing has room for about 608 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "floridatech",
@@ -2262,9 +4137,35 @@
       "admit_rate": 57.7,
       "avg_gpa": 3.54,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Private research university in Melbourne where about half of students study engineering and science. The Panthers compete in NCAA Division II.",
       "housing": "On-campus housing has room for about 2,080 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "Florida Institute of Technology: Orlando Education Center",
+          "street": "2420 Lakemont Avenue, Suite 190",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32814",
+          "lat": 28.572983,
+          "lon": -81.328134,
+          "phone": "(407) 629-7376",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=2420%20Lakemont%20Avenue%2C%20Suite%20190&zip=32814&country=US&zoom=5"
+        },
+        {
+          "name": "Florida Institute of Technology: Spaceport Education Center",
+          "street": "6855 Tico Road, Suite 102",
+          "city": "Titusville",
+          "county_id": 5,
+          "state": "FL",
+          "zip": "32780",
+          "lat": 28.513196,
+          "lon": -80.791451,
+          "phone": "(321) 674-8520",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Titusville&state=FL&address=6855%20Tico%20Road%2C%20Suite%20102&zip=32780&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "fmu",
@@ -2288,9 +4189,9 @@
       "icuf_member": true,
       "religiously_affiliated": true,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 1277,
+      "undergrad_count": 1206,
+      "graduate_count": 71,
       "setting": "Suburban",
       "tuition_in_state": 20174,
       "tuition_out_of_state": 20174,
@@ -2299,9 +4200,10 @@
       "admit_rate": 85.3,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private historically Black university in Miami Gardens and a member of the United Negro College Fund. The Lions compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 1,070 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "flsouthern",
@@ -2325,9 +4227,9 @@
       "icuf_member": true,
       "religiously_affiliated": true,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 3211,
+      "undergrad_count": 2682,
+      "graduate_count": 529,
       "setting": "Midsize city",
       "tuition_in_state": 44040,
       "tuition_out_of_state": 44040,
@@ -2336,9 +4238,10 @@
       "admit_rate": 64.4,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private college in Lakeland home to Child of the Sun, the world's largest single-site collection of Frank Lloyd Wright architecture. The Moccasins compete in NCAA Division II.",
       "housing": "On-campus housing has room for about 2,251 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "herzing",
@@ -2349,7 +4252,7 @@
       "ownership": "nonprofit",
       "sector": "private_college_university",
       "system": "Independent Colleges and Universities of Florida (ICUF)",
-      "city": "Orlando",
+      "city": "Winter Park",
       "county_id": 48,
       "state": "FL",
       "street": "1865 SR 436",
@@ -2357,14 +4260,14 @@
       "lat": 28.615784,
       "lon": -81.312669,
       "phone": "(407) 478-0500",
-      "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=1865%20SR%20436&zip=32792&country=US&zoom=5",
+      "map_url": "http://www.mapquest.com/maps/map.adp?city=Winter%20Park&state=FL&address=1865%20SR%20436&zip=32792&country=US&zoom=5",
       "website": "https://www.herzing.edu",
       "icuf_member": true,
       "religiously_affiliated": false,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 968,
+      "undergrad_count": 965,
+      "graduate_count": 3,
       "setting": "Suburban",
       "tuition_in_state": 13450,
       "tuition_out_of_state": 13450,
@@ -2373,9 +4276,23 @@
       "admit_rate": 94.2,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Florida campus of a multi-state private university (IPEDS lists its Orlando-area campus in Winter Park), offering career-focused degrees on campus and online.",
       "housing": "No on-campus housing (IPEDS 2024-25); students live off campus.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Herzing University: Tampa Campus",
+          "street": "3632 Queen Palm Drive",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33619",
+          "lat": 27.975467,
+          "lon": -82.339041,
+          "phone": "(813) 285-5281",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=3632%20Queen%20Palm%20Drive&zip=33619&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "jacksonvilleu",
@@ -2410,9 +4327,47 @@
       "admit_rate": 56.9,
       "avg_gpa": 3.73,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private university in Jacksonville's Arlington neighborhood, founded in 1934. The Dolphins compete in NCAA Division I in the ASUN.",
       "housing": "On-campus housing has room for about 1,540 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "Jacksonville University: Downtown (College of Law)",
+          "street": "121 W. Forsyth St",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32202",
+          "lat": 30.327445,
+          "lon": -81.659494,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=121%20W.%20Forsyth%20St&zip=32202&country=US&zoom=5"
+        },
+        {
+          "name": "Jacksonville University: Healthcare Simulation Center",
+          "street": "5940 Beach Boulevard",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32207",
+          "lat": 30.292693,
+          "lon": -81.602639,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=5940%20Beach%20Boulevard&zip=32207&country=US&zoom=5"
+        },
+        {
+          "name": "Jacksonville University: Palm Coast",
+          "street": "145 City Place, Suite 108",
+          "city": "Palm Coast",
+          "county_id": 18,
+          "state": "FL",
+          "zip": "32164",
+          "lat": 29.485477,
+          "lon": -81.206398,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Palm%20Coast&state=FL&address=145%20City%20Place%2C%20Suite%20108&zip=32164&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "keiser",
@@ -2436,9 +4391,9 @@
       "icuf_member": true,
       "religiously_affiliated": false,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 20888,
+      "undergrad_count": 18071,
+      "graduate_count": 2817,
       "setting": "Midsize city",
       "tuition_in_state": 25056,
       "tuition_out_of_state": 25056,
@@ -2447,9 +4402,227 @@
       "admit_rate": 97.0,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private university headquartered in Fort Lauderdale, with a flagship residential campus in West Palm Beach and campuses across Florida. The Seahawks compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 668 students (IPEDS 2024-25). Residential housing is at the West Palm Beach flagship campus.",
-      "locations": null
+      "locations": [
+        {
+          "name": "Keiser University: Clearwater Campus",
+          "street": "16120 U.S. Highway 19 N.",
+          "city": "Clearwater",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33764",
+          "lat": 27.919377,
+          "lon": -82.730476,
+          "phone": "(727) 576-6500",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Clearwater&state=FL&address=16120%20U.S.%20Highway%2019%20N.&zip=33764&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Daytona Beach Campus",
+          "street": "1800 Business Park Boulevard",
+          "city": "Daytona Beach",
+          "county_id": 64,
+          "state": "FL",
+          "zip": "32114",
+          "lat": 29.204126,
+          "lon": -81.072697,
+          "phone": "(386) 274-5060",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Daytona%20Beach&state=FL&address=1800%20Business%20Park%20Boulevard&zip=32114&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Flagship Residential Campus",
+          "street": "2600 North Military Trail",
+          "city": "West Palm Beach",
+          "county_id": 50,
+          "state": "FL",
+          "zip": "33409",
+          "lat": 26.714144,
+          "lon": -80.110661,
+          "phone": "(561) 478-5500",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=West%20Palm%20Beach&state=FL&address=2600%20North%20Military%20Trail&zip=33409&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Fort Myers Campus",
+          "street": "9100 Forum Corporate Parkway",
+          "city": "Fort Myers",
+          "county_id": 36,
+          "state": "FL",
+          "zip": "33905",
+          "lat": 26.628599,
+          "lon": -81.802034,
+          "phone": "(239) 277-1336",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Fort%20Myers&state=FL&address=9100%20Forum%20Corporate%20Parkway&zip=33905&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Jacksonville Campus",
+          "street": "6430 Southpoint Pkwy",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32216",
+          "lat": 30.261209,
+          "lon": -81.603135,
+          "phone": "(904) 296-3440",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=6430%20Southpoint%20Pkwy&zip=32216&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Lakeland Campus",
+          "street": "2400 Interstate Drive",
+          "city": "Lakeland",
+          "county_id": 53,
+          "state": "FL",
+          "zip": "33805",
+          "lat": 28.074437,
+          "lon": -81.979113,
+          "phone": "(863) 682-6020",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Lakeland&state=FL&address=2400%20Interstate%20Drive&zip=33805&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Melbourne Campus",
+          "street": "900 South Babcock Street",
+          "city": "Melbourne",
+          "county_id": 5,
+          "state": "FL",
+          "zip": "32901",
+          "lat": 28.094803,
+          "lon": -80.621859,
+          "phone": "(877) 636-3618",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Melbourne&state=FL&address=900%20South%20Babcock%20Street&zip=32901&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Miami Campus",
+          "street": "2101 NW 117th Ave.",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33172",
+          "lat": 25.790391,
+          "lon": -80.384778,
+          "phone": "(305) 596-2226",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=2101%20NW%20117th%20Ave.&zip=33172&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Naples Campus",
+          "street": "3909 Tamiami Trail East",
+          "city": "Naples",
+          "county_id": 11,
+          "state": "FL",
+          "zip": "34112",
+          "lat": 26.117707,
+          "lon": -81.757312,
+          "phone": "(239) 513-1135",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Naples&state=FL&address=3909%20Tamiami%20Trail%20East&zip=34112&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: New Port Richey Campus",
+          "street": "6300 US-19 North",
+          "city": "New Port Richey",
+          "county_id": 51,
+          "state": "FL",
+          "zip": "34652",
+          "lat": 28.250133,
+          "lon": -82.727588,
+          "phone": "(727) 484-3110",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=New%20Port%20Richey&state=FL&address=6300%20US-19%20North&zip=34652&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Ocala Campus",
+          "street": "1601 NE 25th Avenue, Suite 602",
+          "city": "Ocala",
+          "county_id": 42,
+          "state": "FL",
+          "zip": "34470",
+          "lat": 29.20226,
+          "lon": -82.103199,
+          "phone": "(352) 703-0224",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Ocala&state=FL&address=1601%20NE%2025th%20Avenue%2C%20Suite%20602&zip=34470&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Orlando Campus",
+          "street": "5600 Lake Underhill Road",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32807",
+          "lat": 28.538934,
+          "lon": -81.3121,
+          "phone": "(407) 273-5800",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=5600%20Lake%20Underhill%20Road&zip=32807&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Pembroke Pines Campus",
+          "street": "1640 SW 145th Avenue",
+          "city": "Pembroke Pines",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33027",
+          "lat": 25.997531,
+          "lon": -80.337253,
+          "phone": "(954) 431-4300",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Pembroke%20Pines&state=FL&address=1640%20SW%20145th%20Avenue&zip=33027&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Port St. Lucie Campus",
+          "street": "9400 SW Discovery Way",
+          "city": "Port St. Lucie",
+          "county_id": 56,
+          "state": "FL",
+          "zip": "34987",
+          "lat": 27.255521,
+          "lon": -80.42013,
+          "phone": "(772) 398-9990",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Port%20St.%20Lucie&state=FL&address=9400%20SW%20Discovery%20Way&zip=34987&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Sarasota Campus",
+          "street": "6151 Lake Osprey Drive",
+          "city": "Sarasota",
+          "county_id": 41,
+          "state": "FL",
+          "zip": "34240",
+          "lat": 27.387607,
+          "lon": -82.444172,
+          "phone": "(941) 907-3900",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Sarasota&state=FL&address=6151%20Lake%20Osprey%20Drive&zip=34240&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Tallahassee Campus",
+          "street": "1700 Halstead Boulevard, Building 2",
+          "city": "Tallahassee",
+          "county_id": 37,
+          "state": "FL",
+          "zip": "32309",
+          "lat": 30.503923,
+          "lon": -84.248667,
+          "phone": "(850) 906-9494",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tallahassee&state=FL&address=1700%20Halstead%20Boulevard%2C%20Building%202&zip=32309&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: Tampa Campus",
+          "street": "5002 West Waters Avenue",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33634",
+          "lat": 28.025439,
+          "lon": -82.528906,
+          "phone": "(813) 885-4900",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=5002%20West%20Waters%20Avenue&zip=33634&country=US&zoom=5"
+        },
+        {
+          "name": "Keiser University: West Palm Beach Campus",
+          "street": "2085 Vista Parkway",
+          "city": "West Palm Beach",
+          "county_id": 50,
+          "state": "FL",
+          "zip": "33411",
+          "lat": 26.712713,
+          "lon": -80.149575,
+          "phone": "(561) 471-6000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=West%20Palm%20Beach&state=FL&address=2085%20Vista%20Parkway&zip=33411&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "lynn",
@@ -2484,9 +4657,10 @@
       "admit_rate": 73.5,
       "avg_gpa": 3.3,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private university in Boca Raton with about 3,500 students; it hosted the final 2012 presidential debate. The Fighting Knights compete in NCAA Division II.",
       "housing": "On-campus housing has room for about 1,621 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "nsu",
@@ -2519,11 +4693,109 @@
       "tuition_year": "2024-25",
       "net_price_calculator_url": "https://www.nova.edu/npc/index.html",
       "admit_rate": 73.2,
-      "avg_gpa": null,
+      "avg_gpa": 4.15,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private research university based in Fort Lauderdale with 12 colleges, including law, business, and osteopathic medicine. The Sharks compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 2,857 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "Nova Southeastern University: Fort Myers Regional Campus",
+          "street": "3650 Colonial Court",
+          "city": "Fort Myers",
+          "county_id": 36,
+          "state": "FL",
+          "zip": "33913",
+          "lat": 26.611688,
+          "lon": -81.799245,
+          "phone": "(239) 274-6070",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Fort%20Myers&state=FL&address=3650%20Colonial%20Court&zip=33913&country=US&zoom=5"
+        },
+        {
+          "name": "Nova Southeastern University: Jacksonville Regional Campus",
+          "street": "6675 Corporate Center Parkway",
+          "city": "Jacksonville",
+          "county_id": 16,
+          "state": "FL",
+          "zip": "32216",
+          "lat": 30.257005,
+          "lon": -81.598845,
+          "phone": "(904) 245-8910",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Jacksonville&state=FL&address=6675%20Corporate%20Center%20Parkway&zip=32216&country=US&zoom=5"
+        },
+        {
+          "name": "Nova Southeastern University: Miami Regional Campus",
+          "street": "8585 SW 124th Avenue",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33183",
+          "lat": 25.688152,
+          "lon": -80.392174,
+          "phone": "(305) 275-2601",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=8585%20SW%20124th%20Avenue&zip=33183&country=US&zoom=5"
+        },
+        {
+          "name": "Nova Southeastern University: Miramar Regional Campus",
+          "street": "2050 Civic Center Place, 3rd Floor",
+          "city": "Miramar",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33025",
+          "lat": 25.988419,
+          "lon": -80.300589,
+          "phone": "(954) 262-9498",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miramar&state=FL&address=2050%20Civic%20Center%20Place%2C%203rd%20Floor&zip=33025&country=US&zoom=5"
+        },
+        {
+          "name": "Nova Southeastern University: Oceanographic Campus",
+          "street": "8000 North Ocean Drive",
+          "city": "Dania Beach",
+          "county_id": 6,
+          "state": "FL",
+          "zip": "33004",
+          "lat": 26.081372,
+          "lon": -80.111317,
+          "phone": "(800) 396-2326",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Dania%20Beach&state=FL&address=8000%20North%20Ocean%20Drive&zip=33004&country=US&zoom=5"
+        },
+        {
+          "name": "Nova Southeastern University: Orlando Regional Campus",
+          "street": "4850 Millenia Boulevard",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32839",
+          "lat": 28.481635,
+          "lon": -81.441598,
+          "phone": "(407) 264-5601",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=4850%20Millenia%20Boulevard&zip=32839&country=US&zoom=5"
+        },
+        {
+          "name": "Nova Southeastern University: Palm Beach Regional Campus",
+          "street": "11501 North Military Trail",
+          "city": "Palm Beach Gardens",
+          "county_id": 50,
+          "state": "FL",
+          "zip": "33410",
+          "lat": 26.848132,
+          "lon": -80.105111,
+          "phone": "(561) 805-2100",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Palm%20Beach%20Gardens&state=FL&address=11501%20North%20Military%20Trail&zip=33410&country=US&zoom=5"
+        },
+        {
+          "name": "Nova Southeastern University: Tampa Bay Regional Campus",
+          "street": "3400 Gulf to Bay Boulevard",
+          "city": "Clearwater",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33759",
+          "lat": 27.961096,
+          "lon": -82.698284,
+          "phone": "(813) 574-5200",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Clearwater&state=FL&address=3400%20Gulf%20to%20Bay%20Boulevard&zip=33759&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "pba",
@@ -2558,9 +4830,23 @@
       "admit_rate": 82.0,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Private nondenominational Christian university in West Palm Beach with about 2,600 undergraduates. The Sailfish compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,573 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "Palm Beach Atlantic University: Orlando Campus",
+          "street": "4700 Millenia Blvd, Suite 100",
+          "city": "Orlando",
+          "county_id": 48,
+          "state": "FL",
+          "zip": "32839",
+          "lat": 28.485109,
+          "lon": -81.440653,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Orlando&state=FL&address=4700%20Millenia%20Blvd%2C%20Suite%20100&zip=32839&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "ringling",
@@ -2584,9 +4870,9 @@
       "icuf_member": true,
       "religiously_affiliated": false,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 1666,
+      "undergrad_count": 1666,
+      "graduate_count": 0,
       "setting": "Small city",
       "tuition_in_state": 57900,
       "tuition_out_of_state": 57900,
@@ -2595,9 +4881,10 @@
       "admit_rate": 69.7,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private art and design college in Sarasota, founded in 1931.",
       "housing": "On-campus housing has room for about 1,272 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "rollins",
@@ -2621,9 +4908,9 @@
       "icuf_member": true,
       "religiously_affiliated": false,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 3046,
+      "undergrad_count": 2640,
+      "graduate_count": 406,
       "setting": "Suburban",
       "tuition_in_state": 60580,
       "tuition_out_of_state": 60580,
@@ -2632,9 +4919,10 @@
       "admit_rate": 47.5,
       "avg_gpa": 3.46,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private liberal arts college in Winter Park, founded in 1885, with about 2,500 undergraduates. The Tars compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,671 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "saintleo",
@@ -2658,9 +4946,9 @@
       "icuf_member": true,
       "religiously_affiliated": true,
       "notes": null,
-      "student_count": null,
-      "undergrad_count": null,
-      "graduate_count": null,
+      "student_count": 9692,
+      "undergrad_count": 7516,
+      "graduate_count": 2176,
       "setting": "Small town",
       "tuition_in_state": 30000,
       "tuition_out_of_state": 30000,
@@ -2669,9 +4957,35 @@
       "admit_rate": 78.4,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Private Catholic university in St. Leo, established in 1889 and associated with a Benedictine abbey and monastery. The Lions compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,453 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "Saint Leo University: Pasco Hernando Education Office",
+          "street": "450 Beverly Court, Building E, Room 203",
+          "city": "Spring Hill",
+          "county_id": 27,
+          "state": "FL",
+          "zip": "34606",
+          "lat": 28.443427,
+          "lon": -82.633741,
+          "phone": "(352) 340-4866",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Spring%20Hill&state=FL&address=450%20Beverly%20Court%2C%20Building%20E%2C%20Room%20203&zip=34606&country=US&zoom=5"
+        },
+        {
+          "name": "Saint Leo University: Tampa Education Center",
+          "street": "1403 N Howard Ave",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33607",
+          "lat": 27.955046,
+          "lon": -82.48288,
+          "phone": "(813) 743-3198",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=1403%20N%20Howard%20Ave&zip=33607&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "seu",
@@ -2704,11 +5018,12 @@
       "tuition_year": "2024-25",
       "net_price_calculator_url": "https://www.seu.edu/admission/financial/cost-calculator/",
       "admit_rate": 53.0,
-      "avg_gpa": null,
+      "avg_gpa": 3.52,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private Christian university in Lakeland and the largest Assemblies of God school in the U.S. The Fire compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 1,818 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "stu",
@@ -2743,9 +5058,10 @@
       "admit_rate": 97.9,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Private Catholic university in Miami Gardens with undergraduate, graduate, and law programs. The Bobcats compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 888 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "stetson",
@@ -2780,9 +5096,35 @@
       "admit_rate": 71.6,
       "avg_gpa": 3.66,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private university in DeLand and the oldest private college in Florida (established 1883). The Hatters compete in NCAA Division I in the ASUN.",
       "housing": "On-campus housing has room for about 1,926 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "Stetson University: College of Law (Gulfport)",
+          "street": "1401 61st Street South",
+          "city": "Gulfport",
+          "county_id": 52,
+          "state": "FL",
+          "zip": "33707",
+          "lat": 27.756396,
+          "lon": -82.718231,
+          "phone": "(727) 562-7800",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Gulfport&state=FL&address=1401%2061st%20Street%20South&zip=33707&country=US&zoom=5"
+        },
+        {
+          "name": "Stetson University: Tampa Law Center",
+          "street": "1700 N. Tampa Street",
+          "city": "Tampa",
+          "county_id": 29,
+          "state": "FL",
+          "zip": "33602",
+          "lat": 27.958438,
+          "lon": -82.460987,
+          "phone": "(727) 562-7800",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Tampa&state=FL&address=1700%20N.%20Tampa%20Street&zip=33602&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "um",
@@ -2817,9 +5159,35 @@
       "admit_rate": 18.9,
       "avg_gpa": 3.8,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private research university in Coral Gables whose schools include the Miller School of Medicine and the Rosenstiel School of marine science. The Hurricanes compete in NCAA Division I FBS in the ACC.",
       "housing": "On-campus housing has room for about 4,615 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": [
+        {
+          "name": "University of Miami: Miller School of Medicine Medical Campus",
+          "street": "1601 NW 10th Ave",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33136",
+          "lat": 25.790962,
+          "lon": -80.210965,
+          "phone": null,
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=1601%20NW%2010th%20Ave&zip=33136&country=US&zoom=5"
+        },
+        {
+          "name": "University of Miami: Rosenstiel School (Virginia Key)",
+          "street": "4600 Rickenbacker Causeway",
+          "city": "Miami",
+          "county_id": 13,
+          "state": "FL",
+          "zip": "33149",
+          "lat": 25.717629,
+          "lon": -80.151919,
+          "phone": "(305) 421-4000",
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=Miami&state=FL&address=4600%20Rickenbacker%20Causeway&zip=33149&country=US&zoom=5"
+        }
+      ]
     },
     {
       "id": "utampa",
@@ -2854,9 +5222,10 @@
       "admit_rate": 40.3,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Private university in Tampa with more than 200 programs of study. The Spartans compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 4,980 students (IPEDS 2024-25). About 60% of full-time students live on the main campus.",
-      "locations": null
+      "locations": []
     },
     {
       "id": "warner",
@@ -2891,9 +5260,10 @@
       "admit_rate": 42.8,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": false,
       "vibe": "Small private Christian university in Lake Wales affiliated with the Church of God. The Royals compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 479 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     },
     {
       "id": "webber",
@@ -2928,9 +5298,10 @@
       "admit_rate": 69.4,
       "avg_gpa": null,
       "open_admission": false,
+      "rolling_admission": true,
       "vibe": "Small private university in Babson Park. The Warriors compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 426 students (IPEDS 2024-25).",
-      "locations": null
+      "locations": []
     }
   ]
 }

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('credential', 80); // as the school prints it, e.g. B.S.E.E.
             $table->string('department', 120)->nullable();
             $table->unsignedSmallInteger('credits')->nullable();
-            $table->string('url', 255);
+            $table->string('url', 255)->nullable();
             $table->text('description')->nullable();
             $table->boolean('online')->nullable(); // null when the school's file doesn't say
             $table->timestamps();

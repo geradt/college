@@ -6,7 +6,8 @@
     "The 28 state colleges are open admission, so their dates are the general or priority application deadline for each term start where published; rolling-admission schools with no fixed date have an empty deadlines list.",
     "Early decision is included as kind early_decision where a school publishes a binding first-year deadline.",
     "kind final is the last date to apply, whether the college calls it \"Final Deadline\" or \"Rolling Admission\". label holds the college's own name for a date when it differs from the kind, or tells rounds apart, e.g. \"Early Decision II\" or \"Standard deadline\".",
-    "Checked against each admissions page on 2026-11-22. Removed scholarship deadlines that were listed as priority application dates (Florida Poly Dec 15, UNF Jan 15, USF Jan 15, Ringling Feb 15), FSU summer dates other than Early Decision (its page ties only Early Decision to summer), and Florida Southern Mar 1, which its site lists with no name. Ringling's early and regular rounds apply only to Character Animation; other majors are rolling."
+    "Checked against each admissions page on 2026-11-22. Removed scholarship deadlines that were listed as priority application dates (Florida Poly Dec 15, UNF Jan 15, USF Jan 15, Ringling Feb 15), FSU summer dates other than Early Decision (its page ties only Early Decision to summer), and Florida Southern Mar 1, which its site lists with no name. Ringling's early and regular rounds apply only to Character Animation; other majors are rolling.",
+    "Checked again on 2026-11-22 for the 25 colleges that had none. Edward Waters lists the same deadlines every year with no year, so they are set for the 2027 terms. Saint Leo gets its spring priority date from the 2026-27 catalog. These publish no first-year deadline for 2027, being open enrollment or rolling, and stay empty: Barry University, Beacon College, Broward College, Daytona State College, Everglades University, Florida Institute of Technology, Florida State College at Jacksonville, Gulf Coast State College, Herzing University, Hillsborough College, Miami Dade College, North Florida College, Palm Beach Atlantic University, Pasco-Hernando State College, Pensacola State College, Polk State College, South Florida State College, St. Petersburg College, St. Thomas University, Tallahassee State College, Valencia College, Warner University, Webber International University. Tallahassee State's catalog may list term dates but could not be opened to confirm them."
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
@@ -1078,7 +1079,32 @@
     },
     {
       "college": "Edward Waters University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "final",
+          "label": "Application deadline",
+          "due_on": "2026-11-01",
+          "source_url": "https://www.ew.edu/admissions/"
+        },
+        {
+          "entry_term": "summer",
+          "entry_year": 2027,
+          "kind": "final",
+          "label": "Application deadline",
+          "due_on": "2027-03-01",
+          "source_url": "https://www.ew.edu/admissions/"
+        },
+        {
+          "entry_term": "fall",
+          "entry_year": 2027,
+          "kind": "final",
+          "label": "Application deadline",
+          "due_on": "2027-05-01",
+          "source_url": "https://www.ew.edu/admissions/"
+        }
+      ]
     },
     {
       "college": "Embry-Riddle Aeronautical University",
@@ -1409,7 +1435,16 @@
     },
     {
       "college": "Saint Leo University",
-      "deadlines": []
+      "deadlines": [
+        {
+          "entry_term": "spring",
+          "entry_year": 2027,
+          "kind": "priority",
+          "label": "Priority application due date",
+          "due_on": "2026-11-01",
+          "source_url": "https://academiccatalog.saintleo.edu/mime/media/77/1260/Saint_Leo_University_2026-2027_Undergraduate_Academic_Catalog.pdf"
+        }
+      ]
     },
     {
       "college": "Southeastern University",

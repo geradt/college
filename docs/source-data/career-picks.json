@@ -3,13 +3,14 @@
   "generated_on": "2026-11-22",
   "notes": [
     "Hand-picked degree to career links. scripts/link-careers.py adds these to the careers the federal CIP to SOC crosswalk finds for each degree. Edit this file, not the careers list in degrees.json, and re-run the script.",
-    "Two sources. The design prototype's 45 links on 21 degrees, kept because most are plainly right even where the crosswalk misses them, such as Criminal Justice to Police Officer. And links for the careers that stand in for a catch-all \"All Other\" job group, which the script never links on its own because the crosswalk ties the group to too many majors."
+    "Two sources. The design prototype's 45 links on 21 degrees, kept because most are plainly right even where the crosswalk misses them, such as Criminal Justice to Police Officer. And links for the careers that stand in for a catch-all \"All Other\" job group, which the script never links on its own because the crosswalk ties the group to too many majors.",
+    "A third source, added 2026-11-22: links for degrees the crosswalk ties to nothing or only to college teaching, such as Philosophy BA and many state college certificates. 17 degrees stay without careers on purpose, among them the AA, general and interdisciplinary studies, and programs whose job is not in careers.json, such as sleep technologist."
   ],
   "fields": {
     "degree": "A degree id from degrees.json.",
     "careers": "Career ids from careers.json."
   },
-  "count": 77,
+  "count": 119,
   "picks": [
     {
       "degree": "accountancy-and-analytics-bs",
@@ -45,15 +46,82 @@
       ]
     },
     {
+      "degree": "african-american-studies-ba",
+      "careers": [
+        "paralegals-legal-assistants",
+        "social-community-service-managers",
+        "social-human-service-assistants",
+        "social-science-research-assistants",
+        "writers-authors"
+      ]
+    },
+    {
+      "degree": "african-american-studies-bs",
+      "careers": [
+        "paralegals-legal-assistants",
+        "social-community-service-managers",
+        "social-human-service-assistants",
+        "social-science-research-assistants",
+        "writers-authors"
+      ]
+    },
+    {
       "degree": "agbus-bs",
       "careers": [
         "agmgr"
       ]
     },
     {
+      "degree": "aging-services-cert",
+      "careers": [
+        "home-health-aides",
+        "personal-care-aides",
+        "social-human-service-assistants"
+      ]
+    },
+    {
+      "degree": "american-government-history-literatu-ba",
+      "careers": [
+        "editors",
+        "paralegals-legal-assistants",
+        "writers-authors"
+      ]
+    },
+    {
+      "degree": "american-studies-ba",
+      "careers": [
+        "editors",
+        "writers-authors"
+      ]
+    },
+    {
+      "degree": "applied-science-bas",
+      "careers": [
+        "first-line-supervisors-of-production",
+        "industrial-production-managers"
+      ]
+    },
+    {
       "degree": "art-ba",
       "careers": [
-        "art-therapists"
+        "art-music-therapists"
+      ]
+    },
+    {
+      "degree": "asian-studies-ba",
+      "careers": [
+        "interpreters-translators",
+        "writers-authors"
+      ]
+    },
+    {
+      "degree": "behavioral-healthcare-bs",
+      "careers": [
+        "community-health-workers",
+        "mental-health-counselors",
+        "psychiatric-technicians",
+        "social-human-service-assistants",
+        "substance-abuse-behavioral-disorder"
       ]
     },
     {
@@ -81,6 +149,20 @@
         "hrmgr",
         "mktg",
         "fin"
+      ]
+    },
+    {
+      "degree": "business-entrepreneurship-as",
+      "careers": [
+        "first-line-supervisors-of-non-retail",
+        "first-line-supervisors-of-retail-sales",
+        "general-operations-managers"
+      ]
+    },
+    {
+      "degree": "business-entrepreneurship-ops-cert",
+      "careers": [
+        "first-line-supervisors-of-production"
       ]
     },
     {
@@ -119,6 +201,22 @@
       "degree": "communication-sciences-and-disorders-bs",
       "careers": [
         "speech-language-pathology-assistants"
+      ]
+    },
+    {
+      "degree": "community-and-applied-psychological-bs",
+      "careers": [
+        "community-health-workers",
+        "social-community-service-managers",
+        "social-human-service-assistants",
+        "substance-abuse-behavioral-disorder"
+      ]
+    },
+    {
+      "degree": "composite-fabrication-testing-cert",
+      "careers": [
+        "fiberglass-laminators-fabricators",
+        "non-destructive-testing-specialists"
       ]
     },
     {
@@ -184,6 +282,13 @@
       ]
     },
     {
+      "degree": "domestic-violence-services-cert",
+      "careers": [
+        "community-health-workers",
+        "social-human-service-assistants"
+      ]
+    },
+    {
       "degree": "eleceng",
       "careers": [
         "eleceng",
@@ -196,6 +301,12 @@
       "degree": "elemed",
       "careers": [
         "teacher"
+      ]
+    },
+    {
+      "degree": "endoscopic-technician-cert",
+      "careers": [
+        "medical-equipment-preparers"
       ]
     },
     {
@@ -292,10 +403,24 @@
       ]
     },
     {
+      "degree": "great-books-and-ideas-ba",
+      "careers": [
+        "editors",
+        "writers-authors"
+      ]
+    },
+    {
       "degree": "health-administration-bs",
       "careers": [
         "compliance-managers",
         "patient-representatives"
+      ]
+    },
+    {
+      "degree": "health-culture-and-societies-ba",
+      "careers": [
+        "community-health-workers",
+        "health-education-specialists"
       ]
     },
     {
@@ -311,9 +436,23 @@
       ]
     },
     {
+      "degree": "health-science-bas",
+      "careers": [
+        "health-education-specialists",
+        "medical-health-services-managers"
+      ]
+    },
+    {
       "degree": "health-science-bs",
       "careers": [
         "patient-representatives"
+      ]
+    },
+    {
+      "degree": "healthcare-support-specialist-cert",
+      "careers": [
+        "medical-assistants",
+        "nursing-assistants"
       ]
     },
     {
@@ -322,6 +461,35 @@
         "hotelmgr",
         "eventmgr",
         "mktg"
+      ]
+    },
+    {
+      "degree": "human-development-and-family-science-bs",
+      "careers": [
+        "childcare-workers",
+        "preschool-teachers-exc-special-education",
+        "social-community-service-managers",
+        "social-human-service-assistants"
+      ]
+    },
+    {
+      "degree": "human-services-generalist-cert",
+      "careers": [
+        "social-human-service-assistants"
+      ]
+    },
+    {
+      "degree": "humanities-ba",
+      "careers": [
+        "editors",
+        "writers-authors"
+      ]
+    },
+    {
+      "degree": "humanities-bs",
+      "careers": [
+        "editors",
+        "writers-authors"
       ]
     },
     {
@@ -349,9 +517,49 @@
       ]
     },
     {
+      "degree": "innovation-technology-and-design-bs",
+      "careers": [
+        "project-management-specialists",
+        "uxdes"
+      ]
+    },
+    {
+      "degree": "instructional-services-technology-as",
+      "careers": [
+        "computer-user-support-specialists",
+        "teaching-assistants-preschool"
+      ]
+    },
+    {
+      "degree": "interdisciplinary-healthcare-studies-bs",
+      "careers": [
+        "community-health-workers",
+        "health-education-specialists"
+      ]
+    },
+    {
+      "degree": "jewish-studies-ba",
+      "careers": [
+        "writers-authors"
+      ]
+    },
+    {
       "degree": "kinesiology-bs",
       "careers": [
         "fitness-wellness-coordinators"
+      ]
+    },
+    {
+      "degree": "laser-photonics-technician-cert",
+      "careers": [
+        "electrical-electronic-engineering"
+      ]
+    },
+    {
+      "degree": "latin-american-studies-ba",
+      "careers": [
+        "interpreters-translators",
+        "writers-authors"
       ]
     },
     {
@@ -370,6 +578,13 @@
       "degree": "legal-studies-bs",
       "careers": [
         "compliance-managers"
+      ]
+    },
+    {
+      "degree": "liberal-arts-ba",
+      "careers": [
+        "editors",
+        "writers-authors"
       ]
     },
     {
@@ -400,11 +615,31 @@
       ]
     },
     {
+      "degree": "mental-health-neuroscience-aging-cert",
+      "careers": [
+        "psychiatric-aides",
+        "social-human-service-assistants"
+      ]
+    },
+    {
+      "degree": "middle-eastern-studies-ba",
+      "careers": [
+        "interpreters-translators",
+        "writers-authors"
+      ]
+    },
+    {
       "degree": "mktg",
       "careers": [
         "mktg",
         "uxdes",
         "hrmgr"
+      ]
+    },
+    {
+      "degree": "music-therapy-bm",
+      "careers": [
+        "art-music-therapists"
       ]
     },
     {
@@ -428,6 +663,30 @@
       ]
     },
     {
+      "degree": "philosophy-and-religion-ba",
+      "careers": [
+        "editors",
+        "paralegals-legal-assistants",
+        "writers-authors"
+      ]
+    },
+    {
+      "degree": "philosophy-and-religion-bs",
+      "careers": [
+        "editors",
+        "paralegals-legal-assistants",
+        "writers-authors"
+      ]
+    },
+    {
+      "degree": "philosophy-ba",
+      "careers": [
+        "editors",
+        "paralegals-legal-assistants",
+        "writers-authors"
+      ]
+    },
+    {
       "degree": "physical-education-ba",
       "careers": [
         "adapted-physical-education-specialists"
@@ -442,7 +701,7 @@
     {
       "degree": "psychology-ba",
       "careers": [
-        "art-therapists"
+        "art-music-therapists"
       ]
     },
     {
@@ -458,9 +717,39 @@
       ]
     },
     {
+      "degree": "religion-and-health-ba",
+      "careers": [
+        "community-health-workers",
+        "directors-religious-activities-education",
+        "health-education-specialists"
+      ]
+    },
+    {
+      "degree": "religion-and-health-bs",
+      "careers": [
+        "community-health-workers",
+        "directors-religious-activities-education",
+        "health-education-specialists"
+      ]
+    },
+    {
+      "degree": "religious-studies-ba",
+      "careers": [
+        "directors-religious-activities-education",
+        "writers-authors"
+      ]
+    },
+    {
       "degree": "risk-management-and-insurance-bs",
       "careers": [
         "compliance-managers"
+      ]
+    },
+    {
+      "degree": "social-human-services-as",
+      "careers": [
+        "community-health-workers",
+        "social-human-service-assistants"
       ]
     },
     {
@@ -500,9 +789,34 @@
       ]
     },
     {
+      "degree": "technology-management-bas",
+      "careers": [
+        "computer-information-systems-managers",
+        "first-line-supervisors-of-production",
+        "general-operations-managers",
+        "project-management-specialists"
+      ]
+    },
+    {
       "degree": "urban-planning-bs",
       "careers": [
         "transportation-planners"
+      ]
+    },
+    {
+      "degree": "womens-and-gender-studies-ba",
+      "careers": [
+        "social-community-service-managers",
+        "social-human-service-assistants",
+        "writers-authors"
+      ]
+    },
+    {
+      "degree": "youth-development-services-cert",
+      "careers": [
+        "childcare-workers",
+        "recreation-workers",
+        "social-human-service-assistants"
       ]
     }
   ]

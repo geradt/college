@@ -20,7 +20,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 
 | File | Feeds | Rows |
 | --- | --- | --- |
-| `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 21 branch campuses |
+| `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 209 branch campuses |
 | `high-schools.json` | `high_schools` | 861 schools |
 | `sectors.json` | `sectors` | 3 |
 | `regions.json` | `regions` | 8 |
@@ -31,11 +31,11 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `strength-metrics.json` | `strength_metrics` | 5 |
 | `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_stories` | 1,009 degrees |
 | `college-programs.json` | `college_programs` | 5,456 programs at 42 colleges |
-| `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 77 degrees |
+| `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 119 degrees |
 | `careers.json` | `careers` | 794 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
-| `college-deadlines.json` | `college_deadlines` | 150 deadlines at 45 colleges |
+| `college-deadlines.json` | `college_deadlines` | 154 deadlines at 47 colleges |
 
 The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges` (12 universities plus Miami and Rollins) and the 28 state college files in `docs/source-data/state-colleges`. State college AS and certificate degrees follow the Florida DOE 2026-27 Program and Course Inventory. The lookup files keep the app's own labels from the design prototype in `database/data/florida.json` and `config/florida.php`. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
 
@@ -55,17 +55,17 @@ Seeders have to load the tables in this order because of foreign keys.
 | 6 | `outlooks` | 6 | Ready |
 | 7 | `strength_metrics` | 5 | Ready |
 | 8 | `colleges` | 70 | Ready, with gaps in nullable fields |
-| 9 | `college_campuses` | 21 | Ready |
+| 9 | `college_campuses` | 209 | Ready |
 | 10 | `degrees` | 1,009 | Ready |
 | 11 | `careers` | 794 | Ready, 48 without Florida pay |
 | 12 | `high_schools` | 861 | Ready |
 | 13 | `college_programs` | 5,456 so far | Partial: 42 of 70 colleges, no private colleges besides Miami and Rollins |
-| 14 | `career_degree` | 3,324 | Partial: 59 degrees have none |
+| 14 | `career_degree` | 3,427 | Ready: 17 degrees have none on purpose |
 | 15 | `degree_pathways` | 260 | Partial: certificates into their AS only |
 | 16 | `degree_stories` | varies | Missing |
 | 17 | `college_strengths` | 59 | Ready, one score blank |
 | 18 | `college_media` | 4 or more per college | Missing |
-| 19 | `college_deadlines` | 150 | Partial: 25 colleges have none |
+| 19 | `college_deadlines` | 154 | Ready: 23 colleges publish none |
 | 20 | `college_events` | varies | Deferred |
 | 22 | `users` | 1 demo student | Ready |
 | 23 | `saved_colleges` | 4 | Ready |
@@ -119,20 +119,21 @@ Colleges file. Every column a row needs is filled for all 70 colleges. The gaps 
 | `phone` | `phone` | Ready | |
 | `website_url` | `website` | Ready | |
 | `lat`, `lon` | `lat`, `lon` | Ready | IPEDS main campus coordinates. |
-| `enrollment`, `undergrad_enrollment` | `student_count`, `undergrad_count` | Partial | 59 of 70. The 28 state colleges use IPEDS Fall 2024 headcount. Blank for 11 private colleges where no confident figure was found. The app hides enrollment for them. |
+| `enrollment`, `undergrad_enrollment` | `student_count`, `undergrad_count` | Ready | 70 of 70. The state colleges and 11 private colleges use IPEDS Fall 2024 headcount, the universities the Board of Governors dashboard, and the other private colleges their own figures. |
 | `setting` | `setting` | Ready | From the IPEDS locale code: Large city, Midsize city, Small city, Suburban, Small town or Rural. |
 | `tuition_in_state`, `tuition_out_of_state`, `tuition_year` | same | Ready | IPEDS 2024-25. Private schools show the same figure twice. |
 | `net_price_calculator_url` | same | Ready | The link IPEDS lists for each school. Several schools host theirs with a vendor, such as College Board. |
 | `admit_rate` | `admit_rate` | Ready | Fall 2024. Blank exactly where `open_admission` is true. |
-| `avg_gpa` | `avg_gpa` | Partial | 23 of 70, from each school's Common Data Set. Blank where a school doesn't publish it. |
+| `avg_gpa` | `avg_gpa` | Partial | 25 of 70, mostly from each school's Common Data Set. Blank for the 29 open-admission colleges and the 16 private schools that publish no average. |
 | `open_admission` | `open_admission` | Ready | |
+| `rolling_admission` | `rolling_admission` | Ready | True for the 9 private schools that review applications as they arrive and publish no regular deadline. |
 | `vibe`, `housing` | same | Ready | Short factual summaries. Housing capacity is from IPEDS. |
 
 The file also has `religiously_affiliated`, `map_url` and a few other fields the schema doesn't use. The seeder ignores them.
 
 ### `college_campuses`
 
-Colleges file, `colleges[].locations`. 21 branch campuses across 6 colleges. Four closed or moved campuses were removed: UCF Palm Bay, Ocala and South Orlando, and USF Sarasota, which moved to New College in July 2026.
+Colleges file, `colleges[].locations`. 209 branch campuses across 46 colleges, from each college's own locations page. Online campuses, dual-enrollment high schools, offices, military-base sites and Embry-Riddle's Worldwide sites are left out. The main campus is the `colleges` row and is the only one on the map. Branches are listed on the college page, so `lat` and `lon` are optional here. They're blank for three campuses no geocoder knows: SFSC Hardee, and TSC's Florida Public Safety Institute and Wakulla Environmental Institute. Four closed or moved campuses were removed: UCF Palm Bay, Ocala and South Orlando, and USF Sarasota, which moved to New College in July 2026.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
@@ -191,7 +192,7 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 | Table | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `career_degree` | `careers` | Partial | 3,324 links on 950 degrees, reaching 430 of 794 careers, sorted by title, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. The 59 degrees with none are mostly humanities, area studies, the AA and general studies, which the crosswalk ties only to college teaching jobs or nothing. Some crosswalk links are loose, such as Chief Executives on the management BAS. |
+| `career_degree` | `careers` | Ready | 3,427 links on 992 degrees, reaching 436 of 794 careers, sorted by title, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. Hand picks cover the degrees the crosswalk ties to nothing. The 17 with none are on purpose: the AA, general and interdisciplinary studies, and programs whose job isn't in `careers.json`, such as polysomnography. Music therapy links to Art and Music Therapists, one row because both jobs share SOC 29-1129. Some crosswalk links are loose, such as Chief Executives on the management BAS. |
 | `degree_pathways` | `next_degrees` | Partial | 260 links, each a certificate into the AS the state inventory lists as its parent. AS to bachelor's and AA to bachelor's links aren't set. |
 | `degree_stories` | `stories` | **Missing** | Real graduates, with their permission. The prototype's stories were invented for the design. |
 
@@ -222,9 +223,9 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 ### `college_deadlines`
 
-`college-deadlines.json`. Partial. 150 deadlines for the 2027 entry cycle at 45 colleges, each with its admissions page. Collect them again once a year.
+`college-deadlines.json`. Ready. 154 deadlines for the 2027 entry cycle at 47 colleges, each with its admissions page. Collect them again once a year.
 
-- **No dates.** 25 colleges have an empty list: 14 state colleges and 11 private schools that admit on a rolling basis.
+- **No dates.** 23 colleges have an empty list, checked again on 2026-11-22: 14 state colleges with open enrollment, 8 private schools that admit on a rolling basis, and Warner, which publishes only international dates. The rolling schools, plus Saint Leo with its one priority date, have `rolling_admission` set so the app can say so instead of showing nothing. Tallahassee State's catalog may list term dates but couldn't be opened to confirm them.
 - **Kinds and labels.** `final` is the last date to apply, which colleges call "Final Deadline" or "Rolling Admission". `label` holds the college's own name when it differs from the kind, and tells rounds apart.
 - **Checked.** The 9 colleges that listed two dates of one kind were checked against their admissions pages on 2026-11-22. Four scholarship deadlines listed as priority dates were removed, along with FSU's summer dates other than Early Decision and Florida Southern's unnamed Mar 1.
 

@@ -243,31 +243,32 @@ One row per campus. Splits the packed `admit` string into three columns, swaps t
 | sector_id | string → VARCHAR | 40 | no | FK sectors | Kind of school. Was `type` | state_university |
 | city | string → VARCHAR | 80 | no |  | Main campus town, display only | Gainesville |
 | county_id | unsignedTinyInteger → TINYINT |  | no | FK counties | County the main campus is in. Region comes from here | 1 |
-| street | string → VARCHAR | 120 | no |  | Main campus street address | University of Florida (the file has no street number for UF) |
-| zip | string → VARCHAR | 10 | no |  |  | 32611 |
+| street | string → VARCHAR | 120 | yes |  | Main campus street address | University of Florida (the file has no street number for UF) |
+| zip | string → VARCHAR | 10 | yes |  |  | 32611 |
 | phone | string → VARCHAR | 20 | yes |  | Main admissions or switchboard number | (352) 392-3261 |
-| website_url | string → VARCHAR | 255 | no |  | "Visit website" link on the college page | https://www.ufl.edu |
+| website_url | string → VARCHAR | 255 | yes |  | "Visit website" link on the college page | https://www.ufl.edu |
 | lat | decimal → DECIMAL | 9,6 | no |  | Main campus latitude | 29.643600 |
 | lon | decimal → DECIMAL | 9,6 | no |  | Main campus longitude | -82.354900 |
 | enrollment | unsignedInteger → INT |  | yes |  | Total students. Null where no confident figure was found. Sets map dot size and the size filter. The real file says 60187 for UF. Was `students` | 55200 |
 | undergrad_enrollment | unsignedInteger → INT |  | yes |  | Undergraduate students, the number a high schooler cares about | 41109 |
-| setting | string → VARCHAR | 40 | no |  | Short description of the place | Big college town |
-| tuition_in_state | unsignedInteger → INT |  | no |  | Tuition plus required fees, full-time undergrad, dollars a year, Florida-resident rate. Sticker price for private schools. Was `tuition` | 6380 |
-| tuition_out_of_state | unsignedInteger → INT |  | no |  | Same at the non-resident rate. Equal to in-state for private schools | 28658 |
-| tuition_year | string → VARCHAR | 7 | no |  | Academic year both figures are for | 2025-26 |
-| net_price_calculator_url | string → VARCHAR | 255 | no |  | The school's net price calculator. Every school taking federal aid must publish one | UF's link, as listed in IPEDS |
+| setting | string → VARCHAR | 40 | yes |  | Short description of the place | Big college town |
+| tuition_in_state | unsignedInteger → INT |  | yes |  | Tuition plus required fees, full-time undergrad, dollars a year, Florida-resident rate. Sticker price for private schools. Was `tuition` | 6380 |
+| tuition_out_of_state | unsignedInteger → INT |  | yes |  | Same at the non-resident rate. Equal to in-state for private schools | 28658 |
+| tuition_year | string → VARCHAR | 7 | yes |  | Academic year both figures are for | 2025-26 |
+| net_price_calculator_url | string → VARCHAR | 255 | yes |  | The school's net price calculator. Every school taking federal aid must publish one | UF's link, as listed in IPEDS |
 | admit_rate | decimal → DECIMAL | 4,1 | yes |  | Percent admitted. Null for open admission | 23.0 |
 | avg_gpa | decimal → DECIMAL | 3,2 | yes |  | Average weighted GPA of admitted students | 4.40 |
 | open_admission | boolean → TINYINT(1) |  | no |  | True for open-admission schools, which today means the state colleges. Default false | false |
+| rolling_admission | boolean → TINYINT(1) |  | no |  | True when the school reviews applications as they arrive and publishes no regular deadline. Default false | false |
 | vibe | text → TEXT |  | no |  | One or two sentences on what the place is like | The state's flagship. Football Saturdays, research labs, a town that revolves around campus. |
-| housing | text → TEXT |  | no |  | Housing summary | Guaranteed first-year housing; most upperclassmen live in Midtown apartments. |
+| housing | text → TEXT |  | yes |  | Housing summary | Guaranteed first-year housing; most upperclassmen live in Midtown apartments. |
 | created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
 
 The screen text "Admit rate 23% · avg GPA 4.4" or "Open admission" gets rebuilt from the three admission columns.
 
 #### college_campuses (new)
 
-Branch campuses, from the `locations` list in the real college file: 25 branches across 6 schools. The main campus stays on `colleges`. The map keeps one dot per school for now.
+Branch campuses, from the `locations` list in the college file: 209 branches across 46 schools. The main campus stays on `colleges`, and the map shows only that, one dot per school. The college page lists the branches.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -279,8 +280,8 @@ Branch campuses, from the `locations` list in the real college file: 25 branches
 | county_id | unsignedTinyInteger → TINYINT |  | no | FK counties |  | 52 |
 | zip | string → VARCHAR | 10 | no |  |  | 33701 |
 | phone | string → VARCHAR | 20 | yes |  |  | (727) 553-4873 |
-| lat | decimal → DECIMAL | 9,6 | no |  |  | 27.764000 |
-| lon | decimal → DECIMAL | 9,6 | no |  |  | -82.635500 |
+| lat | decimal → DECIMAL | 9,6 | yes |  | Null when no geocoder knows the address | 27.764000 |
+| lon | decimal → DECIMAL | 9,6 | yes |  |  | -82.635500 |
 | position | unsignedTinyInteger → TINYINT |  | no |  | Display order | 1 |
 | created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
 
@@ -294,9 +295,9 @@ One row per program of study. The credential string and the graduate story move 
 | name | string → VARCHAR | 120 | no |  | Program name | Nursing |
 | field_id | string → VARCHAR | 40 | no | FK fields | Field of study | health |
 | credential_code | string → VARCHAR | 12 | no | FK credentials | The one award this degree gives | BSN |
-| duration_label | string → VARCHAR | 40 | no |  | Time to finish as shown | 4 years |
-| duration_min_months | unsignedSmallInteger → SMALLINT |  | no |  | Shortest full-time route | 48 |
-| duration_max_months | unsignedSmallInteger → SMALLINT |  | no |  | Longest full-time route | 48 |
+| duration_label | string → VARCHAR | 40 | yes |  | Time to finish as shown | 4 years |
+| duration_min_months | unsignedSmallInteger → SMALLINT |  | yes |  | Shortest full-time route | 48 |
+| duration_max_months | unsignedSmallInteger → SMALLINT |  | yes |  | Longest full-time route | 48 |
 | why | text → TEXT |  | no |  | Why someone would pick it | The most direct high-paying degree in Florida. Clinical rotations start early and hospitals hire before you graduate. |
 | created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
 
@@ -313,7 +314,7 @@ One row per job. Outlook becomes a foreign key plus an optional note, and `fl_me
 | pay_median | unsignedInteger → INT |  | yes |  | 50th percentile. Was `fl_median` | 79900 |
 | pay_high | unsignedInteger → INT |  | yes |  | 75th percentile | 110300 |
 | pay_year | unsignedSmallInteger → SMALLINT |  | yes |  | Survey year. Lets the UI say "Florida pay, May 2025" instead of "estimates" | 2025 |
-| outlook_id | string → VARCHAR | 40 | no | FK outlooks | Hiring outlook | high-demand |
+| outlook_id | string → VARCHAR | 40 | yes | FK outlooks | Hiring outlook | high-demand |
 | outlook_note | string → VARCHAR | 60 | yes |  | Qualifier shown after the label | on Space Coast |
 | description | text → TEXT |  | no |  | What the job is | Care for patients in hospitals, clinics, schools, or homes. Floridians retire here, which keeps demand permanently high. |
 | day_description | text → TEXT |  | no |  | What a working day is like. Was `day` | Twelve-hour shifts, three days a week is common. |
@@ -350,7 +351,7 @@ Each college's own version of a degree, and the many-to-many link between colleg
 | credential | string → VARCHAR | 80 | no |  | As the school prints it | BSN |
 | department | string → VARCHAR | 120 | yes |  | School or college within the university | College of Nursing |
 | credits | unsignedSmallInteger → SMALLINT |  | yes |  | Credit hours to graduate | 120 |
-| url | string → VARCHAR | 255 | no |  | The program page | https://www.ucf.edu/degree/nursing-bsn/ |
+| url | string → VARCHAR | 255 | yes |  | The program page | https://www.ucf.edu/degree/nursing-bsn/ |
 | description | text → TEXT |  | yes |  | The school's own description |  |
 | online | boolean → TINYINT |  | yes |  | Fully online. Null when the school's file doesn't say | false |
 | created_at, updated_at | timestamps → TIMESTAMP |  | yes |  |  | 2026-10-01 09:00:00 |
@@ -548,7 +549,7 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-21 | **Plan progress is kept per degree.** `user_plan_tasks` gains `degree_id`, and the key becomes (user_id, degree_id, task). `bright` and `apply` count as done under any plan. | Switching plans never loses progress, which matches the plan page's promise that picking one doesn't lock anything in. Ticks for a degree go only if the degree leaves the catalog. |
 | 2026-11-21 | **Media, deadlines and events are gathered by hand.** Campus and town photos come from Wikimedia Commons, with the credit line in `credit`. Dorm photos need the school's permission. Video tours are YouTube links from each school's official channel, stored in `external_url`. Deadlines come from each admissions page once a year, with the page in `source_url`. Open houses wait until the open house emails exist. | No schema change. `college_events` stays empty for now. The 28 state colleges are open admission, so their deadlines are term start dates and go fast. |
 | 2026-11-22 | **A degree's careers are listed by title, with no cap.** `career_degree` drops `position`. | Order only mattered while each degree was capped at 6 careers. The crosswalk gives 36 degrees more than 6, up to 30, so a short preview such as the plan page's "Leads to" line should trim the list itself. Careers with no degree stay in the catalog on purpose: they are jobs that don't need a college degree. |
-| 2026-11-22 | **Enrollment and career pay can be blank.** `enrollment`, `undergrad_enrollment` and the four `careers` pay columns are nullable. | 29 colleges have no confident enrollment figure and 48 careers have no published Florida wage. A blank hides the figure; a 0 would print "0 students". Pay ranges and the "Highest pay" sort skip careers without pay. |
+| 2026-11-22 | **Enrollment and career pay can be blank.** `enrollment`, `undergrad_enrollment` and the four `careers` pay columns are nullable. | 48 careers have no published Florida wage. A null shows as Unknown, or "Not published for Florida" for pay, where a 0 would print "0 students". All 70 colleges have enrollment now. Pay ranges and the "Highest pay" sort skip careers without pay. |
 | 2026-11-22 | **A college can have several deadlines of one kind.** `college_deadlines` gains `label` and the kinds `early_decision` and `final`, and the unique key adds `due_on`. | Rollins, Stetson and Miami run two early decision rounds. Many universities add a last date after regular decision, which they call "Final Deadline" or "Rolling Admission". |
 | 2026-11-22 | **Programs replace the college_degree pivot.** `degrees` is the generic list students browse, such as Nursing BSN. `college_programs` holds each school's own version and is the link between colleges and degrees, so there is no separate pivot. | A pivot next to it would store "UCF offers nursing" twice, and the two would drift. The degree page loses its hand-set college order; sort by distance or name instead. Count colleges per degree with `withCollegesCount()`, since a plain `withCount` counts programs. |
 | 2026-11-22 | **A degree is a major plus a credential.** Tracks and concentrations roll up into their major, and names are normalized across schools. | 423 degrees from 1,906 programs at 14 colleges. The credential is the family a student knows (BS), and the program keeps the school's exact letters (B.S.E.E.). Six codes were added: BBA, BM, BArch, BAS, BGS and BDes. |
@@ -556,6 +557,7 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-22 | **State college degrees follow the state program list.** AS and certificate degrees are the Florida DOE program inventory's programs, the AA is one degree with each college's pathways as programs, and certificates under 12 credits are left out. | The inventory gives each program a standard name, a federal CIP code for career links, a length, and the AS each certificate feeds, which fills `degree_pathways`. Every Florida certificate kind shares the `Certificate` code, and an apprenticeship is its own degree. |
 | 2026-11-21 | **One Certificate credential.** It covers both the career certificate and the college credit certificate. | The same program can be either kind at different schools, so splitting would duplicate degree rows. `degree_pathways` shows which certificates lead into a degree. Split it if technical colleges are added. |
 | 2026-11-21 | **Required columns stay required. The data files get filled before loading.** Seeders only read and reshape data. | docs/data-sources.md in the repo lists every gap by table and source file. The 26 schools missing from the prototype need ids, coordinates and the descriptive fields. |
+| 2026-11-23 | **A fact we can't find is null and shows as Unknown.** Any value we look up, such as tuition, GPA, enrollment, deadlines, pay, a program link or a branch campus point, is nullable. The seeders load null rather than a guess, and the UI shows "Unknown" in its place instead of hiding the row. Names, ids, links between tables and the main campus point stay required, since a college can't be listed or mapped without them. | Every page that shows one of these fields needs an Unknown state. Where we know why a value is missing, the page says so instead: "Open admission" for GPA and admit rate, "Rolling admission" for deadlines, and "Not published for Florida" for pay. |
 
 ### Open questions
 

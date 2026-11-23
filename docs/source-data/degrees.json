@@ -625,7 +625,13 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study the history, culture and politics of Black Americans and the African diaspora. A strong writing and research base for law, policy or grad school.",
-      "careers": [],
+      "careers": [
+        "paralegals-legal-assistants",
+        "social-community-service-managers",
+        "social-human-service-assistants",
+        "social-science-research-assistants",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -641,7 +647,13 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "An interdisciplinary look at race, identity and Black history with more social science methods. Pairs well with careers in policy, education or law.",
-      "careers": [],
+      "careers": [
+        "paralegals-legal-assistants",
+        "social-community-service-managers",
+        "social-human-service-assistants",
+        "social-science-research-assistants",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -675,7 +687,11 @@
       "duration_min_months": 5,
       "duration_max_months": 5,
       "why": "Support older adults and their families in senior centers, assisted living and community programs. A short certificate that counts toward the Social and Human Services AS.",
-      "careers": [],
+      "careers": [
+        "home-health-aides",
+        "personal-care-aides",
+        "social-human-service-assistants"
+      ],
       "stories": [],
       "next_degrees": [
         "social-human-services-as"
@@ -1008,7 +1024,11 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "One major that blends U.S. politics, history, literature and law. Heavy reading and writing, and a natural fit if law school is the plan.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "paralegals-legal-assistants",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -1049,7 +1069,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study the U.S. through its politics, pop culture, race and economy all at once. Flexible enough to pair with a second major.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -1385,7 +1408,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Usually built for students who already hold an associate degree. It turns technical credits into a bachelor's for supervisory and management roles.",
-      "careers": [],
+      "careers": [
+        "first-line-supervisors-of-production",
+        "industrial-production-managers"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -1594,7 +1620,7 @@
       "duration_max_months": 48,
       "why": "Studio art with a broader liberal arts mix, leaving space for a minor or second major. Good if you want to make art and keep options open.",
       "careers": [
-        "art-therapists",
+        "art-music-therapists",
         "craft-artists",
         "fine-artists-inc-painters-sculptors",
         "photographers",
@@ -1850,7 +1876,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study the history, politics and cultures of East, South or Southeast Asia, often with language study. Useful for international business, government or teaching abroad.",
-      "careers": [],
+      "careers": [
+        "interpreters-translators",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -2597,7 +2626,13 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Prepares you for entry-level work in mental health and addiction treatment agencies. A direct way into counseling-related jobs before any grad school.",
-      "careers": [],
+      "careers": [
+        "community-health-workers",
+        "mental-health-counselors",
+        "psychiatric-technicians",
+        "social-human-service-assistants",
+        "substance-abuse-behavioral-disorder"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -3564,7 +3599,11 @@
       "duration_min_months": 24,
       "duration_max_months": 24,
       "why": "Start and run your own business, from planning and funding to marketing and managing money. You can work on your own business idea as you go.",
-      "careers": [],
+      "careers": [
+        "first-line-supervisors-of-non-retail",
+        "first-line-supervisors-of-retail-sales",
+        "general-operations-managers"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -3598,7 +3637,9 @@
       "duration_min_months": 5,
       "duration_max_months": 5,
       "why": "For people who finished a trade or technical program and want to run their own business or lead a team. Counts toward the Business Entrepreneurship AS.",
-      "careers": [],
+      "careers": [
+        "first-line-supervisors-of-production"
+      ],
       "stories": [],
       "next_degrees": [
         "business-entrepreneurship-as"
@@ -4789,7 +4830,12 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Psychology applied to communities, schools and families, with hands-on practice. Leads toward human services work or grad school in counseling.",
-      "careers": [],
+      "careers": [
+        "community-health-workers",
+        "social-community-service-managers",
+        "social-human-service-assistants",
+        "substance-abuse-behavioral-disorder"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -4826,7 +4872,10 @@
       "duration_min_months": 7,
       "duration_max_months": 7,
       "why": "Learn to build and test parts made from carbon fiber and other composites used in aerospace, marine and manufacturing. Counts toward the Engineering Technology AS.",
-      "careers": [],
+      "careers": [
+        "fiberglass-laminators-fabricators",
+        "non-destructive-testing-specialists"
+      ],
       "stories": [],
       "next_degrees": [
         "engineering-technology-as"
@@ -7449,7 +7498,10 @@
       "duration_min_months": 5,
       "duration_max_months": 5,
       "why": "Learn to support people escaping abuse, from crisis response to connecting them with shelter and legal help. Counts toward the Social and Human Services AS.",
-      "careers": [],
+      "careers": [
+        "community-health-workers",
+        "social-human-service-assistants"
+      ],
       "stories": [],
       "next_degrees": [
         "social-human-services-as"
@@ -8410,7 +8462,9 @@
       "duration_min_months": 7,
       "duration_max_months": 7,
       "why": "Assist doctors during scope procedures and keep the equipment clean and ready. Counts toward the Surgical Services AS.",
-      "careers": [],
+      "careers": [
+        "medical-equipment-preparers"
+      ],
       "stories": [],
       "next_degrees": [
         "surgical-services-as"
@@ -10780,7 +10834,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Read and argue about the foundational texts of philosophy, politics and literature in small discussion classes. Strong prep for law school or grad school.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -11091,7 +11148,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "A bachelor's for people already working in an allied health field, like imaging or sonography, who want to move up into advanced roles, teaching or leadership.",
-      "careers": [],
+      "careers": [
+        "health-education-specialists",
+        "medical-health-services-managers"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -11181,7 +11241,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study health and disease through history, culture and biology together. A good fit for future doctors who want a humanities angle, or for public health.",
-      "careers": [],
+      "careers": [
+        "community-health-workers",
+        "health-education-specialists"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -11218,7 +11281,10 @@
       "duration_min_months": 6,
       "duration_max_months": 6,
       "why": "A quick start in health care support work alongside doctors and nurses. The credits count toward the Medical Assisting Advanced AS if you want to keep going.",
-      "careers": [],
+      "careers": [
+        "medical-assistants",
+        "nursing-assistants"
+      ],
       "stories": [],
       "next_degrees": [
         "medical-assisting-advanced-as"
@@ -11711,7 +11777,12 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study how people grow from childhood through old age, then apply it in child care, family services and youth programs. Some go on to counseling grad school.",
-      "careers": [],
+      "careers": [
+        "childcare-workers",
+        "preschool-teachers-exc-special-education",
+        "social-community-service-managers",
+        "social-human-service-assistants"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -11836,7 +11907,9 @@
       "duration_min_months": 5,
       "duration_max_months": 5,
       "why": "A first step into social service work, helping clients connect with housing, food and counseling services. The credits count toward the Social and Human Services AS.",
-      "careers": [],
+      "careers": [
+        "social-human-service-assistants"
+      ],
       "stories": [],
       "next_degrees": [
         "social-human-services-as"
@@ -11874,7 +11947,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Sample art, literature, philosophy and religion, with enough depth in one area to prepare for grad school. Built for wide-ranging readers.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -11890,7 +11966,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "An integrated humanities degree that lets you mix humanities coursework with a technical or professional specialization.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -12441,7 +12520,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "A cross-campus degree mixing design, technology and entrepreneurship, aimed at students who want to build products or start companies.",
-      "careers": [],
+      "careers": [
+        "project-management-specialists",
+        "uxdes"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -12517,7 +12599,10 @@
       "duration_min_months": 24,
       "duration_max_months": 24,
       "why": "Train to support teachers in the classroom and with school technology. A two-year route into working in schools as an educational technology assistant.",
-      "careers": [],
+      "careers": [
+        "computer-user-support-specialists",
+        "teaching-assistants-preschool"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -12714,7 +12799,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "A broad health degree drawing on several health professions. Often chosen as a base for health grad programs or a move into health management.",
-      "careers": [],
+      "careers": [
+        "community-health-workers",
+        "health-education-specialists"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -13261,7 +13349,9 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Explore Jewish history, religion, languages and culture across centuries. Interdisciplinary and easy to pair with history, religion or a second major.",
-      "careers": [],
+      "careers": [
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -13524,7 +13614,9 @@
       "duration_min_months": 4,
       "duration_max_months": 4,
       "why": "Work with lasers, fiber optics and optical systems used in medicine, manufacturing and telecom. The credits count toward the Electronics Engineering Technology AS.",
-      "careers": [],
+      "careers": [
+        "electrical-electronic-engineering"
+      ],
       "stories": [],
       "next_degrees": [
         "electronics-engineering-technology-as"
@@ -13561,7 +13653,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study the history, politics, literature and cultures of Latin America and the Caribbean, with language study built in. Especially relevant in Florida.",
-      "careers": [],
+      "careers": [
+        "interpreters-translators",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -13808,7 +13903,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Design your own concentration across the arts, humanities and social sciences. Builds writing and analysis skills that carry into grad or law school.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -15366,7 +15464,10 @@
       "duration_min_months": 5,
       "duration_max_months": 5,
       "why": "Older adults are a growing share of people seeking mental health care. A short certificate on how the brain ages and how to support them in community services.",
-      "careers": [],
+      "careers": [
+        "psychiatric-aides",
+        "social-human-service-assistants"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -15462,7 +15563,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Combine history, politics, religion and language study focused on the Middle East. Fits government, international affairs or grad school plans.",
-      "careers": [],
+      "careers": [
+        "interpreters-translators",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -15922,7 +16026,9 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Use music in clinical settings to help patients with physical, emotional or developmental needs. Leads to board certification.",
-      "careers": [],
+      "careers": [
+        "art-music-therapists"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -17036,7 +17142,11 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Train in argument, logic and ethics. A well-worn path to law school and any job that rewards careful thinking and writing.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "paralegals-legal-assistants",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -17052,7 +17162,11 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Questions of ethics, meaning and belief studied together, building the reading and writing skills law and grad schools look for.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "paralegals-legal-assistants",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -17068,7 +17182,11 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Philosophy and religion with a more structured, applied course plan. Good preparation for law, ministry or graduate study.",
-      "careers": [],
+      "careers": [
+        "editors",
+        "paralegals-legal-assistants",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -17879,7 +17997,7 @@
       "duration_max_months": 48,
       "why": "Learn how people think and behave, with room for a minor or second major. Clinical and counseling jobs usually need grad school.",
       "careers": [
-        "art-therapists",
+        "art-music-therapists",
         "clinical-counseling-psychologists",
         "industrial-organizational-psychologists",
         "social-science-research-assistants"
@@ -18497,7 +18615,11 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study how faith and culture shape illness, healing and care. Useful for future chaplains, health workers and medical students.",
-      "careers": [],
+      "careers": [
+        "community-health-workers",
+        "directors-religious-activities-education",
+        "health-education-specialists"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -18513,7 +18635,11 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Religion and ethics alongside health science, for students headed toward healthcare, chaplaincy or medical ethics.",
-      "careers": [],
+      "careers": [
+        "community-health-workers",
+        "directors-religious-activities-education",
+        "health-education-specialists"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -18529,7 +18655,10 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study the world's religions through history, texts and culture. Builds writing and analysis skills for law, ministry or grad school.",
-      "careers": [],
+      "careers": [
+        "directors-religious-activities-education",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -19000,7 +19129,10 @@
       "duration_min_months": 24,
       "duration_max_months": 24,
       "why": "Prepare to help people through social service agencies, shelters, group homes and nonprofits. Leads to case aide and human services jobs, or a bachelor's in social work.",
-      "careers": [],
+      "careers": [
+        "community-health-workers",
+        "social-human-service-assistants"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -20188,7 +20320,12 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Mix technology and management to lead tech projects and teams. A bachelor's that builds on a technical AS for people aiming at supervisor and manager roles.",
-      "careers": [],
+      "careers": [
+        "computer-information-systems-managers",
+        "first-line-supervisors-of-production",
+        "general-operations-managers",
+        "project-management-specialists"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -20908,7 +21045,11 @@
       "duration_min_months": 48,
       "duration_max_months": 48,
       "why": "Study how gender intersects with race, class and power. Builds research and writing skills for advocacy, policy or grad school.",
-      "careers": [],
+      "careers": [
+        "social-community-service-managers",
+        "social-human-service-assistants",
+        "writers-authors"
+      ],
       "stories": [],
       "next_degrees": []
     },
@@ -20962,7 +21103,11 @@
       "duration_min_months": 5,
       "duration_max_months": 5,
       "why": "Train for jobs in after-school programs, group homes, youth clubs and recreation centers. Counts toward the Social and Human Services AS.",
-      "careers": [],
+      "careers": [
+        "childcare-workers",
+        "recreation-workers",
+        "social-human-service-assistants"
+      ],
       "stories": [],
       "next_degrees": [
         "social-human-services-as"
