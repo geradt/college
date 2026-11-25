@@ -11,7 +11,7 @@
     "credits is blank for career certificates and apprenticeships, which are measured in clock hours.",
     "Left out of the state college files: 51 certificates under 12 credits, 8 rows that were catalog or umbrella pages, and 20 duplicate rows.",
     "Private college rows, added 2026-11-24 from the per-college files the team collected. Values that file marked as guessed, and descriptions that were catalog fragments, were checked against each program page. A value the page did not confirm is blank. Descriptions are the college's own words or blank. Left out: 10 combined bachelor's and master's or dual-degree tracks, completion and bridge versions of a program the college already lists, pre-professional tracks such as Pre-Health, Herzing's Ohio rows, and Florida Southern's self-designed major. Rollins was already here and its file matched.",
-    "Not confirmed: the credential on 11 Eckerd and 7 Flagler rows. Both catalogs refuse automated requests and the program pages do not print the degree, so these keep the credential from the collected file. Check them in a browser."
+    "The credentials on 11 Eckerd and 7 Flagler rows were checked by hand in a browser on 2026-11-24, because both catalogs refuse automated requests."
   ],
   "fields": {
     "college": "College name exactly as in colleges.json.",
@@ -63799,7 +63799,7 @@
       "name": "Applied Behavior Analysis",
       "credential": "B.A.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/applied-behavior-analysis-ba/",
       "description": "Behavior analysis is a scientific approach to the study of behavior, focusing on functional relations between behavior and environmental events.",
       "online": null
@@ -63854,9 +63854,9 @@
       "name": "Aviation Management",
       "credential": "B.A.",
       "department": null,
-      "credits": null,
+      "credits": 121,
       "url": "https://online.fit.edu/degrees/undergraduate/aviation-management/ba/",
-      "description": "Position yourself for a fulfilling career that merges your passion for aviation with your skills in business with this online aviation management degree .",
+      "description": "Through this online aviation management program, you will delve into various aspects of aviation, including aviation technology, industry regulations, airport operations and airline management.",
       "online": null
     },
     {
@@ -63920,7 +63920,7 @@
       "name": "Forensic Psychology",
       "credential": "B.A.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/forensic-psychology-ba/",
       "description": "At the intersection of psychology and the law, forensic psychology applies psychological principles and methods to the legal and criminal justice systems.",
       "online": null
@@ -63942,7 +63942,7 @@
       "name": "Humanities",
       "credential": "B.A.",
       "department": null,
-      "credits": null,
+      "credits": 122,
       "url": "https://www.fit.edu/programs/humanities-ba/",
       "description": "Focused on understanding and interpreting the human experience, humanities is the study of human culture.",
       "online": null
@@ -63953,7 +63953,7 @@
       "name": "Humanities - Prelaw",
       "credential": "B.A.",
       "department": null,
-      "credits": null,
+      "credits": 122,
       "url": "https://www.fit.edu/programs/humanities-prelaw-ba/",
       "description": "The humanities explore the ways in which people express, understand and reflect on the human condition, providing insights into the values, beliefs and experiences that shape human life.",
       "online": null
@@ -63975,7 +63975,7 @@
       "name": "Psychology",
       "credential": "B.A.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/psychology-ba/",
       "description": "Psychology explores how people think, act and feel within the complex framework of human experience—from the biological bases of behavior to social factors, and beyond.",
       "online": null
@@ -63997,7 +63997,7 @@
       "name": "Aeronautical Science",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/aeronautical-science-bs/",
       "description": "The science of flight, aircraft design and aviation systems come together in a degree focused on the technical and operational side of aviation.",
       "online": null
@@ -64008,9 +64008,9 @@
       "name": "Aeronautical Science - Flight",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 122,
       "url": "https://www.fit.edu/programs/aeronautical-science-flight-bs/",
-      "description": "It encompasses the design, development and operation of aircraft and other flying machines, as well as the development and management of the systems and infrastructure that support today’s complex air transportation system.",
+      "description": "The B.S. in aeronautical science with flight prepares you for a career as a professional pilot. It provides a strong foundation in mathematics, physics, aeronautical sciences, aeronautical technology and the regulated international aviation industry—all tailored for technical aviation careers.",
       "online": null
     },
     {
@@ -64030,7 +64030,7 @@
       "name": "Animal Behavior and Cognition",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/animal-behavior-and-cognition-bs/",
       "description": "Animal behavior and cognition is the study of how animals think, learn and interact with their environment.",
       "online": null
@@ -64041,7 +64041,7 @@
       "name": "Applied Mathematics",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 123,
       "url": "https://www.fit.edu/programs/applied-mathematics-bs/",
       "description": "Applied mathematics involves applying mathematics to other disciplines, such as engineering and the sciences, to solve problems—as well as developing new methods and tools for solutions.",
       "online": null
@@ -64052,7 +64052,7 @@
       "name": "Astrobiology",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 122,
       "url": "https://www.fit.edu/programs/astrobiology-bs/",
       "description": "Astrobiology is an interdisciplinary field rooted in astronomy, biology, chemistry and physics, exploring the origins, evolution and potential of life beyond Earth.",
       "online": null
@@ -64063,7 +64063,7 @@
       "name": "Astronomy and Astrophysics",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 121,
       "url": "https://www.fit.edu/programs/astronomy-and-astrophysics-bs/",
       "description": "The field of astronomy and astrophysics encompasses the study of the universe—ranging from the vastness of space to the smallest of subatomic particles—to better understand it and our place within it.",
       "online": null
@@ -64074,7 +64074,7 @@
       "name": "Aviation Human Factors and Safety",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/aviation-human-factors-and-safety-bs/",
       "description": "Human factors is the study of the human element in human–machine interactions.",
       "online": null
@@ -64085,7 +64085,7 @@
       "name": "Aviation Human Factors and Safety - Flight",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 125,
       "url": "https://www.fit.edu/programs/aviation-human-factors-and-safety-flight-bs/",
       "description": "Human factors is the study of the human element in human–machine interactions.",
       "online": null
@@ -64096,7 +64096,7 @@
       "name": "Aviation Management",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 122,
       "url": "https://www.fit.edu/programs/aviation-management-bs/",
       "description": "Aviation management is the study and administration of all aspects of the air transportation industry, including the operation of airlines, airports and air traffic control systems.",
       "online": null
@@ -64107,7 +64107,7 @@
       "name": "Aviation Management - Flight",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 124,
       "url": "https://www.fit.edu/programs/aviation-management-flight-bs/",
       "description": "Aviation management - flight is the study and administration of all aspects of the air transportation industry, alongside preparation for a career as a professional pilot.",
       "online": null
@@ -64118,7 +64118,7 @@
       "name": "Aviation Meteorology",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 122,
       "url": "https://www.fit.edu/programs/aviation-meteorology-bs/",
       "description": "Aviation meteorology studies Earth's atmosphere and forecasts weather conditions to assess their impact on aviation operations.",
       "online": null
@@ -64129,7 +64129,7 @@
       "name": "Aviation Meteorology - Flight",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 125,
       "url": "https://www.fit.edu/programs/aviation-meteorology-flight-bs/",
       "description": "Aviation meteorology studies Earth's atmosphere and forecasts weather conditions to assess their impact on aviation operations.",
       "online": null
@@ -64140,7 +64140,7 @@
       "name": "Biochemistry",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 128,
       "url": "https://www.fit.edu/programs/biochemistry-bs/",
       "description": "Biochemistry connects the living world to the chemical world to study the processes that occur in plants, animals and single-celled organisms.",
       "online": null
@@ -64151,7 +64151,7 @@
       "name": "Biomedical Engineering",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 124,
       "url": "https://www.fit.edu/programs/biomedical-engineering-bs/",
       "description": "Biomedical engineering combines biology, medicine and engineering to develop devices and procedures that solve health-related problems.",
       "online": null
@@ -64162,9 +64162,9 @@
       "name": "Biomedical Science",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 125,
       "url": "https://www.fit.edu/programs/biomedical-science-bs/",
-      "description": "If you want to improve the health of humans and animals, biomedical science may be the ideal career choice for you.",
+      "description": "Combining the fields of biology and medicine, biomedical science focuses on maintaining and promoting health in humans, as well as animals.",
       "online": null
     },
     {
@@ -64173,7 +64173,7 @@
       "name": "Business Administration",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 121,
       "url": "https://www.fit.edu/programs/business-administration-bs/",
       "description": "Business administration involves managing business operations and making strategic decisions within an organization.",
       "online": null
@@ -64184,7 +64184,7 @@
       "name": "Chemical Engineering",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 129,
       "url": "https://www.fit.edu/programs/chemical-engineering-bs/",
       "description": "Chemical engineering puts the principles of chemistry into industrial practice.",
       "online": null
@@ -64195,7 +64195,7 @@
       "name": "Chemistry",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 128,
       "url": "https://www.fit.edu/programs/chemistry-general-bs/",
       "description": "Often referred to as the central science, chemistry joins together physics and mathematics, biology and medicine, earth sciences and the environment.",
       "online": null
@@ -64206,7 +64206,7 @@
       "name": "Civil Engineering",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 127,
       "url": "https://www.fit.edu/programs/civil-engineering-bs/",
       "description": "Civil engineering lies at the heart of our built environment, encompassing the design, construction and maintenance of infrastructure, such as roads, bridges, buildings and water supply systems.",
       "online": null
@@ -64217,9 +64217,9 @@
       "name": "Computer Engineering",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 128,
       "url": "https://www.fit.edu/programs/computer-engineering-bs/",
-      "description": "Smart homes. Streaming services. Self-driving cars. The apps and devices we use daily are here thanks, in part, to computer engineers.",
+      "description": "Computer engineering focuses on the design and analysis of computer hardware, software, operating systems and networks.",
       "online": null
     },
     {
@@ -64250,7 +64250,7 @@
       "name": "Construction Management",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 122,
       "url": "https://www.fit.edu/programs/construction-management-bs/",
       "description": "Construction management encompasses the planning, design and construction of building projects from start to finish.",
       "online": null
@@ -64261,7 +64261,7 @@
       "name": "Electrical Engineering",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 127,
       "url": "https://www.fit.edu/programs/electrical-engineering-bs/",
       "description": "Electrical engineering is the study and application of electricity, electronics and electromagnetism, with an eye toward designing solutions to modern problems.",
       "online": null
@@ -64272,7 +64272,7 @@
       "name": "Environmental Science and Sustainability",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 124,
       "url": "https://www.fit.edu/programs/environmental-science-and-sustainability-bs/",
       "description": "Environmental science studies the relationship between human activities and the natural world, offering insights to support sustainability and conservation.",
       "online": null
@@ -64283,7 +64283,7 @@
       "name": "Finance",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 121,
       "url": "https://www.fit.edu/programs/finance-bs/",
       "description": "Finance focuses on the study of money, investments and other financial instruments.",
       "online": null
@@ -64294,7 +64294,7 @@
       "name": "General Biology",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 125,
       "url": "https://www.fit.edu/programs/general-biology-bs/",
       "description": "General biology is a broad field that encompasses many aspects of life, from the molecular to the ecological levels. It serves as a foundation for understanding the basic principles of life and provides a wide base from which specialization can occur.",
       "online": null
@@ -64305,7 +64305,7 @@
       "name": "Genomics and Molecular Genetics",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 129,
       "url": "https://www.fit.edu/programs/genomics-and-molecular-genetics-bs/",
       "description": "An interdisciplinary biology field, genomics is the study of a person’s genes, or genome, and how those genes interact with each other and the person’s environment.",
       "online": null
@@ -64316,7 +64316,7 @@
       "name": "Information Systems",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 121,
       "url": "https://www.fit.edu/programs/information-systems-bs/",
       "description": "Information systems (IS) professionals blend technology and business to develop and implement technologies that support business processes.",
       "online": null
@@ -64327,7 +64327,7 @@
       "name": "Interdisciplinary Science",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 125,
       "url": "https://www.fit.edu/programs/interdisciplinary-science-bs/",
       "description": "Interdisciplinary science integrates knowledge, methods and perspectives from multiple scientific disciplines.",
       "online": null
@@ -64338,9 +64338,9 @@
       "name": "Marine Biology",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 124,
       "url": "https://www.fit.edu/programs/marine-biology-bs/",
-      "description": "Oceans cover over 70% of our world, yet scientists estimate that only a fraction of marine environments have been explored.",
+      "description": "Marine biology encompasses the ecology of oceanic and coastal habitats and the organisms that inhabit them, from viruses to whales, on levels from molecular to global.",
       "online": null
     },
     {
@@ -64349,9 +64349,9 @@
       "name": "Mechanical Engineering",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 128,
       "url": "https://www.fit.edu/programs/mechanical-engineering-bs/",
-      "description": "As an academic discipline, it focuses on the analysis, design, fabrication, testing and installation of systems—machines, engines, products and technologies.",
+      "description": "Mechanical engineering is all about putting things in motion. As an academic discipline, it focuses on the analysis, design, fabrication, testing and installation of systems—machines, engines, products and technologies.",
       "online": null
     },
     {
@@ -64360,7 +64360,7 @@
       "name": "Meteorology",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/meteorology-bs/",
       "description": "Meteorology is the study of the Earth’s atmosphere, a component of Earth-system science.",
       "online": null
@@ -64371,7 +64371,7 @@
       "name": "Multiplatform Journalism",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 121,
       "url": "https://www.fit.edu/programs/multiplatform-journalism-bs/",
       "description": "A blend of journalism and communication technology, multiplatform journalism involves producing and distributing content to inform, educate and engage the public across a range of media.",
       "online": null
@@ -64382,7 +64382,7 @@
       "name": "Ocean Engineering",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 135,
       "url": "https://www.fit.edu/programs/ocean-engineering-bs/",
       "description": "Ocean engineering blends civil, mechanical and electrical engineering with naval architecture and applied oceanography to address the unique challenges of the ocean environment.",
       "online": null
@@ -64393,9 +64393,9 @@
       "name": "Oceanography",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 128,
       "url": "https://www.fit.edu/programs/oceanography-bs/",
-      "description": "Explore the science of the oceans with a bachelor's degree in oceanography from Florida Tech.",
+      "description": "Combining biology, chemistry, geology, physics and mathematics, the oceanography B.S. program prepares students to investigate marine environments, understand ocean processes and address challenges affecting coastal and ocean ecosystems.",
       "online": null
     },
     {
@@ -64404,7 +64404,7 @@
       "name": "Physics",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/physics-bs/",
       "description": "Physics involves the study of natural phenomena observed in our world, from the subatomic scale to the vastness of the entire universe.",
       "online": null
@@ -64415,7 +64415,7 @@
       "name": "Planetary Science",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 121,
       "url": "https://www.fit.edu/programs/planetary-science-bs/",
       "description": "Planetary science seeks to understand the formation, composition, evolution and dynamics of planets and other objects in space.",
       "online": null
@@ -64426,7 +64426,7 @@
       "name": "Psychology",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 120,
       "url": "https://www.fit.edu/programs/psychology-bs/",
       "description": "Psychology explores how people think, act and feel within the complex framework of human experience—from the biological bases of behavior to social factors, and beyond.",
       "online": null
@@ -64437,7 +64437,7 @@
       "name": "Software Engineering",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 126,
       "url": "https://www.fit.edu/programs/software-engineering-bs/",
       "description": "Software engineering combines principles of computer science, engineering and mathematics and applies them to the development of software systems.",
       "online": null
@@ -64448,7 +64448,7 @@
       "name": "Strategic Communication",
       "credential": "B.S.",
       "department": null,
-      "credits": null,
+      "credits": 121,
       "url": "https://www.fit.edu/programs/strategic-communication-bs/",
       "description": "Strategic communication is purposeful communication, supported by research, analysis, critical thinking and technology.",
       "online": null
@@ -64470,7 +64470,7 @@
       "name": "Air Traffic Control",
       "credential": "A.A.",
       "department": null,
-      "credits": null,
+      "credits": 60,
       "url": "https://www.fit.edu/programs/associate/air-traffic-control-aa/",
       "description": "Air traffic control (ATC) is the direction and monitoring of aircraft in flight and on the ground to prevent collisions and to ensure safety and efficiency.",
       "online": null
@@ -64492,9 +64492,9 @@
       "name": "Aviation Management",
       "credential": "A.A.",
       "department": null,
-      "credits": null,
+      "credits": 61,
       "url": "https://online.fit.edu/degrees/undergraduate/aviation-management/aa/",
-      "description": "Equip yourself with a comprehensive understanding of aviation and business fundamentals through this 100% online associate degree program.",
+      "description": "The program curriculum focuses on the operational, managerial and strategic aspects of aviation management. You will study aviation regulations, airport management, airline operations, safety protocols and business principles.",
       "online": null
     },
     {
@@ -64503,9 +64503,9 @@
       "name": "Business Administration",
       "credential": "A.A.",
       "department": null,
-      "credits": null,
+      "credits": 64,
       "url": "https://online.fit.edu/degrees/undergraduate/associate-of-arts/aa-business-administration/",
-      "description": "Whether you are looking to enhance your professional skills or to continue your educational journey, this online program equips you with the necessary tools and knowledge to thrive in the world of business.",
+      "description": "The curriculum covers a wide range of essential topics, including accounting, economics, law and management, giving you a broad understanding of the functional areas of business.",
       "online": null
     },
     {
@@ -64547,9 +64547,9 @@
       "name": "Aeronautical Science-Flight",
       "credential": "A.S.",
       "department": null,
-      "credits": null,
-      "url": "https://catalog.fit.edu/preview_program.php?catoid=20&amp;poid=8463",
-      "description": "It encompasses the design, development and operation of aircraft and other flying machines, as well as the development and management of the systems and infrastructure that support today's complex air transportation system.",
+      "credits": 64,
+      "url": "https://catalog.fit.edu/preview_program.php?catoid=20&poid=8463",
+      "description": null,
       "online": null
     },
     {
@@ -64569,7 +64569,7 @@
       "name": "Flight Operations and Dispatch",
       "credential": "A.S.",
       "department": null,
-      "credits": null,
+      "credits": 60,
       "url": "https://www.fit.edu/programs/associate/flight-operations-and-dispatch-as/",
       "description": "Aircraft dispatch is the process of planning, coordinating and overseeing the operational aspects of a flight to ensure safety and efficiency.",
       "online": null
@@ -67792,10 +67792,10 @@
       "name": "Drama",
       "credential": "B.F.A.",
       "department": "Arts and Sciences",
-      "credits": null,
+      "credits": 120,
       "url": "https://www.lynn.edu/academics/areas-of-study/drama-bfa",
-      "description": null,
-      "online": null
+      "description": "Lynn Drama students learn the skills necessary to fulfill their dreams as performers. In this B.F.A. in drama program, you can choose between two specialized tracks, acting or musical theater performance. No matter what track you choose, you'll gain a firm foundation in acting, auditioning, script analysis, history, voice and movement. Lynn University's theater program blends traditional and contemporary theatrical training methods through innovative approaches that keep pace with the demands of the industry.",
+      "online": false
     },
     {
       "college": "Lynn University",

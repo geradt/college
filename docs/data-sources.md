@@ -204,8 +204,8 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 | --- | --- | --- | --- |
 | `college_id` | `college` | Derive | The college name, mapped to its id. |
 | `degree_id` | `degree_id` | Ready | |
-| `name`, `credential`, `department`, `url`, `description` | same | Ready | As the school publishes them, with credential words and catalog boilerplate trimmed from state college rows. State colleges have no department. Many state college urls point at the whole catalog. 425 descriptions are blank and show as Unknown. The credential on 11 Eckerd and 7 Flagler rows is from the collected file and not confirmed, because both catalogs refuse automated requests. |
-| `credits` | `credits` | Partial | 818 blank: credits a page didn't confirm or gives as a range, UF Music Education, which lists 123 for choral and 125 for instrumental, and for career certificates and apprenticeships, which count clock hours. |
+| `name`, `credential`, `department`, `url`, `description` | same | Ready | As the school publishes them, with credential words and catalog boilerplate trimmed from state college rows. State colleges have no department. Many state college urls point at the whole catalog. 425 descriptions are blank and show as Unknown. The credential on 11 Eckerd and 7 Flagler rows was checked by hand, because both catalogs refuse automated requests. |
+| `credits` | `credits` | Partial | 767 blank: credits a page didn't confirm or gives as a range, UF Music Education, which lists 123 for choral and 125 for instrumental, and for career certificates and apprenticeships, which count clock hours. |
 | `online` | `online` | Partial | 29 rows, UF Online and private programs their files mark fully online. Blank means unknown. |
 
 All 70 colleges have programs. A new college file adds programs here and any new degrees to `degrees.json`.
