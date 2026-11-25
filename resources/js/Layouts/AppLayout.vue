@@ -1,14 +1,14 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { useFlorida } from '@/composables/useFlorida';
+import { num, orUnknown, UNKNOWN, usd, useFlorida } from '@/composables/useFlorida';
 import { useDismiss } from '@/composables/useDismiss';
 import { compare } from '@/stores/compare';
 import BrandMark from '@/Components/BrandMark.vue';
 import SiteFooter from '@/Components/SiteFooter.vue';
 
 const page = usePage();
-const { account, signedIn, college, sector, isPrivate, degreesAt, planDegree } = useFlorida();
+const { account, signedIn, college, sector, isPrivate, admitLine, degreesAt, planDegree } = useFlorida();
 
 // ——— global search ———
 // Results take over the page instead of stacking on top of the old view;
@@ -97,12 +97,12 @@ const trayRows = computed(() =>
     [
         ['Type', (c) => sector(c).label],
         ['Where', (c) => c.city + ', ' + c.region],
-        ['Students', (c) => c.students.toLocaleString('en-US')],
-        ['Setting', (c) => c.setting],
-        ['Tuition / year', (c) => '$' + c.tuition.toLocaleString('en-US') + (isPrivate(c) ? ' sticker' : ' in-state')],
-        ['Admissions', (c) => c.admit],
+        ['Students', (c) => num(c.enrollment)],
+        ['Setting', (c) => orUnknown(c.setting)],
+        ['Tuition / year', (c) => (c.tuition === null ? UNKNOWN : usd(c.tuition) + (isPrivate(c) ? ' sticker' : ' in-state'))],
+        ['Admissions', (c) => admitLine(c)],
         ['Degrees here', (c) => degreesAt(c.id).length + ' programs mapped'],
-        ['Housing', (c) => c.housing],
+        ['Housing', (c) => orUnknown(c.housing)],
     ].map(([k, fn]) => ({ k, cells: picked.value.map(fn) })),
 );
 

@@ -32,18 +32,18 @@ class SettingsController extends Controller
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'email' => ['sometimes', 'required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'high_school_id' => ['sometimes', 'nullable', Rule::exists('high_schools', 'id')],
-            'home_override' => ['sometimes', 'nullable', 'string', Rule::exists('high_schools', 'city')],
             'grad_year' => ['sometimes', 'nullable', Rule::in(AuthController::gradYears())],
             'notify' => ['sometimes', 'array'],
             'notify.*' => ['boolean'],
         ]);
 
-        if (isset($data['notify'])) {
-            $data['notify'] = array_merge(
-                $user->notify ?? [],
-                array_intersect_key($data['notify'], array_flip(User::NOTIFICATIONS)),
-            );
+        // the page sends {deadlines: true}; each key has its own column
+        foreach ($data['notify'] ?? [] as $key => $on) {
+            if (isset(User::NOTIFICATIONS[$key])) {
+                $data[User::NOTIFICATIONS[$key]] = (bool) $on;
+            }
         }
+        unset($data['notify']);
 
         $user->update($data);
 

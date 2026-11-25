@@ -4,7 +4,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import SectorBadge from '@/Components/SectorBadge.vue';
 import { num, usd, useFlorida } from '@/composables/useFlorida';
 
-const { account, college, home, milesFromHome, degreesAt, toggleSaveCollege } = useFlorida();
+const { account, college, home, milesFromHome, degreesAt, toggleSaveCollege, admitLine } = useFlorida();
 
 // closest to home first
 const saved = computed(() =>
@@ -38,7 +38,7 @@ const saved = computed(() =>
                         <SectorBadge :college="c" />
                     </div>
                     <div class="muted mt-[3px] text-[13px]">
-                        {{ milesFromHome(c) }} mi from {{ home.city }} &middot; {{ num(c.students) }} students &middot; {{ usd(c.tuition) }} / yr
+                        {{ milesFromHome(c) }} mi from {{ home.city }} &middot; {{ num(c.enrollment) }} students &middot; {{ usd(c.tuition) }} / yr
                     </div>
                 </div>
                 <div class="flex flex-none gap-2">
@@ -47,7 +47,7 @@ const saved = computed(() =>
                 </div>
             </div>
             <div class="muted mt-3 flex flex-wrap gap-[18px] border-t border-divider pt-[10px] text-[12.5px]">
-                <span>{{ c.admit }}</span>
+                <span>{{ admitLine(c) }}</span>
                 <span>{{ degreesAt(c.id).length }} degrees offered</span>
             </div>
         </div>

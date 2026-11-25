@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\UserPlanTask;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -10,11 +11,11 @@ use Inertia\Response;
 
 class PlanController extends Controller
 {
-    public const TASKS = ['bright', 'visit', 'courses', 'talk', 'apply'];
-
     public function show(): Response
     {
-        return Inertia::render('Plan');
+        return Inertia::render('Plan', [
+            'why' => request()->user()->planDegree?->why,
+        ]);
     }
 
     /**
@@ -31,14 +32,26 @@ class PlanController extends Controller
         return back();
     }
 
+    /**
+     * Tick or untick a task. A tick is recorded against the current plan, so
+     * switching plans and back restores it. Student-wide tasks (Bright
+     * Futures, applying) count under every plan, so unticking one clears it
+     * everywhere.
+     */
     public function toggleTask(Request $request, string $task): RedirectResponse
     {
-        abort_unless(in_array($task, self::TASKS, true), 404);
+        abort_unless(in_array($task, UserPlanTask::TASKS, true), 404);
 
         $user = $request->user();
-        $done = $user->plan_done ?? [];
-        $done[$task] = ! ($done[$task] ?? false);
-        $user->update(['plan_done' => $done]);
+        abort_unless($user->plan_degree_id, 409);
+
+        if (in_array($task, $user->planTasksDone(), true)) {
+            $user->planTasks()->where('task', $task)
+                ->when(! in_array($task, UserPlanTask::STUDENT_WIDE, true), fn ($q) => $q->where('degree_id', $user->plan_degree_id))
+                ->delete();
+        } else {
+            $user->planTasks()->create(['degree_id' => $user->plan_degree_id, 'task' => $task, 'completed_at' => now()]);
+        }
 
         return back();
     }

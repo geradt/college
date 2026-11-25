@@ -21,18 +21,52 @@ class BrowseTest extends TestCase
     {
         $this->get('/')->assertInertia(fn (Assert $page) => $page
             ->component('Home')
-            ->has('catalog.colleges', 44)
-            ->has('catalog.degrees', 32)
-            ->has('catalog.careers', 36)
+            ->has('catalog.colleges', 70)
+            ->has('catalog.degrees', 1153)
+            ->has('catalog.careers', 794)
+            ->has('catalog.sectors.state_university')
+            ->where('catalog.sectors.private_college_university.control', 'private')
             ->where('account', null));
+    }
+
+    public function test_missing_facts_reach_the_page_as_null(): void
+    {
+        $this->get('/')->assertInertia(fn (Assert $page) => $page
+            // Florida Poly's pay score was never published
+            ->where('catalog.strengths.scores.flpoly.research', fn ($s) => $s !== null)
+            ->missing('catalog.strengths.scores.flpoly.pay')
+            ->where('catalog.careers', fn ($careers) => collect($careers)->firstWhere('id', 'chief-executives')['payMedian'] === null));
+    }
+
+    public function test_college_page_sends_photos_with_their_credit(): void
+    {
+        $this->get('/colleges/uf')->assertInertia(fn (Assert $page) => $page
+            ->component('College')
+            ->where('collegeId', 'uf')
+            ->has('detail.photos', 5)
+            ->has('detail.photos.0', fn (Assert $p) => $p->hasAll(['url', 'alt', 'credit', 'license', 'licenseUrl', 'sourceUrl', 'width', 'height'])->etc())
+            ->has('detail.programs')
+            ->has('detail.deadlines'));
+    }
+
+    public function test_credits_list_every_photo_by_college(): void
+    {
+        $this->get('/credits')->assertInertia(fn (Assert $page) => $page
+            ->component('Credits')
+            ->has('photos', 50)
+            ->has('photos.University of Florida', 5)
+            ->where('photos.University of Florida.0.license', fn ($l) => $l !== null));
     }
 
     public function test_detail_pages_render_and_unknown_ids_404(): void
     {
-        $this->get('/colleges/uf')->assertInertia(fn (Assert $page) => $page->component('College')->where('collegeId', 'uf'));
         $this->get('/degrees/nursing-bsn')->assertInertia(fn (Assert $page) => $page
-            ->component('Degree')->where('story.name', 'Jasmine R.'));
-        $this->get('/careers/rn')->assertInertia(fn (Assert $page) => $page->component('Career')->has('day'));
+            ->component('Degree')
+            ->where('story', null)
+            ->has('programs.ucf'));
+        $this->get('/careers/rn')->assertInertia(fn (Assert $page) => $page
+            ->component('Career')
+            ->where('day', fn ($day) => strlen($day) > 20));
 
         $this->get('/colleges/nope')->assertNotFound();
         $this->get('/degrees/nope')->assertNotFound();
@@ -44,7 +78,7 @@ class BrowseTest extends TestCase
             ->component('Map')
             ->where('highlight.label', 'Nursing BSN')
             ->where('selected', 'ucf')
-            ->has('highlight.ids', 38));
+            ->has('highlight.ids', 55));
     }
 
     public function test_search_matches_across_campuses_degrees_and_careers(): void

@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
-import { useFlorida } from '@/composables/useFlorida';
+import { orUnknown, useFlorida } from '@/composables/useFlorida';
 
 const { account, degree, payLine, toggleSaveDegree, togglePlan } = useFlorida();
 
@@ -40,7 +40,7 @@ const isPlan = (id) => account.value.planDegree === id;
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div class="min-w-0">
                         <div class="font-heading text-[17px] font-bold">{{ d.name }} <span class="muted text-[13px]">{{ d.credential }}</span></div>
-                        <div class="muted mt-[3px] text-[13px]">{{ d.years }} &middot; {{ payLine(d) }} &middot; {{ d.colleges.length }} campuses</div>
+                        <div class="muted mt-[3px] text-[13px]">{{ orUnknown(d.years) }} &middot; {{ payLine(d) }} &middot; {{ d.colleges.length }} campuses</div>
                     </div>
                     <div class="flex flex-none flex-wrap items-center gap-2">
                         <button

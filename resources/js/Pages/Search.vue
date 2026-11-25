@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import SectorBadge from '@/Components/SectorBadge.vue';
-import { num, useFlorida } from '@/composables/useFlorida';
+import { num, orUnknown, outlookLabel, useFlorida } from '@/composables/useFlorida';
 
 const props = defineProps({
     q: { type: String, required: true },
@@ -18,19 +18,19 @@ const groups = computed(() =>
         {
             label: 'Campuses',
             items: props.results.colleges.map(college).filter(Boolean).map((c) => ({
-                id: c.id, title: c.name, sub: `${c.city} · ${num(c.students)} students`, college: c, kind: 'campus', href: `/colleges/${c.id}`,
+                id: c.id, title: c.name, sub: `${c.city} · ${num(c.enrollment)} students`, college: c, kind: 'campus', href: `/colleges/${c.id}`,
             })),
         },
         {
             label: 'Degrees',
             items: props.results.degrees.map(degree).filter(Boolean).map((d) => ({
-                id: d.id, title: `${d.name} ${d.credential}`, sub: `${d.field} · ${d.years} · ${d.colleges.length} campuses`, kind: 'degree', href: `/degrees/${d.id}`,
+                id: d.id, title: `${d.name} ${d.credential}`, sub: `${d.field} · ${orUnknown(d.years)} · ${d.colleges.length} campuses`, kind: 'degree', href: `/degrees/${d.id}`,
             })),
         },
         {
             label: 'Careers',
             items: props.results.careers.map(career).filter(Boolean).map((c) => ({
-                id: c.id, title: c.title, sub: `${careerPay(c)} in Florida · ${c.growth}`, kind: 'career', href: `/careers/${c.id}`,
+                id: c.id, title: c.title, sub: `${careerPay(c)} in Florida · ${outlookLabel(c)}`, kind: 'career', href: `/careers/${c.id}`,
             })),
         },
     ].filter((g) => g.items.length),

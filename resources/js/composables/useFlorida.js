@@ -1,20 +1,25 @@
 import { computed } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 
+// A fact we couldn't find is null in the catalog. Pages show this word in its
+// place rather than hiding the row, so students can see what we don't know.
+export const UNKNOWN = 'Unknown';
+const known = (n) => n !== null && n !== undefined;
+
 // Pure formatting helpers, usable without a component.
-export const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
-export const num = (n) => Number(n).toLocaleString('en-US');
+export const usd = (n) => (known(n) ? '$' + Math.round(n).toLocaleString('en-US') : UNKNOWN);
+export const num = (n) => (known(n) ? Number(n).toLocaleString('en-US') : UNKNOWN);
+export const orUnknown = (v) => (known(v) && v !== '' ? v : UNKNOWN);
 export const plural = (n, one, many = one + 's') => n + ' ' + (n === 1 ? one : many);
 
-// Duration strings mix units and ranges ("4 years", "1-2 years",
-// "8-18 months"), so parse the unit and use the range midpoint.
+// Midpoint of a degree's length in years, from its month range; null when unknown.
 export function yearsNum(d) {
-    const raw = String(d?.years || '');
-    const nums = (raw.match(/\d+(?:\.\d+)?/g) || []).map(Number);
-    if (!nums.length) return 4;
-    const mid = nums.reduce((a, b) => a + b, 0) / nums.length;
-    return /month/i.test(raw) ? mid / 12 : mid;
+    if (!known(d?.monthsMin) || !known(d?.monthsMax)) return null;
+    return (d.monthsMin + d.monthsMax) / 2 / 12;
 }
+
+// "Very high demand", or Unknown when the career has no outlook.
+export const outlookLabel = (c) => orUnknown(c?.outlook);
 
 export function milesBetween(a, b) {
     const R = 3958.8;
@@ -51,31 +56,48 @@ export function useFlorida() {
     const career = (id) => careerMap.value[id];
 
     const sector = (c) =>
-        sectors.value[c?.type] || { label: '', short: '', color: '#0f7d80', tint: '#ecefef', control: 'Public' };
-    const isPrivate = (c) => sector(c).control === 'Private';
+        sectors.value[c?.sector] || { label: '', short: '', color: '#0f7d80', tint: '#ecefef', control: 'public' };
+    const isPrivate = (c) => sector(c).control === 'private';
 
     const degreesFor = (careerId) => degrees.value.filter((d) => d.careers.includes(careerId));
     const degreesAt = (collegeId) => degrees.value.filter((d) => d.colleges.includes(collegeId));
     const careersOf = (d) => d.careers.map(career).filter(Boolean);
     const collegesOf = (d) => d.colleges.map(college).filter(Boolean);
 
-    // one career's own spread, e.g. "$59,100–$110,300"
-    const careerPay = (c) => (c ? usd(c.payLow) + '–' + usd(c.payHigh) : '');
-    // the widest range across every job a degree leads to
-    const payLow = (d) => Math.min(...careersOf(d).map((c) => c.payLow));
-    const payHigh = (d) => Math.max(...careersOf(d).map((c) => c.payHigh));
-    const payLine = (d) => (careersOf(d).length ? usd(payLow(d)) + '–' + usd(payHigh(d)) : '');
+    // one career's own spread, e.g. "$59,100–$110,300". BLS publishes no
+    // Florida wage for some jobs; say so rather than print $0.
+    const hasPay = (c) => known(c?.payLow) && known(c?.payHigh);
+    const careerPay = (c) => (hasPay(c) ? usd(c.payLow) + '–' + usd(c.payHigh) : 'Not published for Florida');
+    // the widest range across the jobs a degree leads to that have Florida pay
+    const paid = (d) => careersOf(d).filter(hasPay);
+    const payLow = (d) => (paid(d).length ? Math.min(...paid(d).map((c) => c.payLow)) : null);
+    const payHigh = (d) => (paid(d).length ? Math.max(...paid(d).map((c) => c.payHigh)) : null);
+    const payLine = (d) => (paid(d).length ? usd(payLow(d)) + '–' + usd(payHigh(d)) : UNKNOWN);
     const jobTitles = (d) => careersOf(d).map((c) => c.title).join(', ');
+
+    // "Open admission", "Admit rate 23% · avg GPA 4.4", or Unknown parts.
+    function admitLine(c) {
+        if (c.openAdmission) return 'Open admission';
+        const rate = known(c.admitRate) ? `Admit rate ${c.admitRate}%` : `Admit rate ${UNKNOWN.toLowerCase()}`;
+        return known(c.avgGpa) ? `${rate} · avg GPA ${c.avgGpa.toFixed(2)}` : rate;
+    }
+    const tuitionLine = (c) =>
+        known(c.tuition) ? usd(c.tuition) + ' / year' + (c.tuitionYear ? ` (${c.tuitionYear})` : '') : UNKNOWN;
 
     const tuitionLabel = (c) => (isPrivate(c) ? 'Tuition (sticker)' : 'In-state tuition');
     const costParagraph = (c) =>
-        isPrivate(c)
+        !known(c.tuition)
+            ? 'We couldn’t find a published tuition figure for this school. Its net price calculator will give you an estimate.'
+            : isPrivate(c)
             ? usd(c.tuition) +
               ' a year is the published sticker price, before aid. Private universities discount heavily — most students pay well under it, so ask this school for a personalised estimate before you rule it out. Bright Futures can be used here, but it covers a much smaller share than at a public campus.'
             : usd(c.tuition) +
               ' a year in tuition for Florida residents, before housing and books. Bright Futures can cover most or all of that tuition line.';
     const admitParagraph = (c) => {
-        const base = c.admit + '. Nothing here is a cutoff — every campus admits students who are outside its averages';
+        if (c.openAdmission) {
+            return 'Open admission: anyone with a high school diploma or GED can enroll. Some programs, like nursing, have their own application.';
+        }
+        const base = admitLine(c) + '. Nothing here is a cutoff — every campus admits students who are outside its averages';
         return isPrivate(c)
             ? base + ', and private universities weigh essays, interviews and recommendations more heavily than the state schools do.'
             : base + ', and a Florida College System transfer is a guaranteed second door into any state university.';
@@ -84,8 +106,8 @@ export function useFlorida() {
     function costLine(d) {
         const yrs = yearsNum(d);
         const cols = collegesOf(d);
-        const pub = cols.filter((c) => !isPrivate(c)).map((c) => c.tuition).filter(Boolean);
-        const priv = cols.filter((c) => isPrivate(c)).map((c) => c.tuition).filter(Boolean);
+        const pub = cols.filter((c) => !isPrivate(c)).map((c) => c.tuition).filter(known);
+        const priv = cols.filter((c) => isPrivate(c)).map((c) => c.tuition).filter(known);
         const range = (arr) => {
             const lo = Math.min(...arr);
             const hi = Math.max(...arr);
@@ -95,15 +117,8 @@ export function useFlorida() {
         if (pub.length) {
             const avg = pub.reduce((a, b) => a + b, 0) / pub.length;
             const money = (n) => usd(Math.round((avg * n) / 100) * 100);
-            // "2 or 4 years" is two separate credentials, not a range — a
-            // blended total would match neither, so quote both routes
-            const dual = String(d.years).match(/(\d+)\s*or\s*(\d+)/i);
-            if (dual) {
-                parts.push(
-                    'At the public campuses, in-state tuition runs ' + range(pub) + ' a year — about ' +
-                        money(Number(dual[1])) + ' for the ' + dual[1] + '-year associate route, or about ' +
-                        money(Number(dual[2])) + ' if you carry on to the bachelor’s. Bright Futures or Florida Prepaid can cover most of either.',
-                );
+            if (yrs === null) {
+                parts.push('At the public campuses, in-state tuition runs ' + range(pub) + ' a year.');
             } else if (yrs < 1) {
                 parts.push(
                     'At the public campuses, tuition works out to about ' + money(yrs) +
@@ -122,7 +137,8 @@ export function useFlorida() {
                     ' a year as a sticker price, but they discount heavily, so ask each one what you would actually pay before ruling it out.',
             );
         }
-        return d.years + ' full-time. ' + parts.join(' ');
+        if (!parts.length) parts.push('We couldn’t find tuition figures for the schools that offer it.');
+        return (d.years ? d.years + ' full-time. ' : 'Length unknown. ') + parts.join(' ');
     }
 
     function related(d) {
@@ -163,8 +179,8 @@ export function useFlorida() {
         catalog, account, signedIn, colleges, degrees, careers, sectors,
         college, degree, career, sector, isPrivate,
         degreesFor, degreesAt, careersOf, collegesOf,
-        careerPay, payLow, payHigh, payLine, jobTitles,
-        tuitionLabel, costParagraph, admitParagraph, costLine, related,
+        careerPay, hasPay, payLow, payHigh, payLine, jobTitles,
+        admitLine, tuitionLine, tuitionLabel, costParagraph, admitParagraph, costLine, related,
         home, milesFromHome, driveLine,
         isSavedCollege, isSavedDegree, planDegree,
         toggleSaveCollege, toggleSaveDegree, togglePlan,

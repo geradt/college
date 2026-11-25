@@ -2,9 +2,9 @@
 import { computed, ref } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import SectorBadge from '@/Components/SectorBadge.vue';
-import { useFlorida } from '@/composables/useFlorida';
+import { outlookLabel, UNKNOWN, useFlorida } from '@/composables/useFlorida';
 
-const { catalog, colleges, degrees, careers, degreesFor, careerPay } = useFlorida();
+const { catalog, colleges, degrees, careers, degreesFor, careerPay, hasPay } = useFlorida();
 
 // Search result title and summary. Brand first on the homepage, then the
 // words a student would actually search for, in the order the app works.
@@ -12,26 +12,31 @@ const appName = import.meta.env.VITE_APP_NAME || 'Florida Career Paths';
 const description =
     'Pick a career, find the degree that gets you there, and see which Florida colleges and universities offer it. Free for Florida students.';
 
-// best-paid jobs that are actually hiring
+// best-paid jobs that are actually hiring: outlook rank 2 or better, with Florida pay
 const featured = computed(() =>
     careers.value
-        .filter((c) => /demand|openings/i.test(c.growth))
-        .sort((a, b) => b.flMedian - a.flMedian)
+        .filter((c) => c.outlookRank !== null && c.outlookRank <= 2 && hasPay(c) && degreesFor(c.id).length)
+        .sort((a, b) => b.payMedian - a.payMedian)
         .slice(0, 8)
-        .map((c) => ({ ...c, pathLine: degreesFor(c.id)[0]?.name || '' })),
+        .map((c) => {
+            const d = degreesFor(c.id)[0];
+            return { ...c, pathLine: `${d.name} ${d.credential}` };
+        }),
 );
 
 // ——— strengths matrix (a profile, deliberately not a 1–12 ranking) ———
 const metrics = computed(() => catalog.value.strengths.metrics);
 const scores = computed(() => catalog.value.strengths.scores);
 const words = ['', 'fair', 'solid', 'strong', 'standout'];
+// a score we couldn't find sorts last and shows Unknown
+const score = (c, m) => scores.value[c.id]?.[m] ?? null;
 const sortKey = ref('name');
 const sorts = computed(() => [{ id: 'name', label: 'A–Z' }, ...metrics.value.map((m) => ({ id: m.id, label: m.label }))]);
 const rows = computed(() => {
     const rated = colleges.value.filter((c) => scores.value[c.id]);
     if (sortKey.value === 'name') return rated.sort((a, b) => a.name.localeCompare(b.name));
-    const i = metrics.value.findIndex((m) => m.id === sortKey.value);
-    return rated.sort((a, b) => scores.value[b.id][i] - scores.value[a.id][i] || a.name.localeCompare(b.name));
+    const k = sortKey.value;
+    return rated.sort((a, b) => (score(b, k) ?? -1) - (score(a, k) ?? -1) || a.name.localeCompare(b.name));
 });
 
 // three stacked stat cards on the hero, each in its own colourway
@@ -155,7 +160,7 @@ const doors = [
             >
                 <div class="font-heading text-[17px] leading-[1.15] font-extrabold">{{ c.title }}</div>
                 <div class="font-heading text-[20px] font-extrabold text-accent-700">{{ careerPay(c) }}</div>
-                <div class="muted mt-auto text-xs">{{ c.growth }} &middot; {{ c.pathLine }}</div>
+                <div class="muted mt-auto text-xs">{{ outlookLabel(c) }} &middot; {{ c.pathLine }}</div>
             </Link>
         </div>
 
@@ -197,15 +202,18 @@ const doors = [
                             </span>
                         </td>
                         <td
-                            v-for="(lvl, i) in scores[c.id]"
-                            :key="i"
+                            v-for="(m, i) in metrics"
+                            :key="m.id"
                             class="border-b border-divider py-3 pl-[10px] align-middle"
-                            :class="[{ 'bg-accent-100': sortKey === metrics[i].id }, i === metrics.length - 1 ? 'pr-5' : 'pr-[10px]']"
+                            :class="[{ 'bg-accent-100': sortKey === m.id }, i === metrics.length - 1 ? 'pr-5' : 'pr-[10px]']"
                         >
-                            <span class="flex w-full items-center gap-1" :title="`${c.name} — ${metrics[i].label}: ${words[lvl]}`">
-                                <span v-for="n in 4" :key="n" class="block h-2 min-w-[10px] flex-1 rounded-full" :class="n <= lvl ? 'bg-accent' : 'bg-neutral-300'"></span>
-                            </span>
-                            <span class="muted mt-1 block text-[11px]">{{ words[lvl] }}</span>
+                            <template v-if="score(c, m.id) !== null">
+                                <span class="flex w-full items-center gap-1" :title="`${c.name} — ${m.label}: ${words[score(c, m.id)]}`">
+                                    <span v-for="n in 4" :key="n" class="block h-2 min-w-[10px] flex-1 rounded-full" :class="n <= score(c, m.id) ? 'bg-accent' : 'bg-neutral-300'"></span>
+                                </span>
+                                <span class="muted mt-1 block text-[11px]">{{ words[score(c, m.id)] }}</span>
+                            </template>
+                            <span v-else class="muted block text-[11px]" :title="`${c.name} — ${m.label}: no published figure`">{{ UNKNOWN }}</span>
                         </td>
                     </tr>
                 </tbody>

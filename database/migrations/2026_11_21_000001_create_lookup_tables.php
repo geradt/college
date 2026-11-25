@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         // Kinds of school. Ids match the `sector` values in
-        // docs/florida_colleges_sus_fcs_icuf.json. Colours stay in config.
+        // docs/source-data/colleges.json. Colours stay in config/florida.php.
         Schema::create('sectors', function (Blueprint $table) {
             $table->string('id', 40)->primary();
             $table->string('label', 40);

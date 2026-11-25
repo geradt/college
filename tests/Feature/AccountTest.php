@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\HighSchool;
 use App\Models\User;
 use Database\Seeders\CatalogSeeder;
+use Database\Seeders\DemoStudentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -79,7 +80,7 @@ class AccountTest extends TestCase
     {
         $this->get('/register')->assertInertia(fn (Assert $page) => $page
             ->component('Auth/Register')
-            ->has('highSchools', 111)
+            ->has('highSchools', 861)
             ->has('highSchools.0', fn (Assert $h) => $h->hasAll(['id', 'name', 'city'])));
     }
 
@@ -122,8 +123,15 @@ class AccountTest extends TestCase
         $this->assertSame('cs', $user->fresh()->plan_degree_id);
 
         $this->actingAs($user)->post('/plan/tasks/visit');
-        $this->assertTrue($user->fresh()->plan_done['visit']);
+        $this->assertSame(['visit'], $user->fresh()->planTasksDone());
         $this->actingAs($user)->post('/plan/tasks/bogus')->assertNotFound();
+
+        // a tick belongs to the plan it was made under
+        $this->actingAs($user)->put('/plan', ['degree' => 'nursing-bsn']);
+        $this->assertSame([], $user->fresh()->planTasksDone());
+        $this->actingAs($user)->put('/plan', ['degree' => 'cs']);
+        $this->actingAs($user)->post('/plan/tasks/visit');
+        $this->assertSame([], $user->fresh()->planTasksDone());
 
         $this->actingAs($user)->put('/plan', ['degree' => null]);
         $this->assertNull($user->fresh()->plan_degree_id);
@@ -131,27 +139,39 @@ class AccountTest extends TestCase
         $this->actingAs($user)->put('/plan', ['degree' => 'not-a-degree'])->assertSessionHasErrors('degree');
     }
 
-    public function test_hometown_follows_the_school_unless_overridden(): void
+    public function test_hometown_follows_the_school(): void
     {
         $school = HighSchool::where('name', 'Leon High School')->first();
         $user = User::factory()->create();
 
         $this->actingAs($user)->patch('/settings', ['high_school_id' => $school->id]);
         $this->assertSame('Tallahassee', $user->fresh()->home()['city']);
-
-        $this->actingAs($user)->patch('/settings', ['home_override' => 'Tampa']);
-        $this->assertSame('Tampa', $user->fresh()->home()['city']);
-
-        $this->actingAs($user)->patch('/settings', ['home_override' => 'Atlantis'])->assertSessionHasErrors('home_override');
     }
 
-    public function test_notification_toggles_merge(): void
+    public function test_notification_toggles_save_to_their_columns(): void
     {
-        $user = User::factory()->create(['notify' => ['deadlines' => true, 'openhouse' => true, 'digest' => false]]);
+        $user = User::factory()->create();
 
         $this->actingAs($user)->patch('/settings', ['notify' => ['digest' => true, 'junk' => true]]);
 
-        $this->assertSame(['deadlines' => true, 'openhouse' => true, 'digest' => true], $user->fresh()->notify);
+        $fresh = $user->fresh();
+        $this->assertTrue($fresh->notify_deadlines);
+        $this->assertTrue($fresh->notify_open_houses);
+        $this->assertTrue($fresh->notify_digest);
+        $this->assertSame(['deadlines' => true, 'openhouse' => true, 'digest' => true], $fresh->toAccount()['notify']);
+    }
+
+    public function test_demo_student_seeds_from_her_file(): void
+    {
+        $this->seed(DemoStudentSeeder::class);
+        $this->seed(DemoStudentSeeder::class); // rerunning changes nothing
+
+        $maya = User::where('email', 'maya.delgado@example.com')->sole();
+        $this->assertSame('Sarasota', $maya->home()['city']);
+        $this->assertSame(['uf', 'usf', 'valencia', 'um'], $maya->toAccount()['savedColleges']->all());
+        $this->assertCount(7, $maya->savedDegrees()->get());
+        $this->assertSame(['visit'], $maya->planTasksDone());
+        $this->assertFalse($maya->notify_digest);
     }
 
     public function test_account_pages_need_a_login(): void

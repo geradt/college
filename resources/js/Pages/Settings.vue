@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import Combobox from '@/Components/Combobox.vue';
 import { useFlorida } from '@/composables/useFlorida';
@@ -24,18 +24,8 @@ watch(account, (a) => {
 });
 
 const schoolItems = computed(() => props.highSchools.map((h) => ({ key: h.id, name: h.name, sub: `${h.city}, FL` })));
-const cityItems = computed(() => [...new Set(props.highSchools.map((h) => h.city))].sort().map((c) => ({ key: c, name: c })));
 
 const school = computed(() => account.value.school);
-const overriding = computed(() => !!account.value.homeOverride);
-const cityBox = ref(null);
-function toggleOverride() {
-    if (overriding.value) {
-        save({ home_override: null });
-    } else {
-        save({ home_override: school.value?.city || null }, { onSuccess: () => nextTick(() => cityBox.value?.focus()) });
-    }
-}
 
 const notifications = [
     { id: 'deadlines', label: 'Application deadlines', why: 'A reminder before each saved campus closes applications.' },
@@ -92,28 +82,10 @@ const counts = computed(() => [
         <section class="mb-[22px] border-b border-divider pb-5">
             <div class="mb-[6px] font-heading text-[13px] font-bold text-accent">Hometown</div>
             <p class="muted mb-3 text-[13.5px]">
-                {{ overriding
-                    ? 'Overridden. This drives the house marker on the map and every “miles from home” figure.'
-                    : 'Taken from your high school. It drives the house marker on the map and every “miles from home” figure.' }}
+                Taken from your high school. It drives the house marker on the map and every “miles from home” figure. Change
+                your school above to move it.
             </p>
-            <div class="flex flex-wrap items-center gap-3">
-                <span class="font-heading text-[17px] font-bold">{{ account.home.city }}</span>
-                <button type="button" class="btn btn-ghost text-[13px]" @click="toggleOverride">
-                    {{ overriding ? 'Use my school’s town instead' : 'I live in a different town' }}
-                </button>
-            </div>
-            <div v-if="overriding" class="mt-3">
-                <Combobox
-                    ref="cityBox"
-                    label="Hometown"
-                    :items="cityItems"
-                    :selected-key="account.homeOverride"
-                    :placeholder="account.home.city"
-                    no-match="No Florida town matches that."
-                    hint="↑↓, Enter, Esc"
-                    @pick="(city) => save({ home_override: city })"
-                />
-            </div>
+            <span class="font-heading text-[17px] font-bold">{{ account.home.city }}</span>
         </section>
 
         <section class="mb-[22px] border-b border-divider pb-5">

@@ -3,8 +3,9 @@ import { computed, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import FloridaMap from '@/Components/FloridaMap.vue';
 import FilterPopover from '@/Components/FilterPopover.vue';
+import PhotoCredit from '@/Components/PhotoCredit.vue';
 import SectorBadge from '@/Components/SectorBadge.vue';
-import { num, useFlorida } from '@/composables/useFlorida';
+import { num, orUnknown, useFlorida } from '@/composables/useFlorida';
 import { compare } from '@/stores/compare';
 
 const props = defineProps({
@@ -24,13 +25,16 @@ const region = ref('All');
 const size = ref('All');
 
 const sectorKeys = computed(() => Object.keys(sectors.value));
-const inScope = computed(() => colleges.value.filter((c) => !sectorsOff.value[c.type]));
+const inScope = computed(() => colleges.value.filter((c) => !sectorsOff.value[c.sector]));
 
 const regions = computed(() => ['All', ...new Set(inScope.value.map((c) => c.region))].sort((a, b) => (a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b))));
 const sizes = ['All', 'Under 20k', '20k–45k', '45k+'];
+// a college with unknown enrollment only shows under "All"
 const sizeOk = (c) => {
-    const n = c.students;
-    return size.value === 'All' ||
+    const n = c.enrollment;
+    if (size.value === 'All') return true;
+    if (n === null) return false;
+    return (size.value === 'Under 20k' && n < 20000) ||
         (size.value === 'Under 20k' && n < 20000) ||
         (size.value === '20k–45k' && n >= 20000 && n < 45000) ||
         (size.value === '45k+' && n >= 45000);
@@ -99,7 +103,7 @@ const legend = computed(() =>
         key: k,
         label: sectors.value[k].label,
         color: sectors.value[k].color,
-        count: colleges.value.filter((c) => c.type === k).length,
+        count: colleges.value.filter((c) => c.sector === k).length,
     })),
 );
 
@@ -111,8 +115,8 @@ const subtitle = computed(() =>
 );
 const metaLine = (c) =>
     signedIn.value
-        ? `${c.city} · ${milesFromHome(c)} mi from home · ${num(c.students)} students`
-        : `${c.city} · ${num(c.students)} students · ${c.setting}`;
+        ? `${c.city} · ${milesFromHome(c)} mi from home · ${num(c.enrollment)} students`
+        : `${c.city} · ${num(c.enrollment)} students · ${orUnknown(c.setting)}`;
 </script>
 
 <template>
@@ -179,13 +183,17 @@ const metaLine = (c) =>
                     <div class="kicker mb-[6px] pr-10">Selected campus</div>
                     <div class="mb-[6px] pr-10 font-heading text-[22px] leading-[1.1] font-extrabold">{{ sel.name }}</div>
                     <div class="mb-[6px]"><SectorBadge :college="sel" size="md" /></div>
-                    <div class="muted mb-2 text-[13px]">{{ sel.city }} &middot; {{ num(sel.students) }} students &middot; {{ sel.setting }}</div>
+                    <div class="muted mb-2 text-[13px]">{{ sel.city }} &middot; {{ num(sel.enrollment) }} students &middot; {{ orUnknown(sel.setting) }}</div>
                     <div v-if="signedIn" class="mb-[10px] flex items-center gap-[7px]">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="flex-none"><path d="M4 11 12 4l8 7" /><path d="M6 10v9h12v-9" /></svg>
                         <span class="font-heading text-[12.5px] font-semibold">{{ driveLine(sel) }}</span>
                     </div>
-                    <div class="ph mb-[10px] flex h-24 items-end p-2">
-                        <span class="bg-bg px-[5px] py-[2px] font-mono text-[10px]">campus photo</span>
+                    <figure v-if="sel.cover" class="m-0 mb-[10px]">
+                        <img :src="sel.cover.url" :alt="sel.cover.alt" :width="sel.cover.width" :height="sel.cover.height" class="block aspect-[3/2] h-auto w-full rounded-sm object-cover" />
+                        <figcaption class="mt-1 text-[10.5px]"><PhotoCredit :photo="sel.cover" /></figcaption>
+                    </figure>
+                    <div v-else class="ph mb-[10px] flex h-24 items-end p-2">
+                        <span class="bg-bg px-[5px] py-[2px] font-mono text-[10px]">No campus photo yet</span>
                     </div>
                     <p class="mb-3 text-[13.5px] leading-normal">{{ sel.vibe }}</p>
                     <div class="flex flex-wrap gap-2">

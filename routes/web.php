@@ -16,6 +16,7 @@ Route::controller(BrowseController::class)->group(function () {
     Route::get('/careers', 'careers')->name('careers.index');
     Route::get('/careers/{career}', 'career')->name('careers.show');
     Route::get('/search', 'search')->name('search');
+    Route::get('/credits', 'credits')->name('credits');
 });
 
 Route::middleware('guest')->controller(AuthController::class)->group(function () {

@@ -72,7 +72,8 @@ function draw() {
     mk('path', { d: path(florida), fill: LAND, stroke: 'none' }, root);
 
     const campuses = props.colleges;
-    const maxE = Math.max(...campuses.map((c) => c.students), 1);
+    // unknown enrollment draws the smallest dot
+    const maxE = Math.max(...campuses.map((c) => c.enrollment ?? 0), 1);
     const guides = mk('g', {}, root);
     const pins = mk('g', {}, root);
     // the house sits above the campus dots: in college towns it shares a spot with them
@@ -106,9 +107,9 @@ function draw() {
         if (!p) return;
         const dim = hlSet && !hlSet.has(c.id);
         const active = props.selected === c.id;
-        const size = (props.mode === 'filter' ? 6 + 12 * Math.sqrt(c.students / maxE) : active ? 15 : 10) * u;
+        const size = (props.mode === 'filter' ? 6 + 12 * Math.sqrt((c.enrollment ?? 0) / maxE) : active ? 15 : 10) * u;
         const half = size / 2;
-        const dot = props.sectors[c.type]?.color || ACCENT;
+        const dot = props.sectors[c.sector]?.color || ACCENT;
         pinSpots.push({ x: p[0], y: p[1], r: half, dim });
 
         const g = mk('g', { style: 'cursor:pointer' }, pins);
@@ -120,7 +121,7 @@ function draw() {
         title.textContent = c.name;
 
         // labels only for the bigger campuses once the map is crowded
-        const showLabel = !dim && (campuses.length <= 14 || active || k > 1.6 || c.students > maxE * 0.45);
+        const showLabel = !dim && (campuses.length <= 14 || active || k > 1.6 || (c.enrollment ?? 0) > maxE * 0.45);
         if (showLabel) {
             // flip side based on where the pin lands on screen, not in projection space
             const right = p[0] * k + tx < w - 95;

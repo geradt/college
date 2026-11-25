@@ -2,10 +2,12 @@
 import { computed, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import SectorBadge from '@/Components/SectorBadge.vue';
-import { useFlorida } from '@/composables/useFlorida';
+import { orUnknown, useFlorida } from '@/composables/useFlorida';
+
+defineProps({ why: { type: String, default: '' } });
 
 const {
-    account, planDegree: pd, collegesOf, careersOf, payLine, costLine,
+    account, planDegree: pd, collegesOf, careersOf, payLine, costLine, admitLine,
     milesFromHome, isSavedCollege, toggleSaveCollege,
 } = useFlorida();
 
@@ -34,7 +36,7 @@ const tasks = computed(() => {
     return [
         { id: 'bright', label: 'Check your Bright Futures eligibility', why: 'It is based on GPA, test scores and service hours — the requirements are public and worth reading now, not senior year.' },
         { id: 'visit', ...visit },
-        { id: 'courses', label: `Line up high school courses that feed ${pd.value.name}`, why: 'Ask your counselor which dual-enrollment or AP classes transfer toward this degree.' },
+        { id: 'courses', label: `Line up high school courses that feed ${pd.value.name} ${pd.value.credential}`, why: 'Ask your counselor which dual-enrollment or AP classes transfer toward this degree.' },
         { id: 'talk', label: 'Talk to someone doing this job', why: 'One honest conversation beats ten pages of salary data.' },
         { id: 'apply', label: 'Note application deadlines for your top three', why: 'Most Florida universities close applications in the fall of senior year.' },
     ];
@@ -44,7 +46,7 @@ const doneCount = computed(() => tasks.value.filter((t) => done(t.id)).length);
 const toggleTask = (id) => router.post(`/plan/tasks/${id}`, {}, { preserveScroll: true, preserveState: true });
 
 const stats = computed(() => [
-    { k: 'Time', v: pd.value.years },
+    { k: 'Time', v: orUnknown(pd.value.years) },
     { k: 'Typical pay', v: payLine(pd.value) },
     { k: 'Campuses offering it', v: String(pd.value.colleges.length) },
     { k: 'On your shortlist', v: `${savedTargets.value.length} of ${pd.value.colleges.length}` },
@@ -70,7 +72,7 @@ const savedDegreeCount = computed(() => account.value.savedDegrees.length);
             <h1 class="mb-[10px] text-[clamp(30px,4.4vw,46px)] leading-[1.02] tracking-[-0.025em]">
                 {{ pd.name }} <span class="muted text-[0.45em] tracking-normal">{{ pd.credential }}</span>
             </h1>
-            <p class="mb-2 max-w-[40em] text-base leading-normal">{{ pd.why }}</p>
+            <p class="mb-2 max-w-[40em] text-base leading-normal">{{ why }}</p>
             <p class="muted mb-[18px] text-sm">Leads to {{ careersOf(pd).map((c) => c.title).join(', ') }}.</p>
             <div class="mb-[22px] flex flex-wrap gap-2">
                 <Link :href="`/degrees/${pd.id}`" class="btn btn-secondary hover:no-underline">Open the full degree page</Link>
@@ -113,7 +115,7 @@ const savedDegreeCount = computed(() => account.value.savedDegrees.length);
                         <span class="font-heading text-[15.5px] font-semibold">{{ c.name }}</span>
                         <SectorBadge :college="c" />
                     </span>
-                    <span class="muted mt-[2px] block text-[12.5px]">{{ c.city }} &middot; {{ milesFromHome(c) }} mi from home &middot; {{ c.admit }}</span>
+                    <span class="muted mt-[2px] block text-[12.5px]">{{ c.city }} &middot; {{ milesFromHome(c) }} mi from home &middot; {{ admitLine(c) }}</span>
                 </Link>
                 <button
                     type="button"

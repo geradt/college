@@ -68,10 +68,8 @@ class AuthController extends Controller
             'high_school_id.exists' => 'Pick your high school from the list.',
         ]);
 
-        $user = User::create([
-            ...$data,
-            'notify' => ['deadlines' => true, 'openhouse' => true, 'digest' => false],
-        ]);
+        // email preferences start at the column defaults
+        $user = User::create($data);
 
         Auth::login($user, true);
         $request->session()->regenerate();

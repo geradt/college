@@ -35,7 +35,7 @@ Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constra
 | [`high_schools`](#high_schools) | Florida public high schools. |
 | [`college_programs`](#college_programs) | Each college's version of a degree, and the link between colleges and degrees. |
 | [`career_degree`](#career_degree) | Which careers a degree leads to. |
-| [`degree_pathways`](#degree_pathways) | Routes from one degree to the next, such as a state college AA into a university BS. |
+| [`degree_pathways`](#degree_pathways) | Routes from one degree to the next, such as a certificate into an AS. |
 | [`degree_stories`](#degree_stories) | "Someone who did it" on the degree page. |
 | [`college_strengths`](#college_strengths) | Home page strengths table: one score per college per metric. |
 | [`college_media`](#college_media) | Campus photos and video tours. |
@@ -206,7 +206,7 @@ Model: `App\Models\College`. Every college and university in the catalog. The ma
 | `lon` | `decimal` | `numeric` | 9, 6 | no | none | Cast to `float`. |
 | `enrollment` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | Total headcount. Null when unknown. Sizes the map dot and drives the Size filter. |
 | `undergrad_enrollment` | `unsignedInteger` | `integer` | 32-bit | **yes** | `NULL` | Undergraduate headcount. |
-| `setting` | `string` | `varchar` | 40 | yes | none | e.g. "Big college town". |
+| `setting` | `string` | `varchar` | 40 | yes | none | IPEDS locale: Large city, Midsize city, Small city, Suburban, Small town or Rural. |
 | `tuition_in_state` | `unsignedInteger` | `integer` | 32-bit | yes | none | Tuition plus required fees for a full-time undergrad, whole dollars a year, at the Florida-resident rate. Private schools charge everyone the sticker price. |
 | `tuition_out_of_state` | `unsignedInteger` | `integer` | 32-bit | yes | none | Same, at the non-resident rate. Equal to `tuition_in_state` for private schools. |
 | `tuition_year` | `string` | `varchar` | 7 | yes | none | Academic year both figures are for, e.g. `2025-26`. Shown next to the price. |
@@ -246,7 +246,7 @@ Indexes: primary key on `id`.
 
 ### `degrees`
 
-Model: `App\Models\Degree`. Programs of study. Each gives exactly one credential; 2+2 routes such as an AA into a BS are in `degree_pathways`.
+Model: `App\Models\Degree`. Programs of study. Each gives exactly one credential; routes from one degree into another, such as a certificate into an AS, are in `degree_pathways`.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
@@ -343,7 +343,7 @@ Indexes: composite primary key on (`degree_id`, `career_id`).
 
 ### `degree_pathways`
 
-Routes from one degree to the next, such as a state college AA into a university BS. Read through `Degree::nextDegrees()` and `Degree::previousDegrees()`.
+Routes from one degree to the next. Today every row is a certificate into the AS the state inventory lists as its parent; AS and AA into bachelor's routes aren't collected yet. Read through `Degree::nextDegrees()` and `Degree::previousDegrees()`.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
@@ -385,7 +385,7 @@ Indexes: composite primary key on (`college_id`, `metric_id`).
 
 ### `college_media`
 
-Model: `App\Models\CollegeMedia`. Campus photos and video tours. Uploaded files live on the `s3` disk; a video tour can instead be a YouTube link. Every row has either `disk` and `path` or `external_url`, never both, and only `video` rows use `external_url`. The app checks this. `CollegeMedia::url()` returns the right URL for either, and deleting a row deletes its S3 object. A row can show a branch campus. The cover photo is the college's `campus` row with the lowest `position`. Every photo carries its licence and source, and the page prints `credit` and `license` under it, linked to `license_url`. A college with no photos shows a placeholder.
+Model: `App\Models\CollegeMedia`. Campus photos and video tours. Uploaded files live on the `s3` disk; a video tour can instead be a YouTube link. Every row has either `disk` and `path` or `external_url`, never both, and only `video` rows use `external_url`. The source file keeps this rule; nothing else enforces it. `CollegeMedia::url()` returns the YouTube link, or `AWS_URL` joined to `path`, or the S3 disk's URL when only a bucket is set, or null when S3 isn't configured, so the page falls back to the placeholder. Deleting a row deletes its S3 object. A row can show a branch campus. The cover photo is the college's `campus` row with the lowest `position`. Every photo carries its licence and source, and the page prints `credit` and `license` under it, linked to `license_url`. A college with no photos shows a placeholder.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
@@ -402,9 +402,9 @@ Model: `App\Models\CollegeMedia`. Campus photos and video tours. Uploaded files 
 | `height` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` |  |
 | `alt_text` | `string` | `varchar` | 255 | **yes** | `NULL` |  |
 | `caption` | `string` | `varchar` | 120 | **yes** | `NULL` | What the photo shows, e.g. Century Tower. |
-| `credit` | `string` | `varchar` | 120 | **yes** | `NULL` | Photographer or owner, as the licence asks. Null only for CC0 and public domain photos and for video. |
+| `credit` | `string` | `varchar` | 120 | **yes** | `NULL` | Photographer or owner, as the licence asks. Required for CC BY and CC BY-SA, optional for CC0 and public domain, null for video. |
 | `license` | `string` | `varchar` | 40 | **yes** | `NULL` | `CC0`, `Public domain`, `CC BY 4.0`, `CC BY-SA 3.0` and so on, or `Permission`. Null for video. |
-| `license_url` | `string` | `varchar` | 255 | **yes** | `NULL` | The licence text. Null for `Permission` and video. |
+| `license_url` | `string` | `varchar` | 255 | **yes** | `NULL` | The licence text. Public domain links to the Public Domain Mark. Null for `Permission` and video. |
 | `source_url` | `string` | `varchar` | 255 | **yes** | `NULL` | Where the file came from, such as its Wikimedia Commons page. |
 | `permission_note` | `string` | `varchar` | 255 | **yes** | `NULL` | For `Permission` rows, who said yes and when, e.g. Email from Rollins marketing, 2026-12-03. Keep the email itself. |
 | `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Order within a kind. The lowest `campus` row is the cover photo. |
@@ -545,7 +545,7 @@ Indexes: primary key on `id`; `sessions_user_id_index`; `sessions_last_activity_
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
-| `key` | `string` | `varchar` | 255 | no | none | **Primary key.** Stored with the cache prefix, so the catalog lives under a key ending in `catalog.v1`. |
+| `key` | `string` | `varchar` | 255 | no | none | **Primary key.** Stored with the cache prefix, so the catalog lives under a key ending in `catalog.v2`. |
 | `value` | `mediumText` | `text` | 16 MB | no | none | Serialized value. |
 | `expiration` | `integer` | `integer` | 32-bit | no | none | Unix timestamp. Indexed. |
 

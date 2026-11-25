@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
-import { useFlorida } from '@/composables/useFlorida';
+import { outlookLabel, useFlorida } from '@/composables/useFlorida';
 
 const { careers, degreesFor, careerPay } = useFlorida();
 
@@ -11,18 +11,12 @@ const sortKey = ref('title');
 const dir = ref(1);
 const limit = ref(PAGE);
 
-const outlookRank = (c) => {
-    const g = c.growth.toLowerCase();
-    if (/very high/.test(g)) return 0;
-    if (/openings/.test(g)) return 1;
-    if (/high/.test(g)) return 2;
-    if (/growing/.test(g)) return 3;
-    if (/steady/.test(g)) return 4;
-    return 5;
-};
+// unknown outlook and unpublished pay sort after everything else
+const outlookRank = (c) => c.outlookRank ?? 99;
+const payOr = (n) => n ?? -1;
 const cmp = {
     title: (a, b) => a.title.localeCompare(b.title),
-    pay: (a, b) => b.payHigh - a.payHigh || b.payLow - a.payLow,
+    pay: (a, b) => payOr(b.payHigh) - payOr(a.payHigh) || payOr(b.payLow) - payOr(a.payLow) || a.title.localeCompare(b.title),
     growth: (a, b) => outlookRank(a) - outlookRank(b) || a.title.localeCompare(b.title),
     degrees: (a, b) => degreesFor(b.id).length - degreesFor(a.id).length || a.title.localeCompare(b.title),
 };
@@ -88,7 +82,7 @@ function degreeLine(c) {
                             <a :href="`/careers/${c.id}`" class="text-ink hover:text-ink" @click.prevent>{{ c.title }}</a>
                         </td>
                         <td class="font-heading font-bold text-accent-700">{{ careerPay(c) }}</td>
-                        <td class="text-[13px] opacity-75">{{ c.growth }}</td>
+                        <td class="text-[13px] opacity-75">{{ outlookLabel(c) }}</td>
                         <td class="text-[13px] opacity-75">{{ degreeLine(c) }}</td>
                     </tr>
                 </tbody>

@@ -1,8 +1,8 @@
 # Data sources
 
-This tracks where every table gets its data and what each source file is still missing. The goal is to fill every gap in the source files before the seeders run, so the seeders only read and reshape data and never invent it.
+This tracks where every table gets its data and what each source file is still missing. The seeders only read and reshape these files and never invent data, so a gap is fixed in the file, not in the seeder.
 
-The schema is in [database.md](database.md). This file covers the 25 app tables and skips Laravel's own (sessions, cache, jobs).
+The schema is in [database.md](database.md). This file covers the 24 app tables and skips Laravel's own (sessions, cache, jobs).
 
 ## Status key
 
@@ -20,7 +20,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 
 | File | Feeds | Rows |
 | --- | --- | --- |
-| `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 209 branch campuses |
+| `colleges.json` | `colleges`, `college_campuses` | 70 colleges, 208 branch campuses |
 | `high-schools.json` | `high_schools` | 861 schools |
 | `sectors.json` | `sectors` | 3 |
 | `regions.json` | `regions` | 8 |
@@ -30,20 +30,35 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `outlooks.json` | `outlooks` | 6 |
 | `strength-metrics.json` | `strength_metrics` | 5 |
 | `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_stories` | 1,153 degrees |
-| `college-programs.json` | `college_programs` | 6,739 programs at 70 colleges |
+| `college-programs.json` | `college_programs` | 6,669 programs at 70 colleges |
 | `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 140 degrees |
 | `careers.json` | `careers` | 794 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
 | `college-deadlines.json` | `college_deadlines` | 154 deadlines at 47 colleges |
+| `demo-students.json` | `users`, `saved_colleges`, `saved_degrees`, `user_plan_tasks` | 1 demo student |
 
-The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges` (12 universities plus Miami and Rollins) and the 28 state college files in `docs/source-data/state-colleges`. State college AS and certificate degrees follow the Florida DOE 2026-27 Program and Course Inventory. The lookup files keep the app's own labels from the design prototype in `database/data/florida.json` and `config/florida.php`. The prototype stays in the repo as a reference and gets deleted once the seeders read these files.
+The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges` (12 universities plus Miami and Rollins) and the 28 state college files in `docs/source-data/state-colleges`. State college AS and certificate degrees follow the Florida DOE 2026-27 Program and Course Inventory. The lookup files keep the app's own labels from the design prototype, which has been deleted now that the seeders read these files.
 
 The detail files (`college-strengths.json`, `college-media.json`, `college-deadlines.json`) and `college-programs.json` name a college by its `name` in the colleges file. The seeder maps names to ids.
 
+## Seeders
+
+`php artisan db:seed` runs `CatalogSeeder`, then `DemoStudentSeeder` outside production. `CatalogSeeder` runs these in one transaction, then clears the cached catalog:
+
+| Seeder | Tables |
+| --- | --- |
+| `LookupSeeder` | `sectors`, `regions`, `counties`, `fields`, `credentials`, `outlooks`, `strength_metrics` |
+| `CollegeSeeder` | `colleges`, `college_campuses` |
+| `HighSchoolSeeder` | `high_schools` |
+| `DegreeSeeder` | `degrees`, `careers`, `career_degree`, `degree_pathways`, `college_programs` |
+| `CollegeDetailSeeder` | `college_strengths`, `college_media`, `college_deadlines` |
+
+Reseeding is safe. Tables keyed by id are upserted, and rows gone from the file are deleted, so students' saved colleges and degrees survive. High schools are upserted on (`district_number`, `school_number`) and never deleted. Tables nothing points at, like programs, campuses, links, photos and deadlines, are cleared and reloaded. A college name or campus that doesn't resolve stops the seed with an error instead of loading a guess.
+
 ## Summary
 
-Seeders have to load the tables in this order because of foreign keys.
+The tables in load order, which follows the foreign keys.
 
 | # | Table | Rows | Status |
 | --- | --- | --- | --- |
@@ -55,28 +70,28 @@ Seeders have to load the tables in this order because of foreign keys.
 | 6 | `outlooks` | 6 | Ready |
 | 7 | `strength_metrics` | 5 | Ready |
 | 8 | `colleges` | 70 | Ready, with gaps in nullable fields |
-| 9 | `college_campuses` | 209 | Ready |
+| 9 | `college_campuses` | 208 | Ready |
 | 10 | `degrees` | 1,153 | Ready |
 | 11 | `careers` | 794 | Ready, 48 without Florida pay |
 | 12 | `high_schools` | 861 | Ready |
-| 13 | `college_programs` | 6,739 | Ready: all 70 colleges |
+| 13 | `college_programs` | 6,669 | Ready: all 70 colleges |
 | 14 | `career_degree` | 3,764 | Ready: 34 degrees have none on purpose |
 | 15 | `degree_pathways` | 260 | Partial: certificates into their AS only |
-| 16 | `degree_stories` | varies | Missing |
+| 16 | `degree_stories` | 0 | Missing: the degree page hides the story box |
 | 17 | `college_strengths` | 59 | Ready, one score blank |
 | 18 | `college_media` | 135 | Partial: photos at 50 colleges, no video tours |
 | 19 | `college_deadlines` | 154 | Ready: 23 colleges publish none |
-| 20 | `college_events` | varies | Deferred |
-| 22 | `users` | 1 demo student | Ready |
-| 23 | `saved_colleges` | 4 | Ready |
-| 24 | `saved_degrees` | 7 | Partial: one saved degree gets split |
-| 25 | `user_plan_tasks` | 1 | Ready |
+| 20 | `college_events` | 0 | Deferred |
+| 21 | `users` | 1 demo student | Ready |
+| 22 | `saved_colleges` | 4 | Ready |
+| 23 | `saved_degrees` | 7 | Ready |
+| 24 | `user_plan_tasks` | 1 | Ready |
 
 ## Lookup tables
 
 ### `sectors`
 
-`sectors.json`. Ready. The ids match the colleges file's `sector` values. The labels come from config, where the colours stay, keyed by these ids.
+`sectors.json`. Ready. The ids match the colleges file's `sector` values. The colours stay in `config/florida.php`, keyed by these ids.
 
 ### `regions`
 
@@ -115,7 +130,7 @@ Colleges file. Every column a row needs is filled for all 70 colleges. The gaps 
 | `sector_id` | `sector` | Ready | |
 | `city` | `city` | Ready | Display text. |
 | `county_id` | `county_id` | Ready | Looked up from the town. A town on a county line can come out wrong, so check it. |
-| `street`, `zip` | same | Ready | The five universities that had only their name as the street now have real addresses. |
+| `street`, `zip` | same | Ready | The five universities that had only their name as the street now have real addresses. FAU's PO box was dropped from its street. |
 | `phone` | `phone` | Ready | |
 | `website_url` | `website` | Ready | |
 | `lat`, `lon` | `lat`, `lon` | Ready | IPEDS main campus coordinates. |
@@ -133,11 +148,11 @@ The file also has `religiously_affiliated`, `map_url` and a few other fields the
 
 ### `college_campuses`
 
-Colleges file, `colleges[].locations`. 209 branch campuses across 46 colleges, from each college's own locations page. Online campuses, dual-enrollment high schools, offices, military-base sites and Embry-Riddle's Worldwide sites are left out. The main campus is the `colleges` row and is the only one on the map. Branches are listed on the college page, so `lat` and `lon` are optional here. They're blank for three campuses no geocoder knows: SFSC Hardee, and TSC's Florida Public Safety Institute and Wakulla Environmental Institute. Four closed or moved campuses were removed: UCF Palm Bay, Ocala and South Orlando, and USF Sarasota, which moved to New College in July 2026.
+Colleges file, `colleges[].locations`. 208 branch campuses across 46 colleges, from each college's own locations page. Online campuses, dual-enrollment high schools, offices, military-base sites and Embry-Riddle's Worldwide sites are left out. The main campus is the `colleges` row and is the only one on the map. Branches are listed on the college page, so `lat` and `lon` are optional here. They're blank for three campuses no geocoder knows: SFSC Hardee, and TSC's Florida Public Safety Institute and Wakulla Environmental Institute. Four closed or moved campuses were removed: UCF Palm Bay, Ocala and South Orlando, and USF Sarasota, which moved to New College in July 2026. Saint Leo's Pasco-Hernando Education Office was removed as an office.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `name` | `name` | Ready | Stored as "University of Central Florida: Cocoa". The seeder keeps the part after the colon. |
+| `name` | `name` | Ready | Written as "University of Central Florida: Cocoa" in the file. The seeder stores the part after "<college name>: ", and stops if a name doesn't start with it. |
 | `street`, `city`, `zip`, `phone` | same | Ready | |
 | `county_id` | `county_id` | Ready | Looked up from the town. |
 | `lat`, `lon` | `lat`, `lon` | Ready | Census geocoder. |
@@ -166,7 +181,7 @@ Colleges file, `colleges[].locations`. 209 branch campuses across 46 colleges, f
 | `soc_code` | `soc_code` | Ready | Unique. The 5 that were blank got codes: Social Worker 21-1021, Marine Biologist 19-1023, Crime Analyst 33-3021, UX / Product Designer 15-1255, Agribusiness Manager 11-9013. Crime Analyst follows O*NET, which lists it under Intelligence Analysts (33-3021.06). Its pay is the Florida figure for all detectives and criminal investigators, so it likely runs high for a civilian analyst. |
 | `pay_low`, `pay_median`, `pay_high`, `pay_year` | same | Partial | BLS May 2025, Florida statewide, 25th, 50th and 75th percentiles. Blank together for 48 careers where BLS publishes no Florida annual wage. The app says pay isn't published for Florida. |
 | `outlook_id` | `outlook_id` | Ready | Set from FloridaCommerce 2024 to 2034 projections and O*NET Bright Outlook. The rule is in the file's notes. |
-| `outlook_note` | `outlook_note` | Partial | Optional. 69 careers use "National outlook (FL data unpublished)". |
+| `outlook_note` | `outlook_note` | Partial | Optional, on 73 careers. 68 of them say "National outlook (FL data unpublished)". |
 | `description`, `day_description` | same | Ready | |
 
 ### `high_schools`
@@ -177,12 +192,12 @@ High schools file.
 | --- | --- | --- | --- |
 | `district_number` | `district_id` | Ready | Text in the file. The seeder converts it to a number. |
 | `school_number` | `school_number` | Ready | Keep the leading zeros. |
-| `name` | `name` | Ready | |
-| `city` | `city` | Ready | The file uses capitals (`GAINESVILLE`), so the seeder converts them to title case. |
+| `name` | `name` | Ready | Small words lowercase ("Academy of Science"). Broward's two Acceleration Academies are told apart by "(Progresso Drive)". |
+| `city` | `city` | Ready | Normal case, one spelling per town ("Fort Lauderdale", "St. Petersburg", "Land O' Lakes"), matching the college rows. |
 | `county_id` | `county_id` | Ready | Same as the district for districts 1 to 67. The 3 schools in districts 81, 85 and 86 took their town's county. |
 | `lat`, `lon` | `lat`, `lon` | Ready | NCES school locations and the Census geocoder. A student's home is their school, so these drive the house marker and every miles figure. |
 
-Contracted Residential Services in Nassau was dropped because it has no address. Seven schools listed at a charter company's office or a P.O. box now have their campus address.
+Contracted Residential Services in Nassau was dropped because it has no address. Seven schools listed at a charter company's office or a P.O. box now have their campus address. The three Miami-Dade Secondary Student Success Centers share 6300 NW 27th Ave and now share its point; each had carried another school's coordinates.
 
 The seeder upserts on (`district_number`, `school_number`) and never deletes, so a school's `id` never changes.
 
@@ -198,25 +213,25 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 ### `college_programs`
 
-`college-programs.json`. 6,739 rows from the per-college majors files, the state college files and the private college files, each linked to a degree in `degrees.json`. This one file decides which colleges offer which degree. `degrees.json` has no college list.
+`college-programs.json`. 6,669 rows from the per-college majors files, the state college files and the private college files, each linked to a degree in `degrees.json`. This one file decides which colleges offer which degree. `degrees.json` has no college list.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
 | `college_id` | `college` | Derive | The college name, mapped to its id. |
 | `degree_id` | `degree_id` | Ready | |
-| `name`, `credential`, `department`, `url`, `description` | same | Ready | As the school publishes them, with credential words and catalog boilerplate trimmed from state college rows. State colleges have no department. Many state college urls point at the whole catalog. 425 descriptions are blank and show as Unknown. The credential on 11 Eckerd and 7 Flagler rows was checked by hand, because both catalogs refuse automated requests. |
-| `credits` | `credits` | Partial | 767 blank: credits a page didn't confirm or gives as a range, UF Music Education, which lists 123 for choral and 125 for instrumental, and for career certificates and apprenticeships, which count clock hours. |
-| `online` | `online` | Partial | 29 rows, UF Online and private programs their files mark fully online. Blank means unknown. |
+| `name`, `credential`, `department`, `url`, `description` | same | Ready | As the school publishes them, with credential words and catalog boilerplate trimmed from state college rows. A general AA is named "Associate in Arts", or the college's own name for it. State colleges have no department. Many state college urls point at the whole catalog. 461 descriptions are blank and show as Unknown, including course lists and run-together catalog text that were cleared. The credential on 11 Eckerd and 7 Flagler rows was checked by hand, because both catalogs refuse automated requests. |
+| `credits` | `credits` | Partial | The program total from the catalog. 697 blank: credits a page didn't confirm or gives as a range, UF Music Education, which lists 123 for choral and 125 for instrumental, and career certificates and apprenticeships, which count clock hours. Southeastern's Nursing ASN is an estimate of 70; its site blocks checks. |
+| `online` | `online` | Partial | True on 87 rows: UF Online, rows whose page is the college's online version, and programs the college files mark fully online. False on 140. Blank means unknown. |
 
-All 70 colleges have programs. A new college file adds programs here and any new degrees to `degrees.json`.
+All 70 colleges have programs. Left out on purpose: combined bachelor's-plus-graduate tracks and two-degree programs (Miami's 69 and 10 at other private colleges), and Florida Gateway's Biotechnology pathway, which Santa Fe awards. A new college file adds programs here and any new degrees to `degrees.json`.
 
 ### `college_strengths`
 
-`college-strengths.json`. Ready. The 12 state universities are ranked against each other on each metric: the top 3 score 4, the next 3 score 3, and so on. Sources are in the file's notes. Florida Poly's pay score is blank because College Scorecard suppresses its earnings, so it has no row for that metric.
+`college-strengths.json`. Ready. The 12 state universities are ranked against each other on each metric: the top 3 score 4, the next 3 score 3, and so on. Sources are in the file's notes. Florida Poly's pay score is blank because College Scorecard suppresses its earnings, so it has no row for that metric and the home table shows Unknown.
 
 ### `college_media`
 
-`college-media.json`. **Partial.** 135 photos at 50 colleges, 1 to 5 each, with the files in the S3 bucket under `media/<college id>/`, not in git. A college with no photos shows a placeholder. The 20 without one need a photo from the college: Broward, Chipola, Embry-Riddle, Everglades, FAU, Florida College, the Florida Keys, Herzing, Hillsborough, AdventHealth, Lake-Sumter, Palm Beach Atlantic, Pensacola State, Polk, Ringling, State College of Florida, UNF, Valencia, Warner and Beacon.
+`college-media.json`. **Partial.** 135 photos at 50 colleges, 1 to 5 each, with the files in the S3 bucket under `media/<college id>/`, not in git. Each item has its pixel `width` and `height`. The app builds each photo's URL from `AWS_URL` plus the key; until the bucket is set up, pages show the placeholder. A college with no photos shows a placeholder. The 20 without one need a photo from the college: Broward, Chipola, Embry-Riddle, Everglades, FAU, Florida College, the Florida Keys, Herzing, Hillsborough, AdventHealth, Lake-Sumter, Palm Beach Atlantic, Pensacola State, Polk, Ringling, State College of Florida, UNF, Valencia, Warner and Beacon.
 
 - **Photos.** Campus and town shots come from Wikimedia Commons. Keep only CC0, public domain, CC BY and CC BY-SA files, and record the credit, licence and Commons page for each. Skip NC and ND licences. Photos from a college, including dorm photos, need its written permission, noted in `permission_note`. Upload each file to the bucket at the key in `file`. The seeder stores the key and uploads nothing.
 - **Video tours.** A YouTube link from the school's official channel, in `external_url`.
@@ -235,11 +250,11 @@ No file. **Deferred** until the open house emails exist, since dates change too 
 
 ## Student tables
 
-These come from `DatabaseSeeder`, which creates the demo student Maya Delgado.
+`demo-students.json`, loaded by `DemoStudentSeeder` everywhere but production. It holds Maya Delgado, the student from the design. Sign in as maya.delgado@example.com with the password `password`. Add more demo students to the file.
 
 | Table | Status | Notes |
 | --- | --- | --- |
-| `users` | Ready | Her high school is Riverview High School in Sarasota. Her home is the school, since the hometown override is gone. |
-| `saved_colleges` | Ready | `uf`, `usf`, `valencia`, `um`. |
-| `saved_degrees` | Partial | Point her saved `busadmin` at `busadmin-bs`. Drop any saved degree that no longer exists. |
-| `user_plan_tasks` | Ready | One row for `visit` under `nursing-bsn`, her plan degree. |
+| `users` | Ready | Her school is Riverview High School in Sarasota, found by its FLDOE district and school number (58, 0181), since another Riverview High is in Hillsborough. Her home is the school. |
+| `saved_colleges` | Ready | `uf`, `usf`, `valencia`, `um`, kept in that order. |
+| `saved_degrees` | Ready | Seven, with the prototype's ids mapped to current ones: `nursing-asn` to `nursing-rn-as`, `radtech` to `radiography-as`, `denthyg` to `dental-hygiene-as`, `busadmin` to `busadmin-bs`. |
+| `user_plan_tasks` | Ready | One row for `visit` under `nursing-bsn`, her plan degree, with its date in the file. |

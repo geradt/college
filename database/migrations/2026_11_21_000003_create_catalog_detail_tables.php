@@ -42,7 +42,7 @@ return new class extends Migration
             $table->foreign('career_id')->references('id')->on('careers')->cascadeOnDelete();
         });
 
-        // 2+2 routes, e.g. busadmin-aa leads to busadmin-bs.
+        // One degree leading into another, e.g. it-security-cert into it-security-as.
         Schema::create('degree_pathways', function (Blueprint $table) {
             $table->string('from_degree_id', 40);
             $table->string('to_degree_id', 40);

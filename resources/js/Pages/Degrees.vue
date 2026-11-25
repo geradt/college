@@ -2,21 +2,25 @@
 import { computed, ref } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import FilterPopover from '@/Components/FilterPopover.vue';
-import { useFlorida, yearsNum } from '@/composables/useFlorida';
+import { orUnknown, useFlorida, yearsNum } from '@/composables/useFlorida';
 
-const { degrees, colleges, payLine, payLow, payHigh, jobTitles, isSavedDegree, toggleSaveDegree } = useFlorida();
+const { catalog, degrees, colleges, payLine, payLow, payHigh, jobTitles, isSavedDegree, toggleSaveDegree } = useFlorida();
 
 const PAGE = 24;
 const field = ref('All');
 const sort = ref('az');
 const limit = ref(PAGE);
 
-const fields = computed(() => ['All', ...[...new Set(degrees.value.map((d) => d.field))].sort()]);
+// fields in their set order (Health first), not A–Z
+const fields = computed(() => ['All', ...catalog.value.fields.map((f) => f.name)]);
+const fieldPos = computed(() => Object.fromEntries(catalog.value.fields.map((f, i) => [f.name, i])));
+// unknown pay and length sort last
+const last = (n, fallback) => (n === null || n === undefined ? fallback : n);
 const sortNames = { relevance: 'By field', pay: 'Highest pay', fastest: 'Quickest to finish', campuses: 'Most campuses', az: 'A–Z' };
 const sorters = {
-    relevance: (a, b) => a.field.localeCompare(b.field) || a.name.localeCompare(b.name),
-    pay: (a, b) => payHigh(b) - payHigh(a) || payLow(b) - payLow(a),
-    fastest: (a, b) => yearsNum(a) - yearsNum(b) || a.name.localeCompare(b.name),
+    relevance: (a, b) => fieldPos.value[a.field] - fieldPos.value[b.field] || a.name.localeCompare(b.name),
+    pay: (a, b) => last(payHigh(b), -1) - last(payHigh(a), -1) || last(payLow(b), -1) - last(payLow(a), -1) || a.name.localeCompare(b.name),
+    fastest: (a, b) => last(yearsNum(a), 99) - last(yearsNum(b), 99) || a.name.localeCompare(b.name),
     campuses: (a, b) => b.colleges.length - a.colleges.length || a.name.localeCompare(b.name),
     az: (a, b) => a.name.localeCompare(b.name),
 };
@@ -81,7 +85,7 @@ function reset() {
                     <span class="block pr-[82px] font-heading text-[11px] font-semibold tracking-[0.1em] text-accent-500 uppercase">{{ d.field }}</span>
                     <span class="block pr-[82px] font-heading text-[21px] leading-[1.1] font-extrabold">{{ d.name }}</span>
                     <span class="muted block text-[12.5px]">{{ d.credential }}</span>
-                    <span class="muted block text-[13px] leading-[1.45]">Leads to {{ jobTitles(d) }}.</span>
+                    <span class="muted block text-[13px] leading-[1.45]">{{ jobTitles(d) ? `Leads to ${jobTitles(d)}.` : 'A broad base for many careers or a further degree.' }}</span>
                     <span class="mt-auto block pt-3">
                         <span class="flex items-baseline justify-between gap-3 border-t border-divider pt-[9px]">
                             <span class="muted text-[11.5px]">Typical pay</span>
@@ -89,7 +93,7 @@ function reset() {
                         </span>
                         <span class="mt-[6px] flex items-baseline justify-between gap-3 border-t border-divider pt-[7px]">
                             <span class="muted text-[11.5px]">Time to finish</span>
-                            <span class="text-right font-heading text-[13.5px] font-bold">{{ d.years }}</span>
+                            <span class="text-right font-heading text-[13.5px] font-bold">{{ orUnknown(d.years) }}</span>
                         </span>
                         <span class="mt-[6px] flex items-baseline justify-between gap-3 border-t border-divider pt-[7px]">
                             <span class="muted text-[11.5px]">Florida campuses</span>

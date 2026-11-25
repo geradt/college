@@ -30,6 +30,6 @@ class Career extends Model
 
     public function degrees(): BelongsToMany
     {
-        return $this->belongsToMany(Degree::class)->withPivot('position');
+        return $this->belongsToMany(Degree::class)->orderBy('name');
     }
 }
