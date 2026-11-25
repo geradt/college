@@ -1,0 +1,35 @@
+{
+  "title": "Demo students",
+  "generated_on": "2026-11-25",
+  "notes": [
+    "Sign-in accounts for trying the site. Every demo student's password is \"password\". Only for local and staging databases, never production.",
+    "Maya is the student from the design: a Sarasota junior planning on nursing, with a mix of colleges and degrees saved and one plan task done."
+  ],
+  "fields": {
+    "name": "Full name.",
+    "email": "Sign-in email. Must be unique.",
+    "high_school": "The school's FLDOE key: district_number and school_number (4 digits). School names repeat across districts, so never match on name.",
+    "grad_year": "High school graduation year.",
+    "plan_degree_id": "The degree on the student's plan, an id from degrees.json, or null.",
+    "notify": "Email preferences: deadlines, open_houses, digest. Each true or false.",
+    "saved_colleges": "College ids, in the order the student saved them.",
+    "saved_degrees": "Degree ids, in the order the student saved them.",
+    "plan_tasks": "Ticked plan tasks: {degree_id, task (bright, visit, courses, talk or apply), completed_on (YYYY-MM-DD)}."
+  },
+  "count": 1,
+  "students": [
+    {
+      "name": "Maya Delgado",
+      "email": "maya.delgado@example.com",
+      "high_school": {"district_number": 58, "school_number": "0181"},
+      "grad_year": 2028,
+      "plan_degree_id": "nursing-bsn",
+      "notify": {"deadlines": true, "open_houses": true, "digest": false},
+      "saved_colleges": ["uf", "usf", "valencia", "um"],
+      "saved_degrees": ["nursing-bsn", "nursing-rn-as", "cs", "radiography-as", "socialwork", "dental-hygiene-as", "busadmin-bs"],
+      "plan_tasks": [
+        {"degree_id": "nursing-bsn", "task": "visit", "completed_on": "2026-10-18"}
+      ]
+    }
+  ]
+}

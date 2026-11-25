@@ -139,7 +139,7 @@
       "city": "Boca Raton",
       "county_id": 50,
       "state": "FL",
-      "street": "777 Glades Road PO Box 3091",
+      "street": "777 Glades Road",
       "zip": "33431",
       "lat": 26.372421,
       "lon": -80.102978,
@@ -729,14 +729,14 @@
         {
           "name": "University of South Florida: St. Petersburg",
           "street": "140 7th Avenue South",
-          "city": "Saint Petersburg",
+          "city": "St. Petersburg",
           "county_id": 52,
           "state": "FL",
           "zip": "33701",
           "lat": 27.763046,
           "lon": -82.634209,
           "phone": "(727) 553-4873",
-          "map_url": "http://www.mapquest.com/maps/map.adp?city=Saint%20Petersburg&state=FL&address=140%207th%20Avenue%20South&zip=33701&country=US&zoom=5"
+          "map_url": "http://www.mapquest.com/maps/map.adp?city=St.%20Petersburg&state=FL&address=140%207th%20Avenue%20South&zip=33701&country=US&zoom=5"
         },
         {
           "name": "University of South Florida: Lakeland",
@@ -4961,18 +4961,6 @@
       "vibe": "Private Catholic university in St. Leo, established in 1889 and associated with a Benedictine abbey and monastery. The Lions compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,453 students (IPEDS 2024-25).",
       "locations": [
-        {
-          "name": "Saint Leo University: Pasco Hernando Education Office",
-          "street": "450 Beverly Court, Building E, Room 203",
-          "city": "Spring Hill",
-          "county_id": 27,
-          "state": "FL",
-          "zip": "34606",
-          "lat": 28.443427,
-          "lon": -82.633741,
-          "phone": "(352) 340-4866",
-          "map_url": "http://www.mapquest.com/maps/map.adp?city=Spring%20Hill&state=FL&address=450%20Beverly%20Court%2C%20Building%20E%2C%20Room%20203&zip=34606&country=US&zoom=5"
-        },
         {
           "name": "Saint Leo University: Tampa Education Center",
           "street": "1403 N Howard Ave",
