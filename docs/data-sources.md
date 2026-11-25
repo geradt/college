@@ -64,7 +64,7 @@ Seeders have to load the tables in this order because of foreign keys.
 | 15 | `degree_pathways` | 260 | Partial: certificates into their AS only |
 | 16 | `degree_stories` | varies | Missing |
 | 17 | `college_strengths` | 59 | Ready, one score blank |
-| 18 | `college_media` | 4 or more per college | Missing |
+| 18 | `college_media` | 135 | Partial: photos at 50 colleges, no video tours |
 | 19 | `college_deadlines` | 154 | Ready: 23 colleges publish none |
 | 20 | `college_events` | varies | Deferred |
 | 22 | `users` | 1 demo student | Ready |
@@ -216,9 +216,9 @@ All 70 colleges have programs. A new college file adds programs here and any new
 
 ### `college_media`
 
-`college-media.json`. **Missing.** Add items to each college's `media` list. Each college needs at least one campus photo.
+`college-media.json`. **Partial.** 135 photos at 50 colleges, 1 to 5 each, with the files in the S3 bucket under `media/<college id>/`, not in git. A college with no photos shows a placeholder. The 20 without one need a photo from the college: Broward, Chipola, Embry-Riddle, Everglades, FAU, Florida College, the Florida Keys, Herzing, Hillsborough, AdventHealth, Lake-Sumter, Palm Beach Atlantic, Pensacola State, Polk, Ringling, State College of Florida, UNF, Valencia, Warner and Beacon.
 
-- **Photos.** Campus and town shots come from Wikimedia Commons, with the credit line it asks for. Dorm photos need the school's permission. The seeder uploads each file to S3.
+- **Photos.** Campus and town shots come from Wikimedia Commons. Keep only CC0, public domain, CC BY and CC BY-SA files, and record the credit, licence and Commons page for each. Skip NC and ND licences. Photos from a college, including dorm photos, need its written permission, noted in `permission_note`. Upload each file to the bucket at the key in `file`. The seeder stores the key and uploads nothing.
 - **Video tours.** A YouTube link from the school's official channel, in `external_url`.
 
 ### `college_deadlines`

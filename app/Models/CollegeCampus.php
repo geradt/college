@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** A branch campus, such as USF St. Petersburg. */
 class CollegeCampus extends Model
@@ -23,5 +24,10 @@ class CollegeCampus extends Model
     public function county(): BelongsTo
     {
         return $this->belongsTo(County::class);
+    }
+
+    public function media(): HasMany
+    {
+        return $this->hasMany(CollegeMedia::class)->orderBy('position');
     }
 }

@@ -36,6 +36,12 @@ class CollegeMedia extends Model
         return $this->belongsTo(College::class);
     }
 
+    /** The branch campus shown, or null for the main campus. */
+    public function campus(): BelongsTo
+    {
+        return $this->belongsTo(CollegeCampus::class, 'college_campus_id');
+    }
+
     public function url(): string
     {
         return $this->external_url ?? Storage::disk($this->disk)->url($this->path);

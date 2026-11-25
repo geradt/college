@@ -22,3 +22,6 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Photos live in S3 under media/<college id>/. This is only a local staging copy.
+/docs/source-data/media/

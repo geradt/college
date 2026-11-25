@@ -1,21 +1,75 @@
 {
   "title": "College photos and video tours",
-  "generated_on": "2026-11-21",
+  "generated_on": "2026-11-24",
   "notes": [
-    "One entry per college. Add items to media.",
-    "Photos: campus and town shots from Wikimedia Commons, with the credit line it asks for. Dorm photos need the school's permission. The seeder uploads each file to S3.",
+    "One entry per college. Add items to media. A college with no photos shows a placeholder.",
+    "Photos: campus and town shots from Wikimedia Commons, licensed CC0, public domain, CC BY or CC BY-SA. Skip NC and ND licences. Photos from a college, including dorm photos, need its written permission. Files live in the S3 bucket under media/<college id>/. The seeder stores the key and uploads nothing.",
     "Video tours: a YouTube link from the school's official channel, in external_url, with file left null.",
-    "Each college needs at least one campus photo."
+    "The first campus item is the college's cover photo.",
+    "Photos added on 2026-11-24 from Wikimedia Commons: 135 photos at 50 colleges, picked from each college's Commons category and from name searches. Each is resized to 1600 pixels wide. 20 colleges have no photo yet because Commons had nothing usable, mostly people and event photos."
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
-    "media": "Items: {\"kind\" (campus, dorm, town or video), \"file\" (path to the image under docs/source-data/media, or null), \"external_url\" (YouTube link, or null), \"alt_text\", \"credit\", \"source_url\" (where the photo came from)}. Exactly one of file and external_url."
+    "media": "Items, in display order: {\"kind\" (campus, dorm, town or video), \"campus\" (a branch name exactly as in the college's locations, or null for the main campus), \"file\" (the S3 object key, e.g. media/uf/campus-0.jpg, or null), \"external_url\" (YouTube link, or null), \"alt_text\", \"caption\", \"credit\", \"license\" (CC0, Public domain, CC BY 4.0, CC BY-SA 3.0 and so on, or Permission), \"license_url\", \"source_url\" (where the photo came from), \"permission_note\" (who gave permission and when, or null)}. Exactly one of file and external_url."
   },
   "count": 70,
   "colleges": [
     {
       "college": "Florida Agricultural and Mechanical University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/famu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Modern glass and brick multipurpose center with a columned entrance canopy, a sign out front and orange and green pennants strung across the lawn",
+          "caption": "Al Lawson Multipurpose Center",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAMU_Lawson_Multipurpose_Center.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/famu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Hedges trimmed to spell FAMU in front of a brick Florida A&M University sign, with historical markers and tall trees behind",
+          "caption": "Florida A&M University entrance",
+          "credit": "2C2K Photography",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAMU-3_-_52272376762.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/famu/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Long red brick and glass building with orange and green pennants along the roofline, seen across a street under a blue sky",
+          "caption": "Student Service Center",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAMU_Student_Service_Center.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/famu/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Two-story red brick building with an Army ROTC Rattler Battalion emblem on the front, a lawn and shrubs before it",
+          "caption": "Howard Hall",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAMU_Howard_Hall.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida Atlantic University",
@@ -23,31 +77,363 @@
     },
     {
       "college": "Florida Gulf Coast University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fgcu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Wide lawn and walkways between white and pastel academic buildings with green roofs and palm trees, under a blue sky",
+          "caption": null,
+          "credit": "Brett Levin from Parkland, USA",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Main_Campus_(8405658966).jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fgcu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "View from a balcony over a landscaped courtyard with paths and lawns, surrounded by white buildings with green metal roofs",
+          "caption": "Academic Core",
+          "credit": "Twhair",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FGCU_Academic_Core.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fgcu/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Long white multi-story building with lit windows at dusk, reflected in a still pond under a purple sky",
+          "caption": null,
+          "credit": "Jenstew2012 at English Wikipedia",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FGCU_1.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fgcu/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Modern brick and white building with tall columns behind palm trees and a hedge, seen across a road",
+          "caption": "Lutgert Hall",
+          "credit": "Twhair",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FGCU_Lutgert_School_of_Business.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fgcu/campus-4.jpg",
+          "external_url": null,
+          "alt_text": "Campus buildings peeking over trees across a marshy pond with tall grass and pines in the foreground",
+          "caption": "Library complex",
+          "credit": "Twhair",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FGCU_Library_Complex.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida International University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fiu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Campus lake with a footbridge in the foreground and a tall white building rising behind trees and lawns",
+          "caption": "FIU campus, looking east",
+          "credit": "Eduardo Merille",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eastward_view_of_FIU%27s_campus.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fiu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Angular modern building with a cantilevered upper section and glowing orange windows at dusk, trees in front",
+          "caption": "College of Business Complex",
+          "credit": "Eduardo Merille",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FIU_College_of_Business_Complex.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fiu/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Wide view of white multistory buildings with patterned facades beside a shaded lawn under a blue sky",
+          "caption": "College of Medicine Complex",
+          "credit": "Pablo FJ",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FIU_College_of_Medicine_Complex.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Florida International University: Biscayne Bay",
+          "file": "media/fiu/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Three-story concrete academic building behind a green lawn lined with palm trees, a sculpture in front",
+          "caption": "Academic II, Biscayne Bay Campus",
+          "credit": "Sfern172",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Academic_II_at_Biscayne_Bay_Campus.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Florida International University: Biscayne Bay",
+          "file": "media/fiu/campus-4.jpg",
+          "external_url": null,
+          "alt_text": "Tall cream-colored residence hall with blue accents, lit by low sun, with palm trees and a lawn in front",
+          "caption": "Bayview Housing, Biscayne Bay Campus",
+          "credit": "Fredlyfish4",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Bayview_Housing_FIU_BBC_campus_01.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida Polytechnic University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flpoly/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "White arched Calatrava-designed building reflected in a still lake under a pink and purple sunset sky",
+          "caption": "Building designed by Santiago Calatrava",
+          "credit": "Gregory Urbano from St. Petersburg, Florida, USA",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Florida_Polytechnic_University_(25811685378).jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flpoly/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Lit walkway leading to a white ribbed, dome-shaped building glowing at dusk beside a reflecting pond",
+          "caption": "Building designed by Santiago Calatrava",
+          "credit": "Gregory Urbano from St. Petersburg, Florida, USA",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Florida_Polytechnic_Night_(38978059454).jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flpoly/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Wide panorama of a long white latticed building across a green lawn and lake under a blue sky",
+          "caption": null,
+          "credit": "Ziggymarley01",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Florida_Polytechnic_University_-_Wide_pano.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida State University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fsu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Tall red brick building with arched windows and a round window above a gated plaza entrance with maroon signs and palm trees",
+          "caption": "DeVoe L. Moore University Center, Building B",
+          "credit": "The Bushranger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FSU_University_Center_Building_B_at_angle.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fsu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Brick and glass building behind leafy trees, with a maroon sign on the lawn out front",
+          "caption": "Claude Pepper Center",
+          "credit": "The Bushranger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Claude_Pepper_Center_at_Florida_State_University.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fsu/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Modern three-story brick building with large windows and a gray metal roofline, seen across landscaped grass and a road",
+          "caption": "Interdisciplinary Research and Commercialization Building",
+          "credit": "The Bushranger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FSU_IRCB_Building,_Tallahassee,_Florida.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fsu/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Two-story brick office building with a tall glass entrance between square columns under a gabled roof, with palms out front",
+          "caption": "FSU Research Foundation Building A",
+          "credit": "The Bushranger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FSU_Research_Foundation_Building_A,_Tallahassee,_Florida.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "New College of Florida",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ncf/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Cream-colored Mediterranean-style hall with twin towers and red tile roofs, behind a wide green lawn with Adirondack chairs and a white tent",
+          "caption": "Cook Hall, Bayfront campus",
+          "credit": "Alaska Miller",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cook_Hall_NCF.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "University of Central Florida",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ucf/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Red brick building with a covered entrance on white columns, framed by palm trees and grassy plantings in evening light",
+          "caption": "Visual Arts Building",
+          "credit": "JennywithaG",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Front_entrance_of_UCF%27s_Visual_Arts_Building.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ucf/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Shaded entrance of a long building with a John T. Washington Center sign, outdoor tables and an umbrella, students walking through",
+          "caption": "John T. Washington Center",
+          "credit": "elisfkc from Orlando, FL, United States",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:John_T._Washington_Center_(30098169590).jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "University of Florida",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/uf/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Red brick academic building behind a wide green lawn and leafy trees under an overcast sky",
+          "caption": "Williamson Hall",
+          "credit": "William M",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:UF_Williamson_Back.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/uf/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Red brick hall with a tall arched glass entrance and a red tile roof, fronted by palm trees and a brick walkway",
+          "caption": "Pugh Hall",
+          "credit": "WillMcC",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:UF_PughHall.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/uf/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Gothic-style red brick building with tall windows rising above a covered walkway and trees",
+          "caption": "Library East",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gville_UF_Library_East01.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/uf/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Three-story brick building with stepped gables and bay windows, beside a lamppost and lawn",
+          "caption": "Heavener Hall",
+          "credit": "Wcbawebmaster",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Heavener_Hall.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/uf/campus-4.jpg",
+          "external_url": null,
+          "alt_text": "Historic red brick building with a carved stone entrance arch and clock, framed by oak trees",
+          "caption": "Norman Hall",
+          "credit": "Douglas Whitaker at English Wikipedia",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:UFHistoricBuildingNormanHall.JPG",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "University of North Florida",
@@ -55,11 +441,78 @@
     },
     {
       "college": "University of South Florida",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/usf/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Tall curved glass and brick science building rising behind a row of pine and oak trees under a pale sky",
+          "caption": "Interdisciplinary Sciences Building",
+          "credit": "Trevorrrrvalent",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Interdisciplinary_Sciences_Building_North_University_of_South_Florida_2024.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/usf/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Brick and green glass science building seen from above, with lower brick buildings and treetops in front",
+          "caption": "Interdisciplinary Sciences Building",
+          "credit": "Trevorrrrvalent",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Interdisciplinary_Sciences_Building_South_USF_2024.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "University of West Florida",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/uwf/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Tan multi-story library with a glass stair tower, behind trimmed shrubs and a lawn with an old cannon on a pedestal",
+          "caption": "John C. Pace Library",
+          "credit": "AR767",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:John_C._Pace_Library,_University_of_West_Florida.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/uwf/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Curved brick library wall with tall windows beside a ramp and walkway shaded by large trees",
+          "caption": "UWF library",
+          "credit": "Thomas Baxter",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:PIMG0125.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/uwf/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Shady grove of live oaks over a grassy lawn with a bench and low hedges",
+          "caption": null,
+          "credit": "Thomas Baxter",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Typfoil1.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Broward College",
@@ -71,31 +524,285 @@
     },
     {
       "college": "College of Central Florida",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ccf/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Modern two-story building with white columns and brown brick, fronted by a lawn, young trees and a walkway with bike racks",
+          "caption": "AdventHealth Center for Nursing",
+          "credit": "Michael Rivera",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:College_of_Central_Florida_AdventHealth_Center_for_Nursing.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ccf/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Pale stone museum with a tall glass entrance between square columns, framed by trees and a curving driveway",
+          "caption": "Appleton Museum of Art",
+          "credit": "AppletonMuseum",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Appleton_Museum_of_Art3.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ccf/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Round fountain with landscaped flower beds on a lawn in front of a pale stone building with columns",
+          "caption": "Appleton Museum of Art",
+          "credit": "AppletonMuseum",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Appleton_Museum_of_Art1.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ccf/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Stone entrance sign reading Appleton Cultural Center, College of Central Florida, surrounded by red flowers and tall pines",
+          "caption": "Appleton Cultural Center",
+          "credit": "AppletonMuseum",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Appleton_Museum_of_Art4.JPG",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Daytona State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/daytona/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Four-story white and dark brown residence hall with large windows, a palm tree and a lawn in front",
+          "caption": "Student Residence Hall",
+          "credit": "Allie1309",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Daytona_State_College_Student_Residence_Hall.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/daytona/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Five-story brown brick office building with a fountain and lawn in front, signed The University Center",
+          "caption": "The University Center",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Daytona_Beach_State_College01.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/daytona/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Yellow Mediterranean-style building with a covered entrance, brick walkway and tall palm trees",
+          "caption": "Southeast Museum of Photography",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Daytona_Beach_State_College_MoP01.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Eastern Florida State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/efsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Three-story tan building with blue glass windows and an American flag out front, surrounded by palm trees under a blue sky",
+          "caption": "Eastern Florida State College, Cocoa Campus",
+          "credit": "COCOAFL",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eastern_Florida_State_College_(Cocoa_Campus).jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Eastern Florida State College: Melbourne Campus",
+          "file": "media/efsc/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Large modern performing arts center with a covered entrance, flagpoles and palm trees along a curved driveway",
+          "caption": "Maxwell C. King Center for the Performing Arts",
+          "credit": "Leonard J. DeFrancisci",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Maxwell_C._King_Center_for_the_Performing_Arts_001.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida Gateway College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fgc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Modern red brick library with a tall glass entrance and an angled steel canopy, under a clear blue sky with a paved plaza in front",
+          "caption": null,
+          "credit": "Excel23",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FGCLakeCity12.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fgc/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Bronze sculpture of wolves on a lawn beneath tall pine trees, with a low campus building in the background",
+          "caption": null,
+          "credit": "Excel23",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FGC2018.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida SouthWestern State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fsw/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Landscaped garden with tall palm trees, dense green shrubs and a brick path, with campus buildings behind",
+          "caption": "Lee Campus library garden",
+          "credit": "Kbia9812",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FSW_Lee_Campus_Library_Garden.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida State College at Jacksonville",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": "Florida State College at Jacksonville: Advanced Technology Center",
+          "file": "media/fscj/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Long tan brick buildings across a broad green lawn with scattered trees under a cloudy sky",
+          "caption": "Advanced Technology Center",
+          "credit": "Mathew105601",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Advanced_Tech_Center,_south_side_and_Admin_building.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Florida State College at Jacksonville: Nassau Center",
+          "file": "media/fscj/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Two-story tan and brick building with a tall arched window over its central entrance and a red metal roof",
+          "caption": "Nassau Center, Building 29",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Florida_State_College_at_Jacksonville,_Nassau_Center,_Building_29.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Florida State College at Jacksonville: Nassau Center",
+          "file": "media/fscj/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Entrance sign reading Betty P. Cook Nassau Center, Florida State College at Jacksonville, with brick buildings among pines behind it",
+          "caption": "Nassau Center",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Florida_State_College_at_Jacksonville,_Nassau_Center.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Florida State College at Jacksonville: Nassau Center",
+          "file": "media/fscj/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Round fountain on a paved plaza with picnic tables under blue umbrellas and trees behind",
+          "caption": "Nassau Center, Building 29 fountain",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Florida_State_College_at_Jacksonville,_Nassau_Center,_Building_29_fountain.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Gulf Coast State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/gcsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Brick building signed Gulf Coast State College and a white-roofed hall behind palm trees, seen from a highway",
+          "caption": null,
+          "credit": "Royalbroil",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gulf_Coast_State_College.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Gulf Coast State College: Gulf/Franklin Campus",
+          "file": "media/gcsc/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Single-story tan building with a metal roof, flagpole and campus map sign, framed by palm trees",
+          "caption": "Building B, Gulf/Franklin Campus",
+          "credit": "The Bushranger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gulf_Coast_State_College_Gulf-Franklin_Campus_Building_B.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Gulf Coast State College: Gulf/Franklin Campus",
+          "file": "media/gcsc/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Low brick entrance sign reading Gulf/Franklin Campus with the Gulf Coast State College logo on a grassy lawn",
+          "caption": "Gulf/Franklin Campus sign",
+          "credit": "The Bushranger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gulf_Coast_State_College_Gulf-Franklin_Campus_sign.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Hillsborough College",
@@ -103,7 +810,73 @@
     },
     {
       "college": "Indian River State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ircsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Red brick administration building with a curved glass front, white columns and palm trees at the entrance",
+          "caption": "Ben L. Bryan, Sr. Administration Building",
+          "credit": "GreaterPonce665",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Administration_Building_at_IRSC_Fort_Pierce_Fl_01.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ircsc/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Three-story red brick and glass building with landscaped walkways and young trees",
+          "caption": "Brown Center for Innovation & Entrepreneurship",
+          "credit": "GreaterPonce665",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Brown_center_at_IRSC_Fort_Pierce,_F.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ircsc/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Red brick building with an arched entrance, framed by shade trees, palms and a lawn with a walkway",
+          "caption": "Leroy C. Floyd Administrative Services Building",
+          "credit": "GreaterPonce665",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Leroy_C._Floyd_Administrative_Services_Building_at_IRSC_Fort_Pierce,_Fl_2.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Indian River State College: Mueller Campus",
+          "file": "media/ircsc/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Red brick library with a tall arched window and lawn in front, palm tree to the side",
+          "caption": "Brackett Library",
+          "credit": "GreaterPonce665",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Indian_River_State_College_Mueller_campus_Vero_Beach_Brackett_library.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "Indian River State College: Mueller Campus",
+          "file": "media/ircsc/campus-4.jpg",
+          "external_url": null,
+          "alt_text": "Small white wooden house with a red metal roof and a wooden ramp, on a green lawn",
+          "caption": "Laura Riding Jackson House",
+          "credit": "GreaterPonce665",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Laura_Riding_Jackson_House_-_Side_view_of_the_house_1_(August_2021).jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Lake-Sumter State College",
@@ -111,23 +884,145 @@
     },
     {
       "college": "Miami Dade College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/mdc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Large pale concrete college building on a downtown Miami street corner, lined with palm trees under a clear blue sky",
+          "caption": "Miami Dade College, Downtown Miami",
+          "credit": "Phillip Pessar",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Miami_Dade_College_Downtown_Miami_FL_Sept_2023.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "North Florida College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nfc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Low modern auditorium with red trim and a curved canopy, seen across a grassy rise with palm trees",
+          "caption": "Van H. Priest Auditorium",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:North_Florida_Community_College_Van_H._Priest_Auditorium_2.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nfc/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Single-story tan building with a metal roof, set among oak trees with Spanish moss and a curving sidewalk",
+          "caption": "Fine Arts Building",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:North_Florida_Community_College_Fine_Arts_Building.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nfc/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Tan brick library entrance at the end of a sidewalk, with trees, lamp posts and a college banner",
+          "caption": "Hamilton Library",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:North_Florida_Community_College_Hamilton_Library.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nfc/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Long walkway through a grassy quad shaded by tall pines and oaks, leading to low classroom buildings",
+          "caption": "Mathematics classrooms",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:North_Florida_Community_College_Mathematics_Classrooms.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nfc/campus-4.jpg",
+          "external_url": null,
+          "alt_text": "White two-story mansion with tall columns and a wide porch, behind a white wall bearing the college sign",
+          "caption": "Wardlaw-Smith-Goza Conference Center",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Wardlaw_Smith_Goza_Conference_Center_3.JPG",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Northwest Florida State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": "Northwest Florida State College: Chautauqua Center",
+          "file": "media/nwfsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Single-story red brick building with a green metal roof and flagpole, a lawn and the college's sign in front",
+          "caption": "Chautauqua Center",
+          "credit": "WhisperToMe",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Northwest_Florida_State_College_-_Chautauqua_Center.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Palm Beach State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": "Palm Beach State College: Loxahatchee Groves Campus",
+          "file": "media/pbsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Palm Beach State College welcome sign with a digital display, landscaped palms and a modern glass building behind",
+          "caption": "Loxahatchee Groves Campus",
+          "credit": "Americansupporter",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:PBSC_Loxahatchee_Groves.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Pasco-Hernando State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": "Pasco-Hernando State College: East Campus",
+          "file": "media/phsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Low campus building behind a wide lawn shaded by large oak trees with Spanish moss",
+          "caption": "East Campus",
+          "credit": "LittleT889",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pasco%E2%80%93Hernando_State_College_-_East_Campus.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Pensacola State College",
@@ -139,23 +1034,262 @@
     },
     {
       "college": "Santa Fe College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/santafe/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Two-story white classroom building with palms and shade trees across a sunny lawn crossed by sidewalks",
+          "caption": "Building B",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gainesville_FL_SFC_main_B01.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/santafe/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Large spreading oak shading a green lawn in front of a long white multi-story building",
+          "caption": "Social and Behavioral Sciences building",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gainesville_FL_SFC_main_P04.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/santafe/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Covered walkway leading to the entrance of Lecture Hall E, with trees and lawn on either side",
+          "caption": "Lecture Hall E",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gainesville_FL_SFC_main_E02.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/santafe/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Wooden arch sign reading Santa Fe College Teaching Zoo over a path through tall pines and grass",
+          "caption": "Santa Fe College Teaching Zoo",
+          "credit": "LittleT889",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Santa_Fe_College_Teaching_Zoo.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/santafe/campus-4.jpg",
+          "external_url": null,
+          "alt_text": "Shaded brick courtyard with planters, a white sculpture and tables between modern concrete and glass buildings",
+          "caption": "Social and Behavioral Sciences courtyard",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gainesville_FL_SFC_main_P02.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Seminole State College of Florida",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/seminole/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Brick and glass campus buildings seen across a wide lake under a cloudy sky",
+          "caption": "Wayne M. Densch Partnership Center and Student Center",
+          "credit": "Zrowny",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Seminole_State_College_Lake.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "South Florida State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/sfsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "White multi-story campus building behind a lawn, with a South Florida State College Welcome Center sign and walkway",
+          "caption": null,
+          "credit": "Raskuly",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:South_Florida_State_College_05-2026_28.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/sfsc/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "White two-story concrete building with dark windows and a palm tree beside the entrance",
+          "caption": null,
+          "credit": "Raskuly",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:South_Florida_State_College_05-2026_26.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/sfsc/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Shaded courtyard with orange picnic tables, large oak trees and a fountain in a pond behind",
+          "caption": null,
+          "credit": "Raskuly",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:South_Florida_State_College_05-2026_2.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/sfsc/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Covered picnic pavilion on a lawn beside a lake, with palm shrubs and a campus building at left",
+          "caption": null,
+          "credit": "Raskuly",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:South_Florida_State_College_05-2026_11.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/sfsc/campus-4.jpg",
+          "external_url": null,
+          "alt_text": "Stone entrance sign reading South Florida State College Highlands Campus, with trees behind",
+          "caption": "Highlands Campus",
+          "credit": "Raskuly",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:South_Florida_State_College_05-2026_23.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "St. Johns River State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": "St. Johns River State College: St. Augustine Campus",
+          "file": "media/sjrsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Long Spanish-style arcade with red tile roofs and a central arched entrance, framed by palm trees and flagpoles behind a lawn",
+          "caption": "St. Augustine campus main building",
+          "credit": "Mjrmtg",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:St._Johns_River_State_College_St_Augustine_main_building.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "St. Johns River State College: St. Augustine Campus",
+          "file": "media/sjrsc/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Two-story white building with red roofs, red awnings and a small tower, seen past landscaped beds and young cypress trees",
+          "caption": "Health Sciences building, St. Augustine",
+          "credit": "Mjrmtg",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:St._Johns_River_State_College_St_Augustine_Health_Sciences_building.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "St. Johns River State College: St. Augustine Campus",
+          "file": "media/sjrsc/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Campus lake with a fountain, edged by a sidewalk and trees turning autumn colors, with red-roofed buildings on the far shore",
+          "caption": "Lake, St. Augustine campus",
+          "credit": "Mjrmtg",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:St._Johns_River_State_College_St_Augustine_lake.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "St. Johns River State College: St. Augustine Campus",
+          "file": "media/sjrsc/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Curved stucco entrance sign reading St. Johns River State College St. Augustine, with teal tiles, lamp posts and pine trees behind",
+          "caption": "St. Augustine campus entrance sign",
+          "credit": "Mjrmtg",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:St._Johns_River_State_College_St_Augustine_sign.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "St. Petersburg College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": "St. Petersburg College: Downtown Center",
+          "file": "media/spc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Multi-story white and blue glass building on a street corner with palm trees, a taller office tower behind it",
+          "caption": "Downtown Center",
+          "credit": "John O'Neill",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Saint_Petersburg_College_Downtown_Center_-_Northwest_Corner.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "St. Petersburg College: Clearwater Campus",
+          "file": "media/spc/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Modern three-story building with a curved dark glass front, seen from below between trees",
+          "caption": "Ethics and Social Sciences Building, Clearwater Campus",
+          "credit": "MatthewHoobin",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:St._Petersburg_College_Clearwater_Campus_ES_building,_Oct_2019.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": "St. Petersburg College: Clearwater Campus",
+          "file": "media/spc/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Blue SPC Clearwater Campus sign on a grassy roadside with shrubs, cars passing behind",
+          "caption": "Clearwater Campus sign",
+          "credit": "MatthewHoobin",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:St._Petersburg_College_Clearwater_Campus_sign_next_to_Old_Coachman_Rd,_Oct_2019.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "State College of Florida, Manatee-Sarasota",
@@ -163,7 +1297,21 @@
     },
     {
       "college": "Tallahassee State College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": "Tallahassee State College: Wakulla Center",
+          "file": "media/tsc/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "White gabled sign reading TSC Tallahassee State College in front of a building, with palms, ornamental grasses and a flag",
+          "caption": "Wakulla Center",
+          "credit": "The Bushranger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:TSC_Wakulla_Center_sign.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "The College of the Florida Keys",
@@ -179,11 +1327,65 @@
     },
     {
       "college": "Ave Maria University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/avemaria/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Long three-story cream building with a metal roof, palm trees along its front, seen across a wide lawn",
+          "caption": "Henkels Academic Building",
+          "credit": "Steve Knight from Halstead, United Kingdom",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Henkels_Academic_Building,_Ave_Maria_University.jpeg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/avemaria/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Cream-colored three-story building with tall red-framed windows, a wide overhanging roof and front steps",
+          "caption": null,
+          "credit": "Steve Knight",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ave_Maria_-_a_new_township_in_Florida_founded_in_2006_-_53413266185.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "town",
+          "campus": null,
+          "file": "media/avemaria/town-0.jpg",
+          "external_url": null,
+          "alt_text": "Tall pointed-arch stone church facade with a round window and a white relief sculpture over the doors, flanked by palm trees under a cloudy sky",
+          "caption": "Ave Maria Oratory",
+          "credit": "Fr James Bradley from Washington, DC",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ave_Maria_Oratory_facade_1.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Barry University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/barry/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Cream bell tower with a crest beside a wall with red Barry University lettering, under a blue sky with clouds",
+          "caption": "Silvester Tower",
+          "credit": "MomentsByCarol",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Barry_University.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Beacon College",
@@ -191,15 +1393,122 @@
     },
     {
       "college": "Bethune-Cookman University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/bcu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Red brick building with white trim behind an iron fence, palm trees, red flowers and a Bethune-Cookman University sign",
+          "caption": null,
+          "credit": "2C2KPhotography",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:BethuneCookmanU-10_-_52273606709.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/bcu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Curved brick and glass building with palm trees and flowering shrubs along a walkway under a blue sky",
+          "caption": "Performing Arts Center",
+          "credit": "2C2KPhotography",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Bethune-Cookman_University_Performing_Arts_Center.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/bcu/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Bronze statue on a stone base in a brick plaza, ringed by shade trees and campus buildings",
+          "caption": null,
+          "credit": "2C2K Photography",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:BethuneCookmanU-13_-_52273835245.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Eckerd College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/eckerd/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "White modernist campus building with a tall windowless tower, fronted by young trees and landscaped grasses",
+          "caption": null,
+          "credit": "Elisa.rolle",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Eckerd_College,_St._Petersburg,_FL.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Edward Waters University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ewu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Three-story red brick building with white trim and a central entrance, facing a lawn with picnic tables",
+          "caption": "Centennial Hall",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Jax_FL_Centennial_Hall02.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ewu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Tall red brick building with white stone trim and a decorative entrance, flanked by trees and a lamppost",
+          "caption": "Administration Building",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Jax_FL_Waters_College_Admin_Bldg01.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ewu/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Red brick wing with tall arched windows and young trees along a lawn and street",
+          "caption": "Centennial Hall",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Jax_FL_Centennial_Hall08.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/ewu/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Brick entrance sign reading Edward Waters College, Founded 1866, with shrubs at its base",
+          "caption": "Edward Waters College sign",
+          "credit": "2C2K Photography",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:EdwardWatersCollege-1.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Embry-Riddle Aeronautical University",
@@ -211,7 +1520,47 @@
     },
     {
       "college": "Flagler College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flagler/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Three-story cream building with red trim and arched ground-floor windows along a tree-lined campus street under a blue sky",
+          "caption": "Ringhaver Student Center",
+          "credit": "WhisperToMe",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:RinghaverStudentCenter.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flagler/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Rounded wing of a historic red-roofed building with a wraparound wooden balcony and large windows, framed by tall palm trees",
+          "caption": "Ponce de Leon Hotel dining room wing",
+          "credit": "Kiran891",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Dining_Room_Windows,_Ponce_de_Leon_Hotel,_Cordova_Street,_St._Augustine_01.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flagler/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Gray concrete facade with red brick arches over a shaded arcade, ornate terracotta window trim and palms in front",
+          "caption": "Ponce de Leon Hotel",
+          "credit": "Bubba73",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ponce_de_Leon_Hotel,_St._Augustine,_FL,_US_(54).jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida College",
@@ -219,15 +1568,122 @@
     },
     {
       "college": "Florida Institute of Technology",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/floridatech/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "White multi-story building with a tall glass entrance, dark sculptures and hedges in a front courtyard under a blue sky",
+          "caption": "Clemente Center",
+          "credit": "Jamesontai at English Wikipedia",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FIT_Clemente-1.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/floridatech/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Red and white Florida Tech entrance sign with the university seal, set among palm trees at a road intersection",
+          "caption": "Florida Tech entrance sign",
+          "credit": "GreaterPonce665",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Florida_Tech_entrance_signage.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida Memorial University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fmu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Campus road lined on both sides by tall royal palms and green lawns under a blue sky",
+          "caption": null,
+          "credit": "2C2K Photography",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Florida_Memorial_University.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fmu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "White Spanish-style entrance gate and gatehouse with palm trees behind, at the end of a wide drive",
+          "caption": null,
+          "credit": "2C2K Photography",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FloridaMemorialU-4_-_52273368773.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fmu/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Lion statue on a stone welcome sign at a campus entrance, surrounded by palms and banners",
+          "caption": null,
+          "credit": "2C2K Photography",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FloridaMemorialU-6.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida Southern College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flsouthern/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Wide panorama of a large round turquoise pool surrounded by low modernist campus buildings",
+          "caption": "Water Dome",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 2.5",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Lakeland_FSC_Water_Dome_pool_pano01.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flsouthern/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Lawn seen from under a covered walkway, with a long row of low concrete covered walkways across the grass",
+          "caption": "Esplanade",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Lakeland_FSC_esplanade06.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/flsouthern/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Walkway across a lawn toward a long, low modernist building under a cloudy sky",
+          "caption": "Seminar Building",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 2.5",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Lakeland_FSC_Seminar_Building01.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Herzing University",
@@ -235,19 +1691,127 @@
     },
     {
       "college": "Jacksonville University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/jacksonvilleu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Iron archway reading Jacksonville University on brick pillars, over a brick walkway leading into a shaded, tree-lined campus",
+          "caption": "Jacksonville University entrance gate",
+          "credit": "Excel23",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:JU2014.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/jacksonvilleu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Walkway between modern white buildings at dusk, lit by a lamp under a large oak tree with hanging moss",
+          "caption": "Gooding Building",
+          "credit": "Humanities",
+          "license": "Public domain",
+          "license_url": null,
+          "source_url": "https://commons.wikimedia.org/wiki/File:JU_campus_Gooding.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Keiser University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": "Keiser University: Tallahassee Campus",
+          "file": "media/keiser/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Four-story red brick office building with a fountain and landscaped circle in front",
+          "caption": "Metro 8 Building, Tallahassee",
+          "credit": "Michael Rivera",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Metro_8_Building,_Keiser_University,_Tax_Collector,_Clerk_of_Courts,_Tallahassee.JPG",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Lynn University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/lynn/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "White Lynn University entrance sign with the university seal, set in landscaped grass with a row of flags and trees behind",
+          "caption": "Lynn University entrance",
+          "credit": "Handrieu",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Lynn_University_Boca_Raton_Entrance.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Nova Southeastern University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nsu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Curved multi-story tan building with columns, labeled Carl DeSantis Building, behind palm trees and a sunburst entrance wall",
+          "caption": "Carl DeSantis Building",
+          "credit": "Dgreco",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:NSU_DeSantis_Building.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nsu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Large tan and gray building with a round emblem above the entrance, seen across a pond lined with palm trees",
+          "caption": "Terry Building, Health Professions Division",
+          "credit": "Dgreco",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:HPDatnsu.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nsu/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Low Mediterranean-style building with red tile roofs, flags and a flowering tree in front of an entrance sign",
+          "caption": "Jim and Jan Moran early childhood center",
+          "credit": "Dgreco",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Jimandjanmorancenter.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/nsu/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "White building with tall vertical window fins and a flat entrance canopy, palm trees in front and a brick driveway",
+          "caption": "NSU Student Center",
+          "credit": "Dgreco",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:NSU_Student_Center.JPG",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Palm Beach Atlantic University",
@@ -259,31 +1823,259 @@
     },
     {
       "college": "Rollins College",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/rollins/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "White Mediterranean-style theater with arched windows and a red tile roof, fronted by a lawn, palm trees and benches",
+          "caption": "Annie Russell Theatre",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Rollins_College_Russell_Theatre02.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Saint Leo University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/saintleo/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Wide walkway lined with palm trees leading to a white bell tower and Spanish-style buildings with red tile roofs",
+          "caption": "Saint Leo University main entrance",
+          "credit": "Odiedude",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Saint_Leo_University.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/saintleo/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Aerial view of red-roofed campus buildings among trees and lawns, with a lake in the distance",
+          "caption": "Saint Leo University main campus",
+          "credit": "Odiedude",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_main_Saint_Leo_University_campus.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/saintleo/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Long white Spanish-style building with arched windows and a red tile roof, beside palms and a sidewalk",
+          "caption": "Saint Leo University main campus",
+          "credit": "Blicarea",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Saint_Leo_University_main_campus.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/saintleo/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "White church with a square bell tower behind trees, seen across a wide green lawn",
+          "caption": "Saint Leo Abbey Church",
+          "credit": "Tupelo the typo fixer",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Saint_Leo_Abbey_Church_seen_from_Saint_Leo_University.JPG",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Southeastern University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/seu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Three-story tan residence hall with balconies around a brick courtyard with palm trees and planters",
+          "caption": "Aventura Hall",
+          "credit": "FireKnight1935",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:AventuraHall.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/seu/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Two-story stucco residence hall with red arches and balcony, partly framed by a palm trunk",
+          "caption": "Bauer Hall",
+          "credit": "FireKnight1935",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:BauerHall.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "St. Thomas University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/stu/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Covered entrance of a modern building with a sign reading St. Thomas University School of Law, students at tables underneath, potted palms in front",
+          "caption": "St. Thomas University School of Law",
+          "credit": "Stthomaslaw",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Visit_St_Thomas_Law_Miami.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Stetson University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/stetson/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Fountain in a courtyard framed by tall palms, with a white-columned brick building behind it",
+          "caption": "Sampson Hall",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Stetson_Univ_-_Sampson_Hall1.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/stetson/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "White historic hall with a tall cupola tower, surrounded by palm trees and a green lawn under blue sky",
+          "caption": "DeLand Hall",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:DeLand_Hall_on_Stetson_U_campus1.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/stetson/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Small square stone bell tower with a white door, set among palm trees and shrubs on a lawn",
+          "caption": "Eloise M. Hulley Tower",
+          "credit": "DanTD",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Hulley_Tower;_2019-10-01-2.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "University of Miami",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/um/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Brick walkway lined with tall palm trees and lawns leading to a wide white library building, with students walking",
+          "caption": "Otto G. Richter Library",
+          "credit": null,
+          "license": "Public domain",
+          "license_url": null,
+          "source_url": "https://commons.wikimedia.org/wiki/File:University_of_Miami_Otto_G._Richter_Library.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "University of Tampa",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/utampa/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Red brick Moorish-style building topped by silver onion domes and minarets, rising above palms and trees",
+          "caption": "Old Tampa Bay Hotel",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Old_Tampa_Bay_Hotel.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/utampa/campus-1.jpg",
+          "external_url": null,
+          "alt_text": "Aerial view of the campus along a river, with silver minarets, brick buildings and Tampa Bay in the distance",
+          "caption": null,
+          "credit": "Chiefmiz",
+          "license": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:UTampa.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/utampa/campus-2.jpg",
+          "external_url": null,
+          "alt_text": "Silver dome and ornate wraparound veranda of a red brick building, with a flagpole and palms in front",
+          "caption": "Old Tampa Bay Hotel",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Old_Tampa_Bay_Hotel18.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/utampa/campus-3.jpg",
+          "external_url": null,
+          "alt_text": "Large silver dome with a crescent-topped spire against a blue sky, flanked by palm trees",
+          "caption": "Old Tampa Bay Hotel",
+          "credit": "Ebyabe",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Old_Tampa_Bay_Hotel16.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/utampa/campus-4.jpg",
+          "external_url": null,
+          "alt_text": "Paved path winding through a shady park of twisted oaks and green lawn",
+          "caption": "Plant Park",
+          "credit": "Treyt021 at en.wikipedia",
+          "license": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Walking_path_at_Plant_Park.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Warner University",
@@ -291,7 +2083,21 @@
     },
     {
       "college": "Webber International University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/webber/campus-0.jpg",
+          "external_url": null,
+          "alt_text": "Sunlit lawn with a curving sidewalk, palm and oak trees, and a lake in the distance",
+          "caption": null,
+          "credit": null,
+          "license": "Public domain",
+          "license_url": null,
+          "source_url": "https://commons.wikimedia.org/wiki/File:Webber_Grounds.JPG",
+          "permission_note": null
+        }
+      ]
     }
   ]
 }

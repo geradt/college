@@ -72,6 +72,7 @@ erDiagram
     colleges ||--o{ college_strengths : "scored on"
     strength_metrics ||--o{ college_strengths : "measures"
     colleges ||--o{ college_media : "shown in"
+    college_campuses |o--o{ college_media : "shown in"
     colleges ||--o{ college_deadlines : "sets"
     colleges ||--o{ college_events : "hosts"
     high_schools |o--o{ users : "attended by"
@@ -384,27 +385,33 @@ Indexes: composite primary key on (`college_id`, `metric_id`).
 
 ### `college_media`
 
-Model: `App\Models\CollegeMedia`. Campus photos and video tours. Uploaded files live on the `s3` disk; a video tour can instead be a YouTube link. Every row has either `disk` and `path` or `external_url`, never both, and only `video` rows use `external_url`. The app checks this. `CollegeMedia::url()` returns the right URL for either, and deleting a row deletes its S3 object.
+Model: `App\Models\CollegeMedia`. Campus photos and video tours. Uploaded files live on the `s3` disk; a video tour can instead be a YouTube link. Every row has either `disk` and `path` or `external_url`, never both, and only `video` rows use `external_url`. The app checks this. `CollegeMedia::url()` returns the right URL for either, and deleting a row deletes its S3 object. A row can show a branch campus. The cover photo is the college's `campus` row with the lowest `position`. Every photo carries its licence and source, and the page prints `credit` and `license` under it, linked to `license_url`. A college with no photos shows a placeholder.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
 | `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
 | `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
+| `college_campus_id` | `unsignedBigInteger` | `integer` | 64-bit | **yes** | `NULL` | → `college_campuses.id`, `ON DELETE CASCADE`. Null for the main campus. |
 | `kind` | `string` | `varchar` | 20 | no | none | `campus`, `dorm`, `town` or `video`. |
 | `disk` | `string` | `varchar` | 20 | **yes** | `NULL` | Laravel filesystem disk, normally `s3`. |
-| `path` | `string` | `varchar` | 255 | **yes** | `NULL` | Object key, e.g. `colleges/uf/campus-0.jpg`. |
+| `path` | `string` | `varchar` | 255 | **yes** | `NULL` | Object key, e.g. `media/uf/campus-0.jpg`. |
 | `external_url` | `string` | `varchar` | 255 | **yes** | `NULL` | YouTube link for a video tour. |
 | `mime_type` | `string` | `varchar` | 60 | **yes** | `NULL` |  |
 | `size_bytes` | `unsignedBigInteger` | `integer` | 64-bit | **yes** | `NULL` | 64-bit because a video can pass 4 GB. |
 | `width` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` | Pixels. Lets the page reserve space while the image loads. |
 | `height` | `unsignedSmallInteger` | `integer` | 16-bit | **yes** | `NULL` |  |
 | `alt_text` | `string` | `varchar` | 255 | **yes** | `NULL` |  |
-| `credit` | `string` | `varchar` | 120 | **yes** | `NULL` | Photographer or licence line. |
-| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Order within a kind. |
+| `caption` | `string` | `varchar` | 120 | **yes** | `NULL` | What the photo shows, e.g. Century Tower. |
+| `credit` | `string` | `varchar` | 120 | **yes** | `NULL` | Photographer or owner, as the licence asks. Null only for CC0 and public domain photos and for video. |
+| `license` | `string` | `varchar` | 40 | **yes** | `NULL` | `CC0`, `Public domain`, `CC BY 4.0`, `CC BY-SA 3.0` and so on, or `Permission`. Null for video. |
+| `license_url` | `string` | `varchar` | 255 | **yes** | `NULL` | The licence text. Null for `Permission` and video. |
+| `source_url` | `string` | `varchar` | 255 | **yes** | `NULL` | Where the file came from, such as its Wikimedia Commons page. |
+| `permission_note` | `string` | `varchar` | 255 | **yes** | `NULL` | For `Permission` rows, who said yes and when, e.g. Email from Rollins marketing, 2026-12-03. Keep the email itself. |
+| `position` | `unsignedTinyInteger` | `integer` | 8-bit | no | none | Order within a kind. The lowest `campus` row is the cover photo. |
 | `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 | `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 
-Indexes: primary key on `id`; unique `college_media_disk_path_unique` on (`disk`, `path`).
+Indexes: primary key on `id`; unique `college_media_disk_path_unique` on (`disk`, `path`); `college_media_college_id_kind_position_index` on (`college_id`, `kind`, `position`).
 
 ### `college_deadlines`
 

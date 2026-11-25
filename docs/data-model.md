@@ -138,6 +138,7 @@ erDiagram
     colleges ||--o{ college_strengths : "scored on"
     strength_metrics ||--o{ college_strengths : measures
     colleges ||--o{ college_media : "shown in"
+    college_campuses |o--o{ college_media : "shown in"
     colleges ||--o{ college_deadlines : sets
     colleges ||--o{ college_events : hosts
     high_schools |o--o{ users : "attended by"
@@ -411,20 +412,28 @@ The photo and video slots that show grey placeholders today: campus photo, dorm 
 | --- | --- | --- | --- | --- | --- | --- |
 | id | id → BIGINT |  | no | PK |  | 1 |
 | college_id | string → VARCHAR | 40 | no | FK colleges |  | uf |
+| college_campus_id | unsignedBigInteger → BIGINT |  | yes | FK college_campuses | The branch campus shown. Null for the main campus |  |
 | kind | string → VARCHAR | 20 | no |  | `campus`, `dorm`, `town` or `video` | campus |
 | disk | string → VARCHAR | 20 | yes |  | Laravel filesystem disk. `s3` for uploads, null for an external video | s3 |
-| path | string → VARCHAR | 255 | yes | unique with disk | Object key in the bucket, shaped `colleges/{college_id}/{kind}-{position}.{ext}`. Null for an external video | colleges/uf/campus-0.jpg |
+| path | string → VARCHAR | 255 | yes | unique with disk | Object key in the bucket, shaped `media/{college_id}/{kind}-{n}.jpg`. Null for an external video | media/uf/campus-0.jpg |
 | external_url | string → VARCHAR | 255 | yes |  | YouTube link for a video tour. Set instead of `disk` and `path` | https://www.youtube.com/watch?v=dQw4w9WgXcQ |
 | mime_type | string → VARCHAR | 60 | yes |  | Content type of an uploaded file | image/jpeg |
 | size_bytes | unsignedBigInteger → BIGINT |  | yes |  | Size of an uploaded file. BIGINT because a video tour can pass 4 GB | 482113 |
 | width | unsignedSmallInteger → SMALLINT |  | yes |  | Pixels. Lets the page reserve space so the layout doesn't jump while images load | 2400 |
 | height | unsignedSmallInteger → SMALLINT |  | yes |  | Pixels | 1600 |
 | alt_text | string → VARCHAR | 255 | yes |  | Image description. Null for video | Century Tower above the Plaza of the Americas |
-| credit | string → VARCHAR | 120 | yes |  | Photographer or licence line | University of Florida |
-| position | unsignedTinyInteger → TINYINT |  | no |  | Order within a kind | 0 |
+| caption | string → VARCHAR | 120 | yes |  | What the photo shows | Century Tower |
+| credit | string → VARCHAR | 120 | yes |  | Photographer or owner, as the licence asks. Null only for CC0, public domain and video | Jane Smith |
+| license | string → VARCHAR | 40 | yes |  | `CC0`, `Public domain`, `CC BY 4.0`, `CC BY-SA 3.0` and so on, or `Permission`. Null for video | CC BY-SA 4.0 |
+| license_url | string → VARCHAR | 255 | yes |  | The licence text. Null for `Permission` and video | https://creativecommons.org/licenses/by-sa/4.0/ |
+| source_url | string → VARCHAR | 255 | yes |  | Where the file came from | https://commons.wikimedia.org/wiki/File:Century_Tower.jpg |
+| permission_note | string → VARCHAR | 255 | yes |  | For `Permission` rows, who said yes and when. Keep the email itself | Email from Rollins marketing, 2026-12-03 |
+| position | unsignedTinyInteger → TINYINT |  | no |  | Order within a kind. The lowest `campus` row is the cover photo | 0 |
 | created_at, updated_at | timestamps → TIMESTAMP |  | yes |  | When it was added | 2026-11-21 10:30:00 |
 
 Every row has either `disk` and `path` or `external_url`, never both and never neither. Validation enforces that, and only `video` rows may use `external_url`. The page embeds a YouTube link with the privacy-friendly `youtube-nocookie.com` player.
+
+A college can have any number of photos of each kind. Each photo shows its credit and licence underneath, and a site-wide credits page lists them all. Use only CC0, public domain, CC BY and CC BY-SA files, or photos the college gave written permission for. A college with no photos shows a placeholder.
 
 Deleting a row should delete its S3 object too. A `deleted` event on the model handles that, so the bucket doesn't fill with orphaned files.
 
@@ -558,6 +567,7 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-21 | **One Certificate credential.** It covers both the career certificate and the college credit certificate. | The same program can be either kind at different schools, so splitting would duplicate degree rows. `degree_pathways` shows which certificates lead into a degree. Split it if technical colleges are added. |
 | 2026-11-21 | **Required columns stay required. The data files get filled before loading.** Seeders only read and reshape data. | docs/data-sources.md in the repo lists every gap by table and source file. The 26 schools missing from the prototype need ids, coordinates and the descriptive fields. |
 | 2026-11-23 | **A fact we can't find is null and shows as Unknown.** Any value we look up, such as tuition, GPA, enrollment, deadlines, pay, a program link or a branch campus point, is nullable. The seeders load null rather than a guess, and the UI shows "Unknown" in its place instead of hiding the row. Names, ids, links between tables and the main campus point stay required, since a college can't be listed or mapped without them. | Every page that shows one of these fields needs an Unknown state. Where we know why a value is missing, the page says so instead: "Open admission" for GPA and admit rate, "Rolling admission" for deadlines, and "Not published for Florida" for pay. |
+| 2026-11-24 | **Every photo carries its licence.** `college_media` gains `license`, `license_url`, `source_url`, `permission_note`, `caption` and `college_campus_id`. Allowed: CC0, public domain, CC BY, CC BY-SA, or the college's written permission. The cover is the lowest `campus` row. | Each photo can print its own credit, as the licences require. Branch campuses can have photos. A college with no photos shows a placeholder instead of needing one before loading. |
 
 ### Open questions
 

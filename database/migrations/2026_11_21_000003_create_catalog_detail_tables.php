@@ -77,9 +77,12 @@ return new class extends Migration
 
         // Files live in S3: rows store a disk and object key, or a YouTube
         // link for a video tour. Exactly one of the two, enforced in the app.
+        // Every photo carries its licence and source so the page can credit it.
+        // A college's cover photo is its campus photo with the lowest position.
         Schema::create('college_media', function (Blueprint $table) {
             $table->id();
             $table->string('college_id', 40);
+            $table->unsignedBigInteger('college_campus_id')->nullable(); // null for the main campus
             $table->string('kind', 20); // campus | dorm | town | video
             $table->string('disk', 20)->nullable();
             $table->string('path', 255)->nullable();
@@ -89,11 +92,19 @@ return new class extends Migration
             $table->unsignedSmallInteger('width')->nullable();
             $table->unsignedSmallInteger('height')->nullable();
             $table->string('alt_text', 255)->nullable();
+            $table->string('caption', 120)->nullable();
             $table->string('credit', 120)->nullable();
+            // CC0, Public domain, CC BY 4.0, CC BY-SA 3.0..., or Permission. Null for video.
+            $table->string('license', 40)->nullable();
+            $table->string('license_url', 255)->nullable();
+            $table->string('source_url', 255)->nullable();
+            $table->string('permission_note', 255)->nullable(); // who said yes, and when
             $table->unsignedTinyInteger('position');
             $table->timestamps();
             $table->unique(['disk', 'path']);
+            $table->index(['college_id', 'kind', 'position']);
             $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
+            $table->foreign('college_campus_id')->references('id')->on('college_campuses')->cascadeOnDelete();
         });
 
         Schema::create('college_deadlines', function (Blueprint $table) {
