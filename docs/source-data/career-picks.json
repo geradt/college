@@ -11,7 +11,7 @@
     "degree": "A degree id from degrees.json.",
     "careers": "Career ids from careers.json."
   },
-  "count": 140,
+  "count": 139,
   "picks": [
     {
       "degree": "accountancy-and-analytics-bs",
@@ -659,15 +659,6 @@
       "careers": [
         "community-health-workers",
         "health-education-specialists"
-      ]
-    },
-    {
-      "degree": "it-management-bs",
-      "careers": [
-        "computer-information-systems-managers",
-        "information-technology-project-managers",
-        "computer-systems-analysts",
-        "netadmin"
       ]
     },
     {

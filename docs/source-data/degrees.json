@@ -15,7 +15,8 @@
     "The AA is one degree, aa. Florida's AA is a single transfer degree, so each college's pathways (AA in Psychology and so on) are its programs under aa.",
     "Certificate durations come from the state inventory's credit or clock hours: about 30 credits in a 9-month year, or about 130 clock hours a month. Programs outside the inventory use the colleges' own credits. Apprenticeships are 1-5 years, since the inventory lists every one as 10000 hours and real length depends on the sponsor. AS and AA are 2 years; state college bachelor's degrees are 4 years.",
     "next_degrees on a certificate is the AS the state inventory lists as its parent program, when a college here offers it.",
-    "144 degrees added 2026-11-24 for private college programs that matched no existing degree. Bachelor's degrees are 4 years and associate degrees 2 years. cip_codes is empty for 27 whose federal code was not certain, so those get careers only from career-picks.json."
+    "144 degrees added 2026-11-24 for private college programs that matched no existing degree. Bachelor's degrees are 4 years and associate degrees 2 years. cip_codes is empty for 27 whose federal code was not certain, so those get careers only from career-picks.json.",
+    "Removed 2026-11-25: nine degrees whose only programs closed or are no longer listed (ophthalmic technician, industrial biotechnology BAS, Keiser's IT management and network systems BS, and five FSCJ apprenticeship and certificate programs)."
   ],
   "fields": {
     "id": "URL slug, up to 40 characters.",
@@ -31,7 +32,7 @@
     "next_degrees": "Degree ids this one leads to.",
     "cip_codes": "Federal CIP 2020 codes the colleges would report this major under, primary first. The seeder ignores it; it drives the career links."
   },
-  "count": 1153,
+  "count": 1144,
   "degrees": [
     {
       "id": "aa",
@@ -5274,26 +5275,6 @@
         "heavy-tractor-trailer-truck-drivers",
         "light-truck-drivers",
         "shuttle-drivers-chauffeurs"
-      ],
-      "stories": [],
-      "next_degrees": []
-    },
-    {
-      "id": "commercial-industrial-insulation-cert",
-      "name": "Commercial and Industrial Insulation Apprenticeship",
-      "credential_code": "Certificate",
-      "field_id": "trades",
-      "cip_codes": [
-        "46.0414"
-      ],
-      "duration_label": "1-5 years",
-      "duration_min_months": 12,
-      "duration_max_months": 60,
-      "why": "A paid apprenticeship installing insulation on pipes, ducts and equipment in commercial and industrial buildings. You earn while you learn and finish as a skilled insulator.",
-      "careers": [
-        "first-line-supervisors-of-construction",
-        "insulation-workers-floor-ceiling-wall",
-        "insulation-workers-mechanical"
       ],
       "stories": [],
       "next_degrees": []
@@ -12726,36 +12707,6 @@
       ]
     },
     {
-      "id": "heavy-equipment-operation-cert",
-      "name": "Heavy Equipment Operation Apprenticeship",
-      "credential_code": "Certificate",
-      "field_id": "trades",
-      "cip_codes": [
-        "49.0202"
-      ],
-      "duration_label": "1-5 years",
-      "duration_min_months": 12,
-      "duration_max_months": 60,
-      "why": "Earn a paycheck while you learn to run cranes, dozers and other heavy machines. As a registered apprenticeship, you train on the job alongside classroom work.",
-      "careers": [
-        "continuous-mining-machine-operators",
-        "crane-tower-operators",
-        "dredge-operators",
-        "earth-drillers-exc-oil-gas",
-        "excavating-loading-machine-dragline",
-        "explosives-workers-ordnance-handling",
-        "highway-maintenance-workers",
-        "hoist-winch-operators",
-        "logging-equipment-operators",
-        "operating-engineers-other-construction",
-        "paving-surfacing-tamping-equipment",
-        "pile-driver-operators",
-        "rail-track-laying-maintenance-equipment"
-      ],
-      "stories": [],
-      "next_degrees": []
-    },
-    {
       "id": "heavy-equipment-service-technician-cert",
       "name": "Heavy Equipment Service Technician",
       "credential_code": "Certificate",
@@ -13666,25 +13617,6 @@
       "duration_max_months": 48,
       "why": "Build a custom science-leaning major from courses across departments. Requires a faculty-approved plan and a lot of self-direction.",
       "careers": [],
-      "stories": [],
-      "next_degrees": []
-    },
-    {
-      "id": "industrial-biotechnology-bas",
-      "name": "Industrial Biotechnology",
-      "credential_code": "BAS",
-      "field_id": "science",
-      "cip_codes": [
-        "26.1201"
-      ],
-      "duration_label": "4 years",
-      "duration_min_months": 48,
-      "duration_max_months": 48,
-      "why": "Use biology to make products at industrial scale, from medicines to biofuels. A bachelor's that leads toward lab and production jobs at biotech companies.",
-      "careers": [
-        "biologists",
-        "natural-sciences-managers"
-      ],
       "stories": [],
       "next_degrees": []
     },
@@ -14942,25 +14874,6 @@
       "next_degrees": [
         "network-systems-technology-as"
       ]
-    },
-    {
-      "id": "it-management-bs",
-      "name": "Information Technology Management",
-      "credential_code": "BS",
-      "field_id": "computing",
-      "cip_codes": [],
-      "duration_label": "4 years",
-      "duration_min_months": 48,
-      "duration_max_months": 48,
-      "why": "Blends tech skills like networking and databases with business management. Built for people who want to lead IT projects and teams rather than only fix computers.",
-      "careers": [
-        "computer-information-systems-managers",
-        "computer-systems-analysts",
-        "information-technology-project-managers",
-        "netadmin"
-      ],
-      "stories": [],
-      "next_degrees": []
     },
     {
       "id": "it-security-as",
@@ -18269,28 +18182,6 @@
       "next_degrees": []
     },
     {
-      "id": "network-systems-technology-bs",
-      "name": "Network Systems Technology",
-      "credential_code": "BS",
-      "field_id": "computing",
-      "cip_codes": [
-        "11.1001"
-      ],
-      "duration_label": "4 years",
-      "duration_min_months": 48,
-      "duration_max_months": 48,
-      "why": "Learn to design, build and secure computer networks. Leads to network administrator, support specialist, cybersecurity and network architect jobs.",
-      "careers": [
-        "computer-information-systems-managers",
-        "computer-network-architects",
-        "computer-network-support-specialists",
-        "cyber",
-        "netadmin"
-      ],
-      "stories": [],
-      "next_degrees": []
-    },
-    {
       "id": "network-systems-technology-cert",
       "name": "Network Systems Technology",
       "credential_code": "Certificate",
@@ -18813,24 +18704,6 @@
       ]
     },
     {
-      "id": "ophthalmic-technician-as",
-      "name": "Ophthalmic Technician",
-      "credential_code": "AS",
-      "field_id": "health",
-      "cip_codes": [
-        "51.1803"
-      ],
-      "duration_label": "2 years",
-      "duration_min_months": 24,
-      "duration_max_months": 24,
-      "why": "Work beside eye doctors testing vision, measuring eyes and helping with exams and procedures. A two-year route into a busy corner of health care.",
-      "careers": [
-        "ophthalmic-medical-technicians"
-      ],
-      "stories": [],
-      "next_degrees": []
-    },
-    {
       "id": "ophthalmic-technician-cert",
       "name": "Ophthalmic Technician",
       "credential_code": "Certificate",
@@ -18846,9 +18719,7 @@
         "ophthalmic-medical-technicians"
       ],
       "stories": [],
-      "next_degrees": [
-        "ophthalmic-technician-as"
-      ]
+      "next_degrees": []
     },
     {
       "id": "opticianry-as",
@@ -20775,28 +20646,6 @@
       "next_degrees": []
     },
     {
-      "id": "real-estate-sales-associate-post-cert",
-      "name": "Real Estate Sales Associate Post Licensing",
-      "credential_code": "Certificate",
-      "field_id": "business",
-      "cip_codes": [
-        "52.1501"
-      ],
-      "duration_label": "1 month",
-      "duration_min_months": 1,
-      "duration_max_months": 1,
-      "why": "For newly licensed Florida sales associates who must finish post-licensing education before their first renewal. Keeps your license active and your sales career moving.",
-      "careers": [
-        "appraisers-assessors-of-real-estate",
-        "appraisers-of-personal-business-property",
-        "property-real-estate-community",
-        "real-estate-brokers",
-        "real-estate-sales-agents"
-      ],
-      "stories": [],
-      "next_degrees": []
-    },
-    {
       "id": "real-estate-specialist-cert",
       "name": "Real Estate Specialist",
       "credential_code": "Certificate",
@@ -22338,24 +22187,6 @@
       ]
     },
     {
-      "id": "structural-steel-work-cert",
-      "name": "Structural Steel Work Apprenticeship",
-      "credential_code": "Certificate",
-      "field_id": "trades",
-      "cip_codes": [
-        "48.0511"
-      ],
-      "duration_label": "1-5 years",
-      "duration_min_months": 12,
-      "duration_max_months": 60,
-      "why": "Earn while you learn to raise, weld and bolt the steel frames of buildings and bridges. An apprenticeship that mixes paid work with classes.",
-      "careers": [
-        "structural-metal-fabricators-fitters"
-      ],
-      "stories": [],
-      "next_degrees": []
-    },
-    {
       "id": "supervision-management-bas",
       "name": "Supervision and Management",
       "credential_code": "BAS",
@@ -22588,25 +22419,6 @@
       "next_degrees": [
         "surgical-services-as"
       ]
-    },
-    {
-      "id": "surgical-technology-cert",
-      "name": "Surgical Technology",
-      "credential_code": "Certificate",
-      "field_id": "health",
-      "cip_codes": [
-        "51.0909"
-      ],
-      "duration_label": "11 months",
-      "duration_min_months": 11,
-      "duration_max_months": 11,
-      "why": "Train to work as a surgical technologist, keeping the operating room sterile and assisting during surgery. Prepares you for the national certification exam.",
-      "careers": [
-        "surgical-assistants",
-        "surgical-technologists"
-      ],
-      "stories": [],
-      "next_degrees": []
     },
     {
       "id": "sustainability-and-the-built-environ-bs",

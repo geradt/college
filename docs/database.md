@@ -324,7 +324,7 @@ Each college's own version of a degree, and the link between colleges and degree
 | `department` | `string` | `varchar` | 120 | yes | `NULL` | School or college within the university. |
 | `credits` | `unsignedSmallInteger` | `integer` | 16-bit | yes | `NULL` | Credit hours to graduate. |
 | `url` | `string` | `varchar` | 255 | yes | none | The program page. |
-| `description` | `text` | `text` | none | yes | `NULL` | The school's own description. |
+| `description` | `text` | `text` | none | yes | `NULL` | A 1 or 2 sentence summary written from the school's program page. Null shows Unknown. |
 | `online` | `boolean` | `tinyint(1)` | none | yes | `NULL` | Fully online. Null when unknown. |
 | `created_at`, `updated_at` | `timestamps` | `datetime` | none | yes | `NULL` | |
 

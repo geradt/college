@@ -29,9 +29,9 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `credentials.json` | `credentials` | 14 |
 | `outlooks.json` | `outlooks` | 6 |
 | `strength-metrics.json` | `strength_metrics` | 5 |
-| `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_stories` | 1,153 degrees |
-| `college-programs.json` | `college_programs` | 6,669 programs at 70 colleges |
-| `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 140 degrees |
+| `degrees.json` | `degrees`, `career_degree`, `degree_pathways`, `degree_stories` | 1,144 degrees |
+| `college-programs.json` | `college_programs` | 6,589 programs at 70 colleges |
+| `career-picks.json` | `career_degree`, through `scripts/link-careers.py` | 139 degrees |
 | `careers.json` | `careers` | 794 |
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
@@ -71,12 +71,12 @@ The tables in load order, which follows the foreign keys.
 | 7 | `strength_metrics` | 5 | Ready |
 | 8 | `colleges` | 70 | Ready, with gaps in nullable fields |
 | 9 | `college_campuses` | 208 | Ready |
-| 10 | `degrees` | 1,153 | Ready |
+| 10 | `degrees` | 1,144 | Ready |
 | 11 | `careers` | 794 | Ready, 48 without Florida pay |
 | 12 | `high_schools` | 861 | Ready |
-| 13 | `college_programs` | 6,669 | Ready: all 70 colleges |
-| 14 | `career_degree` | 3,764 | Ready: 34 degrees have none on purpose |
-| 15 | `degree_pathways` | 260 | Partial: certificates into their AS only |
+| 13 | `college_programs` | 6,589 | Ready: all 70 colleges |
+| 14 | `career_degree` | 3,728 | Ready: 34 degrees have none on purpose |
+| 15 | `degree_pathways` | 259 | Partial: certificates into their AS only |
 | 16 | `degree_stories` | 0 | Missing: the degree page hides the story box |
 | 17 | `college_strengths` | 59 | Ready, one score blank |
 | 18 | `college_media` | 135 | Partial: photos at 50 colleges, no video tours |
@@ -160,7 +160,7 @@ Colleges file, `colleges[].locations`. 208 branch campuses across 46 colleges, f
 
 ### `degrees`
 
-`degrees.json`. 1,153 rows, one per major and credential, so Psychology BA and Psychology BS are two rows. University rows come from the majors files, with tracks and concentrations rolled into their major and names normalized across schools. State college AS and certificate rows are the state inventory's programs, named by its titles, and the AA is one degree whose pathways are programs. Private college programs that matched no existing degree added 144 more, with a federal CIP code where one was certain. The file's notes explain how durations were set. Every degree has at least one program in `college-programs.json`.
+`degrees.json`. 1,144 rows, one per major and credential, so Psychology BA and Psychology BS are two rows. University rows come from the majors files, with tracks and concentrations rolled into their major and names normalized across schools. State college AS and certificate rows are the state inventory's programs, named by its titles, and the AA is one degree whose pathways are programs. Private college programs that matched no existing degree added 144 more, with a federal CIP code where one was certain. The file's notes explain how durations were set. Every degree has at least one program in `college-programs.json`.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
@@ -207,23 +207,24 @@ The seeder upserts on (`district_number`, `school_number`) and never deletes, so
 
 | Table | File field | Status | Notes |
 | --- | --- | --- | --- |
-| `career_degree` | `careers` | Ready | 3,764 links on 1,119 degrees, reaching 442 of 794 careers, sorted by title, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. Hand picks cover the degrees the crosswalk ties to nothing. The 34 with none are on purpose: the AA, general, interdisciplinary and humanities studies, and programs whose job isn't in `careers.json`, such as polysomnography or space studies. Music therapy links to Art and Music Therapists, one row because both jobs share SOC 29-1129. Some crosswalk links are loose, such as Chief Executives on the management BAS. |
-| `degree_pathways` | `next_degrees` | Partial | 260 links, each a certificate into the AS the state inventory lists as its parent. AS to bachelor's and AA to bachelor's links aren't set. |
+| `career_degree` | `careers` | Ready | 3,728 links on 1,110 degrees, reaching 427 of 794 careers, sorted by title, built by `scripts/link-careers.py` from each degree's `cip_codes`, the NCES CIP to SOC crosswalk, and the hand picks in `career-picks.json`. Change links there and re-run the script. Hand picks cover the degrees the crosswalk ties to nothing. The 34 with none are on purpose: the AA, general, interdisciplinary and humanities studies, and programs whose job isn't in `careers.json`, such as polysomnography or space studies. Music therapy links to Art and Music Therapists, one row because both jobs share SOC 29-1129. Some crosswalk links are loose, such as Chief Executives on the management BAS. |
+| `degree_pathways` | `next_degrees` | Partial | 259 links, each a certificate into the AS the state inventory lists as its parent. AS to bachelor's and AA to bachelor's links aren't set. |
 | `degree_stories` | `stories` | **Missing** | Real graduates, with their permission. The prototype's stories were invented for the design. |
 
 ### `college_programs`
 
-`college-programs.json`. 6,669 rows from the per-college majors files, the state college files and the private college files, each linked to a degree in `degrees.json`. This one file decides which colleges offer which degree. `degrees.json` has no college list.
+`college-programs.json`. 6,589 rows from the per-college majors files, the state college files and the private college files, each linked to a degree in `degrees.json`. This one file decides which colleges offer which degree. `degrees.json` has no college list.
 
 | Column | File field | Status | Notes |
 | --- | --- | --- | --- |
 | `college_id` | `college` | Derive | The college name, mapped to its id. |
 | `degree_id` | `degree_id` | Ready | |
-| `name`, `credential`, `department`, `url`, `description` | same | Ready | As the school publishes them, with credential words and catalog boilerplate trimmed from state college rows. A general AA is named "Associate in Arts", or the college's own name for it. State colleges have no department. Many state college urls point at the whole catalog. 461 descriptions are blank and show as Unknown, including course lists and run-together catalog text that were cleared. The credential on 11 Eckerd and 7 Flagler rows was checked by hand, because both catalogs refuse automated requests. |
+| `name`, `credential`, `department`, `url` | same | Ready | As the school publishes them, with credential words and catalog boilerplate trimmed from state college rows. A general AA is named "Associate in Arts", or the college's own name for it. State colleges have no department. Many state college urls point at the whole catalog. The credential on 11 Eckerd and 7 Flagler rows was checked by hand, because both catalogs refuse automated requests. |
+| `description` | `description` | Partial | Our own 1 or 2 sentence summary of what you study and what it prepares you for, written in one plain style from the college's text or program page. No credits, pay or marketing. AA pathways share one summary of the college's general AA. 198 are blank and show as Unknown, mostly Southeastern and Broward certificates, whose sites block automated requests. |
 | `credits` | `credits` | Partial | The program total from the catalog. 697 blank: credits a page didn't confirm or gives as a range, UF Music Education, which lists 123 for choral and 125 for instrumental, and career certificates and apprenticeships, which count clock hours. Southeastern's Nursing ASN is an estimate of 70; its site blocks checks. |
 | `online` | `online` | Partial | True on 87 rows: UF Online, rows whose page is the college's online version, and programs the college files mark fully online. False on 140. Blank means unknown. |
 
-All 70 colleges have programs. Left out on purpose: combined bachelor's-plus-graduate tracks and two-degree programs (Miami's 69 and 10 at other private colleges), and Florida Gateway's Biotechnology pathway, which Santa Fe awards. A new college file adds programs here and any new degrees to `degrees.json`.
+All 70 colleges have programs. Left out on purpose: combined bachelor's-plus-graduate tracks and two-degree programs (Miami's 69 and 10 at other private colleges), Florida Gateway's Biotechnology pathway, which Santa Fe awards, FAU's MBA concentrations, programs no longer on the college's site or no longer taking new students, and programs offered only outside Florida. The nine degrees that lost their last program were removed from `degrees.json`. A new college file adds programs here and any new degrees to `degrees.json`.
 
 ### `college_strengths`
 

@@ -22,7 +22,7 @@ class BrowseTest extends TestCase
         $this->get('/')->assertInertia(fn (Assert $page) => $page
             ->component('Home')
             ->has('catalog.colleges', 70)
-            ->has('catalog.degrees', 1153)
+            ->has('catalog.degrees', 1144)
             ->has('catalog.careers', 794)
             ->has('catalog.sectors.state_university')
             ->where('catalog.sectors.private_college_university.control', 'private')
