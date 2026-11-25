@@ -4,13 +4,14 @@
   "notes": [
     "Hand-picked degree to career links. scripts/link-careers.py adds these to the careers the federal CIP to SOC crosswalk finds for each degree. Edit this file, not the careers list in degrees.json, and re-run the script.",
     "Two sources. The design prototype's 45 links on 21 degrees, kept because most are plainly right even where the crosswalk misses them, such as Criminal Justice to Police Officer. And links for the careers that stand in for a catch-all \"All Other\" job group, which the script never links on its own because the crosswalk ties the group to too many majors.",
-    "A third source, added 2026-11-22: links for degrees the crosswalk ties to nothing or only to college teaching, such as Philosophy BA and many state college certificates. 17 degrees stay without careers on purpose, among them the AA, general and interdisciplinary studies, and programs whose job is not in careers.json, such as sleep technologist."
+    "A third source, added 2026-11-22: links for degrees the crosswalk ties to nothing or only to college teaching, such as Philosophy BA and many state college certificates. 34 degrees stay without careers on purpose, among them the AA, general, interdisciplinary and humanities studies, and programs whose job is not in careers.json, such as sleep technologist.",
+    "Added 2026-11-24: picks for 21 of the 38 new private college degrees the crosswalk ties to nothing. The other 17 stay empty rather than stretch to a loose fit."
   ],
   "fields": {
     "degree": "A degree id from degrees.json.",
     "careers": "Career ids from careers.json."
   },
-  "count": 119,
+  "count": 140,
   "picks": [
     {
       "degree": "accountancy-and-analytics-bs",
@@ -80,6 +81,12 @@
       ]
     },
     {
+      "degree": "alternative-renewable-energy-bs",
+      "careers": [
+        "sustainability-specialists"
+      ]
+    },
+    {
       "degree": "american-government-history-literatu-ba",
       "careers": [
         "editors",
@@ -92,6 +99,12 @@
       "careers": [
         "editors",
         "writers-authors"
+      ]
+    },
+    {
+      "degree": "anthrozoology-bs",
+      "careers": [
+        "animal-trainers"
       ]
     },
     {
@@ -108,10 +121,37 @@
       ]
     },
     {
+      "degree": "art-therapy-ba",
+      "careers": [
+        "art-music-therapists"
+      ]
+    },
+    {
       "degree": "asian-studies-ba",
       "careers": [
         "interpreters-translators",
         "writers-authors"
+      ]
+    },
+    {
+      "degree": "astrobiology-bs",
+      "careers": [
+        "biologists",
+        "biological-technicians"
+      ]
+    },
+    {
+      "degree": "aviation-aerospace-safety-bs",
+      "careers": [
+        "occupational-health-safety-specialists",
+        "transportation-inspectors"
+      ]
+    },
+    {
+      "degree": "aviation-human-factors-safety-bs",
+      "careers": [
+        "occupational-health-safety-specialists",
+        "pilot"
       ]
     },
     {
@@ -166,6 +206,13 @@
       ]
     },
     {
+      "degree": "business-law-bs",
+      "careers": [
+        "paralegals-legal-assistants",
+        "compliance-officers"
+      ]
+    },
+    {
       "degree": "business-technology-bba",
       "careers": [
         "information-technology-project-managers"
@@ -178,9 +225,31 @@
       ]
     },
     {
+      "degree": "catholic-education-ba",
+      "careers": [
+        "teacher",
+        "middle-school-teachers-exc-special",
+        "secondary-school-teachers-exc-special"
+      ]
+    },
+    {
       "degree": "chemistry-bs",
       "careers": [
         "quality-control-analysts"
+      ]
+    },
+    {
+      "degree": "christian-community-development-ba",
+      "careers": [
+        "directors-religious-activities-education",
+        "social-human-service-assistants"
+      ]
+    },
+    {
+      "degree": "christian-studies-ba",
+      "careers": [
+        "clergy",
+        "directors-religious-activities-education"
       ]
     },
     {
@@ -189,6 +258,22 @@
         "civeng",
         "constmgr",
         "transportation-planners"
+      ]
+    },
+    {
+      "degree": "commercial-music-ba",
+      "careers": [
+        "musicians-singers",
+        "music-directors-composers",
+        "sound-engineering-technicians"
+      ]
+    },
+    {
+      "degree": "commercial-music-bs",
+      "careers": [
+        "musicians-singers",
+        "sound-engineering-technicians",
+        "audio-video-technicians"
       ]
     },
     {
@@ -316,6 +401,13 @@
       ]
     },
     {
+      "degree": "entertainment-design-bfa",
+      "careers": [
+        "set-exhibit-designers",
+        "art-directors"
+      ]
+    },
+    {
       "degree": "environment-and-society-ba",
       "careers": [
         "sustainability-specialists"
@@ -347,6 +439,13 @@
       ]
     },
     {
+      "degree": "esports-management-bs",
+      "careers": [
+        "eventmgr",
+        "entertainment-recreation-managers-exc"
+      ]
+    },
+    {
       "degree": "exceptional-student-education-bs",
       "careers": [
         "adapted-physical-education-specialists"
@@ -366,9 +465,22 @@
       ]
     },
     {
+      "degree": "flight-operations-dispatch-as",
+      "careers": [
+        "airfield-operations-specialists"
+      ]
+    },
+    {
       "degree": "food-science-bs",
       "careers": [
         "quality-control-analysts"
+      ]
+    },
+    {
+      "degree": "forensic-psychology-ba",
+      "careers": [
+        "probation-officers-correctional",
+        "social-human-service-assistants"
       ]
     },
     {
@@ -473,6 +585,18 @@
       ]
     },
     {
+      "degree": "human-development-ba",
+      "careers": [
+        "social-human-service-assistants"
+      ]
+    },
+    {
+      "degree": "human-factors-psychology-bs",
+      "careers": [
+        "uxdes"
+      ]
+    },
+    {
       "degree": "human-services-generalist-cert",
       "careers": [
         "social-human-service-assistants"
@@ -535,6 +659,15 @@
       "careers": [
         "community-health-workers",
         "health-education-specialists"
+      ]
+    },
+    {
+      "degree": "it-management-bs",
+      "careers": [
+        "computer-information-systems-managers",
+        "information-technology-project-managers",
+        "computer-systems-analysts",
+        "netadmin"
       ]
     },
     {
@@ -759,6 +892,12 @@
       ]
     },
     {
+      "degree": "space-operations-bs",
+      "careers": [
+        "aerospace-engineering-operations"
+      ]
+    },
+    {
       "degree": "sport-management-bs",
       "careers": [
         "fitness-wellness-coordinators"
@@ -795,6 +934,13 @@
         "first-line-supervisors-of-production",
         "general-operations-managers",
         "project-management-specialists"
+      ]
+    },
+    {
+      "degree": "uncrewed-autonomous-systems-bs",
+      "careers": [
+        "electro-mechanical-mechatronics",
+        "pilot"
       ]
     },
     {
