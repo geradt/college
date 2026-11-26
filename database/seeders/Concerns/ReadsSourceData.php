@@ -36,7 +36,7 @@ trait ReadsSourceData
         return $ids[$name] ?? throw new RuntimeException("{$file}: no college named '{$name}'");
     }
 
-    /** Insert in small batches so SQLite stays under its bound-variable limit. */
+    /** Insert in batches, so one statement never grows past MySQL's 65,535 placeholders or its packet size. */
     protected function insertChunked(string $table, array $rows, int $size = 200): void
     {
         foreach (array_chunk($rows, $size) as $chunk) {
