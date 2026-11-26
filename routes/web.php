@@ -76,3 +76,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::delete('/{slug}/{key}', 'destroy')->name('destroy');
     });
 });
+
+// A mistyped URL still runs the web middleware, so the 404 page knows who's
+// signed in. Must stay last.
+Route::fallback(fn () => abort(404));

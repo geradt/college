@@ -31,7 +31,7 @@ const linkClass = 'py-1 text-[15px] font-semibold text-white hover:text-accent-3
                 <div class="mr-auto max-w-[440px] min-w-0 flex-[1_1_320px]">
                     <div class="mb-[14px] text-[24px]"><BrandMark on-dark :size="34" /></div>
                     <p class="mb-5 text-base leading-normal text-[#d6e4e8]">
-                        Every public college and university in Florida, in one place. Figure out what you want to do, then find the
+                        Florida's public and private colleges and universities, in one place. Figure out what you want to do, then find the
                         campus that gets you there.
                     </p>
                     <Link v-if="!signedIn" href="/register" class="btn btn-sun shadow-[0_3px_0_var(--color-orange)] hover:no-underline">Create free account &rarr;</Link>
