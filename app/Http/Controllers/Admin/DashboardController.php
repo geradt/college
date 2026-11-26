@@ -126,8 +126,9 @@ class DashboardController extends Controller
                 'count' => DB::table('colleges')->whereNull('enrollment')->count()],
             ['label' => 'Selective colleges with no admit rate', 'slug' => 'colleges', 'of' => $colleges,
                 'count' => DB::table('colleges')->where('open_admission', false)->whereNull('admit_rate')->count()],
-            ['label' => 'Colleges with no deadlines and not rolling', 'slug' => 'deadlines', 'of' => $colleges,
-                'count' => DB::table('colleges')->where('rolling_admission', false)
+            // open and rolling admission explain a missing deadline, and the page says so
+            ['label' => 'Selective colleges with no deadlines', 'slug' => 'deadlines', 'of' => $colleges,
+                'count' => DB::table('colleges')->where('rolling_admission', false)->where('open_admission', false)
                     ->whereNotExists(fn ($q) => $q->from('college_deadlines')->whereColumn('college_deadlines.college_id', 'colleges.id'))->count()],
             ['label' => 'Programs with no description', 'slug' => 'programs', 'of' => $programs,
                 'count' => DB::table('college_programs')->whereNull('description')->count()],
@@ -139,9 +140,7 @@ class DashboardController extends Controller
                 'count' => DB::table('careers')->whereNull('outlook_id')->count()],
             ['label' => 'Degrees no college offers', 'slug' => 'degrees', 'of' => $degrees,
                 'count' => DB::table('degrees')->whereNotExists(fn ($q) => $q->from('college_programs')->whereColumn('college_programs.degree_id', 'degrees.id'))->count()],
-            ['label' => 'Degrees with no careers', 'slug' => 'career-degree', 'of' => $degrees,
-                'count' => DB::table('degrees')->whereNotExists(fn ($q) => $q->from('career_degree')->whereColumn('career_degree.degree_id', 'degrees.id'))->count()],
-            ['label' => 'Campuses with no map point', 'slug' => 'campuses', 'of' => $campuses,
+            ['label' => 'Branch campuses with no map point', 'slug' => 'campuses', 'of' => $campuses,
                 'count' => DB::table('college_campuses')->whereNull('lat')->count()],
         ];
     }

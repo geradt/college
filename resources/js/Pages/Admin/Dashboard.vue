@@ -119,7 +119,7 @@ const collegeTotal = computed(() => props.sectors.reduce((a, s) => a + Number(s.
             <h3 class="mb-3 text-[15px]">Plan tasks ticked</h3>
             <div v-for="t in tasks" :key="t.task" class="py-[5px] text-[13px]" :title="`${TASK_LABELS[t.task]}: ${t.count}`">
                 <span class="flex justify-between gap-2"><span class="truncate">{{ TASK_LABELS[t.task] }}</span><span class="font-semibold">{{ t.count }}</span></span>
-                <span class="mt-1 block h-[6px] min-w-[2px] rounded-[4px] bg-accent" :style="{ width: (t.count / max(tasks)) * 100 + '%' }"></span>
+                <span class="mt-1 block h-[6px] rounded-[4px] bg-neutral-200"><span v-if="t.count" class="block h-full rounded-[4px] bg-accent" :style="{ width: (t.count / max(tasks)) * 100 + '%' }"></span></span>
             </div>
         </section>
     </div>
