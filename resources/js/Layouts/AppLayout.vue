@@ -62,6 +62,13 @@ function clearSearch() {
     if (page.component === 'Search') router.visit(from.value);
 }
 
+// a one-time note from the server, e.g. after deleting an account
+const dismissed = ref(null);
+const status = computed(() => {
+    const s = page.props.flash?.status;
+    return s && s !== dismissed.value ? s : null;
+});
+
 // ——— account menu ———
 const menuOpen = ref(false);
 const menuEl = ref(null);
@@ -185,6 +192,13 @@ const navLinks = [
                 </div>
             </div>
         </header>
+
+        <div v-if="status" role="status" class="border-b border-accent-300 bg-accent-100">
+            <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-5 py-2 text-[13.5px]">
+                <span>{{ status }}</span>
+                <button type="button" class="btn btn-ghost text-xs" @click="dismissed = status">Close</button>
+            </div>
+        </div>
 
         <main>
             <slot />

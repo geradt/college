@@ -49,7 +49,7 @@ class AdminTest extends TestCase
     {
         $this->post('/register', [
             'first_name' => 'Sneaky', 'last_name' => 'Pete', 'email' => 'pete@example.com', 'password' => 'longenough1',
-            'high_school_id' => DB::table('high_schools')->value('id'), 'is_admin' => true,
+            'high_school_id' => DB::table('high_schools')->value('id'), 'agree' => true, 'is_admin' => true,
         ]);
         $this->assertFalse(User::where('email', 'pete@example.com')->sole()->is_admin);
     }

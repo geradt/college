@@ -19,6 +19,8 @@ Route::controller(BrowseController::class)->group(function () {
     Route::get('/careers/{career}', 'career')->name('careers.show');
     Route::get('/search', 'search')->name('search');
     Route::get('/credits', 'credits')->name('credits');
+    Route::get('/privacy', 'privacy')->name('privacy');
+    Route::get('/terms', 'terms')->name('terms');
 });
 
 Route::middleware('guest')->controller(AuthController::class)->group(function () {
@@ -45,6 +47,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/settings', [SettingsController::class, 'edit'])->name('settings');
     Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
     Route::put('/settings/password', [SettingsController::class, 'password'])->name('settings.password');
+    Route::delete('/settings', [SettingsController::class, 'destroy'])->name('settings.destroy');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {

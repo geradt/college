@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* fonts ship with the site, so a visit never calls Google */
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/gabarito';
 
 @source '../**/*.blade.php';
 @source '../**/*.js';
@@ -8,9 +11,9 @@
    leads; sunset coral and citrus yellow are the pops. Mirrors styles-v2.css
    from the Claude Design project. */
 @theme {
-    --font-sans: 'Figtree', system-ui, sans-serif;
-    --font-heading: 'Gabarito', system-ui, sans-serif;
-    --font-body: 'Figtree', system-ui, sans-serif;
+    --font-sans: 'Figtree Variable', system-ui, sans-serif;
+    --font-heading: 'Gabarito Variable', system-ui, sans-serif;
+    --font-body: 'Figtree Variable', system-ui, sans-serif;
     --font-mono: ui-monospace, monospace;
 
     --color-bg: #f2f6f8;

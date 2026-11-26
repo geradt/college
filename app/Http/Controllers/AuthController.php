@@ -57,6 +57,8 @@ class AuthController extends Controller
             // the school sets their hometown, which every distance is measured from
             'high_school_id' => ['required', 'integer', Rule::exists('high_schools', 'id')],
             'grad_year' => ['nullable', Rule::in(self::gradYears())],
+            // accounts are 13 and up, which keeps COPPA's parental consent rules out of it
+            'agree' => ['accepted'],
         ], [
             'first_name.required' => 'What is your first name?',
             'last_name.required' => 'And your last name?',
@@ -68,10 +70,13 @@ class AuthController extends Controller
             'high_school_id.required' => 'Pick your high school. We use it to measure how far each campus is from home.',
             'high_school_id.integer' => 'Pick your high school from the list.',
             'high_school_id.exists' => 'Pick your high school from the list.',
+            'agree.accepted' => 'Tick the box to confirm you are 13 or older and agree to the Terms and Privacy Policy.',
         ]);
+        unset($data['agree']);
 
         // email preferences start at the column defaults
         $user = User::create($data);
+        $user->forceFill(['terms_accepted_at' => now()])->save();
 
         Auth::login($user, true);
         $request->session()->regenerate();

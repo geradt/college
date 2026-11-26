@@ -29,6 +29,10 @@ const passwordForm = useForm({ current_password: '', password: '', password_conf
 const changePassword = () =>
     passwordForm.put('/settings/password', { preserveScroll: true, onSuccess: () => passwordForm.reset() });
 
+const deleteForm = useForm({ delete_password: '' });
+const confirmingDelete = ref(false);
+const deleteAccount = () => deleteForm.delete('/settings', { preserveScroll: true });
+
 const schoolItems = computed(() => props.highSchools.map((h) => ({ key: h.id, name: h.name, sub: `${h.city}, FL` })));
 
 const school = computed(() => account.value.school);
@@ -171,5 +175,24 @@ const counts = computed(() => [
         </section>
 
         <Link href="/logout" method="post" as="button" class="btn btn-secondary">Log out</Link>
+
+        <section class="mt-10 rounded-md border border-danger/40 p-5">
+            <div class="mb-[6px] font-heading text-[13px] font-bold text-danger">Delete your account</div>
+            <p class="muted mb-3 text-[13.5px]">
+                This removes your account, your saved campuses and degrees, and your plan, right away. It can't be undone.
+            </p>
+            <button v-if="!confirmingDelete" type="button" class="btn btn-secondary" @click="confirmingDelete = true">Delete my account</button>
+            <form v-else class="flex flex-wrap items-start gap-3" @submit.prevent="deleteAccount">
+                <label class="block min-w-[220px] flex-[0_1_300px]">
+                    <span class="muted mb-[5px] block text-[12.5px]">Your password, to confirm</span>
+                    <input v-model="deleteForm.delete_password" type="password" class="input" autocomplete="current-password" />
+                    <span v-if="deleteForm.errors.delete_password" class="mt-[5px] block text-xs text-danger">{{ deleteForm.errors.delete_password }}</span>
+                </label>
+                <div class="flex gap-2 pt-[22px]">
+                    <button type="submit" class="btn bg-danger text-white" :disabled="deleteForm.processing">Delete forever</button>
+                    <button type="button" class="btn btn-ghost" @click="confirmingDelete = false; deleteForm.reset()">Cancel</button>
+                </div>
+            </form>
+        </section>
     </div>
 </template>

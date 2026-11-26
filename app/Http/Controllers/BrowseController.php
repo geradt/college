@@ -125,6 +125,16 @@ class BrowseController extends Controller
     }
 
     /** Every photo on the site with the credit its licence asks for. */
+    public function privacy(): Response
+    {
+        return Inertia::render('Legal/Privacy', ['legal' => config('legal')]);
+    }
+
+    public function terms(): Response
+    {
+        return Inertia::render('Legal/Terms', ['legal' => config('legal')]);
+    }
+
     public function credits(): Response
     {
         $photos = CollegeMedia::with(['college:id,name', 'campus'])->whereNotNull('path')
@@ -147,6 +157,7 @@ class BrowseController extends Controller
         $descriptions = mb_strlen($q) > 1 ? Career::pluck('description', 'id') : collect();
         $score = function (string $title, string $rest) use ($needle): int {
             $title = Str::lower($title);
+
             return match (true) {
                 str_starts_with($title, $needle) => 4,
                 (bool) preg_match('/\b'.preg_quote($needle, '/').'/u', $title) => 3,

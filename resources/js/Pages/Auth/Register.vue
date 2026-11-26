@@ -11,7 +11,7 @@ const props = defineProps({
     highSchools: { type: Array, required: true },
 });
 
-const form = useForm({ first_name: '', last_name: '', email: '', password: '', high_school_id: null, grad_year: '' });
+const form = useForm({ first_name: '', last_name: '', email: '', password: '', high_school_id: null, grad_year: '', agree: false });
 const show = ref(false);
 
 const schoolItems = computed(() => props.highSchools.map((h) => ({ key: h.id, name: h.name, sub: `${h.city}, FL` })));
@@ -97,9 +97,20 @@ const submit = () => form.post('/register');
                         <option v-for="y in gradYears" :key="y" :value="y">{{ y }}</option>
                     </select>
                 </label>
+                <label class="block">
+                    <span class="flex items-start gap-[10px] text-[13.5px] leading-normal">
+                        <input v-model="form.agree" type="checkbox" class="mt-[3px] size-4 flex-none accent-accent" :aria-invalid="!!form.errors.agree || undefined" />
+                        <span>
+                            I'm 13 or older, and I agree to the
+                            <a href="/terms" target="_blank" class="font-semibold">Terms</a> and
+                            <a href="/privacy" target="_blank" class="font-semibold">Privacy Policy</a>.
+                        </span>
+                    </span>
+                    <span v-if="form.errors.agree" class="mt-[5px] block text-xs text-danger">{{ form.errors.agree }}</span>
+                </label>
                 <button type="submit" class="btn btn-primary min-h-[42px] justify-center" :disabled="form.processing">Create my free account</button>
                 <div class="muted text-xs leading-normal">
-                    By creating an account you agree to our terms and privacy policy. If you are under 13, ask a parent or guardian to set this up with you.
+                    We never sell your information or show you ads. You can delete your account any time in Settings.
                 </div>
             </form>
             <div class="muted mt-[22px] border-t border-divider pt-4 text-[13.5px]">

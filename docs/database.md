@@ -458,6 +458,7 @@ Model: `App\Models\User`. Laravel's users table plus the student profile. `User:
 | `email_verified_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` | Unused until email verification is turned on. |
 | `password` | `string` | `varchar` | 255 | no | none | Hashed through the `hashed` cast. |
 | `is_admin` | `boolean` | `tinyint(1)` | n/a | no | `false` | Can open `/admin` and change any data. Not mass assignable, so sign-up can't set it. Set with `php artisan app:admin <email>` or from the admin's Users page. |
+| `terms_accepted_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` | When they ticked "I'm 13 or older and agree to the Terms and Privacy Policy" at sign-up. Null for accounts made before the box. |
 | `remember_token` | `string` | `varchar` | 100 | **yes** | `NULL` |  |
 | `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 | `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |

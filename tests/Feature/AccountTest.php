@@ -28,6 +28,7 @@ class AccountTest extends TestCase
                 'email' => 'That does not look like an email address.',
                 'password' => 'Use at least 8 characters.',
                 'high_school_id' => 'Pick your high school. We use it to measure how far each campus is from home.',
+                'agree' => 'Tick the box to confirm you are 13 or older and agree to the Terms and Privacy Policy.',
             ]);
         $this->assertGuest();
     }
@@ -39,7 +40,7 @@ class AccountTest extends TestCase
 
         $this->post('/register', [
             'first_name' => 'Sam', 'last_name' => 'Rivera', 'email' => 'sam@example.com', 'password' => 'longenough1',
-            'high_school_id' => HighSchool::value('id'),
+            'high_school_id' => HighSchool::value('id'), 'agree' => true,
         ])->assertRedirect('/saved/colleges');
 
         $sam = User::where('email', 'sam@example.com')->first();
@@ -53,7 +54,7 @@ class AccountTest extends TestCase
 
         $this->post('/register', [
             'first_name' => 'Ana', 'last_name' => 'Ortiz', 'email' => 'ana@example.com', 'password' => 'longenough1',
-            'high_school_id' => $school->id, 'grad_year' => (string) date('Y'),
+            'high_school_id' => $school->id, 'grad_year' => (string) date('Y'), 'agree' => true,
         ])->assertRedirect('/');
 
         $ana = User::where('email', 'ana@example.com')->first();
@@ -143,7 +144,7 @@ class AccountTest extends TestCase
     {
         $this->post('/register', [
             'first_name' => 'Ana', 'last_name' => 'Ortiz de la Cruz', 'email' => 'ana@example.com', 'password' => 'longenough1',
-            'high_school_id' => HighSchool::value('id'),
+            'high_school_id' => HighSchool::value('id'), 'agree' => true,
         ]);
 
         $ana = User::where('email', 'ana@example.com')->sole();
@@ -207,5 +208,47 @@ class AccountTest extends TestCase
         foreach (['/saved/colleges', '/saved/degrees', '/plan', '/settings'] as $url) {
             $this->get($url)->assertRedirect('/login');
         }
+    }
+
+    public function test_registering_records_when_they_agreed(): void
+    {
+        $this->post('/register', [
+            'first_name' => 'Ana', 'last_name' => 'Lopez', 'email' => 'ana@example.com', 'password' => 'longenough1',
+            'high_school_id' => HighSchool::value('id'), 'agree' => true,
+        ]);
+        $this->assertNotNull(User::where('email', 'ana@example.com')->sole()->terms_accepted_at);
+    }
+
+    public function test_privacy_and_terms_pages(): void
+    {
+        $this->get('/privacy')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Legal/Privacy')
+            ->where('legal.operator', 'Trojeforge, LLC')->where('legal.min_age', 13));
+        $this->get('/terms')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Legal/Terms'));
+    }
+
+    public function test_deleting_your_account_removes_everything(): void
+    {
+        $user = User::factory()->create();
+        $user->savedColleges()->attach('uf');
+        $this->actingAs($user);
+
+        $this->delete('/settings', ['delete_password' => 'wrong'])->assertSessionHasErrors('delete_password');
+        $this->assertModelExists($user);
+
+        $this->delete('/settings', ['delete_password' => 'password'])->assertRedirect('/');
+        $this->assertGuest();
+        $this->assertModelMissing($user);
+        $this->assertDatabaseMissing('saved_colleges', ['user_id' => $user->id]);
+    }
+
+    public function test_the_only_admin_cannot_delete_themselves(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $this->actingAs($admin)->delete('/settings', ['delete_password' => 'password'])->assertSessionHasErrors('delete_password');
+        $this->assertModelExists($admin);
+
+        User::factory()->admin()->create();
+        $this->actingAs($admin)->delete('/settings', ['delete_password' => 'password'])->assertRedirect('/');
+        $this->assertModelMissing($admin);
     }
 }

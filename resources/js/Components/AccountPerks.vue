@@ -21,7 +21,7 @@ const perks = [
             </span>
         </div>
         <div class="relative mt-[14px] border-t border-white/20 pt-[14px] text-[13px] leading-normal text-white">
-            Always free. Nothing you save is shared with a college unless you ask us to.
+            Always free. Nothing you save is shared with a college, and we never sell it.
         </div>
     </aside>
 </template>

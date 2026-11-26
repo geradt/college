@@ -6,6 +6,7 @@ use App\Models\HighSchool;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -67,5 +68,29 @@ class SettingsController extends Controller
         $request->user()->update(['password' => $data['password']]);
 
         return back()->with('status', 'Password changed.');
+    }
+
+    /**
+     * Deletes the account and everything hanging off it: saved lists and
+     * plan progress go with it through the foreign keys.
+     */
+    public function destroy(Request $request): RedirectResponse
+    {
+        $request->validate(['delete_password' => ['required', 'current_password']], [
+            'delete_password.required' => 'Enter your password to delete your account.',
+            'delete_password.current_password' => 'That is not your password.',
+        ]);
+
+        $user = $request->user();
+        if ($user->is_admin && User::where('is_admin', true)->count() === 1) {
+            return back()->withErrors(['delete_password' => 'You are the only admin. Make someone else an admin first.']);
+        }
+
+        Auth::logout();
+        $user->delete();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/')->with('status', 'Your account and everything saved with it are deleted.');
     }
 }

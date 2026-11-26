@@ -39,6 +39,7 @@ class Users extends Resource
             Field::boolean('notify_open_houses')->label('Email: open houses'),
             Field::boolean('notify_digest')->label('Email: monthly digest'),
             Field::datetime('email_verified_at')->readonly()->label('Email verified'),
+            Field::datetime('terms_accepted_at')->readonly()->label('Agreed to terms'),
             Field::datetime('created_at')->readonly()->label('Signed up'),
         ];
     }

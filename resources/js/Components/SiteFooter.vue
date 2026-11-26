@@ -55,7 +55,12 @@ const linkClass = 'py-1 text-[15px] font-semibold text-white hover:text-accent-3
             </div>
             <div class="relative z-[1] mx-auto flex w-full max-w-[1280px] flex-wrap justify-between gap-3 border-t border-white/15 px-5 pt-[18px] pb-7 text-[13px] text-[#a9c1c8]">
                 <span>Made for Florida high schoolers. Not affiliated with any college.</span>
-                <span>Pay and program data are estimates. Always check with the school. <Link href="/credits" class="text-[#a9c1c8] underline hover:text-white">Photo credits</Link></span>
+                <span>Pay and program data are estimates. Always check with the school. </span>
+                <nav class="flex gap-4" aria-label="Legal">
+                    <Link href="/privacy" class="text-[#a9c1c8] underline hover:text-white">Privacy</Link>
+                    <Link href="/terms" class="text-[#a9c1c8] underline hover:text-white">Terms</Link>
+                    <Link href="/credits" class="text-[#a9c1c8] underline hover:text-white">Photo credits</Link>
+                </nav>
             </div>
         </div>
     </footer>
