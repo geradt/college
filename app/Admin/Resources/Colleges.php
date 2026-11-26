@@ -63,6 +63,21 @@ class Colleges extends Resource
         return ['name', 'asc'];
     }
 
+    /** Open admission means no admit rate or GPA to report; the pages say "Open admission" instead. */
+    public function check(array $data, ?object $row): array
+    {
+        $errors = [];
+        if (! empty($data['open_admission'])) {
+            foreach (['admit_rate' => 'admit rate', 'avg_gpa' => 'average GPA'] as $field => $name) {
+                if (($data[$field] ?? null) !== null && $data[$field] !== '') {
+                    $errors[$field] = "Open-admission colleges have no {$name}. Leave it blank.";
+                }
+            }
+        }
+
+        return $errors;
+    }
+
     public function children(): array
     {
         return [

@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\DB;
  */
 class Catalog
 {
-    public const CACHE_KEY = 'catalog.v2';
+    public const CACHE_KEY = 'catalog.v3';
 
     /**
      * @return array<string, mixed>
@@ -117,6 +117,8 @@ class Catalog
             'payMedian' => $c->pay_median,
             'payHigh' => $c->pay_high,
             'payYear' => $c->pay_year,
+            'payArea' => $c->pay_area,
+            'payHourly' => (bool) $c->pay_hourly,
             'outlook' => $outlook?->label,
             'outlookRank' => $outlook?->rank,
             'outlookNote' => $c->outlook_note,

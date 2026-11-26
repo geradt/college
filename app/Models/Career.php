@@ -20,7 +20,7 @@ class Career extends Model
 
     protected function casts(): array
     {
-        return ['pay_low' => 'integer', 'pay_median' => 'integer', 'pay_high' => 'integer', 'pay_year' => 'integer'];
+        return ['pay_low' => 'integer', 'pay_median' => 'integer', 'pay_high' => 'integer', 'pay_year' => 'integer', 'pay_hourly' => 'boolean'];
     }
 
     public function outlook(): BelongsTo

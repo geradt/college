@@ -38,6 +38,8 @@ class DegreeSeeder extends Seeder
             'pay_median' => $c['pay_median'],
             'pay_high' => $c['pay_high'],
             'pay_year' => $c['pay_year'],
+            'pay_area' => $c['pay_area'],
+            'pay_hourly' => $c['pay_hourly'],
             'outlook_id' => $c['outlook_id'],
             'outlook_note' => $c['outlook_note'],
             'description' => $c['description'],

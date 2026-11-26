@@ -64,12 +64,26 @@ export function useFlorida() {
     const careersOf = (d) => d.careers.map(career).filter(Boolean);
     const collegesOf = (d) => d.colleges.map(college).filter(Boolean);
 
-    // one career's own spread, e.g. "$59,100–$110,300". BLS publishes no
-    // Florida wage for some jobs; say so rather than print $0.
+    // one career's own spread, e.g. "$59,100–$110,300". Where BLS has no
+    // Florida wage the figure is national and says "(US)"; where it has
+    // neither, say so rather than print $0.
     const hasPay = (c) => known(c?.payLow) && known(c?.payHigh);
-    const careerPay = (c) => (hasPay(c) ? usd(c.payLow) + '–' + usd(c.payHigh) : 'Not published for Florida');
-    // the widest range across the jobs a degree leads to that have Florida pay
-    const paid = (d) => careersOf(d).filter(hasPay);
+    const usPay = (c) => c?.payArea === 'US';
+    // real Florida annual figures: no national fallback, no hourly estimate
+    const hasFloridaPay = (c) => hasPay(c) && !usPay(c) && !c.payHourly;
+    // estimates from hourly pay round to the nearest $100 and say "est."
+    const round100 = (n) => Math.round(n / 100) * 100;
+    const careerPay = (c) => {
+        if (!hasPay(c)) return 'Not published';
+        const [lo, hi] = c.payHourly ? [round100(c.payLow), round100(c.payHigh)] : [c.payLow, c.payHigh];
+        return usd(lo) + '–' + usd(hi) + (c.payHourly ? ' est.' : '') + (usPay(c) ? ' (US)' : '');
+    };
+    const hourly = (n) => '$' + (n / 2080).toFixed(2);
+    // "in Florida" or "in the US", for a line that names where the pay is from
+    const payWhere = (c) => (usPay(c) ? 'in the US' : 'in Florida');
+    // the widest range across the jobs a degree leads to, Florida pay only so
+    // a range never mixes the two
+    const paid = (d) => careersOf(d).filter(hasFloridaPay);
     const payLow = (d) => (paid(d).length ? Math.min(...paid(d).map((c) => c.payLow)) : null);
     const payHigh = (d) => (paid(d).length ? Math.max(...paid(d).map((c) => c.payHigh)) : null);
     const payLine = (d) => (paid(d).length ? usd(payLow(d)) + '–' + usd(payHigh(d)) : UNKNOWN);
@@ -179,7 +193,7 @@ export function useFlorida() {
         catalog, account, signedIn, colleges, degrees, careers, sectors,
         college, degree, career, sector, isPrivate,
         degreesFor, degreesAt, careersOf, collegesOf,
-        careerPay, hasPay, payLow, payHigh, payLine, jobTitles,
+        careerPay, hasPay, usPay, hasFloridaPay, payWhere, hourly, payLow, payHigh, payLine, jobTitles,
         admitLine, tuitionLine, tuitionLabel, costParagraph, admitParagraph, costLine, related,
         home, milesFromHome, driveLine,
         isSavedCollege, isSavedDegree, planDegree,

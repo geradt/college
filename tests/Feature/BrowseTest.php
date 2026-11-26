@@ -34,7 +34,23 @@ class BrowseTest extends TestCase
             // Florida Poly's pay score was never published
             ->where('catalog.strengths.scores.flpoly.research', fn ($s) => $s !== null)
             ->missing('catalog.strengths.scores.flpoly.pay')
-            ->where('catalog.careers', fn ($careers) => collect($careers)->firstWhere('id', 'chief-executives')['payMedian'] === null));
+            // BLS publishes no wage for legislators at all
+            ->where('catalog.careers', fn ($careers) => collect($careers)->firstWhere('id', 'legislators')['payMedian'] === null
+                && collect($careers)->firstWhere('id', 'legislators')['payArea'] === null)
+            // actors are paid by the hour, so their annual pay is an estimate
+            ->where('catalog.careers', fn ($careers) => collect($careers)->firstWhere('id', 'actors')['payHourly'] === true
+                && collect($careers)->firstWhere('id', 'actors')['payLow'] === 38896));
+    }
+
+    public function test_national_pay_is_marked_as_us(): void
+    {
+        $this->get('/')->assertInertia(fn (Assert $page) => $page
+            ->where('catalog.careers', function ($careers) {
+                $ceo = collect($careers)->firstWhere('id', 'chief-executives');
+                $rn = collect($careers)->firstWhere('id', 'rn');
+
+                return $ceo['payArea'] === 'US' && $ceo['payMedian'] > 0 && $rn['payArea'] === 'FL';
+            }));
     }
 
     public function test_college_page_sends_photos_with_their_credit(): void

@@ -53,9 +53,23 @@ const deadlines = computed(() =>
         when: dateFmt.format(new Date(d.dueOn + 'T00:00:00Z')),
     })),
 );
-const noDeadlines = computed(() =>
-    c.value.openAdmission ? 'Open admission' : c.value.rollingAdmission ? 'Rolling admission' : UNKNOWN,
-);
+// Open and rolling admission explain a missing deadline, so say what to do
+// instead of "Unknown". Dated deadlines still show if a college has them.
+const whenToApply = computed(() => {
+    if (c.value.openAdmission) {
+        return {
+            heading: 'When to apply',
+            body: "There's no competitive deadline. Apply before the term you want to start, ideally a few months ahead so financial aid, orientation and registration are done in time. Programs with their own application, like nursing, set their own dates.",
+        };
+    }
+    if (c.value.rollingAdmission) {
+        return {
+            heading: 'When to apply',
+            body: 'Rolling admission: applications are reviewed as they arrive, with no single deadline. Applying early gives you the best shot at housing and scholarships.',
+        };
+    }
+    return { heading: 'Application deadlines', body: UNKNOWN };
+});
 const programLine = (p) => [p.name, p.credential, p.credits ? `${p.credits} credits` : null, p.online ? 'online' : null].filter(Boolean).join(' · ');
 </script>
 
@@ -126,7 +140,7 @@ const programLine = (p) => [p.name, p.credential, p.credits ? `${p.credits} cred
                 <p class="mb-[14px] text-sm leading-[1.6]">{{ orUnknown(c.housing) }}</p>
                 <h3 class="mt-[18px] mb-2">Getting in</h3>
                 <p class="m-0 text-sm leading-[1.6]">{{ admitParagraph(c) }}</p>
-                <h4 class="mt-[14px] mb-1 text-[13px]">Application deadlines</h4>
+                <h4 class="mt-[14px] mb-1 text-[13px]">{{ deadlines.length ? 'Application deadlines' : whenToApply.heading }}</h4>
                 <ul v-if="deadlines.length" class="m-0 list-none p-0 text-[13px]">
                     <li v-for="d in deadlines" :key="d.what + d.dueOn" class="flex justify-between gap-3 border-b border-divider py-[5px]">
                         <span>{{ d.what }}</span>
@@ -134,7 +148,7 @@ const programLine = (p) => [p.name, p.credential, p.credits ? `${p.credits} cred
                         <span v-else class="whitespace-nowrap">{{ d.when }}</span>
                     </li>
                 </ul>
-                <p v-else class="m-0 text-[13px]">{{ noDeadlines }}</p>
+                <p v-else class="m-0 text-[13px] leading-[1.6]">{{ whenToApply.body }}</p>
                 <h3 class="mt-[18px] mb-2">Paying for it</h3>
                 <p class="m-0 text-sm leading-[1.6]">{{ costParagraph(c) }}</p>
                 <p v-if="detail.netPriceUrl" class="mt-2 mb-0 text-[13px]">

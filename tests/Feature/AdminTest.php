@@ -113,6 +113,14 @@ class AdminTest extends TestCase
         $this->assertSame('Gators U', collect(Catalog::get()['colleges'])->firstWhere('id', 'uf')['short']);
     }
 
+    public function test_open_admission_colleges_take_no_admit_rate(): void
+    {
+        $this->actingAs($this->admin());
+        $values = (array) DB::table('colleges')->where('id', 'valencia')->first();
+        $this->put('/admin/colleges/valencia', ['admit_rate' => 55] + $values)->assertSessionHasErrors('admit_rate');
+        $this->put('/admin/colleges/valencia', $values)->assertSessionHasNoErrors();
+    }
+
     public function test_composite_keys(): void
     {
         $this->actingAs($this->admin());

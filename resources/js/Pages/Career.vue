@@ -10,11 +10,19 @@ const props = defineProps({
     whys: { type: Object, default: () => ({}) },
 });
 
-const { career, degreesFor, careerPay } = useFlorida();
+const { career, degreesFor, careerPay, hasPay, payWhere, usPay, hourly } = useFlorida();
 const c = computed(() => career(props.careerId));
 const ways = computed(() => degreesFor(props.careerId));
 const facts = computed(() => [
-    { k: c.value.payYear ? `Typical pay in Florida (${c.value.payYear})` : 'Typical pay in Florida', v: careerPay(c.value) },
+    {
+        k: hasPay(c.value) ? `Typical pay ${payWhere(c.value)}` + (c.value.payYear ? ` (${c.value.payYear})` : '') : 'Typical pay',
+        v: careerPay(c.value).replace(' (US)', ''),
+        note: c.value.payHourly
+            ? `Estimated for full-time work. The BLS reports this job by the hour (${hourly(c.value.payLow)} to ${hourly(c.value.payHigh)}), and many people in it work part-time or project to project.`
+            : usPay(c.value)
+            ? "The BLS doesn't publish Florida pay for this job, so this is the national figure."
+            : null,
+    },
     { k: c.value.outlookNote ? `Outlook · ${c.value.outlookNote}` : 'Outlook', v: outlookLabel(c.value) },
     { k: 'Ways in', v: ways.value.length + ' degrees' },
 ]);
@@ -31,6 +39,7 @@ const facts = computed(() => [
             <div v-for="f in facts" :key="f.k" class="rounded-md border border-divider bg-white p-4">
                 <div class="font-heading text-[22px] leading-[1.05] font-extrabold">{{ f.v }}</div>
                 <div class="muted mt-[5px] text-[11px] tracking-[0.02em]">{{ f.k }}</div>
+                <div v-if="f.note" class="muted mt-[6px] text-[11px] leading-snug">{{ f.note }}</div>
             </div>
         </div>
         <h2 class="mt-[26px] mb-[10px] text-[25px]">What the day is like</h2>

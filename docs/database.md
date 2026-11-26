@@ -272,6 +272,8 @@ Model: `App\Models\Career`. Jobs the degrees lead to. Pay is whole dollars a yea
 | `pay_median` | `unsignedInteger` | `int unsigned` | 32-bit | **yes** | `NULL` | 50th percentile. Sorts the home page's featured jobs. |
 | `pay_high` | `unsignedInteger` | `int unsigned` | 32-bit | **yes** | `NULL` | 75th percentile. High end of "typical pay". |
 | `pay_year` | `unsignedSmallInteger` | `smallint unsigned` | 16-bit | **yes** | `NULL` | Survey year the three pay figures come from, e.g. 2025. |
+| `pay_area` | `char` | `char(2)` | 2 | **yes** | `NULL` | `FL` for Florida statewide pay, `US` for the national figure where BLS publishes no Florida wage. Null when there's no pay. |
+| `pay_hourly` | `boolean` | `tinyint(1)` | n/a | no | `false` | BLS pays this job by the hour only, so the three figures are hourly percentiles times 2,080 and the app shows them as estimates. |
 | `outlook_id` | `string` | `varchar(40)` | 40 | yes | none | → `outlooks.id`. |
 | `outlook_note` | `string` | `varchar(60)` | 60 | **yes** | `NULL` | Qualifier after the label, e.g. "on Space Coast". |
 | `description` | `text` | `text` | 64 KB | no | none | What the job is. |

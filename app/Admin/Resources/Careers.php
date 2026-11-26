@@ -27,6 +27,8 @@ class Careers extends Resource
             Field::integer('pay_median')->label('Pay, median'),
             Field::integer('pay_high')->label('Pay, 75th percentile'),
             Field::integer('pay_year', 2000, 2100)->label('Pay survey year'),
+            Field::select('pay_area', ['FL' => 'Florida', 'US' => 'United States'])->label('Pay covers')->help('US only where BLS publishes no Florida wage.'),
+            Field::boolean('pay_hourly')->label('Estimated from hourly pay')->help('BLS pays this job by the hour; the figures are hourly times 2,080.'),
             Field::belongsTo('outlook_id', 'outlooks', 'label')->label('Outlook'),
             Field::text('outlook_note', 60),
             Field::textarea('description')->required(),
@@ -55,7 +57,11 @@ class Careers extends Resource
         $sorted = $pay;
         sort($sorted);
 
-        return array_values($pay) !== $sorted ? ['pay_median' => 'Pay should rise from 25th percentile to median to 75th.'] : [];
+        if (array_values($pay) !== $sorted) {
+            return ['pay_median' => 'Pay should rise from 25th percentile to median to 75th.'];
+        }
+
+        return $pay && blank($data['pay_area'] ?? null) ? ['pay_area' => 'Say whether this pay is for Florida or the US.'] : [];
     }
 
     public function children(): array

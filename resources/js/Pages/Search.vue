@@ -10,7 +10,7 @@ const props = defineProps({
     from: { type: String, default: '/' },
 });
 
-const { college, degree, career, careerPay } = useFlorida();
+const { college, degree, career, careerPay, hasPay, payWhere } = useFlorida();
 
 // only groups that actually matched
 const groups = computed(() =>
@@ -30,7 +30,7 @@ const groups = computed(() =>
         {
             label: 'Careers',
             items: props.results.careers.map(career).filter(Boolean).map((c) => ({
-                id: c.id, title: c.title, sub: `${careerPay(c)} in Florida · ${outlookLabel(c)}`, kind: 'career', href: `/careers/${c.id}`,
+                id: c.id, title: c.title, sub: `${careerPay(c).replace(' (US)', '')}${hasPay(c) ? ' ' + payWhere(c) : ''} · ${outlookLabel(c)}`, kind: 'career', href: `/careers/${c.id}`,
             })),
         },
     ].filter((g) => g.items.length),

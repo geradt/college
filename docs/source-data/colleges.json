@@ -75,7 +75,11 @@
     "Branch campuses for the 28 state colleges and the private colleges were added on 2026-11-22 from each college's own locations page, geocoded with the US Census Geocoder or OpenStreetMap Nominatim. Left out: online campuses, dual-enrollment high schools, offices, single-purpose sites, sites on military bases, Embry-Riddle Worldwide sites (the row is Daytona Beach only).",
     "Main campus rows fixed on 2026-11-22. Broward, Hillsborough, Miami Dade and Valencia held a district office address, so each now shows a campus (Central, Dale Mabry, Wolfson, West). Eastern Florida and St. Petersburg kept their main campus street (Cocoa, Gibbs) and got its coordinates, which had pointed at Melbourne and the downtown center. Florida Gateway, North Florida and AdventHealth have their current addresses, and Herzing's city is Winter Park.",
     "The main campus is the college row itself and is the only point on the map. locations holds the branch campuses, which the college page lists. Branch lat and lon are null where neither the Census geocoder nor OpenStreetMap knows the address: SFSC Hardee, and TSC's Florida Public Safety Institute (mailing address, the site is on Academy Dr) and Wakulla Environmental Institute, all from the colleges' own pages on 2026-11-23.",
-    "rolling_admission is true for the 9 colleges whose admissions pages say they review applications as they arrive and publish no regular first-year deadline (checked 2026-11-22). The app can say \"Rolling admission\" where it would show deadlines."
+    "rolling_admission is true for the 9 colleges whose admissions pages say they review applications as they arrive and publish no regular first-year deadline (checked 2026-11-22). The app can say \"Rolling admission\" where it would show deadlines.",
+    "warner: rolling_admission set true on 2026-11-26, confirmed by the site owner. Warner's own admissions pages list no dated deadlines.",
+    "sfsc Hardee Campus: lat 27.60582, lon -81.824888, supplied by the site owner on 2026-11-26. No geocoder matched its address.",
+    "tsc Wakulla Environmental Institute: lat 30.135498, lon -84.382538, supplied by the site owner on 2026-11-26. No geocoder matched its address.",
+    "tsc Florida Public Safety Institute: lat 30.547865, lon -84.490898, supplied by the site owner on 2026-11-26. No geocoder matched its address."
   ],
   "counts": {
     "total": 70,
@@ -2829,8 +2833,8 @@
           "county_id": 25,
           "state": "FL",
           "zip": "33834",
-          "lat": null,
-          "lon": null,
+          "lat": 27.60582,
+          "lon": -81.824888,
           "phone": "(863) 773-3081",
           "map_url": "http://www.mapquest.com/maps/map.adp?city=Bowling%20Green&state=FL&address=2968%20US%20Highway%2017%20N&zip=33834&country=US&zoom=5"
         },
@@ -3189,8 +3193,8 @@
           "county_id": 20,
           "state": "FL",
           "zip": "32333",
-          "lat": null,
-          "lon": null,
+          "lat": 30.547865,
+          "lon": -84.490898,
           "phone": "(850) 201-7000",
           "map_url": "http://www.mapquest.com/maps/map.adp?city=Havana&state=FL&address=75%20College%20Dr&zip=32333&country=US&zoom=5"
         },
@@ -3249,8 +3253,8 @@
           "county_id": 65,
           "state": "FL",
           "zip": "32327",
-          "lat": null,
-          "lon": null,
+          "lat": 30.135498,
+          "lon": -84.382538,
           "phone": "(850) 558-3500",
           "map_url": "http://www.mapquest.com/maps/map.adp?city=Crawfordville&state=FL&address=170%20Preservation%20Way&zip=32327&country=US&zoom=5"
         }
@@ -5248,7 +5252,7 @@
       "admit_rate": 42.8,
       "avg_gpa": null,
       "open_admission": false,
-      "rolling_admission": false,
+      "rolling_admission": true,
       "vibe": "Small private Christian university in Lake Wales affiliated with the Church of God. The Royals compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 479 students (IPEDS 2024-25).",
       "locations": []

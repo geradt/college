@@ -4,7 +4,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import SectorBadge from '@/Components/SectorBadge.vue';
 import { outlookLabel, UNKNOWN, useFlorida } from '@/composables/useFlorida';
 
-const { catalog, colleges, degrees, careers, degreesFor, careerPay, hasPay } = useFlorida();
+const { catalog, colleges, degrees, careers, degreesFor, careerPay, hasFloridaPay } = useFlorida();
 
 // Search result title and summary. Brand first on the homepage, then the
 // words a student would actually search for, in the order the app works.
@@ -12,7 +12,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Florida Career Paths';
 // best-paid jobs that are actually hiring: outlook rank 2 or better, with Florida pay
 const featured = computed(() =>
     careers.value
-        .filter((c) => c.outlookRank !== null && c.outlookRank <= 2 && hasPay(c) && degreesFor(c.id).length)
+        .filter((c) => c.outlookRank !== null && c.outlookRank <= 2 && hasFloridaPay(c) && degreesFor(c.id).length)
         .sort((a, b) => b.payMedian - a.payMedian)
         .slice(0, 8)
         .map((c) => {

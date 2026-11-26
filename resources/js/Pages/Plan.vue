@@ -38,7 +38,11 @@ const tasks = computed(() => {
         { id: 'visit', ...visit },
         { id: 'courses', label: `Line up high school courses that feed ${pd.value.name} ${pd.value.credential}`, why: 'Ask your counselor which dual-enrollment or AP classes transfer toward this degree.' },
         { id: 'talk', label: 'Talk to someone doing this job', why: 'One honest conversation beats ten pages of salary data.' },
-        { id: 'apply', label: 'Note application deadlines for your top three', why: 'Most Florida universities close applications in the fall of senior year.' },
+        // open-admission colleges have no competitive deadline, so the last
+        // step is different when every campus for this degree is one
+        targets.value.length && targets.value.every((t) => t.openAdmission)
+            ? { id: 'apply', label: 'Apply a few months before the term you want to start', why: 'Every campus for this degree has open admission, so there is no competitive deadline. Applying early leaves time for financial aid and orientation.' }
+            : { id: 'apply', label: 'Note application deadlines for your top three', why: 'Most Florida universities close applications in the fall of senior year.' },
     ];
 });
 const done = (id) => !!account.value.planDone[id];
