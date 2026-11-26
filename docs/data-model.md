@@ -108,8 +108,8 @@ The UI shows 67 distinct values. 55 are stored and 12 are computed from stored v
 
 | Data point | Example on screen | Where it shows | Stored in |
 | --- | --- | --- | --- |
-| Name | Maya Delgado | Account menu, settings | `users.name` |
-| First name and initials | Maya, MD | Header account button | *computed* from name |
+| First and last name | Maya, Delgado | Sign-up, settings, account menu | `users.first_name`, `users.last_name` |
+| First name and initials | Maya, MD | Header account button | `users.first_name`, initials from both names |
 | Email | maya.delgado@example.com | Settings, login | `users.email` |
 | Password | Strength meter only | Register, login | `users.password` (hashed) |
 | High school | Riverview High School | Settings, account menu | `users.high_school_id` |
@@ -481,7 +481,8 @@ Laravel's users table plus the student profile. The two JSON columns become a ta
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
 | id | id → BIGINT |  | no | PK |  | 1 |
-| name | string → VARCHAR | 255 | no |  | Full name | Maya Delgado |
+| first_name | string → VARCHAR | 100 | no |  | First name. Was one `name` column | Maya |
+| last_name | string → VARCHAR | 100 | no |  | Last name | Delgado |
 | email | string → VARCHAR | 255 | no | unique | Login and email address | maya.delgado@example.com |
 | email_verified_at | timestamp → TIMESTAMP |  | yes |  | Laravel default, unused today |  |
 | password | string → VARCHAR | 255 | no |  | Bcrypt hash | $2y$12$... |
@@ -574,6 +575,7 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-21 | **One Certificate credential.** It covers both the career certificate and the college credit certificate. | The same program can be either kind at different schools, so splitting would duplicate degree rows. `degree_pathways` shows which certificates lead into a degree. Split it if technical colleges are added. |
 | 2026-11-21 | **Required columns stay required. The data files get filled before loading.** Seeders only read and reshape data. | docs/data-sources.md in the repo lists every gap by table and source file. The 26 schools missing from the prototype need ids, coordinates and the descriptive fields. |
 | 2026-11-23 | **A fact we can't find is null and shows as Unknown.** Any value we look up, such as tuition, GPA, enrollment, deadlines, pay, a program link or a branch campus point, is nullable. The seeders load null rather than a guess, and the UI shows "Unknown" in its place instead of hiding the row. Names, ids, links between tables and the main campus point stay required, since a college can't be listed or mapped without them. | Every page that shows one of these fields needs an Unknown state. Where we know why a value is missing, the page says so instead: "Open admission" for GPA and admit rate, "Rolling admission" for deadlines, and "Not published for Florida" for pay. |
+| 2026-11-25 | **First and last name are separate.** `users.name` becomes `first_name` and `last_name`, both required at sign-up and editable in settings. | The header greets by first name and shows initials from both. `User::name` still returns the full name. |
 | 2026-11-25 | **Program descriptions are our summaries.** Every program gets a plain 1 or 2 sentence summary in one style, written from the college's own text or program page, instead of the college's mixed marketing and catalog copy. | Consistent and readable for a 16-year-old. No credits, pay or marketing claims in the text. AA pathways share the college's general AA summary. |
 | 2026-11-25 | **The shared catalog carries list data only.** Degree `why` text and career descriptions come from the degree, career and plan pages' own props, and each college's photos, programs, branches and deadlines from its page. | The first download fell from 196 KB to 83 KB gzipped. Search scores career descriptions from the database. |
 | 2026-11-25 | **Demo students live in a source file.** `demo-students.json` replaces the hard-coded demo student in `DatabaseSeeder`. Schools are matched on FLDOE district and school number, never name. | Two schools are called Riverview High School. `DemoStudentSeeder` runs everywhere but production. |

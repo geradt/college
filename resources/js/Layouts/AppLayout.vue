@@ -68,13 +68,11 @@ const menuEl = ref(null);
 useDismiss(menuEl, () => menuOpen.value, () => (menuOpen.value = false));
 watch(() => page.url, () => (menuOpen.value = false));
 
-const firstName = computed(() => (account.value?.name || '').split(' ')[0] || 'You');
+const firstName = computed(() => account.value?.firstName || 'You');
 const initials = computed(
     () =>
-        (account.value?.name || '')
-            .split(' ')
+        [account.value?.firstName, account.value?.lastName]
             .filter(Boolean)
-            .slice(0, 2)
             .map((w) => w[0])
             .join('')
             .toUpperCase() || 'YOU',

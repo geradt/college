@@ -16,10 +16,12 @@ const { account, planDegree } = useFlorida();
 const save = (data, opts = {}) => router.patch('/settings', data, { preserveScroll: true, preserveState: true, ...opts });
 const errors = computed(() => page.props.errors || {});
 
-const name = ref(account.value.name);
+const firstName = ref(account.value.firstName);
+const lastName = ref(account.value.lastName);
 const email = ref(account.value.email);
 watch(account, (a) => {
-    if (document.activeElement?.name !== 'name') name.value = a.name;
+    if (document.activeElement?.name !== 'first_name') firstName.value = a.firstName;
+    if (document.activeElement?.name !== 'last_name') lastName.value = a.lastName;
     if (document.activeElement?.name !== 'email') email.value = a.email;
 });
 
@@ -50,9 +52,14 @@ const counts = computed(() => [
             <div class="mb-3 font-heading text-[13px] font-bold text-accent">You</div>
             <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[14px]">
                 <label class="block">
-                    <span class="muted mb-[5px] block text-[12.5px]">Name</span>
-                    <input v-model="name" name="name" class="input" autocomplete="name" @change="save({ name })" />
-                    <span v-if="errors.name" class="mt-[5px] block text-xs text-danger">{{ errors.name }}</span>
+                    <span class="muted mb-[5px] block text-[12.5px]">First name</span>
+                    <input v-model="firstName" name="first_name" class="input" autocomplete="given-name" @change="save({ first_name: firstName })" />
+                    <span v-if="errors.first_name" class="mt-[5px] block text-xs text-danger">{{ errors.first_name }}</span>
+                </label>
+                <label class="block">
+                    <span class="muted mb-[5px] block text-[12.5px]">Last name</span>
+                    <input v-model="lastName" name="last_name" class="input" autocomplete="family-name" @change="save({ last_name: lastName })" />
+                    <span v-if="errors.last_name" class="mt-[5px] block text-xs text-danger">{{ errors.last_name }}</span>
                 </label>
                 <label class="block">
                     <span class="muted mb-[5px] block text-[12.5px]">Email</span>

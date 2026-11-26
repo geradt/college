@@ -21,9 +21,10 @@ class AccountTest extends TestCase
 
     public function test_register_validates_with_the_design_copy(): void
     {
-        $this->post('/register', ['name' => '', 'email' => 'nope', 'password' => 'short'])
+        $this->post('/register', ['first_name' => '', 'last_name' => '', 'email' => 'nope', 'password' => 'short'])
             ->assertSessionHasErrors([
-                'name' => 'What should we call you?',
+                'first_name' => 'What is your first name?',
+                'last_name' => 'And your last name?',
                 'email' => 'That does not look like an email address.',
                 'password' => 'Use at least 8 characters.',
                 'high_school_id' => 'Pick your high school. We use it to measure how far each campus is from home.',
@@ -37,7 +38,7 @@ class AccountTest extends TestCase
         $this->get('/register')->assertInertia(fn (Assert $page) => $page->where('pending', 'campus'));
 
         $this->post('/register', [
-            'name' => 'Sam Rivera', 'email' => 'sam@example.com', 'password' => 'longenough1',
+            'first_name' => 'Sam', 'last_name' => 'Rivera', 'email' => 'sam@example.com', 'password' => 'longenough1',
             'high_school_id' => HighSchool::value('id'),
         ])->assertRedirect('/saved/colleges');
 
@@ -51,7 +52,7 @@ class AccountTest extends TestCase
         $school = HighSchool::where('name', 'Leon High School')->first();
 
         $this->post('/register', [
-            'name' => 'Ana Ortiz', 'email' => 'ana@example.com', 'password' => 'longenough1',
+            'first_name' => 'Ana', 'last_name' => 'Ortiz', 'email' => 'ana@example.com', 'password' => 'longenough1',
             'high_school_id' => $school->id, 'grad_year' => (string) date('Y'),
         ])->assertRedirect('/');
 
@@ -67,7 +68,7 @@ class AccountTest extends TestCase
     public function test_registering_rejects_a_school_that_is_not_on_the_list(): void
     {
         $this->post('/register', [
-            'name' => 'Ana Ortiz', 'email' => 'ana@example.com', 'password' => 'longenough1',
+            'first_name' => 'Ana', 'last_name' => 'Ortiz', 'email' => 'ana@example.com', 'password' => 'longenough1',
             'high_school_id' => 999999,
         ])->assertSessionHasErrors(['high_school_id' => 'Pick your high school from the list.']);
 
@@ -136,6 +137,34 @@ class AccountTest extends TestCase
         $this->assertNull($user->fresh()->plan_degree_id);
 
         $this->actingAs($user)->put('/plan', ['degree' => 'not-a-degree'])->assertSessionHasErrors('degree');
+    }
+
+    public function test_registration_keeps_first_and_last_name(): void
+    {
+        $this->post('/register', [
+            'first_name' => 'Ana', 'last_name' => 'Ortiz de la Cruz', 'email' => 'ana@example.com', 'password' => 'longenough1',
+            'high_school_id' => HighSchool::value('id'),
+        ]);
+
+        $ana = User::where('email', 'ana@example.com')->sole();
+        $this->assertSame('Ana', $ana->first_name);
+        $this->assertSame('Ortiz de la Cruz', $ana->last_name);
+        $this->assertSame('Ana Ortiz de la Cruz', $ana->name);
+
+        $this->get('/')->assertInertia(fn (Assert $page) => $page
+            ->where('account.firstName', 'Ana')
+            ->where('account.lastName', 'Ortiz de la Cruz'));
+    }
+
+    public function test_settings_update_each_name_on_its_own(): void
+    {
+        $user = User::factory()->create(['first_name' => 'Sam', 'last_name' => 'Rivera']);
+
+        $this->actingAs($user)->patch('/settings', ['first_name' => 'Samuel']);
+        $this->assertSame('Samuel Rivera', $user->fresh()->name);
+
+        $this->actingAs($user)->patch('/settings', ['last_name' => ''])->assertSessionHasErrors('last_name');
+        $this->assertSame('Rivera', $user->fresh()->last_name);
     }
 
     public function test_hometown_follows_the_school(): void

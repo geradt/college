@@ -452,7 +452,8 @@ Model: `App\Models\User`. Laravel's users table plus the student profile. `User:
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
 | `id` | `id` (`bigIncrements`) | `integer` | 64-bit | no | auto-increment | **Primary key.** |
-| `name` | `string` | `varchar` | 255 | no | none |  |
+| `first_name` | `string` | `varchar` | 100 | no | none |  |
+| `last_name` | `string` | `varchar` | 100 | no | none | `User::name` joins the two for anything that wants one string. |
 | `email` | `string` | `varchar` | 255 | no | none | Login. |
 | `email_verified_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` | Unused until email verification is turned on. |
 | `password` | `string` | `varchar` | 255 | no | none | Hashed through the `hashed` cast. |

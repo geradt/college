@@ -50,14 +50,16 @@ class AuthController extends Controller
     public function register(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8'],
             // the school sets their hometown, which every distance is measured from
             'high_school_id' => ['required', 'integer', Rule::exists('high_schools', 'id')],
             'grad_year' => ['nullable', Rule::in(self::gradYears())],
         ], [
-            'name.required' => 'What should we call you?',
+            'first_name.required' => 'What is your first name?',
+            'last_name.required' => 'And your last name?',
             'email.required' => 'We need an email to save your work.',
             'email.email' => 'That does not look like an email address.',
             'email.unique' => 'There is already an account with that email. Log in instead.',

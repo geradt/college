@@ -28,7 +28,8 @@ class DemoStudentSeeder extends Seeder
                 ->value('id') ?? throw new RuntimeException("demo-students.json: no school {$school['district_number']}/{$school['school_number']}");
 
             $user = User::updateOrCreate(['email' => $s['email']], [
-                'name' => $s['name'],
+                'first_name' => $s['first_name'],
+                'last_name' => $s['last_name'],
                 'password' => Hash::make('password'),
                 'high_school_id' => $schoolId,
                 'grad_year' => $s['grad_year'],

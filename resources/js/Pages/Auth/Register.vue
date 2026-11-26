@@ -11,7 +11,7 @@ const props = defineProps({
     highSchools: { type: Array, required: true },
 });
 
-const form = useForm({ name: '', email: '', password: '', high_school_id: null, grad_year: '' });
+const form = useForm({ first_name: '', last_name: '', email: '', password: '', high_school_id: null, grad_year: '' });
 const show = ref(false);
 
 const schoolItems = computed(() => props.highSchools.map((h) => ({ key: h.id, name: h.name, sub: `${h.city}, FL` })));
@@ -45,11 +45,18 @@ const submit = () => form.post('/register');
             </p>
             <p class="muted mb-[22px] text-[15px] leading-[1.55]">Free, and it takes a minute. You can change any of this later.</p>
             <form class="flex flex-col gap-[14px]" novalidate @submit.prevent="submit">
-                <label class="block">
-                    <span class="mb-[5px] block font-heading text-[12.5px] font-semibold">Your name</span>
-                    <input v-model="form.name" autocomplete="name" placeholder="First and last" class="field" :class="{ 'is-bad': form.errors.name }" />
-                    <span v-if="form.errors.name" class="mt-[5px] block text-xs text-danger">{{ form.errors.name }}</span>
-                </label>
+                <div class="grid grid-cols-2 gap-[10px]">
+                    <label class="block">
+                        <span class="mb-[5px] block font-heading text-[12.5px] font-semibold">First name</span>
+                        <input v-model="form.first_name" autocomplete="given-name" class="field" :class="{ 'is-bad': form.errors.first_name }" />
+                        <span v-if="form.errors.first_name" class="mt-[5px] block text-xs text-danger">{{ form.errors.first_name }}</span>
+                    </label>
+                    <label class="block">
+                        <span class="mb-[5px] block font-heading text-[12.5px] font-semibold">Last name</span>
+                        <input v-model="form.last_name" autocomplete="family-name" class="field" :class="{ 'is-bad': form.errors.last_name }" />
+                        <span v-if="form.errors.last_name" class="mt-[5px] block text-xs text-danger">{{ form.errors.last_name }}</span>
+                    </label>
+                </div>
                 <label class="block">
                     <span class="mb-[5px] block font-heading text-[12.5px] font-semibold">Email</span>
                     <input v-model="form.email" type="email" autocomplete="email" placeholder="you@example.com" class="field" :class="{ 'is-bad': form.errors.email }" />

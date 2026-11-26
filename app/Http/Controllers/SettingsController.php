@@ -29,7 +29,8 @@ class SettingsController extends Controller
         $user = $request->user();
 
         $data = $request->validate([
-            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'first_name' => ['sometimes', 'required', 'string', 'max:100'],
+            'last_name' => ['sometimes', 'required', 'string', 'max:100'],
             'email' => ['sometimes', 'required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'high_school_id' => ['sometimes', 'nullable', Rule::exists('high_schools', 'id')],
             'grad_year' => ['sometimes', 'nullable', Rule::in(AuthController::gradYears())],
