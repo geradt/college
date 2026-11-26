@@ -6,7 +6,8 @@
     "Photos: campus and town shots from Wikimedia Commons, licensed CC0, public domain, CC BY or CC BY-SA. Skip NC and ND licences. Photos from a college, including dorm photos, need its written permission. Files live in the S3 bucket under media/<college id>/. The seeder stores the key and uploads nothing.",
     "Video tours: a YouTube link from the school's official channel, in external_url, with file left null.",
     "The first campus item is the college's cover photo.",
-    "Photos added on 2026-11-24 from Wikimedia Commons: 135 photos at 50 colleges, picked from each college's Commons category and from name searches. Each is resized to 1600 pixels wide. 20 colleges have no photo yet because Commons had nothing usable, mostly people and event photos."
+    "Photos added on 2026-11-24 from Wikimedia Commons: 135 photos at 50 colleges, picked from each college's Commons category and from name searches. Each is resized to 1600 pixels wide. 20 colleges have no photo yet because Commons had nothing usable, mostly people and event photos.",
+    "FAU added 2026-11-25 from a title search on Commons. Its category was full of event and sports photos, so the first passes found nothing."
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
@@ -81,7 +82,83 @@
     },
     {
       "college": "Florida Atlantic University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fau/campus-0.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Tall residence hall with a white and dark blue facade, reflected in a calm lake under a blue sky with white clouds",
+          "caption": "Parliament Hall",
+          "credit": "Kmgcoolguy4",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAU_Parliament_Hall.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fau/campus-1.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Modern white library building with horizontal sunshade fins, palm trees and wide entrance steps",
+          "caption": "S.E. Wimberly Library",
+          "credit": "Kmgcoolguy4",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAU_SE_Wimberly_Library.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fau/campus-2.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Large blue Florida Atlantic University sign surrounded by palm trees and flower beds",
+          "caption": "Florida Atlantic University sign",
+          "credit": "KnightLago at English Wikipedia",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAU_Sign_NW_20th_St.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fau/campus-3.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Landscaped campus plaza with curving walkways, lawns and rows of palm trees",
+          "caption": "Alumni Plaza",
+          "credit": "KnightLago at English Wikipedia",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAU_Alumni_Plaza.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/fau/campus-4.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Round white pavilion of the College of Business with a columned entrance and palm-lined walkway",
+          "caption": "Sean Stein Pavilion",
+          "credit": "Kmgcoolguy4",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:FAU_Sean_Stein_Pavilion.JPG",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Florida Gulf Coast University",
