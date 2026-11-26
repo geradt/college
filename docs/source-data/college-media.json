@@ -7,7 +7,8 @@
     "Video tours: a YouTube link from the school's official channel, in external_url, with file left null.",
     "The first campus item is the college's cover photo.",
     "Photos added on 2026-11-24 from Wikimedia Commons: 135 photos at 50 colleges, picked from each college's Commons category and from name searches. Each is resized to 1600 pixels wide. 20 colleges have no photo yet because Commons had nothing usable, mostly people and event photos.",
-    "FAU added 2026-11-25 from a title search on Commons. Its category was full of event and sports photos, so the first passes found nothing."
+    "FAU added 2026-11-25 from a title search on Commons. Its category was full of event and sports photos, so the first passes found nothing.",
+    "UNF, Embry-Riddle and Palm Beach Atlantic added 2026-11-25 from title searches on Commons. The other 16 colleges still without a photo had nothing usable under any of their names, past or present."
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
@@ -572,7 +573,68 @@
     },
     {
       "college": "University of North Florida",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/unf/campus-0.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Modern brick and silver metal building with large glass windows, set behind a lawn and curving walkway",
+          "caption": "Student Union",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:University_of_North_Florida_student_union08.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/unf/campus-1.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Two curved academic wings joined by a tall white sunshade canopy over a wide plaza",
+          "caption": "Student Union",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:University_of_North_Florida_student_union05.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/unf/campus-2.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Brick and glass building with young trees along a sidewalk under a bright blue sky",
+          "caption": "Student Union",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:University_of_North_Florida_student_union01.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/unf/campus-3.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Curved three-story building with long bands of windows facing an open courtyard",
+          "caption": "Student Union",
+          "credit": "Ebyabe",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:University_of_North_Florida_student_union06.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "University of South Florida",
@@ -1785,7 +1847,53 @@
     },
     {
       "college": "Embry-Riddle Aeronautical University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/eraul/campus-0.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 959,
+          "alt_text": "Campus lawn with a sculpture of an early biplane, modern glass buildings and a domed observatory behind it",
+          "caption": null,
+          "credit": "U.S. Navy photo by Scott A. Thornbloom",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Embry%E2%80%93Riddle_Daytona_Beach_campus.jpg",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/eraul/campus-1.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1067,
+          "alt_text": "Rounded white aviation building with rows of windows, palm trees and a brick walkway in front",
+          "caption": "College of Aviation",
+          "credit": "Aerojimmy",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Embry-Riddle-COA.JPG",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/eraul/campus-2.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1068,
+          "alt_text": "Blue and white training airplane with the university name on its tail, parked on an airport ramp",
+          "caption": null,
+          "credit": "Quintin Soloviev",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Embry_Riddle_Cessna_172.jpg",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Everglades University",
@@ -2126,7 +2234,23 @@
     },
     {
       "college": "Palm Beach Atlantic University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/pba/campus-0.jpg",
+          "external_url": null,
+          "width": 1600,
+          "height": 1200,
+          "alt_text": "Tan building wall with the Palm Beach Atlantic University name, framed by palm trees and a green lawn",
+          "caption": null,
+          "credit": "Nick22aku",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Palm_Beach_Atlantic_CIMG0263.JPG",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Ringling College of Art and Design",

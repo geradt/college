@@ -79,7 +79,7 @@ The tables in load order, which follows the foreign keys.
 | 15 | `degree_pathways` | 259 | Partial: certificates into their AS only |
 | 16 | `degree_stories` | 0 | Missing: the degree page hides the story box |
 | 17 | `college_strengths` | 59 | Ready, one score blank |
-| 18 | `college_media` | 140 | Partial: photos at 51 colleges, no video tours |
+| 18 | `college_media` | 148 | Partial: photos at 54 colleges, no video tours |
 | 19 | `college_deadlines` | 154 | Ready: 23 colleges publish none |
 | 20 | `college_events` | 0 | Deferred |
 | 21 | `users` | 1 demo student | Ready |
@@ -232,7 +232,7 @@ All 70 colleges have programs. Left out on purpose: combined bachelor's-plus-gra
 
 ### `college_media`
 
-`college-media.json`. **Partial.** 140 photos at 51 colleges, 1 to 5 each, with the files kept out of git. Each item has its pixel `width` and `height`, and `file` is the key `media/<college id>/<kind>-<n>.jpg` on the media disk. Locally `MEDIA_DISK=public`: copy `docs/source-data/media` into `storage/app/public/media` and run `php artisan storage:link` once. When hosted, `MEDIA_DISK=s3`: upload the files to the bucket under `media/` and set `AWS_URL`. Reseed after changing `MEDIA_DISK`, since each row stores its disk. A photo whose file isn't there yet shows the placeholder. A college with no photos shows a placeholder. The 19 without one need a photo from the college: Broward, Chipola, Embry-Riddle, Everglades, Florida College, the Florida Keys, Herzing, Hillsborough, AdventHealth, Lake-Sumter, Palm Beach Atlantic, Pensacola State, Polk, Ringling, State College of Florida, UNF, Valencia, Warner and Beacon.
+`college-media.json`. **Partial.** 148 photos at 54 colleges, 1 to 5 each, with the files kept out of git. Each item has its pixel `width` and `height`, and `file` is the key `media/<college id>/<kind>-<n>.jpg` on the media disk. Locally `MEDIA_DISK=public`: copy `docs/source-data/media` into `storage/app/public/media` and run `php artisan storage:link` once. When hosted, `MEDIA_DISK=s3`: upload the files to the bucket under `media/` and set `AWS_URL`. Reseed after changing `MEDIA_DISK`, since each row stores its disk. A photo whose file isn't there yet shows the placeholder. A college with no photos shows a placeholder. The 16 without one have nothing usable on Wikimedia Commons under any of their names, so they need a photo from the college: AdventHealth, Beacon, Broward, Chipola, Everglades, Florida College, the Florida Keys, Herzing, Hillsborough, Lake-Sumter, Pensacola State, Polk, Ringling, State College of Florida, Valencia and Warner.
 
 - **Photos.** Campus and town shots come from Wikimedia Commons. Keep only CC0, public domain, CC BY and CC BY-SA files, and record the credit, licence and Commons page for each. Skip NC and ND licences. Photos from a college, including dorm photos, need its written permission, noted in `permission_note`. Put each file at the key in `file` on the media disk. The seeder stores the key and copies or uploads nothing.
 - **Video tours.** A YouTube link from the school's official channel, in `external_url`.
