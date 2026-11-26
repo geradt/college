@@ -14,11 +14,10 @@ class AccountTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->seed(CatalogSeeder::class);
-    }
+    // RefreshDatabase migrates and seeds once per run, then rolls back each test.
+    protected bool $seed = true;
+
+    protected string $seeder = CatalogSeeder::class;
 
     public function test_register_validates_with_the_design_copy(): void
     {

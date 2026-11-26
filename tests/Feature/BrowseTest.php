@@ -11,11 +11,10 @@ class BrowseTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->seed(CatalogSeeder::class);
-    }
+    // RefreshDatabase migrates and seeds once per run, then rolls back each test.
+    protected bool $seed = true;
+
+    protected string $seeder = CatalogSeeder::class;
 
     public function test_home_shares_the_catalog(): void
     {
