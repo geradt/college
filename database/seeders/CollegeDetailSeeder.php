@@ -34,7 +34,8 @@ class CollegeDetailSeeder extends Seeder
         }
         $this->insertChunked('college_strengths', $rows);
 
-        // Photo files live in the S3 bucket at the key in `file`; nothing is uploaded here.
+        // Photo files live on the media disk (local public storage, or S3 when
+        // hosted) at the key in `file`. Nothing is uploaded or copied here.
         DB::table('college_media')->delete();
         $campuses = DB::table('college_campuses')->get(['id', 'college_id', 'name'])
             ->mapWithKeys(fn ($c) => ["{$c->college_id}|{$c->name}" => $c->id]);
@@ -55,7 +56,7 @@ class CollegeDetailSeeder extends Seeder
                     'college_id' => $collegeId,
                     'college_campus_id' => $campusId,
                     'kind' => $m['kind'],
-                    'disk' => $m['file'] ? 's3' : null,
+                    'disk' => $m['file'] ? config('filesystems.media_disk') : null,
                     'path' => $m['file'],
                     'external_url' => $m['external_url'],
                     'mime_type' => $m['file'] ? 'image/jpeg' : null,

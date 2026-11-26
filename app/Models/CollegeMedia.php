@@ -64,9 +64,14 @@ class CollegeMedia extends Model
     }
 
     /**
-     * The public URL, or null when the disk isn't configured yet (no bucket
-     * locally), so pages fall back to the placeholder instead of failing.
-     * Set AWS_URL to the bucket or CDN address to skip the SDK entirely.
+     * The URL for the page, or null when the file can't be served yet, so the
+     * page shows its placeholder instead of a broken image.
+     *
+     * - A local disk (MEDIA_DISK=public) gives a site-relative path such as
+     *   /storage/media/uf/campus-0.jpg, so it works on any local host and port.
+     *   Null when the file hasn't been copied into storage/app/public.
+     * - S3 joins AWS_URL (the bucket or a CDN) and the key, or asks the SDK
+     *   when only a bucket is set. Null when neither is set.
      */
     public function url(): ?string
     {
@@ -74,6 +79,15 @@ class CollegeMedia extends Model
             return $this->external_url;
         }
         $config = config("filesystems.disks.{$this->disk}");
+        if (! $config || ! $this->path) {
+            return null;
+        }
+
+        if ($config['driver'] === 'local') {
+            $disk = Storage::disk($this->disk);
+
+            return $disk->exists($this->path) ? parse_url($disk->url($this->path), PHP_URL_PATH) : null;
+        }
         if (! empty($config['url'])) {
             return rtrim($config['url'], '/').'/'.ltrim($this->path, '/');
         }

@@ -412,7 +412,7 @@ The home page strengths table, one score per campus per metric. Replaces `streng
 
 #### college_media (new)
 
-Campus, dorm and town photos and the video tour. Files live in S3. Each row stores the Laravel disk name and the object key, never a full URL, so moving buckets or adding a CDN means changing `AWS_URL`, not the data. `CollegeMedia::url()` joins `AWS_URL` and the key, falls back to `Storage::disk($media->disk)->url($media->path)` when only a bucket is set, and returns null when neither is set, so a local copy without S3 shows placeholders.
+Campus, dorm and town photos and the video tour. Files live on local public storage on a developer's machine and in S3 when hosted, chosen by `MEDIA_DISK`. Each row stores the Laravel disk name and the object key, never a full URL, so moving buckets or adding a CDN means changing `AWS_URL`, not the data. `CollegeMedia::url()` gives a site-relative `/storage/...` path for a local disk, joins `AWS_URL` and the key for S3, and returns null when the file can't be served, so the page shows its placeholder.
 
 | Column | Type | Length | Null | Key | Description | Sample |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -420,7 +420,7 @@ Campus, dorm and town photos and the video tour. Files live in S3. Each row stor
 | college_id | string → VARCHAR | 40 | no | FK colleges |  | uf |
 | college_campus_id | unsignedBigInteger → BIGINT |  | yes | FK college_campuses | The branch campus shown. Null for the main campus |  |
 | kind | string → VARCHAR | 20 | no |  | `campus`, `dorm`, `town` or `video` | campus |
-| disk | string → VARCHAR | 20 | yes |  | Laravel filesystem disk. `s3` for uploads, null for an external video | s3 |
+| disk | string → VARCHAR | 20 | yes |  | Laravel filesystem disk: `public` locally, `s3` when hosted, null for an external video | public |
 | path | string → VARCHAR | 255 | yes | unique with disk | Object key in the bucket, shaped `media/{college_id}/{kind}-{n}.jpg`. Null for an external video | media/uf/campus-0.jpg |
 | external_url | string → VARCHAR | 255 | yes |  | YouTube link for a video tour. Set instead of `disk` and `path` | https://www.youtube.com/watch?v=dQw4w9WgXcQ |
 | mime_type | string → VARCHAR | 60 | yes |  | Content type of an uploaded file | image/jpeg |
@@ -554,6 +554,7 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | --- | --- | --- |
 | 2026-11-21 | **One credential per degree, with pathways.** Each degree row carries a single `credential_code`, and colleges link to the exact degree they award. | The 8 degrees with combined credentials (AA / BS, AS / BS, AS / Certificate, AS / BFA, BA / BS) split into about 16 rows. `degree_pathways` keeps the 2+2 routes visible. Split degrees get new ids (`busadmin` becomes `busadmin-aa` and `busadmin-bs`), so saved degrees and plans on the old ids need moving to one of the new ones. |
 | 2026-11-21 | **Campus media lives in S3.** Rows store a disk and path, or a YouTube link for video tours. | The photo files stay out of git. `AWS_URL` sets the public address. |
+| 2026-11-25 | **Photos use local disk locally and S3 when hosted.** `MEDIA_DISK` picks the disk (`public` or `s3`) and the seeder writes it on each row. | Local photos work without AWS. The tests use `s3` with a fake `AWS_URL`, so they don't need the image files. |
 | 2026-11-21 | **Region comes from the county.** A new counties table holds each county's region, and campuses and high schools point at counties. Colleges lose region_id. | High schools get a region for free. The FLDOE file has three districts that aren't counties (81 TSC, 85 MDC Charters, 86 PHSC K12), so those schools take the county of their town instead. |
 | 2026-11-21 | **No towns table. Home is the high school.** Colleges, branch campuses and high schools keep the town as plain text for display and link to their county. The Settings hometown override goes away, and the house marker sits on the student's school. | No 275-town list to build, geocode and keep matched. Distances for a student who lives far from their school are off by that gap. Settings.vue and SettingsController drop the override when they're rewritten. |
 | 2026-11-21 | **Eight regions instead of 11, all named by direction.** Northwest (the Panhandle), North Central and Northeast across the top. West Central (Tampa Bay), Central (Orlando to Sebring) and East Central (Daytona and the Space Coast) through the middle. Southwest and Southeast below. Every county belongs to one. | Tampa Bay, Space Coast, Heartland and Treasure Coast go away as names. Heartland folds into Central and Treasure Coast into Southeast. Southeast holds 16 of the 70 colleges and Central 15. The prototype's 44 colleges use the new names too, so the map filter shows the 8 today. |

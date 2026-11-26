@@ -380,7 +380,7 @@ Indexes: composite primary key on (`college_id`, `metric_id`).
 
 ### `college_media`
 
-Model: `App\Models\CollegeMedia`. Campus photos and video tours. Uploaded files live on the `s3` disk; a video tour can instead be a YouTube link. Every row has either `disk` and `path` or `external_url`, never both, and only `video` rows use `external_url`. The source file keeps this rule; nothing else enforces it. `CollegeMedia::url()` returns the YouTube link, or `AWS_URL` joined to `path`, or the S3 disk's URL when only a bucket is set, or null when S3 isn't configured, so the page falls back to the placeholder. Deleting a row deletes its S3 object. A row can show a branch campus. The cover photo is the college's `campus` row with the lowest `position`. Every photo carries its licence and source, and the page prints `credit` and `license` under it, linked to `license_url`. A college with no photos shows a placeholder.
+Model: `App\Models\CollegeMedia`. Campus photos and video tours. Files live on the media disk, `MEDIA_DISK` in `.env`: `public` locally, `s3` when hosted. A video tour can instead be a YouTube link. Every row has either `disk` and `path` or `external_url`, never both, and only `video` rows use `external_url`. The source file keeps this rule; nothing else enforces it. `CollegeMedia::url()` returns the YouTube link; on a local disk, the site-relative `/storage/...` path when the file exists; on S3, `AWS_URL` joined to `path`, or the SDK's URL when only a bucket is set. It returns null otherwise, so the page falls back to the placeholder. Deleting a row through the model deletes its file. Locally `MEDIA_DISK=public`: copy `docs/source-data/media` into `storage/app/public/media` and run `php artisan storage:link` once. When hosted, `MEDIA_DISK=s3`: upload the files to the bucket under `media/` and set `AWS_URL`. Reseed after changing `MEDIA_DISK`, since each row stores its disk. A row can show a branch campus. The cover photo is the college's `campus` row with the lowest `position`. Every photo carries its licence and source, and the page prints `credit` and `license` under it, linked to `license_url`. A college with no photos shows a placeholder.
 
 | Column | Laravel type | SQLite type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
@@ -388,7 +388,7 @@ Model: `App\Models\CollegeMedia`. Campus photos and video tours. Uploaded files 
 | `college_id` | `string` | `varchar` | 40 | no | none | → `colleges.id`, `ON DELETE CASCADE`. |
 | `college_campus_id` | `unsignedBigInteger` | `integer` | 64-bit | **yes** | `NULL` | → `college_campuses.id`, `ON DELETE CASCADE`. Null for the main campus. |
 | `kind` | `string` | `varchar` | 20 | no | none | `campus`, `dorm`, `town` or `video`. |
-| `disk` | `string` | `varchar` | 20 | **yes** | `NULL` | Laravel filesystem disk, normally `s3`. |
+| `disk` | `string` | `varchar` | 20 | **yes** | `NULL` | Laravel filesystem disk from `MEDIA_DISK` at seed time: `public` locally, `s3` when hosted. |
 | `path` | `string` | `varchar` | 255 | **yes** | `NULL` | Object key, e.g. `media/uf/campus-0.jpg`. |
 | `external_url` | `string` | `varchar` | 255 | **yes** | `NULL` | YouTube link for a video tour. |
 | `mime_type` | `string` | `varchar` | 60 | **yes** | `NULL` |  |
