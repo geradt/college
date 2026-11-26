@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ResourceController as AdminResourceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrowseController;
 use App\Http\Controllers\PlanController;
@@ -42,4 +44,17 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/settings', [SettingsController::class, 'edit'])->name('settings');
     Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
+    Route::put('/settings/password', [SettingsController::class, 'password'])->name('settings.password');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::controller(AdminResourceController::class)->group(function () {
+        Route::get('/{slug}', 'index')->name('index');
+        Route::get('/{slug}/create', 'create')->name('create');
+        Route::post('/{slug}', 'store')->name('store');
+        Route::get('/{slug}/{key}/edit', 'edit')->name('edit');
+        Route::put('/{slug}/{key}', 'update')->name('update');
+        Route::delete('/{slug}/{key}', 'destroy')->name('destroy');
+    });
 });

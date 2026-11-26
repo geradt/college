@@ -52,6 +52,7 @@ class User extends Authenticatable
         'notify_deadlines' => true,
         'notify_open_houses' => true,
         'notify_digest' => false,
+        'is_admin' => false,
     ];
 
     /**
@@ -78,6 +79,7 @@ class User extends Authenticatable
             'notify_deadlines' => 'boolean',
             'notify_open_houses' => 'boolean',
             'notify_digest' => 'boolean',
+            'is_admin' => 'boolean',
         ];
     }
 
@@ -128,6 +130,7 @@ class User extends Authenticatable
             'lastName' => $this->last_name,
             'name' => $this->name,
             'email' => $this->email,
+            'isAdmin' => $this->is_admin,
             'gradYear' => $this->grad_year,
             'school' => $school ? ['id' => $school->id, 'name' => $school->name, 'city' => $school->city] : null,
             'home' => $home,

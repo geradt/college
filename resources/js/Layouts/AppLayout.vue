@@ -87,6 +87,7 @@ const menu = computed(() => [
     { label: 'Saved degrees', meta: String(account.value?.savedDegrees.length ?? 0), href: '/saved/degrees' },
     { label: 'My plan', meta: planDegree.value?.name || 'Pick one', href: '/plan' },
     { label: 'Account settings', meta: '', href: '/settings' },
+    ...(account.value?.isAdmin ? [{ label: 'Admin', meta: '', href: '/admin' }] : []),
 ]);
 
 // ——— compare tray ———

@@ -36,7 +36,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
 | `college-deadlines.json` | `college_deadlines` | 154 deadlines at 47 colleges |
-| `demo-students.json` | `users`, `saved_colleges`, `saved_degrees`, `user_plan_tasks` | 1 demo student |
+| `demo-users.json` | `users`, `saved_colleges`, `saved_degrees`, `user_plan_tasks` | 1 demo student and 1 admin |
 
 The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges` (12 universities plus Miami and Rollins) and the 28 state college files in `docs/source-data/state-colleges`. State college AS and certificate degrees follow the Florida DOE 2026-27 Program and Course Inventory. The lookup files keep the app's own labels from the design prototype, which has been deleted now that the seeders read these files.
 
@@ -44,7 +44,7 @@ The detail files (`college-strengths.json`, `college-media.json`, `college-deadl
 
 ## Seeders
 
-`php artisan db:seed` runs `CatalogSeeder`, then `DemoStudentSeeder` outside production. `CatalogSeeder` runs these in one transaction, then clears the cached catalog:
+`php artisan db:seed` runs `CatalogSeeder`, then `DemoUserSeeder` outside production. `CatalogSeeder` runs these in one transaction, then clears the cached catalog:
 
 | Seeder | Tables |
 | --- | --- |
@@ -82,7 +82,7 @@ The tables in load order, which follows the foreign keys.
 | 18 | `college_media` | 154 | Partial: photos at 57 colleges, no video tours |
 | 19 | `college_deadlines` | 154 | Ready: 23 colleges publish none |
 | 20 | `college_events` | 0 | Deferred |
-| 21 | `users` | 1 demo student | Ready |
+| 21 | `users` | 2: a demo student and an admin | Ready |
 | 22 | `saved_colleges` | 4 | Ready |
 | 23 | `saved_degrees` | 7 | Ready |
 | 24 | `user_plan_tasks` | 1 | Ready |
@@ -251,11 +251,11 @@ No file. **Deferred** until the open house emails exist, since dates change too 
 
 ## Student tables
 
-`demo-students.json`, loaded by `DemoStudentSeeder` everywhere but production. It holds Maya Delgado, the student from the design. Sign in as maya.delgado@example.com with the password `password`. Add more demo students to the file.
+`demo-users.json`, loaded by `DemoUserSeeder` everywhere but production. It holds Maya Delgado, the student from the design, and the site's admin, Gerad Troje. Sign in as maya.delgado@example.com with the password `password`. Every new demo account starts with `password`. A reseed doesn't reset a password that was changed in Settings. Add more demo users to the file. On a hosted server, which doesn't load this file, make the first admin with `php artisan app:admin <email>`.
 
 | Table | Status | Notes |
 | --- | --- | --- |
-| `users` | Ready | Her school is Riverview High School in Sarasota, found by its FLDOE district and school number (58, 0181), since another Riverview High is in Hillsborough. Her home is the school. |
+| `users` | Ready | The admin has no school, class or saved work. Maya's school is Riverview High School in Sarasota, found by its FLDOE district and school number (58, 0181), since another Riverview High is in Hillsborough. Her home is the school. |
 | `saved_colleges` | Ready | `uf`, `usf`, `valencia`, `um`, kept in that order. |
 | `saved_degrees` | Ready | Seven, with the prototype's ids mapped to current ones: `nursing-asn` to `nursing-rn-as`, `radtech` to `radiography-as`, `denthyg` to `dental-hygiene-as`, `busadmin` to `busadmin-bs`. |
 | `user_plan_tasks` | Ready | One row for `visit` under `nursing-bsn`, her plan degree, with its date in the file. |

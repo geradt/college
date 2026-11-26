@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\HighSchool;
 use App\Models\User;
 use Database\Seeders\CatalogSeeder;
-use Database\Seeders\DemoStudentSeeder;
+use Database\Seeders\DemoUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -191,8 +191,8 @@ class AccountTest extends TestCase
 
     public function test_demo_student_seeds_from_her_file(): void
     {
-        $this->seed(DemoStudentSeeder::class);
-        $this->seed(DemoStudentSeeder::class); // rerunning changes nothing
+        $this->seed(DemoUserSeeder::class);
+        $this->seed(DemoUserSeeder::class); // rerunning changes nothing
 
         $maya = User::where('email', 'maya.delgado@example.com')->sole();
         $this->assertSame('Sarasota', $maya->home()['city']);

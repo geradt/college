@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import Combobox from '@/Components/Combobox.vue';
 import { useFlorida } from '@/composables/useFlorida';
 
@@ -24,6 +24,10 @@ watch(account, (a) => {
     if (document.activeElement?.name !== 'last_name') lastName.value = a.lastName;
     if (document.activeElement?.name !== 'email') email.value = a.email;
 });
+
+const passwordForm = useForm({ current_password: '', password: '', password_confirmation: '' });
+const changePassword = () =>
+    passwordForm.put('/settings/password', { preserveScroll: true, onSuccess: () => passwordForm.reset() });
 
 const schoolItems = computed(() => props.highSchools.map((h) => ({ key: h.id, name: h.name, sub: `${h.city}, FL` })));
 
@@ -67,6 +71,30 @@ const counts = computed(() => [
                     <span v-if="errors.email" class="mt-[5px] block text-xs text-danger">{{ errors.email }}</span>
                 </label>
             </div>
+        </section>
+
+        <section class="mb-[22px] border-b border-divider pb-5">
+            <div class="mb-3 font-heading text-[13px] font-bold text-accent">Password</div>
+            <form class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] items-start gap-[14px]" @submit.prevent="changePassword">
+                <label class="block">
+                    <span class="muted mb-[5px] block text-[12.5px]">Current password</span>
+                    <input v-model="passwordForm.current_password" type="password" class="input" autocomplete="current-password" />
+                    <span v-if="passwordForm.errors.current_password" class="mt-[5px] block text-xs text-danger">{{ passwordForm.errors.current_password }}</span>
+                </label>
+                <label class="block">
+                    <span class="muted mb-[5px] block text-[12.5px]">New password</span>
+                    <input v-model="passwordForm.password" type="password" class="input" autocomplete="new-password" />
+                    <span v-if="passwordForm.errors.password" class="mt-[5px] block text-xs text-danger">{{ passwordForm.errors.password }}</span>
+                </label>
+                <label class="block">
+                    <span class="muted mb-[5px] block text-[12.5px]">New password again</span>
+                    <input v-model="passwordForm.password_confirmation" type="password" class="input" autocomplete="new-password" />
+                </label>
+                <div class="flex items-center gap-3">
+                    <button type="submit" class="btn btn-secondary" :disabled="passwordForm.processing">Change password</button>
+                    <span v-if="passwordForm.recentlySuccessful" role="status" class="muted text-[13px]">Password changed.</span>
+                </div>
+            </form>
         </section>
 
         <section class="mb-[22px] border-b border-divider pb-5">

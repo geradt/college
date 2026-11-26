@@ -43,4 +43,12 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    /**
+     * An admin. is_admin isn't mass assignable, so it's set after making.
+     */
+    public function admin(): static
+    {
+        return $this->afterMaking(fn ($user) => $user->forceFill(['is_admin' => true]));
+    }
 }

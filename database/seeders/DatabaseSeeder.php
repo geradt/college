@@ -13,9 +13,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(CatalogSeeder::class);
 
-        // Demo sign-ins, e.g. maya.delgado@example.com / password
+        // Demo sign-ins and the admin, e.g. maya.delgado@example.com / password
         if (! app()->isProduction()) {
-            $this->call(DemoStudentSeeder::class);
+            $this->call(DemoUserSeeder::class);
         }
     }
 }

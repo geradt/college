@@ -486,6 +486,7 @@ Laravel's users table plus the student profile. The two JSON columns become a ta
 | email | string → VARCHAR | 255 | no | unique | Login and email address | maya.delgado@example.com |
 | email_verified_at | timestamp → TIMESTAMP |  | yes |  | Laravel default, unused today |  |
 | password | string → VARCHAR | 255 | no |  | Bcrypt hash | $2y$12$... |
+| is_admin | boolean → TINYINT(1) |  | no |  | Can open the admin pages. Default false | false |
 | remember_token | string → VARCHAR | 100 | yes |  | Laravel "remember me" |  |
 | high_school_id | foreignId → BIGINT |  | yes | FK high_schools, null on delete | Required at registration. Nullable so deleting a school doesn't delete students | 87 |
 | grad_year | unsignedSmallInteger → SMALLINT |  | yes |  | Graduating class. Was a 4-character string | 2028 |
@@ -578,7 +579,8 @@ Most of the work is splitting packed strings and JSON into columns. Nothing the 
 | 2026-11-25 | **First and last name are separate.** `users.name` becomes `first_name` and `last_name`, both required at sign-up and editable in settings. | The header greets by first name and shows initials from both. `User::name` still returns the full name. |
 | 2026-11-25 | **Program descriptions are our summaries.** Every program gets a plain 1 or 2 sentence summary in one style, written from the college's own text or program page, instead of the college's mixed marketing and catalog copy. | Consistent and readable for a 16-year-old. No credits, pay or marketing claims in the text. AA pathways share the college's general AA summary. |
 | 2026-11-25 | **The shared catalog carries list data only.** Degree `why` text and career descriptions come from the degree, career and plan pages' own props, and each college's photos, programs, branches and deadlines from its page. | The first download fell from 196 KB to 83 KB gzipped. Search scores career descriptions from the database. |
-| 2026-11-25 | **Demo students live in a source file.** `demo-students.json` replaces the hard-coded demo student in `DatabaseSeeder`. Schools are matched on FLDOE district and school number, never name. | Two schools are called Riverview High School. `DemoStudentSeeder` runs everywhere but production. |
+| 2026-11-25 | **Demo users live in a source file.** `demo-users.json` replaces the hard-coded demo student in `DatabaseSeeder`. Schools are matched on FLDOE district and school number, never name. | Two schools are called Riverview High School. `DemoUserSeeder` runs everywhere but production. |
+| 2026-11-25 | **Admins are a flag on users.** `users.is_admin` opens `/admin`: a dashboard of user and data stats, and add, edit and delete pages for every table. Admin edits change the database only. | One kind of account keeps sign-in simple. Reseeding replaces catalog edits with the files in `docs/source-data`, so a change that should last goes in the file too. Users, saved lists and plan tasks aren't reseeded and keep admin edits. |
 | 2026-11-24 | **Every photo carries its licence.** `college_media` gains `license`, `license_url`, `source_url`, `permission_note`, `caption` and `college_campus_id`. Allowed: CC0, public domain, CC BY, CC BY-SA, or the college's written permission. The cover is the lowest `campus` row. | Each photo can print its own credit, as the licences require. Branch campuses can have photos. A college with no photos shows a placeholder instead of needing one before loading. |
 
 ### Open questions

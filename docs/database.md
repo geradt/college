@@ -457,6 +457,7 @@ Model: `App\Models\User`. Laravel's users table plus the student profile. `User:
 | `email` | `string` | `varchar` | 255 | no | none | Login. |
 | `email_verified_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` | Unused until email verification is turned on. |
 | `password` | `string` | `varchar` | 255 | no | none | Hashed through the `hashed` cast. |
+| `is_admin` | `boolean` | `tinyint(1)` | n/a | no | `false` | Can open `/admin` and change any data. Not mass assignable, so sign-up can't set it. Set with `php artisan app:admin <email>` or from the admin's Users page. |
 | `remember_token` | `string` | `varchar` | 100 | **yes** | `NULL` |  |
 | `created_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |
 | `updated_at` | `timestamp` | `datetime` | n/a | **yes** | `NULL` |  |

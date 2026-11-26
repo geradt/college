@@ -50,4 +50,22 @@ class SettingsController extends Controller
 
         return back();
     }
+
+    public function password(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'current_password.required' => 'Enter your current password.',
+            'current_password.current_password' => 'That is not your current password.',
+            'password.required' => 'Use at least 8 characters.',
+            'password.min' => 'Use at least 8 characters.',
+            'password.confirmed' => 'The two new passwords do not match.',
+        ]);
+
+        $request->user()->update(['password' => $data['password']]);
+
+        return back()->with('status', 'Password changed.');
+    }
 }
