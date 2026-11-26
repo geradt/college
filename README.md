@@ -33,6 +33,7 @@ Reminder emails go out from `php artisan app:send-reminders`, which the schedule
 - [Database schema](docs/database.md) lists every table and column with its type, length, default and constraints.
 - [Data model](docs/data-model.md) traces every value the UI shows to a table and column, with the design decisions and open questions.
 - [Data sources](docs/data-sources.md) tracks which file in `docs/source-data/` feeds each table and what the files still lack before loading.
+- [Deploying](docs/deploy.md) covers what the hosted site needs, starting with the photos on S3.
 - [Name ideas](docs/names.md) has candidate names for the app and which domains are free.
 
 ## Tests
