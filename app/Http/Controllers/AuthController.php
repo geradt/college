@@ -7,12 +7,16 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class AuthController extends Controller
 {
+    public const LOGIN_TRIES = 5;
+
     public function showLogin(): Response
     {
         // the demo accounts exist everywhere but production
@@ -39,9 +43,21 @@ class AuthController extends Controller
             'password.required' => 'Enter your password.',
         ]);
 
+        // Five wrong passwords for one email from one network locks that pair
+        // out for a minute, so nobody can guess a student's password.
+        $key = 'login:'.Str::transliterate(Str::lower($credentials['email'])).'|'.$request->ip();
+        if (RateLimiter::tooManyAttempts($key, self::LOGIN_TRIES)) {
+            $seconds = RateLimiter::availableIn($key);
+
+            return back()->withErrors(['password' => "Too many wrong passwords. Wait {$seconds} seconds and try again, or reset your password."])->onlyInput('email');
+        }
+
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            RateLimiter::hit($key);
+
             return back()->withErrors(['password' => 'That email and password do not match an account.'])->onlyInput('email');
         }
+        RateLimiter::clear($key);
 
         $request->session()->regenerate();
 

@@ -27,16 +27,16 @@ Route::controller(BrowseController::class)->group(function () {
 
 Route::middleware('guest')->controller(AuthController::class)->group(function () {
     Route::get('/login', 'showLogin')->name('login');
-    Route::post('/login', 'login');
+    Route::post('/login', 'login')->middleware('throttle:auth');
     Route::get('/register', 'showRegister')->name('register');
-    Route::post('/register', 'register');
+    Route::post('/register', 'register')->middleware('throttle:auth');
 });
 
 Route::middleware('guest')->controller(PasswordResetController::class)->group(function () {
     Route::get('/forgot-password', 'create')->name('password.request');
-    Route::post('/forgot-password', 'store')->name('password.email');
+    Route::post('/forgot-password', 'store')->middleware('throttle:auth')->name('password.email');
     Route::get('/reset-password/{token}', 'edit')->name('password.reset');
-    Route::post('/reset-password', 'update')->name('password.update');
+    Route::post('/reset-password', 'update')->middleware('throttle:auth')->name('password.update');
 });
 
 // From reminder emails: signed links that work without signing in
@@ -61,8 +61,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/settings', [SettingsController::class, 'edit'])->name('settings');
     Route::patch('/settings', [SettingsController::class, 'update'])->name('settings.update');
-    Route::put('/settings/password', [SettingsController::class, 'password'])->name('settings.password');
-    Route::delete('/settings', [SettingsController::class, 'destroy'])->name('settings.destroy');
+    Route::put('/settings/password', [SettingsController::class, 'password'])->middleware('throttle:password-check')->name('settings.password');
+    Route::delete('/settings', [SettingsController::class, 'destroy'])->middleware('throttle:password-check')->name('settings.destroy');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
