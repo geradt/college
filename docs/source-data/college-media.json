@@ -8,7 +8,8 @@
     "The first campus item is the college's cover photo.",
     "Photos added on 2026-11-24 from Wikimedia Commons: 135 photos at 50 colleges, picked from each college's Commons category and from name searches. Each is resized to 1600 pixels wide. 20 colleges have no photo yet because Commons had nothing usable, mostly people and event photos.",
     "FAU added 2026-11-25 from a title search on Commons. Its category was full of event and sports photos, so the first passes found nothing.",
-    "UNF, Embry-Riddle and Palm Beach Atlantic added 2026-11-25 from title searches on Commons. The other 16 colleges still without a photo had nothing usable under any of their names, past or present."
+    "UNF, Embry-Riddle and Palm Beach Atlantic added 2026-11-25 from title searches on Commons. The other 16 colleges still without a photo had nothing usable under any of their names, past or present.",
+    "State College of Florida, the College of the Florida Keys and Everglades University added 2026-11-25 from Flickr through Openverse, with each licence as Flickr lists it. These copies are 1024 pixels wide, the largest Flickr serves without signing in."
   ],
   "fields": {
     "college": "College name exactly as in the colleges file.",
@@ -1602,7 +1603,53 @@
     },
     {
       "college": "State College of Florida, Manatee-Sarasota",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/scf/campus-0.jpg",
+          "external_url": null,
+          "width": 1024,
+          "height": 683,
+          "alt_text": "Walkway lined with lamp posts leading to low campus buildings with a patterned block facade under oak trees",
+          "caption": null,
+          "credit": "Episcopal Florida",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_url": "https://www.flickr.com/photos/75841477@N03/9687329802",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/scf/campus-1.jpg",
+          "external_url": null,
+          "width": 1024,
+          "height": 683,
+          "alt_text": "State College of Florida sign on a brick pillar with a curved green and blue top",
+          "caption": "Campus sign",
+          "credit": "Episcopal Florida",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_url": "https://www.flickr.com/photos/75841477@N03/9687335770",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/scf/campus-2.jpg",
+          "external_url": null,
+          "width": 1024,
+          "height": 683,
+          "alt_text": "Curved building facade made of decorative concrete screen blocks under a blue sky",
+          "caption": null,
+          "credit": "Episcopal Florida",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_url": "https://www.flickr.com/photos/75841477@N03/9687328382",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Tallahassee State College",
@@ -1626,7 +1673,38 @@
     },
     {
       "college": "The College of the Florida Keys",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/cfk/campus-0.jpg",
+          "external_url": null,
+          "width": 1023,
+          "height": 682,
+          "alt_text": "Fine arts theater building with a white roof canopy, palm trees and a landscaped front walk",
+          "caption": "Tennessee Williams Theatre",
+          "credit": "Florida Keys--Public Libraries",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_url": "https://www.flickr.com/photos/97623182@N00/2634834220",
+          "permission_note": null
+        },
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/cfk/campus-1.jpg",
+          "external_url": null,
+          "width": 1024,
+          "height": 685,
+          "alt_text": "Silhouette of a red torii gate sculpture standing in the water at sunset on the campus shoreline",
+          "caption": null,
+          "credit": "Key West Wedding Photography",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "source_url": "https://www.flickr.com/photos/58003213@N00/4582911658",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Valencia College",
@@ -1897,7 +1975,23 @@
     },
     {
       "college": "Everglades University",
-      "media": []
+      "media": [
+        {
+          "kind": "campus",
+          "campus": null,
+          "file": "media/everglades/campus-0.jpg",
+          "external_url": null,
+          "width": 1024,
+          "height": 692,
+          "alt_text": "Long low campus building with arched walkways behind a lake with a fountain and a wide lawn",
+          "caption": null,
+          "credit": "tombraun1",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "source_url": "https://www.flickr.com/photos/143362282@N06/31661203603",
+          "permission_note": null
+        }
+      ]
     },
     {
       "college": "Flagler College",

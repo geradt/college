@@ -52,7 +52,7 @@ class BrowseTest extends TestCase
     {
         $this->get('/credits')->assertInertia(fn (Assert $page) => $page
             ->component('Credits')
-            ->has('photos', 54)
+            ->has('photos', 57)
             ->has('photos.University of Florida', 5)
             ->where('photos.University of Florida.0.license', fn ($l) => $l !== null));
     }
