@@ -7,6 +7,7 @@ use App\Models\College;
 use App\Models\CollegeMedia;
 use App\Models\Degree;
 use App\Support\Catalog;
+use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -20,7 +21,7 @@ class BrowseController extends Controller
 {
     public function home(): Response
     {
-        return Inertia::render('Home');
+        return Inertia::render('Home')->meta(Seo::page());
     }
 
     public function map(Request $request): Response
@@ -33,7 +34,7 @@ class BrowseController extends Controller
                 'label' => $degree->name.' '.$degree->credential_code,
             ] : null,
             'selected' => $request->string('campus')->toString() ?: null,
-        ]);
+        ])->meta(Seo::page('Campus map', 'Every Florida college and university on one map, with how far each one is from your high school.'));
     }
 
     public function college(College $college): Response
@@ -60,7 +61,7 @@ class BrowseController extends Controller
                     'label' => $d->label, 'dueOn' => $d->due_on?->toDateString(), 'sourceUrl' => $d->source_url,
                 ]),
             ],
-        ]);
+        ])->meta(Seo::college($college, $college->programs->count()));
     }
 
     /**
@@ -81,7 +82,7 @@ class BrowseController extends Controller
 
     public function degrees(): Response
     {
-        return Inertia::render('Degrees');
+        return Inertia::render('Degrees')->meta(Seo::page('Degrees', 'Certificates, associate and bachelor\'s degrees you can earn in Florida, with how long each takes and the careers it leads to.'));
     }
 
     public function degree(Degree $degree): Response
@@ -106,12 +107,12 @@ class BrowseController extends Controller
                 'gradYear' => $story->grad_year,
                 'now' => $story->current_role,
             ] : null,
-        ]);
+        ])->meta(Seo::degree($degree));
     }
 
     public function careers(): Response
     {
-        return Inertia::render('Careers');
+        return Inertia::render('Careers')->meta(Seo::page('Careers', 'Jobs Florida students can train for, with Florida pay, job outlook and the degrees that lead there.'));
     }
 
     public function career(Career $career): Response
@@ -121,18 +122,20 @@ class BrowseController extends Controller
             'desc' => $career->description,
             'day' => $career->day_description,
             'whys' => $career->degrees()->pluck('why', 'degrees.id'),
-        ]);
+        ])->meta(Seo::career($career));
     }
 
     /** Every photo on the site with the credit its licence asks for. */
     public function privacy(): Response
     {
-        return Inertia::render('Legal/Privacy', ['legal' => config('legal')]);
+        return Inertia::render('Legal/Privacy', ['legal' => config('legal')])
+            ->meta(Seo::page('Privacy Policy', 'What Florida Career Paths collects, why, and how to see or delete it.'));
     }
 
     public function terms(): Response
     {
-        return Inertia::render('Legal/Terms', ['legal' => config('legal')]);
+        return Inertia::render('Legal/Terms', ['legal' => config('legal')])
+            ->meta(Seo::page('Terms of Use', 'The rules for using Florida Career Paths.'));
     }
 
     public function credits(): Response

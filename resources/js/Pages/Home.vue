@@ -9,9 +9,6 @@ const { catalog, colleges, degrees, careers, degreesFor, careerPay, hasPay } = u
 // Search result title and summary. Brand first on the homepage, then the
 // words a student would actually search for, in the order the app works.
 const appName = import.meta.env.VITE_APP_NAME || 'Florida Career Paths';
-const description =
-    'Pick a career, find the degree that gets you there, and see which Florida colleges and universities offer it. Free for Florida students.';
-
 // best-paid jobs that are actually hiring: outlook rank 2 or better, with Florida pay
 const featured = computed(() =>
     careers.value
@@ -54,9 +51,7 @@ const doors = [
 </script>
 
 <template>
-    <Head :title="`${appName} · Find Your Career, Degree & College`">
-        <meta head-key="description" name="description" :content="description" />
-    </Head>
+    <Head :title="`${appName} · Find Your Career, Degree & College`" />
     <div class="mx-auto max-w-[1280px] px-5">
         <section
             class="relative mt-5 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-end gap-x-12 gap-y-10 overflow-hidden rounded-lg bg-accent p-[clamp(28px,5vw,56px)] pt-[clamp(44px,6vw,80px)] pb-[clamp(76px,9vw,108px)] text-white"

@@ -73,6 +73,10 @@ The server's own disk is wiped on every deploy, which is why photos live on S3 a
 3. In the environment's **Commands** tab, open the console and run `php artisan db:seed --force`. In production it loads the catalog only, with no demo accounts.
 4. Sign up on the live site with your own email, then run `php artisan app:admin you@example.com` in the console.
 5. Check `/admin` loads, a college page shows its photos, and "Forgot password?" sends an email.
+6. Paste a college page's link into a message to yourself and check the preview shows the title, description and the share image.
+7. Add the site to [Google Search Console](https://search.google.com/search-console), then submit `https://floridacareerpaths.com/sitemap.xml` under Sitemaps.
+
+`APP_URL` must be the real domain. The sitemap, robots.txt, canonical links and share image all build their addresses from it.
 
 To refresh the catalog after changing `docs/source-data`, deploy and then run `php artisan db:seed --class=CatalogSeeder --force` in the console. Accounts, saved lists and plans are kept.
 

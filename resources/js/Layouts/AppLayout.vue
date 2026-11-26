@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import { Link, router, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { num, orUnknown, UNKNOWN, usd, useFlorida } from '@/composables/useFlorida';
 import { useDismiss } from '@/composables/useDismiss';
 import { compare } from '@/stores/compare';
@@ -120,6 +120,8 @@ const navLinks = [
 </script>
 
 <template>
+    <!-- the page's description from its controller (App\Support\Seo), kept up to date as students move around -->
+    <Head v-if="page.props.meta"><meta head-key="description" name="description" :content="page.props.meta.description" /></Head>
     <div class="flex min-h-screen flex-col bg-bg text-ink">
         <header class="sticky top-0 z-30 border-b border-divider bg-[color-mix(in_srgb,color-mix(in_srgb,var(--color-bg)_92%,#1f4c5c)_92%,transparent)] backdrop-blur-md">
             <div class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-4 gap-y-3 px-5 py-3 lg:gap-x-5 xl:gap-x-6">

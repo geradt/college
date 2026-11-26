@@ -6,6 +6,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Inertia\Response as InertiaResponse;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,6 +23,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // ->meta(Seo::page(...)) on a page: the full tags go in the first HTML,
+        // and the description also goes to Vue so it survives navigation.
+        InertiaResponse::macro('meta', function (array $meta) {
+            /** @var InertiaResponse $this */
+            return $this->withViewData(['meta' => $meta])->with('meta', ['description' => $meta['description']]);
+        });
+
         // Sign-in, sign-up and password reset forms, per network. A school
         // shares one IP, so this is generous; the per-account limit on login
         // lives in AuthController.
