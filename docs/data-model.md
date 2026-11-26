@@ -15,7 +15,7 @@ How to read the rest:
 - **Gaps and decisions.** Where this design differs from the current schema, and the questions I couldn't settle from the UI alone.
 - **Relationships.** A diagram of how the tables connect, at the end.
 
-Types are written as Laravel migration types with the SQL they produce, so the design works on SQLite today and on MySQL or Postgres later. Tables marked **new** or **changed** were new or changed against the prototype's schema; the migrations now hold all of them.
+Types are written as Laravel migration types with the SQL they produce, so the design runs on MySQL locally and on SQLite in the tests. Tables marked **new** or **changed** were new or changed against the prototype's schema; the migrations now hold all of them.
 
 ## Data point inventory
 

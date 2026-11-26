@@ -1,21 +1,23 @@
 # Database schema
 
-This is the schema as of migration `2026_11_21_000004_create_student_tables`. It covers every table the app creates. The live database is SQLite at `database/database.sqlite`, and the migrations in `database/migrations/` are the source of truth. When a migration changes, update this file in the same commit. Where each table's data comes from, and what the data files still lack, is in [data-sources.md](data-sources.md).
+This is the schema as of migration `2026_11_21_000004_create_student_tables`. It covers every table the app creates. The local database is MySQL 8, a database named `college` (set in `.env`). The tests run on in-memory SQLite. The migrations in `database/migrations/` are the source of truth. When a migration changes, update this file in the same commit. Where each table's data comes from, and what the data files still lack, is in [data-sources.md](data-sources.md).
 
 ## How to read the column tables
 
-Each table lists two types for every column. **Laravel type** is what the migration declares, and it is what you get on MySQL or Postgres. **SQLite type** is what SQLite actually stores, taken from `sqlite_master`.
+Each table lists two types for every column. **Laravel type** is what the migration declares, and it is what you get on MySQL. **SQLite type** is what the test database stores, taken from `sqlite_master`.
 
-SQLite is loose about types, which matters in four places:
+MySQL enforces lengths, `unsigned` and foreign keys. SQLite, used by the tests, is looser in four places, so a value that passes the tests can still fail on MySQL:
 
 - It ignores lengths. A `string(40)` column is `VARCHAR(40)` on MySQL, but SQLite will accept a longer value. Validation in the app is what actually enforces lengths.
 - It ignores `unsigned`. Negative numbers are not rejected at the database level.
 - `boolean` is stored as `tinyint(1)`, 0 or 1. The models cast it to `true` or `false`.
 - `decimal` is stored as `numeric`. Coordinates, admit rates and GPAs come back as floats through the model casts.
 
-Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constraints` in `config/database.php`, which reads `DB_FOREIGN_KEYS` and defaults to true. So the `ON DELETE` rules below apply to anything that goes through the app, including tinker and seeders. A raw `sqlite3` shell does not enforce them unless you run `PRAGMA foreign_keys = ON;` first. A foreign key with no `ON DELETE` rule blocks deleting the row it points at.
+MySQL always enforces foreign keys. Laravel turns on foreign-key enforcement for SQLite through `foreign_key_constraints` in `config/database.php`, which reads `DB_FOREIGN_KEYS` and defaults to true. So the `ON DELETE` rules below apply to anything that goes through the app, including tinker and seeders. A raw `sqlite3` shell does not enforce them unless you run `PRAGMA foreign_keys = ON;` first. A foreign key with no `ON DELETE` rule blocks deleting the row it points at.
 
 "Nullable: no" with no default means the app must supply a value on insert.
+
+MySQL caps index names at 64 characters, so a long composite index gets a short name in its migration, like `college_deadlines_unique`.
 
 ## Overview
 
@@ -428,7 +430,7 @@ Model: `App\Models\CollegeDeadline`. Application deadlines. A student's graduati
 | `due_on` | `date` | `date` | n/a | no | none |  |
 | `source_url` | `string` | `varchar` | 255 | **yes** | `NULL` | Admissions page the date came from. |
 
-Indexes: primary key on `id`; unique `college_deadlines_college_id_entry_term_entry_year_kind_due_on_unique` on (`college_id`, `entry_term`, `entry_year`, `kind`, `due_on`).
+Indexes: primary key on `id`; unique `college_deadlines_unique` on (`college_id`, `entry_term`, `entry_year`, `kind`, `due_on`).
 
 ### `college_events`
 

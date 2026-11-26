@@ -117,7 +117,8 @@ return new class extends Migration
             $table->string('label', 60)->nullable();
             $table->date('due_on');
             $table->string('source_url', 255)->nullable();
-            $table->unique(['college_id', 'entry_term', 'entry_year', 'kind', 'due_on']);
+            // named by hand: the generated name passes MySQL's 64-character limit
+            $table->unique(['college_id', 'entry_term', 'entry_year', 'kind', 'due_on'], 'college_deadlines_unique');
             $table->foreign('college_id')->references('id')->on('colleges')->cascadeOnDelete();
         });
 
