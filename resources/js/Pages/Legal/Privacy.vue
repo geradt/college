@@ -121,7 +121,7 @@ defineProps({ legal: { type: Object, required: true } });
         <h2>How long we keep it</h2>
         <p>
             We keep your account until you delete it. Sign-in sessions end after a couple of hours of inactivity, and their
-            records are cleared. Server logs are kept for 14 days. Backup copies of the database are replaced within 30
+            records are cleared. Server logs are kept for no more than 30 days. Backup copies of the database are replaced within 30
             days, so deleted information leaves the backups within 30 days too.
         </p>
 

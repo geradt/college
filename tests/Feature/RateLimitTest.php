@@ -71,4 +71,18 @@ class RateLimitTest extends TestCase
         $this->delete('/settings', ['delete_password' => 'password'])
             ->assertSessionHasErrors(['delete_password' => 'Too many tries. Wait a minute and try again.']);
     }
+
+    public function test_limits_count_the_student_not_the_proxy(): void
+    {
+        // behind Laravel Cloud every request arrives from the proxy, with the
+        // student's address in X-Forwarded-For
+        for ($i = 0; $i < 20; $i++) {
+            $this->withHeader('X-Forwarded-For', '203.0.113.5')
+                ->post('/forgot-password', ['email' => "a{$i}@example.com"])->assertSessionHasNoErrors();
+        }
+        $this->withHeader('X-Forwarded-For', '203.0.113.5')
+            ->post('/forgot-password', ['email' => 'b@example.com'])->assertSessionHasErrors('email');
+        $this->withHeader('X-Forwarded-For', '198.51.100.7')
+            ->post('/forgot-password', ['email' => 'c@example.com'])->assertSessionHasNoErrors();
+    }
 }
