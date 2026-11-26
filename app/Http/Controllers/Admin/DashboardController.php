@@ -61,7 +61,6 @@ class DashboardController extends Controller
                 ->whereExists(fn ($e) => $e->from('saved_colleges')->whereColumn('saved_colleges.user_id', 'users.id'))
                 ->orWhereExists(fn ($e) => $e->from('saved_degrees')->whereColumn('saved_degrees.user_id', 'users.id')))
                 ->count(),
-            'digest' => (clone $users)->where('notify_digest', true)->count(),
             'deadlines' => (clone $users)->where('notify_deadlines', true)->count(),
             'openHouses' => (clone $users)->where('notify_open_houses', true)->count(),
         ];

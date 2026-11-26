@@ -32,7 +32,6 @@ const tiles = computed(() => [
 const emails = computed(() => [
     { label: 'Deadline reminders', count: props.users.deadlines },
     { label: 'Open houses', count: props.users.openHouses },
-    { label: 'Monthly digest', count: props.users.digest },
 ]);
 
 const TASK_LABELS = { bright: 'Check Bright Futures', visit: 'Visit a campus', courses: 'Line up courses', talk: 'Talk to someone in the job', apply: 'Note application deadlines' };

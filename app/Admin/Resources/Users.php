@@ -37,7 +37,6 @@ class Users extends Resource
             Field::belongsTo('plan_degree_id', 'degrees', 'name', 'id', 'credential_code')->label('Plan degree'),
             Field::boolean('notify_deadlines')->label('Email: deadlines'),
             Field::boolean('notify_open_houses')->label('Email: open houses'),
-            Field::boolean('notify_digest')->label('Email: monthly digest'),
             Field::datetime('email_verified_at')->readonly()->label('Email verified'),
             Field::datetime('terms_accepted_at')->readonly()->label('Agreed to terms'),
             Field::datetime('created_at')->readonly()->label('Signed up'),

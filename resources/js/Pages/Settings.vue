@@ -38,9 +38,8 @@ const schoolItems = computed(() => props.highSchools.map((h) => ({ key: h.id, na
 const school = computed(() => account.value.school);
 
 const notifications = [
-    { id: 'deadlines', label: 'Application deadlines', why: 'A reminder before each saved campus closes applications.' },
-    { id: 'openhouse', label: 'Campus open houses near you', why: 'Only for schools on your shortlist.' },
-    { id: 'digest', label: 'Monthly what-is-new email', why: 'New programs and updated salary data.' },
+    { id: 'deadlines', label: 'Application deadlines', why: 'Two weeks and three days before a saved campus closes applications for your class.' },
+    { id: 'openhouse', label: 'Open houses at your saved campuses', why: 'A week ahead, so you have time to sign up.' },
 ];
 const toggleNotify = (id) => save({ notify: { [id]: !account.value.notify[id] } });
 

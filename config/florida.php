@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // "Today" for reminder emails. The panhandle is an hour behind, which a
+    // morning send doesn't notice.
+    'timezone' => 'America/New_York',
 
     /*
     | Colours for each sector id in the sectors table. They drive map dots,

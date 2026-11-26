@@ -8,6 +8,7 @@ use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\SavedController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\UnsubscribeController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(BrowseController::class)->group(function () {
@@ -36,6 +37,12 @@ Route::middleware('guest')->controller(PasswordResetController::class)->group(fu
     Route::post('/forgot-password', 'store')->name('password.email');
     Route::get('/reset-password/{token}', 'edit')->name('password.reset');
     Route::post('/reset-password', 'update')->name('password.update');
+});
+
+// From reminder emails: signed links that work without signing in
+Route::middleware('signed:relative')->controller(UnsubscribeController::class)->group(function () {
+    Route::get('/unsubscribe/{user}/{kind}', 'show')->name('unsubscribe');
+    Route::post('/unsubscribe/{user}/{kind}', 'store');
 });
 
 // Save works signed out too: it parks the pick and sends them to register.

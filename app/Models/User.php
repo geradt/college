@@ -22,6 +22,7 @@ class User extends Authenticatable
     public const NOTIFICATIONS = [
         'deadlines' => 'notify_deadlines',
         'openhouse' => 'notify_open_houses',
+        // the monthly digest isn't built yet, so Settings hides its switch
         'digest' => 'notify_digest',
     ];
 

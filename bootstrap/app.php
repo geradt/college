@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleInertiaRequests::class,
         ]);
         $middleware->alias(['admin' => EnsureUserIsAdmin::class]);
+        // mail apps POST one-click unsubscribes with no session; the URL signature guards it
+        $middleware->validateCsrfTokens(except: ['unsubscribe/*']);
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/');
     })
