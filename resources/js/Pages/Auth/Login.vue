@@ -3,6 +3,8 @@ import { ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AccountPerks from '@/Components/AccountPerks.vue';
 
+defineProps({ demo: { type: Boolean, default: false } });
+
 const form = useForm({ email: '', password: '', remember: true });
 const show = ref(false);
 
@@ -39,14 +41,14 @@ const submit = () => form.post('/login', { onFinish: () => form.reset('password'
                         >{{ form.remember ? '✓' : '' }}</span>
                         <span class="muted text-[13px]">Keep me signed in</span>
                     </label>
-                    <span class="muted text-[13px]" title="Password reset is not wired up yet">Forgot password?</span>
+                    <Link href="/forgot-password" class="text-[13px]">Forgot password?</Link>
                 </div>
                 <button type="submit" class="btn btn-primary min-h-[42px] justify-center" :disabled="form.processing">Log in</button>
             </form>
             <div class="muted mt-[22px] border-t border-divider pt-4 text-[13.5px]">
                 New here? <Link href="/register" class="font-heading font-bold">Create a free account</Link>
             </div>
-            <p class="muted mt-4 text-xs">Demo account: maya.delgado@example.com / password</p>
+            <p v-if="demo" class="muted mt-4 text-xs">Demo account: maya.delgado@example.com / password</p>
         </div>
         <AccountPerks />
     </div>

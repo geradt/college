@@ -15,7 +15,8 @@ class AuthController extends Controller
 {
     public function showLogin(): Response
     {
-        return Inertia::render('Auth/Login');
+        // the demo accounts exist everywhere but production
+        return Inertia::render('Auth/Login', ['demo' => ! app()->isProduction()]);
     }
 
     public function showRegister(Request $request): Response

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ResourceController as AdminResourceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrowseController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\SavedController;
 use App\Http\Controllers\SettingsController;
@@ -28,6 +29,13 @@ Route::middleware('guest')->controller(AuthController::class)->group(function ()
     Route::post('/login', 'login');
     Route::get('/register', 'showRegister')->name('register');
     Route::post('/register', 'register');
+});
+
+Route::middleware('guest')->controller(PasswordResetController::class)->group(function () {
+    Route::get('/forgot-password', 'create')->name('password.request');
+    Route::post('/forgot-password', 'store')->name('password.email');
+    Route::get('/reset-password/{token}', 'edit')->name('password.reset');
+    Route::post('/reset-password', 'update')->name('password.update');
 });
 
 // Save works signed out too: it parks the pick and sends them to register.
