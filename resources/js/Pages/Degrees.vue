@@ -1,21 +1,21 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import FilterPopover from '@/Components/FilterPopover.vue';
 import { orUnknown, useFlorida, yearsNum } from '@/composables/useFlorida';
+import { useListState } from '@/composables/useListState';
 
 const { catalog, degrees, colleges, payLine, payLow, payHigh, jobTitles, isSavedDegree, toggleSaveDegree } = useFlorida();
 
 const PAGE = 24;
-const field = ref('All');
-const sort = ref('az');
-const limit = ref(PAGE);
 
 // fields in their set order (Health first), not A–Z
 const fields = computed(() => ['All', ...catalog.value.fields.map((f) => f.name)]);
 const fieldPos = computed(() => Object.fromEntries(catalog.value.fields.map((f, i) => [f.name, i])));
 // unknown pay and length sort last
 const last = (n, fallback) => (n === null || n === undefined ? fallback : n);
+// Field, sort and rows loaded live in the URL (/degrees?field=health&sort=pay&show=48),
+// so Back from a degree returns to the same spot. The field is its id.
 const sortNames = { relevance: 'By field', pay: 'Highest pay', fastest: 'Quickest to finish', campuses: 'Most campuses', az: 'A–Z' };
 const sorters = {
     relevance: (a, b) => fieldPos.value[a.field] - fieldPos.value[b.field] || a.name.localeCompare(b.name),
@@ -25,29 +25,39 @@ const sorters = {
     az: (a, b) => a.name.localeCompare(b.name),
 };
 
+const { state, lastOpened, remember } = useListState(
+    'degrees',
+    { field: 'all', sort: 'az', show: PAGE },
+    { field: (v) => v === 'all' || catalog.value.fields.some((f) => f.id === v), sort: (v) => v in sortNames },
+);
+// the filter shows names; the URL keeps ids
+const field = computed(() => catalog.value.fields.find((f) => f.id === state.field)?.name ?? 'All');
+const sort = computed(() => state.sort);
+const fieldId = (name) => (name === 'All' ? 'all' : catalog.value.fields.find((f) => f.name === name)?.id ?? 'all');
+
 // sort before batching, so "load more" walks a stable order
 const sorted = computed(() =>
     (field.value === 'All' ? degrees.value : degrees.value.filter((d) => d.field === field.value))
         .slice()
-        .sort(sorters[sort.value]),
+        .sort(sorters[state.sort]),
 );
-const shown = computed(() => sorted.value.slice(0, limit.value));
+const shown = computed(() => sorted.value.slice(0, state.show));
 const remaining = computed(() => sorted.value.length - shown.value.length);
 const showingLabel = computed(() => `Showing ${shown.value.length} of ${sorted.value.length} ${sorted.value.length === 1 ? 'degree' : 'degrees'}`);
 const hasFilter = computed(() => field.value !== 'All' || sort.value !== 'az');
 
-function setField(f) {
-    field.value = f;
-    limit.value = PAGE;
+function setField(name) {
+    state.field = fieldId(name);
+    state.show = PAGE;
 }
 function setSort(s) {
-    sort.value = s;
-    limit.value = PAGE;
+    state.sort = s;
+    state.show = PAGE;
 }
 function reset() {
-    field.value = 'All';
-    sort.value = 'az';
-    limit.value = PAGE;
+    state.field = 'all';
+    state.sort = 'az';
+    state.show = PAGE;
 }
 </script>
 
@@ -80,7 +90,9 @@ function reset() {
             <div v-for="d in shown" :key="d.id" class="relative flex">
                 <Link
                     :href="`/degrees/${d.id}`"
-                    class="lift flex min-w-0 flex-1 flex-col gap-[9px] border border-divider p-[18px] text-left"
+                    class="lift flex min-w-0 flex-1 flex-col gap-[9px] border border-divider p-[18px] text-left transition-colors duration-700"
+                    :class="lastOpened === d.id ? 'border-sun! bg-sun-100!' : ''"
+                    @click="remember(d.id)"
                 >
                     <span class="block pr-[82px] font-heading text-[11px] font-semibold tracking-[0.1em] text-accent-500 uppercase">{{ d.field }}</span>
                     <span class="block pr-[82px] font-heading text-[21px] leading-[1.1] font-extrabold">{{ d.name }}</span>
@@ -113,7 +125,7 @@ function reset() {
         </div>
 
         <div v-if="remaining > 0" class="flex flex-col items-center gap-2 pt-[26px] pb-2">
-            <button type="button" class="btn btn-secondary" @click="limit += PAGE">Load {{ Math.min(PAGE, remaining) }} more</button>
+            <button type="button" class="btn btn-secondary" @click="state.show += PAGE">Load {{ Math.min(PAGE, remaining) }} more</button>
             <span class="muted text-xs">{{ showingLabel }}</span>
         </div>
         <div v-else-if="sorted.length > PAGE" class="muted pt-[26px] pb-2 text-center text-[12.5px]">

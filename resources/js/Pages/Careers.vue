@@ -1,15 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 import { outlookLabel, useFlorida } from '@/composables/useFlorida';
+import { useListState } from '@/composables/useListState';
 
 const { careers, degreesFor, careerPay } = useFlorida();
 
 const PAGE = 30;
-const sortKey = ref('title');
-// dir 1 means A→Z for the title column but high→low for the rest
-const dir = ref(1);
-const limit = ref(PAGE);
 
 // unknown outlook and unpublished pay sort after everything else
 const outlookRank = (c) => c.outlookRank ?? 99;
@@ -20,8 +17,18 @@ const cmp = {
     growth: (a, b) => outlookRank(a) - outlookRank(b) || a.title.localeCompare(b.title),
     degrees: (a, b) => degreesFor(b.id).length - degreesFor(a.id).length || a.title.localeCompare(b.title),
 };
-const sorted = computed(() => careers.value.slice().sort((a, b) => cmp[sortKey.value](a, b) * dir.value));
-const shown = computed(() => sorted.value.slice(0, limit.value));
+// Sort, direction and rows loaded live in the URL (/careers?sort=pay&show=90),
+// so Back from a career returns to the same spot. Each column has a natural
+// direction, A→Z for the title and high→low for the rest; `dir` appears only
+// when it's flipped.
+const { state, lastOpened, remember } = useListState(
+    'careers',
+    { sort: 'title', dir: '', show: PAGE },
+    { sort: (v) => v in cmp, dir: (v) => ['', 'asc', 'desc'].includes(v) },
+);
+const flip = computed(() => (state.dir ? -1 : 1));
+const sorted = computed(() => careers.value.slice().sort((a, b) => cmp[state.sort](a, b) * flip.value));
+const shown = computed(() => sorted.value.slice(0, state.show));
 const remaining = computed(() => sorted.value.length - shown.value.length);
 const showingLabel = computed(() => `Showing ${shown.value.length} of ${sorted.value.length} jobs`);
 
@@ -32,14 +39,18 @@ const cols = [
     { k: 'degrees', label: 'Degrees that lead here', cls: 'w-[24%]' },
 ];
 // the arrow follows the comparator, not the raw direction
-const ascending = (k) => (k === 'title' ? dir.value === 1 : dir.value === -1);
+const ascending = (k) => (k === 'title' ? flip.value === 1 : flip.value === -1);
 function sortBy(k) {
-    if (sortKey.value === k) dir.value *= -1;
+    if (state.sort === k) state.dir = state.dir ? '' : k === 'title' ? 'desc' : 'asc';
     else {
-        sortKey.value = k;
-        dir.value = 1;
+        state.sort = k;
+        state.dir = '';
     }
-    limit.value = PAGE;
+    state.show = PAGE;
+}
+function open(c) {
+    remember(c.id);
+    router.visit(`/careers/${c.id}`);
 }
 
 // this column sorts by full count, so a truncated list says how many it hides
@@ -64,20 +75,26 @@ function degreeLine(c) {
                         <th
                             v-for="col in cols"
                             :key="col.k"
-                            :class="[col.cls, { 'text-accent!': sortKey === col.k }]"
+                            :class="[col.cls, { 'text-accent!': state.sort === col.k }]"
                             class="cursor-pointer select-none"
-                            :aria-sort="sortKey === col.k ? (ascending(col.k) ? 'ascending' : 'descending') : 'none'"
+                            :aria-sort="state.sort === col.k ? (ascending(col.k) ? 'ascending' : 'descending') : 'none'"
                             @click="sortBy(col.k)"
                         >
                             <span class="inline-flex items-baseline gap-[5px]">
                                 <span>{{ col.label }}</span>
-                                <span class="text-[11px]">{{ sortKey === col.k ? (ascending(col.k) ? '↑' : '↓') : '' }}</span>
+                                <span class="text-[11px]">{{ state.sort === col.k ? (ascending(col.k) ? '↑' : '↓') : '' }}</span>
                             </span>
                         </th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="c in shown" :key="c.id" class="rowlink cursor-pointer" @click="router.visit(`/careers/${c.id}`)">
+                    <tr
+                        v-for="c in shown"
+                        :key="c.id"
+                        class="rowlink cursor-pointer transition-colors duration-700"
+                        :class="lastOpened === c.id ? 'bg-sun-100' : ''"
+                        @click="open(c)"
+                    >
                         <td class="font-heading text-[15px] font-semibold">
                             <a :href="`/careers/${c.id}`" class="text-ink hover:text-ink" @click.prevent>{{ c.title }}</a>
                         </td>
@@ -89,7 +106,7 @@ function degreeLine(c) {
             </table>
         </div>
         <div v-if="remaining > 0" class="flex flex-col items-center gap-2 pt-[26px] pb-2">
-            <button type="button" class="btn btn-secondary" @click="limit += PAGE">Load {{ Math.min(PAGE, remaining) }} more</button>
+            <button type="button" class="btn btn-secondary" @click="state.show += PAGE">Load {{ Math.min(PAGE, remaining) }} more</button>
             <span class="muted text-xs">{{ showingLabel }}</span>
         </div>
         <div v-else-if="sorted.length > PAGE" class="muted pt-[26px] pb-2 text-center text-[12.5px]">
