@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import FloridaMap from '@/Components/FloridaMap.vue';
 import FilterPopover from '@/Components/FilterPopover.vue';
@@ -108,6 +108,25 @@ const legend = computed(() =>
 );
 
 const sel = computed(() => inScope.value.find((c) => c.id === selectedId.value));
+
+// Picking a college far down the list (or a dot on a phone, where the card
+// sits under the map) fills the "Selected campus" card out of sight. Bring it
+// into view when it isn't already; leave the page alone when it is.
+const selCard = ref(null);
+watch(selectedId, (id) => {
+    if (!id) return;
+    nextTick(() => {
+        const el = selCard.value;
+        if (!el) return;
+        const box = el.getBoundingClientRect();
+        const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+        if (box.top < header || box.top > window.innerHeight - 120) {
+            // land just under the sticky header, which is taller on phones
+            const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: window.scrollY + box.top - header - 12, behavior: smooth ? 'smooth' : 'auto' });
+        }
+    });
+});
 const subtitle = computed(() =>
     signedIn.value
         ? 'Your hometown is marked with a house. Dot colour shows the kind of school, size shows enrollment — filter, then compare two campuses.'
@@ -170,7 +189,7 @@ const metaLine = (c) =>
             </div>
 
             <div class="pt-[10px] pb-5 lg:order-1 lg:border-r lg:border-divider lg:pr-5">
-                <div v-if="sel" class="relative mb-[18px] py-4">
+                <div v-if="sel" ref="selCard" class="relative mb-[18px] py-4">
                     <button
                         type="button"
                         class="absolute top-3 right-0 grid size-8 place-items-center rounded-full border border-divider bg-white text-ink transition-colors hover:border-neutral-400 hover:bg-neutral-100"
