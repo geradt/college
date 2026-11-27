@@ -24,7 +24,7 @@ const savedTargets = computed(() => targets.value.filter((c) => isSavedCollege(c
 const rows = computed(() =>
     showAll.value
         ? byDistance(targets.value)
-        : savedTargets.value.length ? savedTargets.value : targets.value.slice(0, 4),
+        : savedTargets.value.length ? savedTargets.value : byDistance(targets.value).slice(0, 4),
 );
 
 const tasks = computed(() => {
@@ -73,8 +73,10 @@ const stats = computed(() => [
 const targetsHeading = computed(() =>
     showAll.value
         ? 'Every campus that offers it'
-        : savedTargets.value.length ? 'Your saved campuses that offer it' : 'Campuses to look at (you have not saved any of these yet)',
+        : savedTargets.value.length ? 'Your saved campuses that offer it' : 'Campuses to look at',
 );
+// only offer the toggle when it would change the list
+const canToggle = computed(() => showAll.value || targets.value.length > (savedTargets.value.length || 4));
 const toggleLabel = computed(() =>
     showAll.value
         ? savedTargets.value.length ? 'Show only my saved campuses' : 'Show fewer'
@@ -133,11 +135,15 @@ const savedDegreeCount = computed(() => account.value.savedDegrees.length);
 
             <div class="mt-[30px] mb-[6px] flex flex-wrap items-baseline justify-between gap-[14px]">
                 <h2 class="m-0 text-[22px]">{{ targetsHeading }}</h2>
-                <button type="button" class="mini" :class="{ 'is-on': showAll }" @click="showAll = !showAll">{{ toggleLabel }}</button>
+                <button v-if="canToggle" type="button" class="mini" :class="{ 'is-on': showAll }" @click="showAll = !showAll">{{ toggleLabel }}</button>
             </div>
             <p v-if="showAll" class="muted mb-2 text-[13px]">Sorted by distance from home. Save any of these to add them to your shortlist.</p>
-            <div v-for="c in rows" :key="c.id" class="flex items-center gap-[10px] border-b border-divider">
-                <Link :href="`/colleges/${c.id}`" class="rowlink min-w-0 flex-1 py-3 pr-2 text-left text-ink hover:text-ink hover:no-underline">
+            <p v-else-if="!savedTargets.length" class="muted mb-2 text-[13px]">
+                You haven't saved any campuses that offer this degree yet. {{ targets.length > 4 ? 'These are the closest to home.' : 'These are all of them.' }}
+            </p>
+            <ul class="m-0 list-none overflow-hidden rounded-md border border-divider bg-white p-0">
+            <li v-for="c in rows" :key="c.id" class="flex items-center gap-[10px] border-b border-divider pr-4 last:border-b-0 hover:bg-accent-100">
+                <Link :href="`/colleges/${c.id}`" class="min-w-0 flex-1 py-3 pr-2 pl-4 text-left text-ink hover:text-ink hover:no-underline">
                     <span class="flex flex-wrap items-center gap-[9px]">
                         <span class="font-heading text-[15.5px] font-semibold">{{ c.name }}</span>
                         <SectorBadge :college="c" />
@@ -151,7 +157,8 @@ const savedDegreeCount = computed(() => account.value.savedDegrees.length);
                     :title="isSavedCollege(c.id) ? `Remove ${c.name} from saved campuses` : `Save ${c.name}`"
                     @click="toggleSaveCollege(c.id)"
                 >{{ isSavedCollege(c.id) ? '✓ Saved' : '+ Save' }}</button>
-            </div>
+            </li>
+            </ul>
 
             <h2 class="mt-[30px] mb-[10px] text-[22px]">What it costs</h2>
             <p class="m-0 max-w-[44em] text-sm leading-[1.6]">{{ costLine(pd) }}</p>
