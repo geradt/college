@@ -76,6 +76,56 @@ class UploadMediaTest extends TestCase
     public function test_it_needs_a_bucket(): void
     {
         config(['filesystems.disks.s3.bucket' => null]);
-        $this->artisan('app:upload-media')->expectsOutputToContain('Set AWS_ACCESS_KEY_ID')->assertFailed();
+        $this->artisan('app:upload-media')->expectsOutputToContain('pass --bucket, --endpoint, --key and --url')->assertFailed();
+    }
+
+    public function test_it_reads_the_bucket_from_laravel_cloud_disk_config(): void
+    {
+        Storage::fake('media');
+        $json = json_encode([[
+            'disk' => 'media', 'bucket' => 'photos', 'endpoint' => 'https://abc.r2.cloudflarestorage.com',
+            'url' => 'https://media.example.test', 'access_key_id' => 'id', 'access_key_secret' => 'shh', 'is_default' => true,
+        ]]);
+        putenv("LARAVEL_CLOUD_DISK_CONFIG={$json}");
+        $_ENV['LARAVEL_CLOUD_DISK_CONFIG'] = $_SERVER['LARAVEL_CLOUD_DISK_CONFIG'] = $json;
+
+        try {
+            $this->artisan('app:upload-media', ['--from' => $this->from])
+                ->expectsOutputToContain('Uploading to the media disk.')
+                ->expectsOutputToContain('Public URL works: https://media.example.test/media/uf/campus-0.jpg')
+                ->assertSuccessful();
+            Storage::disk('media')->assertExists('media/uf/campus-0.jpg');
+            $this->assertSame('photos', config('filesystems.disks.media.bucket'));
+
+            $this->artisan('app:upload-media', ['--from' => $this->from, '--disk' => 'other'])
+                ->expectsOutputToContain('has no disk called other')->assertFailed();
+        } finally {
+            putenv('LARAVEL_CLOUD_DISK_CONFIG=');
+            $_ENV['LARAVEL_CLOUD_DISK_CONFIG'] = $_SERVER['LARAVEL_CLOUD_DISK_CONFIG'] = '';
+        }
+    }
+
+    public function test_it_uploads_to_a_cloud_bucket_from_its_access_key(): void
+    {
+        Storage::fake('cloud-bucket');
+
+        $this->artisan('app:upload-media', [
+            '--from' => $this->from, '--bucket' => 'photos', '--endpoint' => 'https://abc.r2.cloudflarestorage.com',
+            '--key' => 'key-id', '--url' => 'https://media.example.test',
+        ])
+            ->expectsQuestion('Access key secret', 'shh')
+            ->expectsOutputToContain('Uploading to the cloud-bucket disk.')
+            ->expectsOutputToContain('Public URL works: https://media.example.test/media/uf/campus-0.jpg')
+            ->assertSuccessful();
+        Storage::disk('cloud-bucket')->assertExists('media/uf/campus-0.jpg');
+
+        // the same settings Laravel uses on Cloud from LARAVEL_CLOUD_DISK_CONFIG
+        $this->assertSame(['auto', false, 'shh'], [
+            config('filesystems.disks.cloud-bucket.region'),
+            config('filesystems.disks.cloud-bucket.use_path_style_endpoint'),
+            config('filesystems.disks.cloud-bucket.secret'),
+        ]);
+
+        $this->artisan('app:upload-media', ['--bucket' => 'photos'])->expectsOutputToContain('Also pass --endpoint')->assertFailed();
     }
 }

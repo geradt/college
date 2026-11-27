@@ -53,6 +53,14 @@ class BrowseTest extends TestCase
             }));
     }
 
+    public function test_a_bucket_without_a_public_url_shows_no_photo(): void
+    {
+        // a private Laravel Cloud bucket has no public URL; its storage
+        // endpoint would only give students broken images
+        config(['filesystems.disks.s3.url' => null]);
+        $this->get('/colleges/uf')->assertInertia(fn (Assert $page) => $page->where('detail.photos', []));
+    }
+
     public function test_college_page_sends_photos_with_their_credit(): void
     {
         $this->get('/colleges/uf')->assertInertia(fn (Assert $page) => $page

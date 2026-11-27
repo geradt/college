@@ -101,17 +101,17 @@ In the bucket's **Access keys** section, create a key with **Read and write** pe
 
 ### 3. Upload the photos from your machine
 
-The staging folder is only on your machine, so upload from there. Pass the bucket's settings on the command line. Laravel prefers them over `.env`, so your local site keeps using local disk.
+The staging folder is only on your machine, so upload from there. On Cloud, Laravel builds the bucket's disk from `LARAVEL_CLOUD_DISK_CONFIG`, which doesn't exist locally, so give the command the same values from **View credentials** and the bucket's page:
 
 ```bash
-AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... \
-AWS_BUCKET=<bucket name> AWS_DEFAULT_REGION=auto \
-AWS_ENDPOINT=<endpoint from View credentials> AWS_USE_PATH_STYLE_ENDPOINT=true \
-AWS_URL=<the bucket's public URL> \
-php artisan app:upload-media
+php artisan app:upload-media \
+  --bucket=<bucket name> \
+  --endpoint=<endpoint> \
+  --key=<access key ID> \
+  --url=<bucket public URL>
 ```
 
-It uploads each photo once, skips ones already there at the same size, and then checks that every photo row in your local database has its file in the bucket and that the first one loads from `AWS_URL`. Rerun it whenever you add photos. Add `--dry-run` to see what it would upload. Delete the key afterwards if you don't expect to upload again soon.
+It asks for the access key secret without showing it, so the secret stays out of your shell history. It sets up the disk the way Laravel does on Cloud, uploads each photo once, skips ones already there at the same size, and then checks that every photo row in your local database has its file in the bucket and that the first one loads from the public URL. Rerun it whenever you add photos. Add `--dry-run` to see what it would upload. Delete the key afterwards if you don't expect to upload again soon.
 
 ### 4. Seed after the bucket is attached
 

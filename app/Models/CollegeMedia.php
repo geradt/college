@@ -71,8 +71,7 @@ class CollegeMedia extends Model
      *   /storage/media/uf/campus-0.jpg, so it works on any local host and port.
      *   Null when the file hasn't been copied into storage/app/public.
      * - A bucket disk joins its public URL (Cloud provides it for a public
-     *   bucket) and the key, or asks the SDK when only a bucket is set.
-     *   Null when neither is set.
+     *   bucket) and the key. Null when the bucket has no public URL.
      */
     public function url(): ?string
     {
@@ -89,10 +88,10 @@ class CollegeMedia extends Model
 
             return $disk->exists($this->path) ? parse_url($disk->url($this->path), PHP_URL_PATH) : null;
         }
-        if (! empty($config['url'])) {
-            return rtrim($config['url'], '/').'/'.ltrim($this->path, '/');
-        }
-
-        return empty($config['bucket']) ? null : Storage::disk($this->disk)->url($this->path);
+        // A bucket is only browsable at its public URL, which Laravel Cloud
+        // gives a public bucket. Without one, the storage client's own address
+        // only answers signed requests, so show the placeholder instead of a
+        // broken image.
+        return empty($config['url']) ? null : rtrim($config['url'], '/').'/'.ltrim($this->path, '/');
     }
 }
