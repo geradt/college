@@ -211,6 +211,7 @@ Model: `App\Models\College`. Every college and university in the catalog. The ma
 | `avg_gpa` | `decimal` | `decimal(3,2)` | 3, 2 | **yes** | `NULL` | Average weighted GPA of admitted students. |
 | `open_admission` | `boolean` | `tinyint(1)` | n/a | no | `false` | The UI shows "Open admission" in place of rate and GPA. |
 | `rolling_admission` | `boolean` | `tinyint(1)` | n/a | no | `false` | Reviews applications as they arrive. The UI shows "Rolling admission" where it would list deadlines. |
+| `test_policy` | `string` | `varchar(20)` | 20 | **yes** | `NULL` | Whether applying takes an SAT, ACT or CLT score: `required`, `optional` or `not_required`. Open admission is always `not_required`. `NULL` shows Unknown. |
 | `vibe` | `text` | `text` | 64 KB | no | none | One or two sentences on the place. |
 | `housing` | `text` | `text` | 64 KB | yes | none | Housing summary. |
 | `created_at` | `timestamp` | `timestamp` | n/a | **yes** | `NULL` |  |
@@ -444,6 +445,23 @@ Model: `App\Models\CollegeEvent`. Open houses and visit days.
 
 Indexes: primary key on `id`; `college_events_college_id_starts_at_index` on (`college_id`, `starts_at`).
 
+### `test_dates`
+
+No model. The national SAT, ACT and CLT calendar. The plan page lists the dates a student can still register for and marks which get scores out before their earliest deadline. A date the test maker hasn't published yet stays `NULL`, and the page says so.
+
+| Column | Laravel type | MySQL type | Length / precision | Nullable | Default | Notes |
+|---|---|---|---|---|---|---|
+| `test` | `string` | `varchar(10)` | 10 | no | none | `sat`, `act` or `clt`. |
+| `test_on` | `date` | `date` | n/a | no | none | Test day. |
+| `register_by` | `date` | `date` | n/a | **yes** | `NULL` | Regular registration deadline. |
+| `late_register_by` | `date` | `date` | n/a | **yes** | `NULL` | Last day to register with the late fee. The CLT has none. |
+| `scores_by` | `date` | `date` | n/a | **yes** | `NULL` | Day scores are released to students. |
+| `note` | `string` | `varchar(160)` | 160 | **yes** | `NULL` | Shown under the date, e.g. that it's projected or taken at home. |
+| `source_url` | `string` | `varchar(255)` | 255 | **yes** | `NULL` | The test maker's dates page. Linked from the date. |
+| `created_at`, `updated_at` | `timestamp` | `timestamp` | n/a | **yes** | `NULL` |  |
+
+Indexes: composite primary key on (`test`, `test_on`); `test_dates_test_on_index` on `test_on`.
+
 ---
 
 ## Account tables
@@ -502,13 +520,13 @@ Indexes: composite primary key on (`user_id`, `degree_id`).
 
 ### `user_plan_tasks`
 
-Model: `App\Models\UserPlanTask`. Ticked plan checklist items, each recorded against the plan degree it was ticked under, so switching plans and back restores that plan's progress. `bright` and `apply` are about the student, so `User::planTasksDone()` counts them as done if ticked under any degree. The task text lives in `Plan.vue`. Eloquent can't address a three-column key, so write these through `$user->planTasks()`.
+Model: `App\Models\UserPlanTask`. Ticked plan checklist items, each recorded against the plan degree it was ticked under, so switching plans and back restores that plan's progress. `test` and `apply` are about the student, so `User::planTasksDone()` counts them as done if ticked under any degree. The task text lives in `Plan.vue`. Eloquent can't address a three-column key, so write these through `$user->planTasks()`.
 
 | Column | Laravel type | MySQL type | Length / precision | Nullable | Default | Notes |
 |---|---|---|---|---|---|---|
 | `user_id` | `foreignId` | `bigint unsigned` | 64-bit | no | none | → `users.id`, `ON DELETE CASCADE`. |
 | `degree_id` | `string` | `varchar(40)` | 40 | no | none | → `degrees.id`, `ON DELETE CASCADE`. The plan degree when the task was ticked. |
-| `task` | `string` | `varchar(20)` | 20 | no | none | `bright`, `visit`, `courses`, `talk` or `apply`. |
+| `task` | `string` | `varchar(20)` | 20 | no | none | `test`, `visit`, `courses`, `talk` or `apply`. `test` replaced `bright` (check Bright Futures) on 2026-11-27, and old `bright` ticks were deleted. |
 | `completed_at` | `timestamp` | `timestamp` | n/a | no | none | When it was ticked. |
 
 Indexes: composite primary key on (`user_id`, `degree_id`, `task`).

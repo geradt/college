@@ -40,6 +40,7 @@ class CollegeSeeder extends Seeder
             'avg_gpa' => $c['avg_gpa'],
             'open_admission' => (bool) $c['open_admission'],
             'rolling_admission' => (bool) $c['rolling_admission'],
+            'test_policy' => $c['test_policy'],
             'vibe' => $c['vibe'],
             'housing' => $c['housing'],
         ], $colleges));

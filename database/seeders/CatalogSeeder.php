@@ -22,6 +22,7 @@ class CatalogSeeder extends Seeder
                 HighSchoolSeeder::class,
                 DegreeSeeder::class,
                 CollegeDetailSeeder::class,
+                TestDateSeeder::class,
             ]);
         });
 

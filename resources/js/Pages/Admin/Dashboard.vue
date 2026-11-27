@@ -34,7 +34,7 @@ const emails = computed(() => [
     { label: 'Open houses', count: props.users.openHouses },
 ]);
 
-const TASK_LABELS = { bright: 'Check Bright Futures', visit: 'Visit a campus', courses: 'Line up courses', talk: 'Talk to someone in the job', apply: 'Note application deadlines' };
+const TASK_LABELS = { test: 'Get a test score', visit: 'Visit a campus', courses: 'Line up courses', talk: 'Talk to someone in the job', apply: 'Note application deadlines' };
 
 // one series, one hue: bar height is the week's count
 const maxSignups = computed(() => Math.max(1, ...props.signups.map((s) => s.count)));

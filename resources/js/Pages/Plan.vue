@@ -2,9 +2,14 @@
 import { computed, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import SectorBadge from '@/Components/SectorBadge.vue';
+import TestScores from '@/Components/TestScores.vue';
 import { orUnknown, useFlorida } from '@/composables/useFlorida';
 
-defineProps({ why: { type: String, default: '' } });
+const props = defineProps({
+    why: { type: String, default: '' },
+    testDates: { type: Array, default: () => [] },
+    deadlines: { type: Object, default: () => ({}) },
+});
 
 const {
     account, planDegree: pd, collegesOf, careersOf, payLine, costLine, admitLine,
@@ -34,7 +39,7 @@ const tasks = computed(() => {
           ? { label: `Visit ${nearest.short} — the closest campus that offers it`, why: 'You have not saved any campuses for this degree yet. Start with the closest one; nothing on a website tells you whether you can picture yourself living there.' }
           : { label: 'Save a few campuses that offer this degree', why: 'Once you have a shortlist we will point you at the closest one to visit.' };
     return [
-        { id: 'bright', label: 'Check your Bright Futures eligibility', why: 'It is based on GPA, test scores and service hours — the requirements are public and worth reading now, not senior year.' },
+        { id: 'test', label: 'Get an SAT, ACT or CLT score', why: testWhy.value },
         { id: 'visit', ...visit },
         { id: 'courses', label: `Line up high school courses that feed ${pd.value.name} ${pd.value.credential}`, why: 'Ask your counselor which dual-enrollment or AP classes transfer toward this degree.' },
         { id: 'talk', label: 'Talk to someone doing this job', why: 'One honest conversation beats ten pages of salary data.' },
@@ -44,6 +49,16 @@ const tasks = computed(() => {
             ? { id: 'apply', label: 'Apply a few months before the term you want to start', why: 'Every campus for this degree has open admission, so there is no competitive deadline. Applying early leaves time for financial aid and orientation.' }
             : { id: 'apply', label: 'Note application deadlines for your top three', why: 'Most Florida universities close applications in the fall of senior year.' },
     ];
+});
+// the campuses the test section and its task talk about
+const testColleges = computed(() => (savedTargets.value.length ? savedTargets.value : targets.value));
+const testWhy = computed(() => {
+    const need = testColleges.value.filter((c) => c.testPolicy === 'required');
+    if (!need.length) {
+        return 'Bright Futures needs one for any Florida college, open admission included. The dates below show when you can take one.';
+    }
+    const who = need.length === 1 ? `${need[0].short} needs` : `${need.length} of these campuses need`;
+    return `${who} one to apply, and Bright Futures needs one for any Florida college. Pick a date below that gets scores out before your first deadline.`;
 });
 const done = (id) => !!account.value.planDone[id];
 const doneCount = computed(() => tasks.value.filter((t) => done(t.id)).length);
@@ -107,6 +122,14 @@ const savedDegreeCount = computed(() => account.value.savedDegrees.length);
                     <div class="muted mt-[2px] text-[13px] leading-normal">{{ t.why }}</div>
                 </div>
             </div>
+
+            <TestScores
+                :colleges="testColleges"
+                :from-saved="savedTargets.length > 0"
+                :test-dates="props.testDates"
+                :deadlines="props.deadlines"
+                :grad-year="account.gradYear"
+            />
 
             <div class="mt-[30px] mb-[6px] flex flex-wrap items-baseline justify-between gap-[14px]">
                 <h2 class="m-0 text-[22px]">{{ targetsHeading }}</h2>

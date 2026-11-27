@@ -19,6 +19,7 @@ final class Registry
         Resources\HighSchools::class,
         Resources\Media::class,
         Resources\Deadlines::class,
+        Resources\TestDates::class,
         Resources\Events::class,
         Resources\Strengths::class,
         Resources\Stories::class,

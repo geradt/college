@@ -36,6 +36,7 @@ Every file is in `docs/source-data/`. Each one has a `notes` list explaining whe
 | `college-strengths.json` | `college_strengths` | 12 universities |
 | `college-media.json` | `college_media` | 70 colleges |
 | `college-deadlines.json` | `college_deadlines` | 154 deadlines at 47 colleges |
+| `test-dates.json` | `test_dates` | 31 SAT, ACT and CLT dates, December 2026 to July 2028 |
 | `demo-users.json` | `users`, `saved_colleges`, `saved_degrees`, `user_plan_tasks` | 1 demo student and 1 admin |
 
 The college and high school files are real data from FLBOG, FLDOE and ICUF. On 2026-11-22 the team's research filled them in from IPEDS, NCES, the Census geocoder and each school's own pages, and added careers from O*NET and BLS, deadlines from admissions pages and strength scores from NSF, IPEDS, the Common Data Sets and College Scorecard. Each file's `notes` list the sources. The degree and program files come from the per-college majors files in `~/Code/colleges` (12 universities plus Miami and Rollins) and the 28 state college files in `docs/source-data/state-colleges`. State college AS and certificate degrees follow the Florida DOE 2026-27 Program and Course Inventory. The lookup files keep the app's own labels from the design prototype, which has been deleted now that the seeders read these files.
@@ -53,6 +54,7 @@ The detail files (`college-strengths.json`, `college-media.json`, `college-deadl
 | `HighSchoolSeeder` | `high_schools` |
 | `DegreeSeeder` | `degrees`, `careers`, `career_degree`, `degree_pathways`, `college_programs` |
 | `CollegeDetailSeeder` | `college_strengths`, `college_media`, `college_deadlines` |
+| `TestDateSeeder` | `test_dates` |
 
 Reseeding is safe. Tables keyed by id are upserted, and rows gone from the file are deleted, so students' saved colleges and degrees survive. High schools are upserted on (`district_number`, `school_number`) and never deleted. Tables nothing points at, like programs, campuses, links, photos and deadlines, are cleared and reloaded. A college name or campus that doesn't resolve stops the seed with an error instead of loading a guess.
 
@@ -142,6 +144,7 @@ Colleges file. Every column a row needs is filled for all 70 colleges. The gaps 
 | `avg_gpa` | `avg_gpa` | Partial | 24 of 70, mostly from each school's Common Data Set. Blank for the 29 open-admission colleges and the 17 private schools that publish no current average. The UI shows Unknown. |
 | `open_admission` | `open_admission` | Ready | |
 | `rolling_admission` | `rolling_admission` | Ready | True for the 9 private schools that review applications as they arrive and publish no regular deadline. |
+| `test_policy` | `test_policy` | Ready | 70 of 70. The 29 open-admission colleges are `not_required`. The 12 universities are `required` under Board of Governors Regulation 6.002. The private colleges come from IPEDS ADM2023 (ADMCON7): Florida College and Florida Tech require a score, and the other 27 let students apply without one. Check again when IPEDS publishes ADM2024. |
 | `vibe`, `housing` | same | Ready | Short factual summaries. Housing capacity is from IPEDS. |
 
 The file also has `religiously_affiliated`, `map_url` and a few other fields the schema doesn't use. The seeder ignores them.
@@ -244,6 +247,10 @@ All 70 colleges have programs. Left out on purpose: combined bachelor's-plus-gra
 - **No dates.** 23 colleges have an empty list, checked again on 2026-11-22: 14 state colleges with open enrollment, 8 private schools that admit on a rolling basis, and Warner, which publishes only international dates. The rolling schools, plus Saint Leo with its one priority date, have `rolling_admission` set so the app can say so instead of showing nothing. Tallahassee State's catalog may list term dates but couldn't be opened to confirm them.
 - **Kinds and labels.** `final` is the last date to apply, which colleges call "Final Deadline" or "Rolling Admission". `label` holds the college's own name when it differs from the kind, and tells rounds apart.
 - **Checked.** The 9 colleges that listed two dates of one kind were checked against their admissions pages on 2026-11-22. Four scholarship deadlines listed as priority dates were removed, along with FSU's summer dates other than Early Decision and Florida Southern's unnamed Mar 1.
+
+### `test_dates`
+
+`test-dates.json`. Ready. Read from the College Board, ACT and CLT dates pages on 2026-11-27. The 2026-27 dates have their deadlines and score dates. The 2027-28 SAT and ACT dates are the makers' announced or projected dates, with deadlines and score dates left blank until they're published. The CLT rows are the at-home dates any student can sign up for. Schools book the in-school dates, so those are left out. Add the next school year each summer, in the file or the admin.
 
 ### `college_events`
 

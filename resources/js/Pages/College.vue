@@ -11,7 +11,7 @@ const props = defineProps({
 });
 
 const {
-    college, degreesAt, signedIn, home, milesFromHome, tuitionLabel, tuitionLine, admitLine,
+    college, degreesAt, signedIn, home, milesFromHome, tuitionLabel, tuitionLine, admitLine, testLine, planDegree,
     admitParagraph, costParagraph, isSavedCollege, toggleSaveCollege,
 } = useFlorida();
 
@@ -40,6 +40,7 @@ const facts = computed(() => [
     { k: 'Setting', v: orUnknown(c.value.setting) },
     { k: tuitionLabel(c.value), v: tuitionLine(c.value) },
     { k: 'Admissions', v: admitLine(c.value) },
+    { k: 'SAT, ACT or CLT score', v: testLine(c.value) },
 ]);
 
 const photos = computed(() => props.detail.photos);
@@ -70,6 +71,14 @@ const whenToApply = computed(() => {
     }
     return { heading: 'Application deadlines', body: UNKNOWN };
 });
+const testNote = computed(
+    () =>
+        ({
+            required: 'You need an SAT, ACT or CLT score to apply.',
+            optional: 'You can apply without an SAT, ACT or CLT score, and send one if it helps.',
+            not_required: "You don't need an SAT, ACT or CLT score to get in.",
+        })[c.value.testPolicy],
+);
 const programLine = (p) => [p.name, p.credential, p.credits ? `${p.credits} credits` : null, p.online ? 'online' : null].filter(Boolean).join(' · ');
 </script>
 
@@ -149,6 +158,13 @@ const programLine = (p) => [p.name, p.credential, p.credits ? `${p.credits} cred
                     </li>
                 </ul>
                 <p v-else class="m-0 text-[13px] leading-[1.6]">{{ whenToApply.body }}</p>
+                <template v-if="testNote">
+                    <h4 class="mt-[14px] mb-1 text-[13px]">Test scores</h4>
+                    <p class="m-0 text-[13px] leading-[1.6]">
+                        {{ testNote }} Bright Futures needs an ACT, CLT or SAT score either way.
+                        <Link v-if="planDegree" href="/plan#tests">See test dates on your plan</Link>
+                    </p>
+                </template>
                 <h3 class="mt-[18px] mb-2">Paying for it</h3>
                 <p class="m-0 text-sm leading-[1.6]">{{ costParagraph(c) }}</p>
                 <p v-if="detail.netPriceUrl" class="mt-2 mb-0 text-[13px]">

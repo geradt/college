@@ -1,0 +1,310 @@
+{
+  "title": "National SAT, ACT and CLT test dates",
+  "generated_on": "2026-11-27",
+  "sources": [
+    {
+      "name": "College Board: SAT dates and deadlines",
+      "url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "name": "College Board: SAT score release dates",
+      "url": "https://satsuite.collegeboard.org/scores/score-release-dates"
+    },
+    {
+      "name": "ACT: test dates",
+      "url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "name": "CLT: test dates",
+      "url": "https://www.cltexam.com/tests/clt/"
+    }
+  ],
+  "notes": [
+    "Dates are as published on 2026-11-27. Nothing is estimated: a deadline or score date the test maker has not published is null.",
+    "SAT late_register_by is the \"Deadline for Changes, Regular Cancellation, and Late Registration\". scores_by is the student score release date.",
+    "ACT deadlines are 11:59 pm Central. scores_by is the initial paper score release; ACT publishes no other date.",
+    "CLT rows are the at-home, remotely proctored dates, which any student can register for. In-school CLT dates are booked by schools and are left out. The CLT has no late registration.",
+    "Update once a year when the test makers publish the next school year, through the admin or this file."
+  ],
+  "test_dates": [
+    {
+      "test": "sat",
+      "test_on": "2026-12-05",
+      "register_by": "2026-11-20",
+      "late_register_by": "2026-11-24",
+      "scores_by": "2026-12-18",
+      "note": null,
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "clt",
+      "test_on": "2026-12-08",
+      "register_by": "2026-12-03",
+      "late_register_by": null,
+      "scores_by": "2026-12-22",
+      "note": "Taken at home, proctored online.",
+      "source_url": "https://www.cltexam.com/tests/clt/"
+    },
+    {
+      "test": "act",
+      "test_on": "2026-12-12",
+      "register_by": "2026-11-09",
+      "late_register_by": "2026-11-29",
+      "scores_by": "2026-12-22",
+      "note": null,
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "clt",
+      "test_on": "2027-01-23",
+      "register_by": "2027-01-14",
+      "late_register_by": null,
+      "scores_by": "2027-02-10",
+      "note": "Taken at home, proctored online.",
+      "source_url": "https://www.cltexam.com/tests/clt/"
+    },
+    {
+      "test": "clt",
+      "test_on": "2027-02-18",
+      "register_by": "2027-02-11",
+      "late_register_by": null,
+      "scores_by": "2027-03-10",
+      "note": "Taken at home, proctored online.",
+      "source_url": "https://www.cltexam.com/tests/clt/"
+    },
+    {
+      "test": "act",
+      "test_on": "2027-02-27",
+      "register_by": "2027-01-22",
+      "late_register_by": "2027-02-09",
+      "scores_by": "2027-03-16",
+      "note": null,
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "sat",
+      "test_on": "2027-03-06",
+      "register_by": "2027-02-19",
+      "late_register_by": "2027-02-23",
+      "scores_by": "2027-03-19",
+      "note": null,
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "clt",
+      "test_on": "2027-03-20",
+      "register_by": "2027-03-11",
+      "late_register_by": null,
+      "scores_by": "2027-04-07",
+      "note": "Taken at home, proctored online.",
+      "source_url": "https://www.cltexam.com/tests/clt/"
+    },
+    {
+      "test": "act",
+      "test_on": "2027-04-10",
+      "register_by": "2027-03-05",
+      "late_register_by": "2027-03-23",
+      "scores_by": "2027-04-20",
+      "note": null,
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "clt",
+      "test_on": "2027-04-17",
+      "register_by": "2027-04-08",
+      "late_register_by": null,
+      "scores_by": "2027-05-05",
+      "note": "Taken at home, proctored online.",
+      "source_url": "https://www.cltexam.com/tests/clt/"
+    },
+    {
+      "test": "sat",
+      "test_on": "2027-05-01",
+      "register_by": "2027-04-16",
+      "late_register_by": "2027-04-20",
+      "scores_by": "2027-05-14",
+      "note": null,
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "clt",
+      "test_on": "2027-05-22",
+      "register_by": "2027-05-13",
+      "late_register_by": null,
+      "scores_by": "2027-06-09",
+      "note": "Taken at home, proctored online.",
+      "source_url": "https://www.cltexam.com/tests/clt/"
+    },
+    {
+      "test": "sat",
+      "test_on": "2027-06-05",
+      "register_by": "2027-05-21",
+      "late_register_by": "2027-05-25",
+      "scores_by": "2027-06-21",
+      "note": null,
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "act",
+      "test_on": "2027-06-12",
+      "register_by": "2027-05-07",
+      "late_register_by": "2027-05-25",
+      "scores_by": "2027-06-23",
+      "note": null,
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "clt",
+      "test_on": "2027-06-17",
+      "register_by": "2027-06-10",
+      "late_register_by": null,
+      "scores_by": "2027-07-07",
+      "note": "Taken at home, proctored online.",
+      "source_url": "https://www.cltexam.com/tests/clt/"
+    },
+    {
+      "test": "act",
+      "test_on": "2027-07-10",
+      "register_by": "2027-06-04",
+      "late_register_by": "2027-06-22",
+      "scores_by": "2027-07-20",
+      "note": null,
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "sat",
+      "test_on": "2027-08-28",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Anticipated date. College Board has not set deadlines yet.",
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "act",
+      "test_on": "2027-09-11",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Projected date. ACT says it may change and has not set deadlines yet.",
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "sat",
+      "test_on": "2027-09-18",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Anticipated date. College Board has not set deadlines yet.",
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "sat",
+      "test_on": "2027-10-09",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Anticipated date. College Board has not set deadlines yet.",
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "act",
+      "test_on": "2027-10-16",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Projected date. ACT says it may change and has not set deadlines yet.",
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "sat",
+      "test_on": "2027-11-06",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Anticipated date. College Board has not set deadlines yet.",
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "sat",
+      "test_on": "2027-12-04",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Anticipated date. College Board has not set deadlines yet.",
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "act",
+      "test_on": "2027-12-11",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Projected date. ACT says it may change and has not set deadlines yet.",
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "act",
+      "test_on": "2028-02-26",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Projected date. ACT says it may change and has not set deadlines yet.",
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "sat",
+      "test_on": "2028-03-04",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Anticipated date. College Board has not set deadlines yet.",
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "act",
+      "test_on": "2028-04-08",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Projected date. ACT says it may change and has not set deadlines yet.",
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "sat",
+      "test_on": "2028-05-06",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Anticipated date. College Board has not set deadlines yet.",
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "sat",
+      "test_on": "2028-06-03",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Anticipated date. College Board has not set deadlines yet.",
+      "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines"
+    },
+    {
+      "test": "act",
+      "test_on": "2028-06-10",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Projected date. ACT says it may change and has not set deadlines yet.",
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    },
+    {
+      "test": "act",
+      "test_on": "2028-07-15",
+      "register_by": null,
+      "late_register_by": null,
+      "scores_by": null,
+      "note": "Projected date. ACT says it may change and has not set deadlines yet.",
+      "source_url": "https://www.act.org/content/act/en/products-and-services/the-act/registration/test-dates.html"
+    }
+  ]
+}

@@ -53,6 +53,10 @@
     {
       "name": "IPEDS Fall Enrollment, Fall 2024 (EF2024A, provisional release)",
       "url": "https://nces.ed.gov/ipeds/complete-data-files/EF2024A.zip"
+    },
+    {
+      "name": "IPEDS admissions file ADM2023 (ADMCON7, admission test scores)",
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/ADM2023.zip"
     }
   ],
   "notes": [
@@ -79,7 +83,8 @@
     "warner: rolling_admission set true on 2026-11-26, confirmed by the site owner. Warner's own admissions pages list no dated deadlines.",
     "sfsc Hardee Campus: lat 27.60582, lon -81.824888, supplied by the site owner on 2026-11-26. No geocoder matched its address.",
     "tsc Wakulla Environmental Institute: lat 30.135498, lon -84.382538, supplied by the site owner on 2026-11-26. No geocoder matched its address.",
-    "tsc Florida Public Safety Institute: lat 30.547865, lon -84.490898, supplied by the site owner on 2026-11-26. No geocoder matched its address."
+    "tsc Florida Public Safety Institute: lat 30.547865, lon -84.490898, supplied by the site owner on 2026-11-26. No geocoder matched its address.",
+    "test_policy: required, optional or not_required (null when unknown). Open-admission colleges are not_required: a score can help with course placement but nobody is turned away without one. State universities are required by Board of Governors Regulation 6.002 (SAT, ACT or CLT); IPEDS ADM2023 agrees for all 12. Private colleges come from IPEDS ADM2023 ADMCON7: 1 Required is required; 2 Recommended, 3 Neither required nor recommended and 5 Considered but not required are all optional, because each lets a student apply without a score. Read 2026-11-27; IPEDS has not published ADM2024 yet."
   ],
   "counts": {
     "total": 70,
@@ -127,6 +132,7 @@
       "avg_gpa": 3.75,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "Florida's only public historically Black university, a land-grant school in Tallahassee founded in 1887. The Rattlers compete in NCAA Division I in the SWAC.",
       "housing": "On-campus housing has room for about 2,691 students (IPEDS 2024-25). First-year students whose families live more than 35 miles away must live on campus.",
       "locations": null
@@ -165,6 +171,7 @@
       "avg_gpa": 3.83,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "R1 public research university with its main campus in Boca Raton and satellite campuses across South Florida. The Owls compete in NCAA Division I FBS in the American Athletic Conference.",
       "housing": "On-campus housing has room for about 5,216 students (IPEDS 2024-25).",
       "locations": [
@@ -276,6 +283,7 @@
       "avg_gpa": 4.12,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "One of the newest state universities (established 1991), on an 800-acre campus near Fort Myers. The Eagles compete in NCAA Division I in the ASUN.",
       "housing": "On-campus housing has room for about 4,744 students (IPEDS 2024-25).",
       "locations": null
@@ -314,6 +322,7 @@
       "avg_gpa": 4.1,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "R1 public research university and state-designated Preeminent university based in Miami's Westchester area, with a second campus at Biscayne Bay. The Panthers compete in NCAA Division I FBS.",
       "housing": "On-campus housing has room for about 4,403 students (IPEDS 2024-25).",
       "locations": [
@@ -377,6 +386,7 @@
       "avg_gpa": 3.47,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "Florida's only public polytechnic university, focused entirely on STEM, and the newest school in the State University System (independent since 2012). Its 531-acre campus is in Lakeland.",
       "housing": "On-campus housing has room for about 968 students (IPEDS 2024-25).",
       "locations": null
@@ -415,6 +425,7 @@
       "avg_gpa": 3.71,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "Large R1 research university in Tallahassee, chartered in 1851 and home to the National High Magnetic Field Laboratory. The Seminoles compete in NCAA Division I FBS in the ACC.",
       "housing": "On-campus housing has room for about 6,707 students (IPEDS 2024-25).",
       "locations": [
@@ -466,6 +477,7 @@
       "avg_gpa": 3.8,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "Small public liberal arts college on Sarasota Bay, designated by state law as Florida's residential liberal arts honors college. Its athletics teams, the Mighty Banyans (since 2023), compete in the NAIA.",
       "housing": "On-campus housing has room for about 761 students (IPEDS 2024-25).",
       "locations": null
@@ -504,6 +516,7 @@
       "avg_gpa": 4.16,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "One of the largest universities in the U.S. by on-campus enrollment, an R1 research university just outside Orlando. The Knights compete in NCAA Division I FBS in the Big 12.",
       "housing": "On-campus housing has room for about 7,582 students (IPEDS 2024-25).",
       "locations": [
@@ -651,6 +664,7 @@
       "avg_gpa": 3.92,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "The state's flagship land-grant R1 research university, on its Gainesville campus since 1906. The Gators compete in NCAA Division I FBS in the SEC.",
       "housing": "On-campus housing has room for about 12,427 students (IPEDS 2024-25).",
       "locations": null
@@ -689,6 +703,7 @@
       "avg_gpa": 4.1,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "Public research university on a 1,300-acre campus set within a nature preserve on Jacksonville's Southside. The Ospreys compete in NCAA Division I in the ASUN.",
       "housing": "On-campus housing has room for about 3,485 students (IPEDS 2024-25). Most UNF students live off campus.",
       "locations": null
@@ -727,6 +742,7 @@
       "avg_gpa": 4.06,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "R1 public research university with its main campus in Tampa and another campus in St. Petersburg. The Bulls compete in NCAA Division I FBS in the American Athletic Conference.",
       "housing": "On-campus housing has room for about 7,633 students (IPEDS 2024-25).",
       "locations": [
@@ -790,6 +806,7 @@
       "avg_gpa": 3.64,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "Public research university in Pensacola on a 1,600-acre campus, the third-largest in the State University System. Its teams are the Argonauts (Argos).",
       "housing": "On-campus housing has room for about 1,585 students (IPEDS 2024-25).",
       "locations": [
@@ -841,6 +858,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Large public college with campuses in Fort Lauderdale, Davie, Pembroke Pines, and Miramar, offering associate and bachelor's degrees. Its teams are the Seahawks.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -952,6 +970,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Small public college in Marianna in the Florida Panhandle. Its athletics teams compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "Limited on-campus housing, with room for about 99 students (IPEDS 2024-25); most students commute.",
       "locations": []
@@ -990,6 +1009,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college serving Marion, Citrus, and Levy counties from its main campus in Ocala, and home to the Appleton Museum of Art. The Patriots compete in NJCAA Region 8.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -1077,6 +1097,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college in Daytona Beach offering associate and bachelor's degrees. The Falcons compete in NJCAA Region 8 (Mid-Florida Conference).",
       "housing": "Limited on-campus housing, with room for about 256 students (IPEDS 2024-25); most students commute.",
       "locations": [
@@ -1188,6 +1209,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Brevard County's public college, with campuses in Cocoa, Melbourne, Palm Bay, and Titusville plus online programs. The Titans compete in NJCAA Region 8.",
       "housing": "Limited on-campus housing, with room for about 192 students (IPEDS 2024-25); most students commute.",
       "locations": [
@@ -1263,6 +1285,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public state college in Lake City offering associate and bachelor's degrees, founded in 1947 as the Columbia Forestry School. Its teams are the Timberwolves.",
       "housing": "Limited on-campus housing, with room for about 75 students (IPEDS 2024-25); most students commute.",
       "locations": [
@@ -1314,6 +1337,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college based in Fort Myers serving Southwest Florida. The Buccaneers compete in NJCAA Region 8 (Suncoast Conference).",
       "housing": "Limited on-campus housing, with room for about 396 students (IPEDS 2024-25); most students commute.",
       "locations": [
@@ -1389,6 +1413,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Large public college in Jacksonville known for its dual enrollment and early college programs. The Manta Rays compete in NJCAA Region 8 (Mid-Florida Conference).",
       "housing": "Limited on-campus housing, with room for about 55 students (IPEDS 2024-25); most students commute.",
       "locations": [
@@ -1536,6 +1561,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college in Panama City offering associate and bachelor's degrees. Its athletics teams compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -1599,6 +1625,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college serving Hillsborough County, known as Hillsborough Community College until its recent renaming. The Hawks compete in the NJCAA.",
       "housing": "Limited on-campus housing, with room for about 420 students (IPEDS 2024-25); most students commute.",
       "locations": [
@@ -1710,6 +1737,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college based in Fort Pierce serving the Treasure Coast, known as \"The River.\" Its athletics teams compete in NJCAA Region 8 (Southern Conference).",
       "housing": "IPEDS lists no college-controlled housing, though the River Hammock complex provides student housing at the main campus.",
       "locations": [
@@ -1833,6 +1861,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college with campuses in Leesburg, Clermont, and Sumterville. Its athletics teams compete in NJCAA Region 8 (Mid-Florida Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -1908,6 +1937,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "The largest school in the Florida College System, with eight campuses across Miami-Dade County. The Sharks compete in NJCAA Region 8 (Southern Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2043,6 +2073,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Small public college in Madison enrolling around 1,200 students from six rural North Florida counties.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2106,6 +2137,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college based in Niceville with campuses across Okaloosa and Walton counties. The Raiders compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2205,6 +2237,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Large public college based in Lake Worth offering bachelor's and associate degrees and certificates across Palm Beach County. Its teams are the Panthers.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2292,6 +2325,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college with campuses in New Port Richey, Brooksville, Dade City, Spring Hill, and Wesley Chapel. The Bobcats compete in NJCAA Region 8 (Suncoast Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2403,6 +2437,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college in Pensacola, founded in 1948 as Pensacola Junior College. The Pirates compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2514,6 +2549,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college with main campuses in Winter Haven and Lakeland and centers in Bartow and Lake Wales. The Eagles compete in NJCAA Region 8 (Suncoast Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2625,6 +2661,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college in Gainesville offering associate and bachelor's degrees. The Saints compete in NJCAA Region 8 (Mid-Florida Conference).",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2736,6 +2773,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college based in Sanford with campuses across Seminole County and a DirectConnect to UCF guaranteed-admission partnership. The Raiders compete in NJCAA Region 8.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2811,6 +2849,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college whose 228-acre Highlands Campus sits between two lakes near Avon Park, serving Highlands, DeSoto, and Hardee counties.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2886,6 +2925,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college with campuses in Palatka, St. Augustine, and Orange Park; the Palatka campus is home to the Florida School of the Arts.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -2961,6 +3001,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Large public college spread across Pinellas County, offering associate and bachelor's degrees. The Titans compete in NJCAA Region 8 (Suncoast Conference).",
       "housing": "No on-campus housing; St. Petersburg College's campuses are spread across Pinellas County and students live off campus.",
       "locations": [
@@ -3108,6 +3149,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college with campuses in Manatee and Sarasota counties, founded in 1957 as Manatee Junior College. Its teams are the Manatees.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -3171,6 +3213,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Public college in Tallahassee, known as Tallahassee Community College from 1970 to 2024. The Eagles compete in NJCAA Region 8 (Panhandle Conference).",
       "housing": "No on-campus dormitories; students find their own housing near campus.",
       "locations": [
@@ -3294,6 +3337,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Small public college with its main campus on Stock Island next to Key West, plus locations in Marathon and Key Largo. The Tugas compete in NJCAA Region 8.",
       "housing": "No college-operated housing (IPEDS 2024-25); students commute or arrange their own housing.",
       "locations": [
@@ -3357,6 +3401,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Large public college with campuses across Orange and Osceola counties, offering associate and bachelor's degrees. Its teams are the Pumas.",
       "housing": "Valencia reports no college-controlled housing to IPEDS; its Downtown campus, shared with UCF, has student housing nearby.",
       "locations": [
@@ -3504,6 +3549,7 @@
       "avg_gpa": null,
       "open_admission": true,
       "rolling_admission": false,
+      "test_policy": "not_required",
       "vibe": "Private Seventh-day Adventist health sciences university in Orlando, affiliated with the AdventHealth hospital system, with additional campuses in Tampa and Denver.",
       "housing": "On-campus housing has room for about 154 students (IPEDS 2024-25).",
       "locations": [
@@ -3555,6 +3601,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private Catholic university in the town of Ave Maria in Collier County, founded by Tom Monaghan. The Gyrenes compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 1,203 students (IPEDS 2024-25). Residence halls are organized into single-sex communities.",
       "locations": []
@@ -3593,6 +3640,7 @@
       "avg_gpa": 3.5,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Private Catholic university in Miami Shores, founded in 1940 by the Adrian Dominican Sisters. The Buccaneers compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,211 students (IPEDS 2024-25).",
       "locations": [
@@ -3776,6 +3824,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Small private college in Leesburg built to serve students with dyslexia, ADHD, and other learning disabilities, offering associate and bachelor's degrees.",
       "housing": "On-campus housing has room for about 422 students (IPEDS 2024-25).",
       "locations": []
@@ -3814,6 +3863,7 @@
       "avg_gpa": 3.25,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private historically Black university in Daytona Beach affiliated with the United Methodist Church. The Wildcats compete in NCAA Division I FCS in the SWAC.",
       "housing": "On-campus housing has room for about 2,300 students (IPEDS 2024-25).",
       "locations": [
@@ -3865,6 +3915,7 @@
       "avg_gpa": 3.64,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private liberal arts college in St. Petersburg with waterfront on Boca Ciega Bay and a student volunteer maritime search and rescue team. The Tritons compete in NCAA Division II.",
       "housing": "On-campus housing has room for about 1,817 students (IPEDS 2024-25).",
       "locations": []
@@ -3903,6 +3954,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private historically Black university in Jacksonville, founded in 1866 by members of the AME Church and the first HBCU in Florida. The Tigers compete in NCAA Division II (SIAC).",
       "housing": "On-campus housing has room for about 596 students (IPEDS 2024-25).",
       "locations": []
@@ -3941,6 +3993,7 @@
       "avg_gpa": 3.99,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Embry-Riddle's residential Daytona Beach campus, focused on aviation and aerospace programs. The Eagles compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 3,673 students (IPEDS 2024-25).",
       "locations": []
@@ -3979,6 +4032,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Private university with its main campus in Boca Raton and other Florida campuses, offering bachelor's and master's programs on campus and online.",
       "housing": "No on-campus housing (IPEDS 2024-25); students live off campus.",
       "locations": [
@@ -4066,6 +4120,7 @@
       "avg_gpa": 3.7,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private liberal arts college in historic St. Augustine, founded in 1968. The Saints compete in NCAA Division II (Peach Belt Conference).",
       "housing": "On-campus housing has room for about 1,163 students (IPEDS 2024-25).",
       "locations": []
@@ -4104,6 +4159,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "required",
       "vibe": "Small private Christian college in Temple Terrace, founded in 1946, drawing most students from non-institutional churches of Christ. The Falcons compete in the NAIA.",
       "housing": "On-campus housing has room for about 608 students (IPEDS 2024-25).",
       "locations": []
@@ -4142,6 +4198,7 @@
       "avg_gpa": 3.54,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "required",
       "vibe": "Private research university in Melbourne where about half of students study engineering and science. The Panthers compete in NCAA Division II.",
       "housing": "On-campus housing has room for about 2,080 students (IPEDS 2024-25).",
       "locations": [
@@ -4205,6 +4262,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private historically Black university in Miami Gardens and a member of the United Negro College Fund. The Lions compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 1,070 students (IPEDS 2024-25).",
       "locations": []
@@ -4243,6 +4301,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private college in Lakeland home to Child of the Sun, the world's largest single-site collection of Frank Lloyd Wright architecture. The Moccasins compete in NCAA Division II.",
       "housing": "On-campus housing has room for about 2,251 students (IPEDS 2024-25).",
       "locations": []
@@ -4281,6 +4340,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Florida campus of a multi-state private university (IPEDS lists its Orlando-area campus in Winter Park), offering career-focused degrees on campus and online.",
       "housing": "No on-campus housing (IPEDS 2024-25); students live off campus.",
       "locations": [
@@ -4332,6 +4392,7 @@
       "avg_gpa": 3.73,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private university in Jacksonville's Arlington neighborhood, founded in 1934. The Dolphins compete in NCAA Division I in the ASUN.",
       "housing": "On-campus housing has room for about 1,540 students (IPEDS 2024-25).",
       "locations": [
@@ -4407,6 +4468,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private university headquartered in Fort Lauderdale, with a flagship residential campus in West Palm Beach and campuses across Florida. The Seahawks compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 668 students (IPEDS 2024-25). Residential housing is at the West Palm Beach flagship campus.",
       "locations": [
@@ -4662,6 +4724,7 @@
       "avg_gpa": 3.3,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private university in Boca Raton with about 3,500 students; it hosted the final 2012 presidential debate. The Fighting Knights compete in NCAA Division II.",
       "housing": "On-campus housing has room for about 1,621 students (IPEDS 2024-25).",
       "locations": []
@@ -4700,6 +4763,7 @@
       "avg_gpa": 4.15,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private research university based in Fort Lauderdale with 12 colleges, including law, business, and osteopathic medicine. The Sharks compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 2,857 students (IPEDS 2024-25).",
       "locations": [
@@ -4835,6 +4899,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Private nondenominational Christian university in West Palm Beach with about 2,600 undergraduates. The Sailfish compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,573 students (IPEDS 2024-25).",
       "locations": [
@@ -4886,6 +4951,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private art and design college in Sarasota, founded in 1931.",
       "housing": "On-campus housing has room for about 1,272 students (IPEDS 2024-25).",
       "locations": []
@@ -4924,6 +4990,7 @@
       "avg_gpa": 3.46,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private liberal arts college in Winter Park, founded in 1885, with about 2,500 undergraduates. The Tars compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,671 students (IPEDS 2024-25).",
       "locations": []
@@ -4962,6 +5029,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Private Catholic university in St. Leo, established in 1889 and associated with a Benedictine abbey and monastery. The Lions compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 1,453 students (IPEDS 2024-25).",
       "locations": [
@@ -5013,6 +5081,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private Christian university in Lakeland and the largest Assemblies of God school in the U.S. The Fire compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 1,818 students (IPEDS 2024-25).",
       "locations": []
@@ -5051,6 +5120,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Private Catholic university in Miami Gardens with undergraduate, graduate, and law programs. The Bobcats compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 888 students (IPEDS 2024-25).",
       "locations": []
@@ -5089,6 +5159,7 @@
       "avg_gpa": 3.66,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private university in DeLand and the oldest private college in Florida (established 1883). The Hatters compete in NCAA Division I in the ASUN.",
       "housing": "On-campus housing has room for about 1,926 students (IPEDS 2024-25).",
       "locations": [
@@ -5152,6 +5223,7 @@
       "avg_gpa": 3.8,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private research university in Coral Gables whose schools include the Miller School of Medicine and the Rosenstiel School of marine science. The Hurricanes compete in NCAA Division I FBS in the ACC.",
       "housing": "On-campus housing has room for about 4,615 students (IPEDS 2024-25).",
       "locations": [
@@ -5215,6 +5287,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": false,
+      "test_policy": "optional",
       "vibe": "Private university in Tampa with more than 200 programs of study. The Spartans compete in NCAA Division II (Sunshine State Conference).",
       "housing": "On-campus housing has room for about 4,980 students (IPEDS 2024-25). About 60% of full-time students live on the main campus.",
       "locations": []
@@ -5253,6 +5326,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Small private Christian university in Lake Wales affiliated with the Church of God. The Royals compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 479 students (IPEDS 2024-25).",
       "locations": []
@@ -5291,6 +5365,7 @@
       "avg_gpa": null,
       "open_admission": false,
       "rolling_admission": true,
+      "test_policy": "optional",
       "vibe": "Small private university in Babson Park. The Warriors compete in the NAIA (The Sun Conference).",
       "housing": "On-campus housing has room for about 426 students (IPEDS 2024-25).",
       "locations": []

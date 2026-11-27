@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\DB;
  */
 class Catalog
 {
-    public const CACHE_KEY = 'catalog.v3';
+    public const CACHE_KEY = 'catalog.v4';
 
     /**
      * @return array<string, mixed>
@@ -64,6 +64,7 @@ class Catalog
             'avgGpa' => $c->avg_gpa,
             'openAdmission' => $c->open_admission,
             'rollingAdmission' => $c->rolling_admission,
+            'testPolicy' => $c->test_policy,
             'vibe' => $c->vibe,
             'housing' => $c->housing,
             'cover' => isset($covers[$c->id]) && $covers[$c->id]->url() ? $covers[$c->id]->toPhoto() : null,

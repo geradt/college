@@ -26,7 +26,7 @@ class PlanTasks extends Resource
         return [
             Field::belongsTo('user_id', 'users', 'email')->key()->label('User'),
             Field::belongsTo('degree_id', 'degrees')->key()->label('Degree'),
-            Field::select('task', ['bright' => 'Check Bright Futures', 'visit' => 'Visit a campus', 'courses' => 'Line up courses', 'talk' => 'Talk to someone in the job', 'apply' => 'Note application deadlines'])->key(),
+            Field::select('task', ['test' => 'Get a test score', 'visit' => 'Visit a campus', 'courses' => 'Line up courses', 'talk' => 'Talk to someone in the job', 'apply' => 'Note application deadlines'])->key(),
             Field::datetime('completed_at')->required()->label('Ticked'),
         ];
     }

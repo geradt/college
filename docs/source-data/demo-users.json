@@ -17,7 +17,7 @@
     "notify": "Email preferences: deadlines, open_houses, digest. Each true or false.",
     "saved_colleges": "College ids, in the order the student saved them.",
     "saved_degrees": "Degree ids, in the order the student saved them.",
-    "plan_tasks": "Ticked plan tasks: {degree_id, task (bright, visit, courses, talk or apply), completed_on (YYYY-MM-DD)}."
+    "plan_tasks": "Ticked plan tasks: {degree_id, task (test, visit, courses, talk or apply), completed_on (YYYY-MM-DD)}."
   },
   "count": 2,
   "users": [

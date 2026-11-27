@@ -95,6 +95,9 @@ export function useFlorida() {
         const rate = known(c.admitRate) ? `Admit rate ${c.admitRate}%` : `Admit rate ${UNKNOWN.toLowerCase()}`;
         return known(c.avgGpa) ? `${rate} · avg GPA ${c.avgGpa.toFixed(2)}` : rate;
     }
+    // SAT, ACT or CLT to apply. Open admission never needs one to get in.
+    const testLine = (c) =>
+        ({ required: 'Required', optional: 'Optional', not_required: 'Not needed' })[c.testPolicy] ?? UNKNOWN;
     const tuitionLine = (c) =>
         known(c.tuition) ? usd(c.tuition) + ' / year' + (c.tuitionYear ? ` (${c.tuitionYear})` : '') : UNKNOWN;
 
@@ -194,7 +197,7 @@ export function useFlorida() {
         college, degree, career, sector, isPrivate,
         degreesFor, degreesAt, careersOf, collegesOf,
         careerPay, hasPay, usPay, hasFloridaPay, payWhere, hourly, payLow, payHigh, payLine, jobTitles,
-        admitLine, tuitionLine, tuitionLabel, costParagraph, admitParagraph, costLine, related,
+        admitLine, testLine, tuitionLine, tuitionLabel, costParagraph, admitParagraph, costLine, related,
         home, milesFromHome, driveLine,
         isSavedCollege, isSavedDegree, planDegree,
         toggleSaveCollege, toggleSaveDegree, togglePlan,

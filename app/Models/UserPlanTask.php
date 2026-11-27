@@ -13,10 +13,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class UserPlanTask extends Model
 {
-    public const TASKS = ['bright', 'visit', 'courses', 'talk', 'apply'];
+    public const TASKS = ['test', 'visit', 'courses', 'talk', 'apply'];
 
     /** About the student, not the degree: done once, done for every plan. */
-    public const STUDENT_WIDE = ['bright', 'apply'];
+    public const STUDENT_WIDE = ['test', 'apply'];
 
     public $incrementing = false;
 

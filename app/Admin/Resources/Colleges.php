@@ -43,6 +43,7 @@ class Colleges extends Resource
             Field::decimal('avg_gpa', 0, 5)->label('Average GPA'),
             Field::boolean('open_admission'),
             Field::boolean('rolling_admission'),
+            Field::select('test_policy', ['required' => 'Required', 'optional' => 'Optional', 'not_required' => 'Not required'])->label('Test scores')->help('SAT, ACT or CLT to apply. Optional means a student can apply without one. Leave blank if unknown.'),
             Field::textarea('vibe')->required(),
             Field::textarea('housing'),
         ];
