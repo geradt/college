@@ -26,7 +26,7 @@
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
         <!-- photos resolve to a fake S3 address, so tests don't need the image files -->
-        <env name="MEDIA_DISK" value="s3"/>
+        <env name="FILESYSTEM_DISK" value="s3"/>
         <env name="AWS_URL" value="https://media.example.test"/>
         <!-- Tests run on MySQL, like the app, in their own database. Each run
              migrates and seeds it once; every test runs in a rolled-back transaction. -->

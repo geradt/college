@@ -8,7 +8,7 @@ const { catalog, colleges, degrees, careers, degreesFor, careerPay, hasFloridaPa
 
 // Search result title and summary. Brand first on the homepage, then the
 // words a student would actually search for, in the order the app works.
-const appName = import.meta.env.VITE_APP_NAME || 'Florida Career Paths';
+const appName = import.meta.env.VITE_APP_NAME || 'FloridaCareerPaths.com';
 // best-paid jobs that are actually hiring: outlook rank 2 or better, with Florida pay
 const featured = computed(() =>
     careers.value

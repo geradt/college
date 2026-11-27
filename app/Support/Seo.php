@@ -14,11 +14,15 @@ use App\Models\Degree;
  */
 final class Seo
 {
-    public const SITE = 'Florida Career Paths';
-
     public const IMAGE = '/images/share.png';
 
     public const DESCRIPTION = 'Pick a career, find the degree that gets you there, and see which Florida colleges and universities offer it. Free for Florida students.';
+
+    /** The site's name, from APP_NAME. */
+    public static function site(): string
+    {
+        return config('app.name');
+    }
 
     /**
      * @return array{title: string, description: string, url: string, image: string, imageAlt: string}
@@ -28,12 +32,12 @@ final class Seo
         $base = rtrim(config('app.url'), '/');
 
         return [
-            'title' => $title ? "{$title} · ".self::SITE : self::SITE.' · Find Your Career, Degree & College',
+            'title' => $title ? "{$title} · ".self::site() : self::site().' · Find Your Career, Degree & College',
             'description' => self::clip($description ?? self::DESCRIPTION),
             // always the main domain, so a copy at another address doesn't compete in search
             'url' => $base.'/'.ltrim(request()->path(), '/'),
             'image' => $base.self::IMAGE,
-            'imageAlt' => self::SITE.': find your career, degree and college in Florida.',
+            'imageAlt' => self::site().': find your career, degree and college in Florida.',
         ];
     }
 

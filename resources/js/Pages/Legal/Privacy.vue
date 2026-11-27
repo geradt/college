@@ -81,10 +81,9 @@ defineProps({ legal: { type: Object, required: true } });
             A few companies help us run the site and handle information only to do that job for us:
         </p>
         <ul>
-            <li>The company that hosts our servers and database.</li>
             <li>
-                Amazon Web Services, which stores the campus photos. When your browser loads a photo, Amazon sees your IP
-                address, as any web server would. Your account information isn't stored there.
+                Laravel Cloud, which hosts the site and its database, and stores the campus photos on Cloudflare's network.
+                When your browser loads a page or photo, they see your IP address, as any web server would.
             </li>
             <li>The service that delivers our emails, once we send them.</li>
         </ul>

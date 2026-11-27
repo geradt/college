@@ -6,7 +6,7 @@
  */
 return [
     'operator' => 'Trojeforge, LLC',
-    'site' => 'Florida Career Paths',
+    'site' => env('APP_NAME', 'FloridaCareerPaths.com'),
     'email' => 'hello@floridacareerpaths.com',
     'updated' => '2026-11-26',
     'min_age' => 13,

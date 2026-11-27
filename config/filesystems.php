@@ -13,14 +13,12 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'local'),
-
-    /*
-    | Where college photos live. "public" (storage/app/public, served at
-    | /storage) on a local machine, "s3" on a hosted server. The seeder writes
-    | this disk name on every photo row, so reseed after changing it.
-    */
-    'media_disk' => env('MEDIA_DISK', 'public'),
+    // College photos live on the default disk: "public" (storage/app/public,
+    // served at /storage) on a local machine, and on Laravel Cloud the
+    // attached bucket, which Cloud sets here when it's the default disk. The
+    // seeder writes this disk name on every photo row, so reseed after
+    // changing it.
+    'default' => env('FILESYSTEM_DISK', 'public'),
 
     /*
     |--------------------------------------------------------------------------

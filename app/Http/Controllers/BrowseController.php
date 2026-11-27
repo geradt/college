@@ -129,13 +129,13 @@ class BrowseController extends Controller
     public function privacy(): Response
     {
         return Inertia::render('Legal/Privacy', ['legal' => config('legal')])
-            ->meta(Seo::page('Privacy Policy', 'What Florida Career Paths collects, why, and how to see or delete it.'));
+            ->meta(Seo::page('Privacy Policy', 'What '.config('app.name').' collects, why, and how to see or delete it.'));
     }
 
     public function terms(): Response
     {
         return Inertia::render('Legal/Terms', ['legal' => config('legal')])
-            ->meta(Seo::page('Terms of Use', 'The rules for using Florida Career Paths.'));
+            ->meta(Seo::page('Terms of Use', 'The rules for using '.config('app.name').'.'));
     }
 
     public function credits(): Response

@@ -10,7 +10,7 @@
         <title inertia>{{ $meta['title'] }}</title>
         <meta name="description" content="{{ $meta['description'] }}" head-key="description" inertia>
         <link rel="canonical" href="{{ $meta['url'] }}">
-        <meta property="og:site_name" content="{{ \App\Support\Seo::SITE }}">
+        <meta property="og:site_name" content="{{ \App\Support\Seo::site() }}">
         <meta property="og:type" content="website">
         <meta property="og:title" content="{{ $meta['title'] }}">
         <meta property="og:description" content="{{ $meta['description'] }}">

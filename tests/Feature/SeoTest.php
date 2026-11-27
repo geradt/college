@@ -26,7 +26,7 @@ class SeoTest extends TestCase
     public function test_each_page_carries_its_own_preview_in_the_first_html(): void
     {
         $this->get('/colleges/uf')
-            ->assertSee('<title inertia>University of Florida · Florida Career Paths</title>', false)
+            ->assertSee('<title inertia>University of Florida · '.e(config('app.name')).'</title>', false)
             ->assertSee('content="University of Florida is a public university in Gainesville, Florida.', false)
             ->assertSee('<meta property="og:image" content="https://floridacareerpaths.com/images/share.png">', false)
             ->assertSee('<link rel="canonical" href="https://floridacareerpaths.com/colleges/uf">', false)
@@ -35,7 +35,7 @@ class SeoTest extends TestCase
         $why = DB::table('degrees')->where('id', 'nursing-bsn')->value('why');
         $this->get('/degrees/nursing-bsn')->assertSee(e(Seo::clip($why)), false);
 
-        $this->get('/')->assertSee('<title inertia>Florida Career Paths · Find Your Career, Degree &amp; College</title>', false);
+        $this->get('/')->assertSee('<title inertia>'.e(config('app.name')).' · Find Your Career, Degree &amp; College</title>', false);
     }
 
     public function test_descriptions_end_on_a_whole_word(): void

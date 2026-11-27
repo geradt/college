@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * A campus photo or video tour. Uploaded files live on a filesystem disk
- * (S3); a video tour can instead be a YouTube link in external_url.
+ * (the Laravel Cloud bucket when hosted); a video tour can instead be a YouTube link in external_url.
  */
 class CollegeMedia extends Model
 {
@@ -67,11 +67,12 @@ class CollegeMedia extends Model
      * The URL for the page, or null when the file can't be served yet, so the
      * page shows its placeholder instead of a broken image.
      *
-     * - A local disk (MEDIA_DISK=public) gives a site-relative path such as
+     * - A local disk (FILESYSTEM_DISK=public) gives a site-relative path such as
      *   /storage/media/uf/campus-0.jpg, so it works on any local host and port.
      *   Null when the file hasn't been copied into storage/app/public.
-     * - S3 joins AWS_URL (the bucket or a CDN) and the key, or asks the SDK
-     *   when only a bucket is set. Null when neither is set.
+     * - A bucket disk joins its public URL (Cloud provides it for a public
+     *   bucket) and the key, or asks the SDK when only a bucket is set.
+     *   Null when neither is set.
      */
     public function url(): ?string
     {

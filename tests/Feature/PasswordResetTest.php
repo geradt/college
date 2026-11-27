@@ -33,7 +33,7 @@ class PasswordResetTest extends TestCase
 
         Notification::assertSentTo($user, ResetPasswordNotification::class, function ($n) use ($user) {
             $mail = $n->toMail($user);
-            $this->assertSame('Reset your Florida Career Paths password', $mail->subject);
+            $this->assertSame('Reset your '.config('app.name').' password', $mail->subject);
             $this->assertStringContainsString('/reset-password/'.$n->token.'?email=sam%40example.com', $mail->actionUrl);
 
             return true;

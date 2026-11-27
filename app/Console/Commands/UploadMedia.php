@@ -10,8 +10,8 @@ use Symfony\Component\Finder\Finder;
 use Throwable;
 
 /**
- * Copies the campus photos from the staging folder to the media disk (S3
- * when hosted), keeping their keys: docs/source-data/media/uf/campus-0.jpg
+ * Copies the campus photos from the staging folder to the hosted bucket (any S3-compatible
+ * store, such as the Laravel Cloud bucket), keeping their keys: docs/source-data/media/uf/campus-0.jpg
  * becomes media/uf/campus-0.jpg. Files already there at the same size are
  * skipped, so it's safe to rerun after adding photos. Then it checks that
  * every photo row in the database has its file, and that the public URL
@@ -113,7 +113,7 @@ class UploadMedia extends Command
             if ($status === 200) {
                 $this->info("Public URL works: {$url}");
             } else {
-                $this->warn("Public URL failed ({$status}): {$url}. Check the bucket policy allows public reads of media/*, or AWS_URL.");
+                $this->warn("Public URL failed ({$status}): {$url}. Check the bucket is public and AWS_URL is its public URL.");
 
                 return false;
             }

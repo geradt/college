@@ -37,7 +37,7 @@ abstract class Reminder extends Notification
 
         return $this->compose($notifiable, (new MailMessage)->greeting("Hi {$notifiable->first_name},"))
             ->line("You get these because {$this->why()} are on in your settings. [Turn them off]({$off}).")
-            ->salutation('Florida Career Paths')
+            ->salutation(config('app.name'))
             ->withSymfonyMessage(function (Email $message) use ($off) {
                 $message->getHeaders()->addTextHeader('List-Unsubscribe', "<{$off}>");
                 $message->getHeaders()->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');

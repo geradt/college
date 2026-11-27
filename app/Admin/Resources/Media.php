@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 /**
  * Photos and video tours. A photo is a file on the media disk (local
- * storage, or S3 when hosted); a video is a YouTube link. Deleting a row
+ * storage, or the Laravel Cloud bucket when hosted); a video is a YouTube link. Deleting a row
  * leaves the file where it is.
  */
 class Media extends Resource
@@ -113,7 +113,7 @@ class Media extends Resource
     {
         $upload = $data['upload'] ?? null;
         unset($data['upload']);
-        $disk = config('filesystems.media_disk');
+        $disk = config('filesystems.default');
 
         if ($upload instanceof UploadedFile) {
             $ext = strtolower($upload->extension() ?: 'jpg');

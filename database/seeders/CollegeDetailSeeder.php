@@ -56,7 +56,7 @@ class CollegeDetailSeeder extends Seeder
                     'college_id' => $collegeId,
                     'college_campus_id' => $campusId,
                     'kind' => $m['kind'],
-                    'disk' => $m['file'] ? config('filesystems.media_disk') : null,
+                    'disk' => $m['file'] ? config('filesystems.default') : null,
                     'path' => $m['file'],
                     'external_url' => $m['external_url'],
                     'mime_type' => $m['file'] ? 'image/jpeg' : null,

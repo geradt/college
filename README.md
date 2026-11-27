@@ -4,7 +4,7 @@ Helps students explore Florida colleges and universities from three angles: wher
 
 ## Setup
 
-Requires PHP 8.2+, Composer, Node 20+ and MySQL 8.
+Requires PHP 8.5, Composer, Node 22+ and MySQL 8.
 
 ```bash
 composer install
