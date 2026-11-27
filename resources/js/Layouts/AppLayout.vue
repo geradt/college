@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { num, orUnknown, UNKNOWN, usd, useFlorida } from '@/composables/useFlorida';
 import { useDismiss } from '@/composables/useDismiss';
@@ -9,6 +9,28 @@ import SiteFooter from '@/Components/SiteFooter.vue';
 
 const page = usePage();
 const { account, signedIn, college, sector, isPrivate, admitLine, degreesAt, planDegree } = useFlorida();
+
+// The sticky header's and compare tray's heights, as --header-h and --tray-h
+// on <html>, so a page can fill exactly the space between them (the map).
+const headerEl = ref(null);
+const trayEl = ref(null);
+let sizeObserver = null;
+const publishSizes = () => {
+    const root = document.documentElement.style;
+    root.setProperty('--header-h', `${headerEl.value?.offsetHeight ?? 0}px`);
+    root.setProperty('--tray-h', `${trayEl.value?.offsetHeight ?? 0}px`);
+};
+onMounted(() => {
+    sizeObserver = new ResizeObserver(publishSizes);
+    if (headerEl.value) sizeObserver.observe(headerEl.value);
+    publishSizes();
+});
+watch(trayEl, (el, old) => {
+    if (old) sizeObserver?.unobserve(old);
+    if (el) sizeObserver?.observe(el);
+    publishSizes();
+});
+onBeforeUnmount(() => sizeObserver?.disconnect());
 
 // ——— global search ———
 // Results take over the page instead of stacking on top of the old view;
@@ -123,7 +145,7 @@ const navLinks = [
     <!-- the page's description from its controller (App\Support\Seo), kept up to date as students move around -->
     <Head v-if="page.props.meta"><meta head-key="description" name="description" :content="page.props.meta.description" /></Head>
     <div class="flex min-h-screen flex-col bg-bg text-ink">
-        <header class="sticky top-0 z-30 border-b border-divider bg-[color-mix(in_srgb,color-mix(in_srgb,var(--color-bg)_92%,#1f4c5c)_92%,transparent)] backdrop-blur-md">
+        <header ref="headerEl" class="sticky top-0 z-30 border-b border-divider bg-[color-mix(in_srgb,color-mix(in_srgb,var(--color-bg)_92%,#1f4c5c)_92%,transparent)] backdrop-blur-md">
             <div class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-4 gap-y-3 px-5 py-3 lg:gap-x-5 xl:gap-x-6">
                 <Link href="/" class="text-[20px] text-ink hover:text-ink hover:no-underline" aria-label="Florida Career Paths home">
                     <BrandMark />
@@ -208,7 +230,7 @@ const navLinks = [
 
         <div class="h-[120px]"></div>
 
-        <div v-if="picked.length" class="fixed inset-x-0 bottom-0 z-[60] border-t border-divider bg-bg shadow-lg">
+        <div v-if="picked.length" ref="trayEl" class="fixed inset-x-0 bottom-0 z-[60] border-t border-divider bg-bg shadow-lg">
             <div v-if="compare.open && picked.length === 2" class="mx-auto max-h-[56vh] max-w-[1280px] overflow-auto px-5 pt-4">
                 <table class="table">
                     <thead>

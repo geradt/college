@@ -113,16 +113,23 @@ const sel = computed(() => inScope.value.find((c) => c.id === selectedId.value))
 // sits under the map) fills the "Selected campus" card out of sight. Bring it
 // into view when it isn't already; leave the page alone when it is.
 const selCard = ref(null);
+const listEl = ref(null);
 watch(selectedId, (id) => {
     if (!id) return;
     nextTick(() => {
         const el = selCard.value;
         if (!el) return;
+        const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // wide screens: the list scrolls on its own and the card sits at its top
+        const list = listEl.value;
+        if (list && getComputedStyle(list).overflowY === 'auto') {
+            if (list.scrollTop > 0) list.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+            return;
+        }
         const box = el.getBoundingClientRect();
         const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
         if (box.top < header || box.top > window.innerHeight - 120) {
             // land just under the sticky header, which is taller on phones
-            const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             window.scrollTo({ top: window.scrollY + box.top - header - 12, behavior: smooth ? 'smooth' : 'auto' });
         }
     });
@@ -140,7 +147,10 @@ const metaLine = (c) =>
 
 <template>
     <Head title="Campus map" />
-    <div class="mx-auto max-w-[1280px] px-5 pt-[22px]">
+    <!-- On wide screens the page fills the window under the header (and above
+         the compare tray) and only the campus list scrolls; phones stack the
+         map over the list and scroll the page as usual. -->
+    <div class="mx-auto max-w-[1280px] px-5 pt-[22px] lg:flex lg:h-[calc(100dvh-var(--header-h,64px)-var(--tray-h,0px))] lg:flex-col">
         <div class="mb-[14px] flex flex-wrap items-baseline justify-between gap-5">
             <div>
                 <h1 class="mb-1 text-[34px]">Where you could live</h1>
@@ -164,9 +174,9 @@ const metaLine = (c) =>
             <button v-if="anyFilter" type="button" class="btn btn-ghost text-[12.5px]" @click="resetFilters">Reset</button>
         </div>
 
-        <div class="grid border-t border-divider lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.15fr)]">
-            <div class="pt-[10px] pb-5 lg:order-2 lg:pl-5">
-                <div class="h-[460px] overflow-hidden rounded-lg border border-divider bg-white lg:h-[620px]">
+        <div class="grid border-t border-divider lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-1">
+            <div class="pt-[10px] pb-5 lg:order-2 lg:flex lg:min-h-0 lg:flex-col lg:pl-5">
+                <div class="h-[460px] overflow-hidden rounded-lg border border-divider bg-white lg:h-auto lg:min-h-[320px] lg:flex-1">
                     <FloridaMap
                         :colleges="inScope"
                         :sectors="sectors"
@@ -188,7 +198,7 @@ const metaLine = (c) =>
                 </div>
             </div>
 
-            <div class="pt-[10px] pb-5 lg:order-1 lg:border-r lg:border-divider lg:pr-5">
+            <div ref="listEl" scroll-region class="pt-[10px] pb-5 lg:order-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-divider lg:pr-5">
                 <div v-if="sel" ref="selCard" class="relative mb-[18px] py-4">
                     <button
                         type="button"
