@@ -1,4 +1,4 @@
-import { onMounted, onUnmounted, reactive, ref, watch } from 'vue';
+import { nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 
 /**
@@ -37,23 +37,46 @@ export function useListState(key, defaults, valid = {}) {
             const path = page.url.split('?')[0];
             const url = path + (q.size ? `?${q}` : '');
             if (url !== page.url) router.replace({ url, preserveScroll: true, preserveState: true });
+            saveUrl(url);
         },
     );
 
+    // the list's latest URL, for the detail pages' "All careers" link back to it
+    const saveUrl = (url) => {
+        try {
+            sessionStorage.setItem(`list-url:${key}`, url);
+        } catch {
+            // storage blocked: the link goes to the plain list
+        }
+    };
+
     // The row the student opened last, highlighted for a moment on the way
-    // back so they can see where they were. Session storage only; it's a
-    // convenience and the page works without it.
+    // back so they can see where they were. Back restores the scroll position
+    // itself; the detail page's "All careers" link is a fresh visit that
+    // starts at the top, so scroll that row into view when it's off screen.
+    // Rows carry data-list-id. Session storage only; it's a convenience and
+    // the page works without it.
     const storageKey = `list-last:${key}`;
     const lastOpened = ref(null);
     let timer = null;
     onMounted(() => {
+        saveUrl(page.url);
         try {
             lastOpened.value = sessionStorage.getItem(storageKey);
             sessionStorage.removeItem(storageKey);
         } catch {
             lastOpened.value = null;
         }
-        if (lastOpened.value) timer = setTimeout(() => (lastOpened.value = null), 2500);
+        if (!lastOpened.value) return;
+        timer = setTimeout(() => (lastOpened.value = null), 2500);
+        // after Back, Inertia restores the scroll first; only step in if the row isn't visible
+        nextTick(() =>
+            requestAnimationFrame(() => {
+                const el = document.querySelector(`[data-list-id="${CSS.escape(lastOpened.value ?? '')}"]`);
+                const box = el?.getBoundingClientRect();
+                if (box && (box.top < 0 || box.bottom > window.innerHeight)) el.scrollIntoView({ block: 'center' });
+            }),
+        );
     });
     onUnmounted(() => clearTimeout(timer));
     const remember = (id) => {
@@ -66,3 +89,27 @@ export function useListState(key, defaults, valid = {}) {
 
     return { state, lastOpened, remember };
 }
+
+/**
+ * Where a detail page's "All careers" / "All degrees" link should go: the
+ * list as the student left it (its URL, sort, filters and rows), or the
+ * plain list when they didn't come from it. A row they open again is marked
+ * so the list highlights it on the way back.
+ */
+export function listReturn(key, fallback, id) {
+    let url = fallback;
+    try {
+        url = sessionStorage.getItem(`list-url:${key}`) || fallback;
+    } catch {
+        // storage blocked: the plain list
+    }
+    const mark = () => {
+        try {
+            sessionStorage.setItem(`list-last:${key}`, id);
+        } catch {
+            // no highlight
+        }
+    };
+    return { url, mark };
+}
+

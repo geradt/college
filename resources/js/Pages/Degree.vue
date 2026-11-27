@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
+import { listReturn } from '@/composables/useListState';
 import SectorBadge from '@/Components/SectorBadge.vue';
 import { orUnknown, outlookLabel, useFlorida } from '@/composables/useFlorida';
 
@@ -34,12 +35,15 @@ const keyFacts = computed(() => [
     { k: 'Typical pay', v: payLine(d.value) },
     { k: 'Florida campuses', v: String(d.value.colleges.length) },
 ]);
+
+// back to the list as it was left: same sort, filters and rows, with this one highlighted
+const back = computed(() => listReturn('degrees', '/degrees', props.degreeId));
 </script>
 
 <template>
     <Head :title="`${d.name} ${d.credential}`" />
     <div class="mx-auto max-w-[1000px] px-5 pt-5">
-        <Link href="/degrees" class="btn btn-ghost mb-[14px] pl-0 hover:no-underline">&larr; All degrees</Link>
+        <Link :href="back.url" class="btn btn-ghost mb-[14px] pl-0 hover:no-underline" @click="back.mark()">&larr; All degrees</Link>
         <div class="kicker mb-[10px]">{{ d.field }} &middot; {{ d.credential }}</div>
         <h1 class="mb-[14px] text-[clamp(36px,6vw,64px)] leading-[0.98] tracking-[-0.03em]">{{ d.name }}</h1>
         <p class="mb-4 max-w-[36em] text-[18px] leading-normal">{{ why }}</p>

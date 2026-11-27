@@ -87,7 +87,7 @@ function reset() {
         </div>
 
         <div class="mt-4 grid grid-cols-[repeat(auto-fill,minmax(310px,1fr))] gap-2">
-            <div v-for="d in shown" :key="d.id" class="relative flex">
+            <div v-for="d in shown" :key="d.id" class="relative flex" :data-list-id="d.id">
                 <Link
                     :href="`/degrees/${d.id}`"
                     class="lift flex min-w-0 flex-1 flex-col gap-[9px] border border-divider p-[18px] text-left transition-colors duration-700"

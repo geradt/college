@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
+import { listReturn } from '@/composables/useListState';
 import { outlookLabel, useFlorida } from '@/composables/useFlorida';
 
 const props = defineProps({
@@ -26,12 +27,15 @@ const facts = computed(() => [
     { k: c.value.outlookNote ? `Outlook · ${c.value.outlookNote}` : 'Outlook', v: outlookLabel(c.value) },
     { k: 'Ways in', v: ways.value.length + ' degrees' },
 ]);
+
+// back to the list as it was left: same sort, filters and rows, with this one highlighted
+const back = computed(() => listReturn('careers', '/careers', props.careerId));
 </script>
 
 <template>
     <Head :title="c.title" />
     <div class="mx-auto max-w-[1000px] px-5 pt-5">
-        <Link href="/careers" class="btn btn-ghost mb-[14px] pl-0 hover:no-underline">&larr; All careers</Link>
+        <Link :href="back.url" class="btn btn-ghost mb-[14px] pl-0 hover:no-underline" @click="back.mark()">&larr; All careers</Link>
         <div class="kicker mb-[10px]">A job you could have</div>
         <h1 class="mb-[14px] text-[clamp(36px,6vw,64px)] leading-[0.98] tracking-[-0.03em]">{{ c.title }}</h1>
         <p class="mb-5 max-w-[36em] text-[18px] leading-normal">{{ desc }}</p>

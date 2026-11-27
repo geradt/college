@@ -93,6 +93,7 @@ function degreeLine(c) {
                         :key="c.id"
                         class="rowlink cursor-pointer transition-colors duration-700"
                         :class="lastOpened === c.id ? 'bg-sun-100' : ''"
+                        :data-list-id="c.id"
                         @click="open(c)"
                     >
                         <td class="font-heading text-[15px] font-semibold">
